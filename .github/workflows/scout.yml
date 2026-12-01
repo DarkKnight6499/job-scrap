@@ -140,6 +140,7 @@ jobs:
           git add data/filters_sig.json 2>/dev/null || true
           git add data/filtered.json 2>/dev/null || true
           git add data/state.json data/queue.json data/fetch_times.json data/board_freshness.json data/multisite_cache.json health.json
+          git add data/societegenerale_cache.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Update job-scout state [skip ci]"
           for i in 1 2 3 4 5; do
@@ -149,6 +150,8 @@ jobs:
               # generated files: keep this run's version, the next run regenerates them
               git checkout --theirs data/filtered.json data/fetch_times.json data/multisite_cache.json health.json 2>/dev/null || true
               git add data/filtered.json data/fetch_times.json data/board_freshness.json data/multisite_cache.json health.json
+              git checkout --theirs data/societegenerale_cache.json 2>/dev/null || true
+              git add data/societegenerale_cache.json 2>/dev/null || true
               GIT_EDITOR=true git rebase --continue || { git rebase --abort; echo "state conflict, aborting"; exit 1; }
             fi
             sleep $((RANDOM % 10 + 1))
