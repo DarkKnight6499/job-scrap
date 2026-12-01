@@ -3237,6 +3237,10 @@ def phenom(c):
     return out, False
 
 
+# UN duty stations carry no country, so keep only the US ones (PANAMA CITY is Panama, kept out here only for the UN)
+UN_US_STATIONS = {"new york", "washington", "washington, d.c.", "washington d.c."}
+
+
 def uncareers(c):
     """UN Secretariat careers.un.org (Inspira successor) - unofficial public JSON, found in the site bundle 2026-11-24 (not in any doc).
     One POST returns every open job with its description (423 on 2026-11-24, covers PD staff, CON, INT, GS, YPP exam rows).
@@ -3256,6 +3260,8 @@ def uncareers(c):
                 continue
             seen.add(jid)
             where = " | ".join(x.get("description", "") for x in (j.get("dutyStation") or []) if x.get("description"))
+            if not any(part.strip().lower() in UN_US_STATIONS for part in where.split("|")):
+                continue
             dept = (j.get("dept") or {}).get("name", "")
             out.append(dict(id=jid, title=j.get("postingTitle") or j.get("jobTitle") or "", location=where,
                             url=f"https://{host}/jobSearchDescription/{jid}", posted=str(j.get("startDate") or "")[:10],
