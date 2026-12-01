@@ -62,20 +62,42 @@ a.back { color:var(--accent); text-decoration:none; font-weight:600; }
 </div>
 
 <div class="box" id="postsBox" style="margin-top:14px">
-  <label>Hiring posts found by the 2026-11-03 search run (past 14 days, hand-filtered)</label>
+  <label id="postsTitle">LinkedIn hiring posts</label>
   <p class="sub" id="postsStatus" style="margin:6px 0 10px;font-size:13px">Loading</p>
+  <div style="display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap">
+    <button class="btn" id="undoSkip" style="display:none">Undo last skip</button>
+    <button class="btn" id="restoreSkips" style="display:none">Restore all skipped</button>
+  </div>
   <div id="posts"></div>
 </div>
 <script>
 Promise.all([fetch('hiring_posts.json').then(function(r){return r.json()}),fetch('hiring_posts_closed.json').then(function(r){return r.json()}).catch(function(){return {closed:[]}})]).then(function(rs){var d=rs[0];var ids=rs[1].closed.map(function(c){return c.activity_id});d.posts=d.posts.filter(function(p){return !ids.some(function(i){return p.url.indexOf(i)>-1})});
-  document.getElementById('postsStatus').textContent=d.posts.length+' posts, newest first. Built '+d.built+'. Each links to the LinkedIn post.';
-  var box=document.getElementById('posts');
-  d.posts.sort(function(a,b){return a.age-b.age}).forEach(function(p){
-    var a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener';a.style.display='block';a.style.margin='0 0 10px';a.style.textDecoration='none';a.style.color='inherit';
-    var t=document.createElement('b');t.textContent=p.title;
-    var m=document.createElement('div');m.className='sub';m.style.margin='2px 0 0';m.style.fontSize='13px';m.textContent=p.role+' | '+p.city+' | '+(p.age?p.age+' days ago':'today')+' | '+p.desc;
-    a.appendChild(t);a.appendChild(m);box.appendChild(a);
-  });
+  var box=document.getElementById('posts'),undo=document.getElementById('undoSkip'),restore=document.getElementById('restoreSkips'),KEY='skippedPosts';
+  // Activity id keeps a skip valid across re-scrapes; its top bits are the post time.
+  d.posts.forEach(function(p){var m=p.url.match(/activity-(\d{15,})/);p.key=m?m[1]:p.url;p.ts=m?Number(BigInt(m[1])>>BigInt(22)):0});
+  d.posts.sort(function(a,b){return b.ts-a.ts});
+  var skipped=[];try{skipped=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  function store(){try{localStorage.setItem(KEY,JSON.stringify(skipped))}catch(e){}}
+  function ago(ts){if(!ts)return 'date unknown';var n=Math.max(0,Math.floor((Date.now()-ts)/86400000));return n===0?'today':n===1?'1 day ago':n+' days ago'}
+  function draw(){
+    var gone=new Set(skipped),shown=d.posts.filter(function(p){return !gone.has(p.key)}),hidden=d.posts.length-shown.length;
+    document.getElementById('postsStatus').textContent=shown.length+' posts, newest first ('+hidden+' skipped). Built '+d.built+'. Each links to the LinkedIn post.';
+    undo.style.display=restore.style.display=hidden?'':'none';
+    box.innerHTML='';
+    shown.forEach(function(p){
+      var row=document.createElement('div');row.style.display='flex';row.style.gap='10px';row.style.alignItems='flex-start';row.style.margin='0 0 10px';
+      var a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener';a.style.flex='1';a.style.minWidth='0';a.style.textDecoration='none';a.style.color='inherit';
+      var t=document.createElement('b');t.textContent=p.title;
+      var m=document.createElement('div');m.className='sub';m.style.margin='2px 0 0';m.style.fontSize='13px';m.textContent=p.role+' | '+p.city+' | '+ago(p.ts)+' | '+p.desc;
+      var x=document.createElement('button');x.className='btn';x.textContent='×';x.title='Skip this post';x.setAttribute('aria-label','Skip this post');x.style.padding='2px 10px';
+      x.onclick=function(){skipped.push(p.key);store();row.remove();draw()};
+      a.appendChild(t);a.appendChild(m);row.appendChild(a);row.appendChild(x);box.appendChild(row);
+    });
+  }
+  undo.onclick=function(){skipped.pop();store();draw()};
+  restore.onclick=function(){if(confirm('Restore all skipped posts?')){skipped=[];store();draw()}};
+  document.getElementById('postsTitle').textContent='LinkedIn hiring posts from the '+d.built+' search run (past 30 days)';
+  draw();
 }).catch(function(){document.getElementById('postsStatus').textContent='Could not load hiring_posts.json'});
 </script>
 <div id="out"></div>
