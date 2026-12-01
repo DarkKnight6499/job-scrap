@@ -60,6 +60,30 @@ def test_dzbank_dates_and_desc():
     assert jobs[0]["posted"] == "2026-10-01" and jobs[0]["desc"] == "Hi"
 
 
+def test_societegenerale_sitemap_cache_and_expiry(tmp_path):
+    future, past = (date.today() + timedelta(days=30)).strftime("%Y/%m/%d"), (date.today() - timedelta(days=30)).strftime("%Y/%m/%d")
+
+    def page(ident, title, valid):
+        ld = {"@type": "JobPosting", "title": title, "datePosted": "2026/11/20", "validThrough": valid, "identifier": {"value": ident},
+              "jobLocation": {"address": {"addressLocality": "New York", "addressCountry": "United States"}}}
+        return '<html><script type="application/ld+json">' + json.dumps(ld) + "</script></html>"
+
+    sitemap = ("<urlset>"
+               "<url><loc>https://careers.societegenerale.com/en/job-offers/a-1-en</loc><lastmod>2026-11-20T08:00:00+01:00</lastmod></url>"
+               "<url><loc>https://careers.societegenerale.com/en/job-offers/b-2-en</loc><lastmod>2026-08-01T08:00:00+02:00</lastmod></url>"
+               "<url><loc>https://careers.societegenerale.com/en/jobs/compliance</loc><lastmod>2026-08-01T08:00:00+02:00</lastmod></url></urlset>")
+    routes = {"sitemap.xml": sitemap, "a-1-en": page("A1", "Risk Analyst &amp; Lead - Risks - New York, United States", future),
+              "b-2-en": page("B2", "Old Role - Legal - New York, United States", past)}
+    with mock.patch.object(js, "SG_CACHE", tmp_path / "sg.json"), mock.patch.object(js, "http", fake_http(routes)):
+        jobs, complete = js.societegenerale(dict())
+        assert complete and [j["id"] for j in jobs] == ["A1"]  # expired offer and non-offer URL are dropped
+        assert jobs[0]["title"] == "Risk Analyst & Lead - Risks" and jobs[0]["location"] == "New York, United States"
+        assert jobs[0]["posted"] == "2026-11-20"
+    with mock.patch.object(js, "SG_CACHE", tmp_path / "sg.json"), mock.patch.object(js, "http", fake_http({"sitemap.xml": sitemap})):
+        jobs, complete = js.societegenerale(dict())  # unchanged lastmod: no offer page may be fetched again
+        assert complete and [j["id"] for j in jobs] == ["A1"]
+
+
 def test_marketaxess_joins_dates_to_posts():
     jobs_json = [{"id": 5, "opened_at": "2026-09-22T09:23:00-04:00"}]
     posts = [{"job_id": 5, "title": "Research Analyst, ML", "location": {"name": "New York"}, "content": "<p>Role</p>"}]

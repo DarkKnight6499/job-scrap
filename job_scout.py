@@ -2848,6 +2848,67 @@ def dzbank(c):
     return [j for j in out if j["id"] and j["url"]], True
 
 
+SG_SITE = "https://careers.societegenerale.com"
+SG_CACHE = HOME / "societegenerale_cache.json"
+SG_OFFER_RE = re.compile(r"<url>\s*<loc>([^<]*/en/job-offers/[^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>")
+SG_LD_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+
+
+def _sg_offer(url, lastmod):
+    """One offer page's JobPosting JSON-LD as a cache row; None when the page has no JobPosting."""
+    raw = http(url, raw=True, timeout=40, headers={"Accept": "text/html, */*"}).decode("utf-8", "ignore")
+    for block in SG_LD_RE.findall(raw):
+        try:
+            data = json.loads(block)
+        except ValueError:
+            continue
+        for node in (data.get("@graph", [data]) if isinstance(data, dict) else []):
+            if node.get("@type") != "JobPosting":
+                continue
+            addr = (node.get("jobLocation") or {}).get("address") or {}
+            place = ", ".join(p for p in (addr.get("addressLocality"), addr.get("addressRegion"), addr.get("addressCountry")) if p)
+            title = html.unescape(node.get("title") or "")
+            country = str(addr.get("addressCountry") or "")
+            head, _, tail = title.rpartition(" - ")
+            if head and country and tail.endswith(country):  # the page title ends with its own "City, State, Country"
+                title = head
+            posted, valid = (str(node.get(k) or "").replace("/", "-") for k in ("datePosted", "validThrough"))
+            return dict(lastmod=lastmod, id=str((node.get("identifier") or {}).get("value") or ""), title=title, location=place, posted=posted, valid=valid)
+    return None
+
+
+def societegenerale(c):
+    """Societe Generale's own careers site (Drupal). Its SmartRecruiters board is empty, so the sitemap lists every
+    /en/job-offers/ URL with a lastmod and each page carries a JobPosting JSON-LD (title, city, country, datePosted,
+    validThrough). Pages are fetched only when the sitemap lastmod changed; the row cache keeps hourly runs small and
+    expired offers (about 60% of the sitemap) are dropped by validThrough. Verified live 2026-11-30 (601 offers, 36 US live)."""
+    sitemap = http(SG_SITE + "/sitemap.xml", raw=True, timeout=60, headers={"Accept": "application/xml, text/xml, */*"}).decode("utf-8", "ignore")
+    pairs = SG_OFFER_RE.findall(sitemap)
+    if not pairs:
+        raise RuntimeError("societegenerale sitemap lists no offers")
+    cache = load_json(SG_CACHE, {})
+    todo = [(u, lm) for u, lm in pairs if (cache.get(u) or {}).get("lastmod") != lm]
+    complete = True
+    if todo:
+        with ThreadPoolExecutor(max_workers=int(c.get("page_workers", 6))) as pool:
+            futures = {pool.submit(_sg_offer, u, lm): u for u, lm in todo}
+            for fut in as_completed(futures):
+                try:
+                    row = fut.result()
+                except Exception:
+                    complete = False
+                    continue
+                if row:
+                    cache[futures[fut]] = row
+    live_urls = {u for u, _ in pairs}
+    cache = {u: r for u, r in cache.items() if u in live_urls}
+    atomic_json.write(str(SG_CACHE), cache)
+    today = date.today().isoformat()
+    out = [dict(id=r["id"], title=r["title"], location=r["location"], url=u, posted=r["posted"]) for u, r in cache.items()
+           if r.get("id") and (not r.get("valid") or r["valid"] >= today)]
+    return out, complete
+
+
 def marketaxess(c):
     """MarketAxess serves its Greenhouse Harvest data through a public proxy: harvest.php?path=/jobs/ (opened_at,
     offices) and /job_posts/ (title, location, HTML content). Detail URL is /careers/current-openings/detail/<slug>-<job_id>.
@@ -3207,7 +3268,7 @@ def uncareers(c):
 
 
 FETCH = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=smartrecruiters, workday=workday,
-             uncareers=uncareers, oracle=oracle, personio=personio, goldman=goldman, successfactors=successfactors, icims=icims, eightfold=eightfold, talentbrew=talentbrew, avature=avature, kpmg=kpmg, adp_rm=adp_rm, adp_wfn=adp_wfn, ukg=ukg, ukg_ready=ukg_ready, taleo_be=taleo_be, taleo_cws=taleo_cws, csod=csod, peoplesoft_hrs=peoplesoft_hrs, talentsoft=talentsoft, bpce=bpce, paylocity=paylocity, deshaw=deshaw, brassring=brassring, jibe=jibe, taleo=taleo, hrmdirect=hrmdirect, commerzbank=commerzbank, dzbank=dzbank, marketaxess=marketaxess, phenom=phenom,
+             uncareers=uncareers, oracle=oracle, personio=personio, goldman=goldman, successfactors=successfactors, icims=icims, eightfold=eightfold, talentbrew=talentbrew, avature=avature, kpmg=kpmg, adp_rm=adp_rm, adp_wfn=adp_wfn, ukg=ukg, ukg_ready=ukg_ready, taleo_be=taleo_be, taleo_cws=taleo_cws, csod=csod, peoplesoft_hrs=peoplesoft_hrs, talentsoft=talentsoft, bpce=bpce, paylocity=paylocity, deshaw=deshaw, brassring=brassring, jibe=jibe, taleo=taleo, hrmdirect=hrmdirect, commerzbank=commerzbank, dzbank=dzbank, societegenerale=societegenerale, marketaxess=marketaxess, phenom=phenom,
              balyasny=balyasny, tal=tal, amazon=amazon,
              dayforce=dayforce, rippling=rippling, careerpuck=careerpuck, sitecore_search=sitecore_search, bamboohr=bamboohr,
              jazzhr=jazzhr, workable=workable, nas_recruitment=nas_recruitment,
@@ -3561,7 +3622,7 @@ def describe(c, job):
         upd = re.search(r'ts-offer-page__maj-date">\s*<h3>[^<]*</h3>\s*(\d\d)/(\d\d)/(\d{4})', raw)  # "Date de mise a jour", dd/mm/yyyy
         posted = f"{upd.group(3)}-{upd.group(2)}-{upd.group(1)}" if upd else ""
         return (strip_html(re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", raw[i:]))[:30000] if i >= 0 else ""), posted, "approx" if posted else ""
-    if ats == "commerzbank":
+    if ats in ("commerzbank", "societegenerale"):
         raw = http(job["url"], raw=True, timeout=40, headers={"Accept": "text/html, */*"}).decode("utf-8", "ignore")
         return strip_html(re.sub(r"(?is)<(script|style|nav|header|footer)\b.*?</\1>", " ", raw))[:30000], "", ""
     if ats == "phenom":
