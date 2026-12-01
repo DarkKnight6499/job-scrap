@@ -63,6 +63,21 @@ jobs:
           path: shard_${{ matrix.shard }}.json
           retention-days: 1
 
+      # only the shard that fetched Societe Generale changes its row cache; hand it to the committing job
+      - name: Check Societe Generale cache
+        id: sg
+        if: ${{ always() }}
+        run: |
+          if [ -n "$(git status --porcelain -- data/societegenerale_cache.json)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.sg.outputs.changed == 'true' }}
+        with:
+          name: sg-cache
+          path: data/societegenerale_cache.json
+          retention-days: 1
+          overwrite: true
+
   scout:
     needs: [validate, fetch]
     # A failed shard can still be processed, but invalid config or failed tests must block scouting.
@@ -83,6 +98,12 @@ jobs:
           pattern: shard-*
           path: shards
           merge-multiple: true
+
+      - uses: actions/download-artifact@v4
+        continue-on-error: true  # absent when the cache did not change
+        with:
+          name: sg-cache
+          path: data
 
       - name: Validate company config before scout
         run: python validate_config.py
