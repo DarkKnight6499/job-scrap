@@ -86,3 +86,31 @@ def test_foreign_cities_without_country_are_excluded_2026_10_20():
 ])
 def test_namesake_exception_is_us_only(location):
     assert not js.matches({"title": "Treasury Analyst", "location": location}, dict(FILTERS, title_include=[]))
+
+
+ZIP_KEPT_2026_12_01 = ["1114 Avenue of the Americas, NYC, NY, 10036"]
+MULTI_SITE_KEPT_2026_12_01 = [
+    "New York; London", "New York, London", "London or New York", "New York / Toronto", "New York, London, or Hong Kong",
+    "Remote, Canada; Remote, United States", "US-Remote; US-Chicago; CA-Toronto; CA-Remote",
+    "London, England, United Kingdom; New York, New York, United States", "London, KY; Toronto, ON; Boston",
+]
+NAMESAKE_KEPT_2026_12_01 = [
+    "Vienna, VA", "Vienna, Virginia, United States", "VA - Vienna (22182)", "US, VA, Vienna", "Geneva, IL", "Kingston, NY",
+    "Melbourne, FL", "Berlin, CT", "London, KY", "Milan, OH", "Rome, GA", "Paris, TX", "Moscow, ID",
+]
+STILL_EXCLUDED_2026_12_01 = [
+    "Berlin, DE", "Bangalore, IN", "Toronto, CA", "Jakarta, ID", "Toronto, ON", "London", "London; Toronto", "London, Paris",
+    "New York, England", "New York Life, London", "Berlin, BE, DE, 10115", "Munich, BY, DE, 80331", "Tel Aviv, IL",
+    "Vienna", "Vienna, Austria", "Geneva", "Hyderabad-Hi-Tec City", "Remote, Canada; Remote, India", "CA-Toronto; CA-Remote",
+    "Sydney, NSW, AU, 2000",
+]
+
+
+@pytest.mark.parametrize("loc", ZIP_KEPT_2026_12_01 + MULTI_SITE_KEPT_2026_12_01 + NAMESAKE_KEPT_2026_12_01)
+def test_any_us_site_keeps_the_role_2026_12_01(loc):
+    assert kept(loc), loc
+
+
+@pytest.mark.parametrize("loc", STILL_EXCLUDED_2026_12_01)
+def test_all_non_us_sites_stay_excluded_2026_12_01(loc):
+    assert not kept(loc), loc

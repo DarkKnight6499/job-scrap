@@ -3847,6 +3847,112 @@ def title_filter_reason(job, f):
     return None
 
 
+_US_UNAMBIG_CODES = frozenset("ak ct dc fl hi ia ks mi nd nh nj nm nv ny oh ok or ri tx ut vt wi wv wy".split())
+# Full state names; "georgia" is left out because it is also a country.
+_US_STATE_NAMES = frozenset((
+    "alabama", "alaska", "arizona", "arkansas", "california", "colorado", "connecticut", "delaware", "florida",
+    "hawaii", "idaho", "illinois", "indiana", "iowa", "kansas", "kentucky", "louisiana", "maine", "maryland",
+    "massachusetts", "michigan", "minnesota", "mississippi", "missouri", "montana", "nebraska", "nevada",
+    "new hampshire", "new jersey", "new mexico", "new york", "north carolina", "north dakota", "ohio", "oklahoma",
+    "oregon", "pennsylvania", "rhode island", "south carolina", "south dakota", "tennessee", "texas", "utah",
+    "vermont", "virginia", "washington", "west virginia", "wisconsin", "wyoming", "district of columbia"))
+# Unambiguous US cities that count as a US site inside a multi-site string.
+_US_CITIES = frozenset(("new york", "new york city", "nyc", "chicago", "boston", "houston", "charlotte",
+                        "san francisco", "jersey city", "los angeles", "dallas", "atlanta"))
+# US towns named like a foreign place, whose state code also means a country: (town, code, state name).
+_US_TOWN_PAIRS = (("vienna", "va", "virginia"), ("geneva", "il", "illinois"), ("london", "ky", "kentucky"),
+                  ("rome", "ga", "georgia"), ("moscow", "id", "idaho"), ("paris", "tx", "texas"),
+                  ("melbourne", "fl", "florida"), ("kingston", "ny", "new york"), ("berlin", "ct", "connecticut"),
+                  ("milan", "oh", "ohio"))
+# A site qualified by one of these is foreign even when it starts with a US name ("New York, England").
+_FOREIGN_QUALIFIERS = frozenset(("england", "scotland", "wales", "northern ireland", "united kingdom", "uk", "gb",
+                                 "great britain", "canada", "australia", "india", "germany", "france", "ireland"))
+_SITE_SPLIT_RE = re.compile(r";|\||\s/\s|\sor\s|\sand\s|,\s*or\s|,\s*and\s", re.I)
+_TOKEN_SPLIT_RE = re.compile(r"[,()\-/]|\s-\s")
+_FIELD_SPLIT_RE = re.compile(r"[,()]|\s-\s")
+_US_USA_TOKENS = frozenset(("us", "usa", "u.s.", "u.s.a.", "united states", "united states of america"))
+_ZIP_RE = re.compile(r"\d{5}(?:-\d{4})?")
+_EY_US_ZIP_RE = re.compile(r"^[^,]+,\s*[a-z]{1,3},\s*([a-z]{2}),\s*\d{5}(?:-\d{4})?$")
+
+
+def _is_us_state_zip(loc):
+    """"1114 Avenue of the Americas, NYC, NY, 10036": an unambiguous US state code then a ZIP is not an EY non-US row.
+    DE/CA/IN... stay out because "Berlin, BE, DE, 10115" is German."""
+    m = _EY_US_ZIP_RE.match(loc.strip())
+    return bool(m) and m.group(1) in _US_UNAMBIG_CODES
+
+
+def _site_tokens(seg):
+    return [t.strip() for t in _TOKEN_SPLIT_RE.split(seg.lower()) if t.strip()]
+
+
+def _us_site(seg):
+    """The part of one site string that is positively US ("new york" in "New York, London"; the whole text for
+    "Vienna, Virginia, United States"), else None. Bare ambiguous codes (CA, DE, IN, ID, VA...) never count."""
+    toks = _site_tokens(_fold_accents(seg))
+    if not toks or any(t in _FOREIGN_QUALIFIERS for t in toks):
+        return None
+    for t in toks:
+        if t in _US_CITIES:
+            return t
+    # A code counts as a comma/dash-separated field or a leading "NJ-" prefix, never a hyphen piece ("Hi-Tec City").
+    fields = [t.strip() for t in _FIELD_SPLIT_RE.split(_fold_accents(seg).lower()) if t.strip()]
+    if (any(t in _US_USA_TOKENS or t in _US_STATE_NAMES for t in toks)
+            or any(t in _US_UNAMBIG_CODES for t in fields) or toks[0] in _US_UNAMBIG_CODES):
+        return seg
+    if any(town in toks and (code in toks or name in toks) for town, code, name in _US_TOWN_PAIRS):
+        return seg
+    return None
+
+
+def _location_ok(job_loc, f):
+    """Keep a role when any of its sites is positively US and passes the location filters, or the whole text does."""
+    if _location_ok_text(job_loc, f):
+        return True
+    for seg in _SITE_SPLIT_RE.split(job_loc or ""):
+        site = _us_site(seg)
+        if site and _location_ok_text(site, f, us_site=True):
+            return True
+    return False
+
+
+def _location_ok_text(job_loc, f, us_site=False):
+    loc = job_loc.lower()
+    loc_folded = _fold_accents(loc)
+    locs = [x.lower() for x in f.get("locations_include", [])]
+    loc_exc = f.get("locations_exclude", [])
+    if not us_site and _BARE_HQ_RE.match(loc_folded):
+        return False
+    if not us_site and _BARE_NON_US_CITY_RE.match(loc_folded):
+        return False
+    if not us_site and _BARE_NON_US_CODE_RE.match(loc_folded):
+        return False
+    if not us_site and _ONTARIO_RE.search(loc_folded):
+        return False
+    if not us_site and _MEXICO_RE.search(loc_folded):
+        return False
+    if not us_site and _DUBLIN_RE.search(loc_folded):
+        return False
+    if not us_site and _ATHENS_RE.search(loc_folded):
+        return False
+    if not us_site and _VANCOUVER_RE.search(loc_folded):
+        return False
+    if _COUNTRY_CODE_SITE_RE.match(loc_folded):
+        return False
+    if _TRAILING_NON_US_CC_RE.search(loc_folded):
+        return False
+    if _EY_NON_US_RE.match(loc_folded) and not _is_us_state_zip(loc_folded):
+        return False
+    if (_ISO3_DASH_RE.match(loc_folded) or _ISO2_SUBDIV_RE.match(loc_folded)
+            or _CA_POSTAL_RE.search(job_loc) or _CA_PROVINCE_CODE_RE.search(job_loc)):
+        return False
+    if locs and not any(x in loc for x in locs):
+        return False
+    if not us_site and contains_any(_US_NAMESAKE_RE.sub(" ", loc_folded), loc_exc):
+        return False
+    return True
+
+
 def matches(job, f):
     # Title include/exclude use word-boundary matching (keyword_matching.contains_term) so a short
     # term like "intern" doesn't false-positive inside "Internal"/"International". locations_include
@@ -3877,36 +3983,7 @@ def matches(job, f):
     for rule in f.get("title_exclude_unless", []):  # non-finance engineering/trade titles only; a finance word keeps the role
         if contains_any(t, rule["terms"]) and not contains_any(t, rule["unless"]):
             return False
-    if _BARE_HQ_RE.match(loc_folded):
-        return False
-    if _BARE_NON_US_CITY_RE.match(loc_folded):
-        return False
-    if _BARE_NON_US_CODE_RE.match(loc_folded):
-        return False
-    if _ONTARIO_RE.search(loc_folded):
-        return False
-    if _MEXICO_RE.search(loc_folded):
-        return False
-    if _DUBLIN_RE.search(loc_folded):
-        return False
-    if _ATHENS_RE.search(loc_folded):
-        return False
-    if _VANCOUVER_RE.search(loc_folded):
-        return False
-    if _COUNTRY_CODE_SITE_RE.match(loc_folded):
-        return False
-    if _TRAILING_NON_US_CC_RE.search(loc_folded):
-        return False
-    if _EY_NON_US_RE.match(loc_folded):
-        return False
-    if (_ISO3_DASH_RE.match(loc_folded) or _ISO2_SUBDIV_RE.match(loc_folded)
-            or _CA_POSTAL_RE.search(job_loc) or _CA_PROVINCE_CODE_RE.search(job_loc)):
-        return False
-    if locs and not any(x in loc for x in locs):
-        return False
-    if contains_any(_US_NAMESAKE_RE.sub(" ", loc_folded), loc_exc):
-        return False
-    return True
+    return _location_ok(job_loc, f)
 
 
 def classify_sponsorship(text):
