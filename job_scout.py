@@ -1251,6 +1251,9 @@ def _facet_parts(post, part_max=1900, max_depth=3):
 _SEQ_RETRY_BUDGET = [4]  # sequential re-reads allowed per process, so retries cannot stretch a run
 
 
+LIVE_TOTALS = {}  # company name -> exact live posting count of a Workday board read whole, logged by board_freshness
+
+
 def workday(c):
     """Unofficial endpoint. Needs host, tenant, site. 'search' is a term or a list of terms; each
     term is queried separately (max_per_term results, default 60) and results are merged by id.
@@ -1308,12 +1311,13 @@ def workday(c):
         # and returns a superset, so the title list is then applied only by the page filter. A bigger board is read
         # whole too when its true size is below board_read_max: straight through when offsets keep working past 2000
         # (PwC, Lowe's, CVS), or in facet slices when they do not (Citi, PNC, Booz Allen: offsets >= 2000 repeat page 0).
-        small, bigsites = [], []
+        small, bigsites, live = [], [], 0
         for site in sites:
             try:
                 tot = post(site, "", 0, limit=1).get("total")
                 if isinstance(tot, int) and tot <= int(c.get("full_board_max", 1999)):  # below 2000 the total is real
                     small.append(site)
+                    live += tot
                 elif isinstance(tot, int) and tot >= 2000:
                     bmax = int(c.get("board_read_max", 25000))
                     size = _probe_true_size(lambda off, s=site: get(s, "", off).get("jobPostings") or [], page,
@@ -1333,6 +1337,8 @@ def workday(c):
                 expected.pop(site, None)
                 if site in bigsites:
                     bigsites.remove(site)
+        if len(small) == len(sites):
+            LIVE_TOTALS[c["name"]] = live
         if small or bigsites:
             cap, ceiling = 2000, 2000
             read_whole = True
@@ -3401,7 +3407,8 @@ def cmd_fetch_shard(args):
     index, total = (int(x) for x in args.fetch_shard.split("/"))
     mine = shard_companies(cfg["companies"], index, total, load_json(FETCH_TIMES_PATH, {}))
     fetched, secs = fetch_all(mine)
-    out = {name: dict(jobs=jobs, complete=complete, err=None if err is None else str(err), secs=secs[name])
+    out = {name: dict(jobs=jobs, complete=complete, err=None if err is None else str(err), secs=secs[name],
+                      **({"live": LIVE_TOTALS[name]} if name in LIVE_TOTALS else {}))
            for name, (jobs, complete, err) in fetched.items()}
     Path(args.out).write_text(json.dumps(out), encoding="utf-8")
     print(f"shard {index}/{total}: fetched {len(out)} companies -> {args.out}")
@@ -3412,7 +3419,7 @@ def cmd_fetch_shard(args):
 BOARD_FRESHNESS_PATH = HOME / "board_freshness.json"  # per company: posting count, id signature and the date that signature last changed
 
 
-def update_board_freshness(fetched, path=None):
+def update_board_freshness(fetched, path=None, live=None):
     """Records when each board's set of posting ids last changed, so a frozen or emptied board can be reported by board_freshness.py."""
     path = Path(path or BOARD_FRESHNESS_PATH)
     rec = load_json(path, {})
@@ -3424,7 +3431,19 @@ def update_board_freshness(fetched, path=None):
         old = rec.get(name)
         rec[name] = dict(n=len(jobs), sig=sig, checked=today,
                          changed=today if not old or old.get("sig") != sig else old.get("changed", today))
+        if live and name in live:  # exact live total next to the fetched count, so a short read shows in board_freshness.py
+            rec[name]["live"] = live[name]
     atomic_json.write(str(path), rec)
+
+
+def load_live(directory):
+    """Live posting totals the shards logged for whole-board Workday reads."""
+    live = {}
+    for p in sorted(Path(directory).glob("*.json")):
+        for name, row in json.loads(p.read_text(encoding="utf-8")).items():
+            if isinstance(row.get("live"), int):
+                live[name] = row["live"]
+    return live
 
 
 def load_fetched(directory, companies):
@@ -6003,7 +6022,7 @@ def run(args):
         fetched = load_fetched(args.from_fetched, cfg["companies"])
         if not args.dry_run:
             update_fetch_times(args.from_fetched)
-            update_board_freshness(fetched)
+            update_board_freshness(fetched, live=load_live(args.from_fetched))
     else:
         fetched, _ = fetch_all(cfg["companies"])
 
