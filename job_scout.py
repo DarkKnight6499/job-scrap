@@ -61,6 +61,7 @@ REPO_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO_DIR))
 
 import atomic_json  # noqa: E402
+import outreach_links  # noqa: E402
 from keyword_matching import contains_any, contains_term, first_match  # noqa: E402
 
 HOME = Path(os.environ.get("JOB_SCOUT_HOME", REPO_DIR / "data"))
@@ -4962,7 +4963,8 @@ def cmd_queue(args):
                       if (HOME / "queue.json").exists() else None)
         # public page: never expose applied/shortlisted/dismissed status; opt_only and auto_blocked are properties of the posting, not decisions
         q = [e for e in q if e["state"] in ("new", "opt_only", "auto_blocked")]
-        write_queue_html(q, args.html, updated_at, closed_json=args.closed_json, filtered_json=getattr(args, 'filtered_json', None))
+        write_queue_html(q, args.html, updated_at, closed_json=args.closed_json, filtered_json=getattr(args, 'filtered_json', None),
+                         search_links=True)
         print(f"wrote {len(q)} entries to {args.html}")
         return
     for e in q:
@@ -5533,7 +5535,7 @@ def _filtered_section(sidecar):
             f'<div class="closed-slot">Loading filtered rows...</div></details>')
 
 
-def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=None):
+def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=None, search_links=False):
     """Static page, no server: q is already sorted newest-posted-first by cmd_queue. Each row is a
     plain <a> to the live posting so double-clicking the file and clicking a link is the whole workflow.
     "new" postings get their own table up top; every other open state (shortlisted, applied, ...)
@@ -6034,6 +6036,9 @@ tr.hidden-by-filter {{ display: none; }}
 }})();
 </script>
 </body></html>"""
+    if search_links:
+        head, tail = page.rsplit("</body>", 1)
+        page = head + outreach_links.block() + "</body>" + tail
     Path(path).write_text(page, encoding="utf-8")
 
 
