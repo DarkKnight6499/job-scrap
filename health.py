@@ -94,6 +94,7 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
         candidates = [t for t in (fetched_at, timestamp) if t and t <= now]
         last_fetch_ok[name] = max(candidates).isoformat(timespec="seconds").replace("+00:00", "Z") if candidates else None
     missing, failed, incomplete, zero = [], [], [], []
+    failed_causes = {"shard_budget": 0, "rate_limited": 0, "other": 0}
     ok, complete, verified, jobs_count = 0, 0, 0, 0
     missing_posted, listing_desc_unknown = 0, 0
     empty_descriptions = set()
@@ -109,6 +110,7 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
             continue
         if row.get("err") is not None:
             failed.append(name)
+            failed_causes[_failure_cause(row["err"])] += 1
             continue
         jobs = row.get("jobs")
         if not isinstance(jobs, list) or not isinstance(row.get("complete"), bool) or any(not isinstance(j, dict) or not _nonempty(j.get("id")) for j in jobs):
@@ -151,6 +153,8 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
         "companies_expected": len(names), "companies_fetched_ok": ok,
         "complete_boards": complete, "verified_nonempty_boards": verified,
         "missing_fetches": len(missing), "failed_fetches": len(failed),
+        "failed_shard_budget": failed_causes["shard_budget"], "failed_rate_limited": failed_causes["rate_limited"],
+        "failed_other": failed_causes["other"],
         "incomplete_boards": len(incomplete), "zero_result_companies": len(zero),
         "jobs_returned": jobs_count, "missing_posted_dates": missing_posted,
         "missing_descriptions_observed": len(description_missing),
@@ -179,6 +183,16 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
     }
 
 
+def _failure_cause(err):
+    """Sorts a shard's err text into the shard time budget (job_scout.SHARD_BUDGET_ERROR), rate limiting, or other."""
+    text = str(err)
+    if "shard budget" in text:
+        return "shard_budget"
+    if "429" in text or "Too Many Requests" in text:
+        return "rate_limited"
+    return "other"
+
+
 def render_markdown(summary, limit=20):
     """Render bounded human-readable diagnostics for GITHUB_STEP_SUMMARY."""
     counts = summary["counts"]
@@ -186,6 +200,8 @@ def render_markdown(summary, limit=20):
         ("Companies fetched OK", "companies_fetched_ok"),
         ("Expected companies", "companies_expected"),
         ("Missing fetches", "missing_fetches"), ("Failed fetches", "failed_fetches"),
+        ("Failed: cut off by the shard time budget", "failed_shard_budget"),
+        ("Failed: rate limited (HTTP 429)", "failed_rate_limited"), ("Failed: other errors", "failed_other"),
         ("Incomplete boards", "incomplete_boards"), ("Zero-result companies", "zero_result_companies"),
         ("Jobs returned (unique company IDs)", "jobs_returned"),
         ("Missing posted dates in listings", "missing_posted_dates"),
