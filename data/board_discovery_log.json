@@ -736,8 +736,9 @@
  },
  "btig": {
   "name": "BTIG",
-  "date": "2026-11-10",
-  "found": null
+  "date": "2026-12-02",
+  "found": "greenhouse btig27",
+  "note": "added by hand from the board's own job URLs; not fetched live from the sandbox (no egress), verify with --check"
  },
  "janneymontgomeryscott": {
   "name": "Janney Montgomery Scott",
@@ -816,8 +817,9 @@
  },
  "websterbank": {
   "name": "Webster Bank",
-  "date": "2026-11-10",
-  "found": null
+  "date": "2026-12-02",
+  "found": "workday websteronline/WebsterExternalCareerSite",
+  "note": "added by hand from the board's own job URLs; not fetched live from the sandbox (no egress), verify with --check"
  },
  "flushingfinancial": {
   "name": "Flushing Financial",
@@ -1781,8 +1783,9 @@
  },
  "allspringglobalinvestments": {
   "name": "Allspring Global Investments",
-  "date": "2026-11-11",
-  "found": null
+  "date": "2026-12-02",
+  "found": "icims careers-allspringglobal",
+  "note": "added by hand from the board's own job URLs; not fetched live from the sandbox (no egress), verify with --check"
  },
  "needhambank": {
   "name": "Needham Bank",
@@ -17963,8 +17966,9 @@
  },
  "orixusa": {
   "name": "ORIX USA",
-  "date": "2026-11-27",
-  "found": null
+  "date": "2026-12-02",
+  "found": "workday orix/External_ORIX",
+  "note": "added by hand from the board's own job URLs; not fetched live from the sandbox (no egress), verify with --check"
  },
  "poluscapitalmanagement": {
   "name": "Polus Capital Management",
@@ -18047,5 +18051,11 @@
   "date": "2026-12-01",
   "found": "bofa_campus",
   "note": "added by hand, 28 jobs verified 2026-12-01"
+ },
+ "simcorpaxioma": {
+  "name": "SimCorp (Axioma)",
+  "date": "2026-12-02",
+  "found": "workday simcorp/SimCorp_Jobs",
+  "note": "added by hand from the board's own job URLs; not fetched live from the sandbox (no egress), verify with --check"
  }
 }
