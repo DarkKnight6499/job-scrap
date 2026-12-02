@@ -44316,6 +44316,7 @@
   "/job/McLean-VA/Quantitative-Analytics-Professional_JR17762",
   "/job/McLean-VA/Quantitative-Analytics-Senior---Model-Validation_JR17586",
   "/job/McLean-VA/Quantitative-Analytics-Senior--Model-Risk-Audit-_JR17757",
+  "/job/McLean-VA/Quantitative-Analytics-Senior--Multifamily-Modeling_JR17843",
   "/job/McLean-VA/Quantitative-Analytics-Senior-Director---Multifamily-Model-Research_JR17746",
   "/job/McLean-VA/Quantitative-Analytics-Senior-Tech-Lead---Multifamily-Model-Research_JR17747",
   "/job/McLean-VA/Quantitative-Analytics-Senior_JR17364",
@@ -44341,6 +44342,7 @@
   "/job/McLean-VA/Senior-HR-Business-Partner--Strategic-Advisor-_JR17750",
   "/job/McLean-VA/Senior-Lead--Risk-Identification-and-Insights_JR17601",
   "/job/McLean-VA/Senior-Manager--Data-Analytics_JR17728-1",
+  "/job/McLean-VA/Senior-Manager--Tools---Technology_JR17813",
   "/job/McLean-VA/Senior-PKI--Cryptography-Engineer_JR17466",
   "/job/McLean-VA/Senior-Software-Engineer_JR17300",
   "/job/McLean-VA/Senior-Software-Engineer_JR17500",
@@ -59587,6 +59589,7 @@
   "210811274",
   "210811276",
   "210811277",
+  "210811278",
   "210811281",
   "210811284",
   "210811285",
@@ -59608,6 +59611,7 @@
   "210811311",
   "210811312",
   "210811316",
+  "210811319",
   "210811335",
   "210811339",
   "210811340",
@@ -59732,6 +59736,7 @@
   "210811697",
   "210811701",
   "210811703",
+  "210811705",
   "210811710",
   "210811718",
   "210811719",
@@ -59739,6 +59744,7 @@
   "210811729",
   "210811731",
   "210811734",
+  "210811740",
   "210811742",
   "210811743",
   "210811753",
@@ -59981,6 +59987,7 @@
   "210812515",
   "210812521",
   "210812532",
+  "210812537",
   "210812547",
   "210812549",
   "210812553",
@@ -60060,12 +60067,14 @@
   "210812991",
   "210812994",
   "210812997",
+  "210813004",
   "210813007",
   "210813012",
   "210813015",
   "210813038",
   "210813043",
   "210813051",
+  "210813057",
   "210813059",
   "210813069",
   "210813073",
@@ -60103,6 +60112,7 @@
   "210813271",
   "210813279",
   "210813298",
+  "210813302",
   "210813304",
   "210813306",
   "210813307",
@@ -60112,10 +60122,13 @@
   "210813325",
   "210813347",
   "210813348",
+  "210813359",
+  "210813360",
   "210813382",
   "210813383",
   "210813398",
   "210813423",
+  "210813425",
   "210813437",
   "210813440",
   "210813453",
@@ -60124,9 +60137,11 @@
   "210813480",
   "210813494",
   "210813517",
+  "210813595",
   "210813608",
   "210813611",
   "210813616",
+  "210813633",
   "210813636"
  ],
  "Mastercard": [
@@ -94147,7 +94162,12 @@
   "744000164856944",
   "744000164858217",
   "744000164858859",
-  "744000164859480"
+  "744000164859480",
+  "744000164866429",
+  "744000164869300",
+  "744000164869557",
+  "744000164870429",
+  "744000164870619"
  ],
  "Banner Bank": [
   "00650b9c-482b-4c44-9657-602c51f726b5",
@@ -94221,6 +94241,7 @@
   "8052d0cc-a772-4c7e-ad4b-a5c06de22eb6",
   "8143717a-2d13-4031-a403-4d36caa1229f",
   "815f01d2-8dc6-4862-9130-b494e8ae954f",
+  "82dbccd8-9e57-47e1-9096-73ca6d5a74d5",
   "87b9a080-c956-463e-8290-f41495f9b533",
   "8885cf48-2197-403a-ae3b-ef6fb11c545b",
   "8bc310db-fa96-43d9-b1cc-d5358730b887",
@@ -99147,6 +99168,7 @@
   "26017114",
   "26017116",
   "26017117",
+  "26017124",
   "26017129",
   "26017131",
   "26017132",
@@ -99171,6 +99193,7 @@
   "26017232",
   "26017245",
   "26017249",
+  "26017256",
   "26017258",
   "26017259",
   "26017260",
@@ -104758,6 +104781,7 @@
   "49931",
   "49933",
   "49934",
+  "49935",
   "49936",
   "49948",
   "49950",
@@ -105184,6 +105208,7 @@
   "50689",
   "50692",
   "50693",
+  "50694",
   "50705",
   "50706",
   "50707",
@@ -118835,6 +118860,7 @@
   "78003",
   "78004",
   "78009",
+  "78035",
   "78038",
   "78057",
   "78058",
@@ -131737,6 +131763,7 @@
   "8395885",
   "8396757",
   "8396758",
+  "8397045",
   "8397316",
   "8397467",
   "8397477",
@@ -131805,7 +131832,8 @@
   "8438109",
   "8438115",
   "8438116",
-  "8438119"
+  "8438119",
+  "8438510"
  ],
  "Upstart": [
   "6708637",
@@ -177704,7 +177732,12 @@
   "744000164835029",
   "744000164855237",
   "744000164859429",
-  "744000164864989"
+  "744000164864989",
+  "744000164865685",
+  "744000164867320",
+  "744000164869529",
+  "744000164870905",
+  "744000164871569"
  ],
  "Nubank": [
   "01dfff26-50a3-471f-890e-1be083ec113d",
@@ -186444,6 +186477,7 @@
   "/job/Chicago---125-S-Franklin/Associate-Principal--Enterprise-Project-Management-Office_REQ-4899-1",
   "/job/Chicago---125-S-Franklin/Associate-Principal--Internal-Audit--Information-Technology---Security_REQ-4887-2",
   "/job/Chicago---125-S-Franklin/Associate-Principal--Investor-Education--Creative---Digital-Operations_REQ-4784",
+  "/job/Chicago---125-S-Franklin/Associate-Principal--Member-Services_REQ-4957",
   "/job/Chicago---125-S-Franklin/Associate-Principal--Model-Risk-Management--Validation_REQ-4919",
   "/job/Chicago---125-S-Franklin/Associate-Principal--Network-Engineering_REQ-4782-4",
   "/job/Chicago---125-S-Franklin/Associate-Principal--Network-Engineering_REQ-4878-1",
@@ -194483,7 +194517,10 @@
   "744000164856339",
   "744000164856738",
   "744000164861869",
-  "744000164865429"
+  "744000164865374",
+  "744000164865429",
+  "744000164867559",
+  "744000164871269"
  ],
  "ULStandardsEngagement": [
   "/job/Columbia-MD/Solution-Architect---Columbia--MD_JR1592",
@@ -208900,7 +208937,9 @@
   "744000164855489",
   "744000164858599",
   "744000164858729",
-  "744000164864414"
+  "744000164864414",
+  "744000164865624",
+  "744000164868506"
  ],
  "Wabtec": [
   "3743990010734166",
@@ -218622,6 +218661,7 @@
   "6272981004",
   "6275357004",
   "6275358004",
+  "6277380004",
   "6277564004",
   "6278092004"
  ],
@@ -233158,6 +233198,7 @@
   "03af43da-0305-4e5e-ac8c-b512b860e0c0",
   "03d552dd-20ea-4eaa-b20b-d76b24298559",
   "03f3e75c-6fd0-4903-b85e-ba73858d551d",
+  "03fb6d3a-54fd-4be4-b4e6-563660c79fa5",
   "04e8ed79-e604-4f43-bd8b-dd785a546a99",
   "0526de64-e490-4120-8950-6d322ad4039d",
   "05621a9a-8949-45dc-a029-0f556df60869",
@@ -233281,6 +233322,7 @@
   "2117b2d6-9a53-4680-ab71-9a6cb596888d",
   "21abdfb7-f1e1-44cd-b63f-ae47b3f47617",
   "21f0aa09-c09a-40ff-9b6d-a68b31265b82",
+  "21f59f09-582f-466c-b1bf-3549059352a8",
   "225df3e7-7f5c-497e-8860-963153b51a08",
   "227c4f6e-1a43-434f-a902-9835a0f82b10",
   "22e7944d-5fd1-4953-94f3-20f18da83423",
@@ -234050,6 +234092,7 @@
   "c4522ee0-7a51-4083-97ab-07ba55304434",
   "c45c0a16-1a90-453f-a27c-9baeb352594e",
   "c4cb9084-9ca4-4785-bb4c-249acdd167d0",
+  "c536085f-0d05-4b80-908e-5cb84d186ac6",
   "c55cc056-d55d-4d8c-90f4-b73c2b5cc4cf",
   "c58eaf6d-4a64-4d0c-8939-5f00703a526e",
   "c5d2e76f-1d1e-472d-ad0b-20a3e9c3f8e8",
@@ -234973,6 +235016,8 @@
   "4510824009",
   "4517691009",
   "4522057009",
+  "4526889009",
+  "4529168009",
   "4529479009"
  ],
  "Faire": [
@@ -246839,7 +246884,10 @@
   "744000164834099",
   "744000164834339",
   "744000164838042",
-  "744000164841159"
+  "744000164841159",
+  "744000164870589",
+  "744000164870949",
+  "744000164871059"
  ],
  "xAI": [
   "4533894007",
@@ -251324,6 +251372,7 @@
   "4519374009",
   "4519420009",
   "4519741009",
+  "4526393009",
   "4526869009"
  ],
  "Tenstorrent": [
@@ -252086,6 +252135,7 @@
   "6aa02c13-d9db-4624-b4ce-cc467562e2ed",
   "6aaf487e-e930-4914-81c6-9e94eaf39c69",
   "6af7411a-eed3-4e9c-a38c-209be1a600af",
+  "6c1db466-b22f-4f44-afd2-ff9895cec221",
   "6cb3d18f-da62-4465-9eda-1c2cec33b3a0",
   "6ced2190-98f0-4ca0-b128-ef655e38d0be",
   "6e31e0cb-7821-4dcf-9d69-0afce918bcc4",
@@ -329571,6 +329621,7 @@
   "11850",
   "11877",
   "11905",
+  "11921",
   "11927",
   "11989",
   "12009",
@@ -329724,6 +329775,7 @@
   "13370",
   "13392",
   "13406",
+  "13437",
   "13466",
   "13484",
   "13492",
@@ -329894,6 +329946,7 @@
   "13965",
   "13967",
   "13970",
+  "13972",
   "13975",
   "13976",
   "13977",
@@ -329976,6 +330029,7 @@
   "14272",
   "14274",
   "14275",
+  "14276",
   "14277",
   "14279",
   "14283",
@@ -330082,6 +330136,7 @@
   "14506",
   "14510",
   "14512",
+  "14516",
   "14518",
   "14520",
   "14522",
@@ -330105,6 +330160,7 @@
   "14554",
   "14555",
   "14559",
+  "14561",
   "14562",
   "14563",
   "14565",
@@ -330115,6 +330171,7 @@
   "14573",
   "14574",
   "14575",
+  "14576",
   "14577",
   "14578",
   "14579",
@@ -330167,6 +330224,7 @@
   "14656",
   "14657",
   "14658",
+  "14660",
   "14661",
   "14662",
   "14663",
@@ -330334,6 +330392,23 @@
   "14873",
   "14874",
   "14875",
+  "14876",
+  "14877",
+  "14880",
+  "14881",
+  "14882",
+  "14883",
+  "14884",
+  "14885",
+  "14886",
+  "14887",
+  "14889",
+  "14899",
+  "14900",
+  "14901",
+  "14903",
+  "14907",
+  "14908",
   "8184",
   "9887",
   "9998"
@@ -526133,6 +526208,7 @@
   "/job/Dallas-TX/Fund-Accounting-Analyst-Sr-Analyst_JR00092",
   "/job/Dallas-TX/Fund-Accounting-Manager-Sr-Manager_JR00093",
   "/job/Dallas-TX/Mgmt-Co-Accounting-Analyst_JR00138",
+  "/job/Dallas-TX/Operations-Analyst_JR00193",
   "/job/Dallas-TX/Operations-Associate_JR00003",
   "/job/Dallas-TX/Portfolio-Accounting-Analyst---Sr-Analyst_JR00094",
   "/job/Dallas-TX/Real-Estate-Asset-Management-Associate_JR00041",
@@ -606311,6 +606387,7 @@
   "189946_GS_MID_CAREER",
   "190196_GS_MID_CAREER",
   "190212_GS_EARLY_CAREER",
+  "190221_GS_MID_CAREER",
   "190264_GS_MID_CAREER",
   "190383_GS_NOTICE_OF_FILING_LCA",
   "190387_GS_NOTICE_OF_FILING_LCA",
@@ -609783,7 +609860,12 @@
   "608606317",
   "608610717",
   "608610817",
-  "608610917"
+  "608610917",
+  "608612617",
+  "608613317",
+  "608614817",
+  "608615117",
+  "608615917"
  ],
  "Standard Chartered": [
   "1332089757",
@@ -612798,7 +612880,8 @@
   "1455199700",
   "1455200400",
   "1455200800",
-  "1455229800"
+  "1455229800",
+  "1455292400"
  ],
  "MSCI": [
   "3437",
@@ -618948,6 +619031,7 @@
   "563774612729980",
   "563774612730154",
   "563774612730317",
+  "563774612730432",
   "563774612730461",
   "563774612732649",
   "563774612732691",
@@ -634853,6 +634937,7 @@
   "/job/Caisse-Desjardins-de-la-Rivire-du-Nord/Adjoint-administratif-ou-adjointe-administrative_R2613164-1",
   "/job/Caisse-Desjardins-de-la-Rivire-du-Nord/Conseiller-ou-conseillre--Gestion-de-patrimoine_R2612664-1",
   "/job/Caisse-Desjardins-des-Deux-Rivires-de-Sherbrooke/Conseiller-ou-conseillre--Placement-et-financement_R2500885-1",
+  "/job/Caisse-Desjardins-des-Moissons-et-de-Roussillon/Agent-ou-agente--Services-financiers--Clientle_R2613782-2",
   "/job/Caisse-Desjardins-des-Sources/Conseiller-ou-conseillre--Placement-et-financement_R2500885-1",
   "/job/Caisse-Desjardins-des-les-de-la-Madeleine/Conseiller-re----Services-financiers_R2225918-1",
   "/job/Caisse-Desjardins-du-Centre-de-Portneuf/Reprsentant-ou-reprsentante--Hypothcaire-Desjardins_R2500841-2",
@@ -634866,6 +634951,7 @@
   "/job/Calgary/Executive-Administrative-Assistant-Office-Manager--Capital-Markets_R2613284-1",
   "/job/Calgary/Proeprty-Claims-Advisor_R2613905-1",
   "/job/Chambly/Agent-conseil-ou-agente-conseil--Exprience-membre-et-client_R2613044-1",
+  "/job/Champlain/Agent-ou-agente--Services-financiers--Clientle_R2614538-1",
   "/job/Chibougamau/Agent-conseil-ou-agente-conseil--Exprience-membre-et-client_R2609929",
   "/job/Chibougamau/Conseiller-ou-conseillre--Finances-personnelles_R2608947-3",
   "/job/Chibougamau/Conseiller-ou-conseillre--Gestion-de-patrimoine_R2608948-1",
@@ -634908,6 +634994,7 @@
   "/job/Granby/Agent-conseil-ou-agente-conseil--Exprience-membre-et-client_R2611207-1",
   "/job/Granby/Conseiller-ou-conseillre--Finances-personnelles_R2613072-2",
   "/job/Granby/Conseiller-principal-ou-conseillre-principale--March-nouveaux-arrivants_R2613836-1",
+  "/job/Granby/Directeur-ou-directrice--dveloppement-des-affaires-gestion-de-patrimoine-et-produits-complmentaires_R2614448-2",
   "/job/Granby/Reprsentant-ou-reprsentante--Ventes-rsidentielles--Estrie_R2612553-1",
   "/job/Grande-Rivire/Conseiller-ou-conseillre--Finances-personnelles_R2609747-1",
   "/job/Havre-Saint-Pierre/Agent-conseil-ou-agente-conseil--Exprience-membre-et-client_R2604432-1",
@@ -635013,6 +635100,7 @@
   "/job/Lvis/Conseiller-principal-juridique--droit-commercial-et-assurances-de-personnes_R2612282-1",
   "/job/Lvis/Conseiller-principal-ou-conseillre-principale---Adoption-et-intgration-IA-gnrative_R2613055-1",
   "/job/Lvis/Conseiller-principal-ou-conseillre-principale--Audit-interne--Spcialis-e--donnes_R2611333",
+  "/job/Lvis/Conseiller-principal-ou-conseillre-principale--Gestion-du-changement_R2614564-1",
   "/job/Lvis/Conseiller-principal-ou-conseillre-principale--Gestion-financire_R2613556",
   "/job/Lvis/Conseiller-principal-ou-conseillre-principale--Gouvernance-des-soumissions-et-processus-TI_R2612215-1",
   "/job/Lvis/Conseiller-principal-ou-conseillre-principale--Intelligence-d-affaires-et-modlisation-des-donnes--Guidewire_R2611917-1",
@@ -635284,6 +635372,7 @@
   "/job/Montral/Conseiller-principal-ou-conseillre-principale--Gestion-des-partenariats_R2612863-1",
   "/job/Montral/Conseiller-principal-ou-conseillre-principale--Gestion-des-risques--Entits-du-Mouvement_R2612444",
   "/job/Montral/Conseiller-principal-ou-conseillre-principale--Ingnierie-de-donnes_R2613437-1",
+  "/job/Montral/Conseiller-principal-ou-conseillre-principale--Intelligence-artificielle-et-automatisation_R2614297-1",
   "/job/Montral/Conseiller-principal-ou-conseillre-principale--Intgrateur-ou-intgratrice-en-architecture-d-affaire---Donnes-membres-clients-et-analytique_R2611363-1",
   "/job/Montral/Conseiller-principal-ou-conseillre-principale--Intgration-d-affaires--Partenaire-marketing_R2614137-1",
   "/job/Montral/Conseiller-principal-ou-conseillre-principale--Intgration-d-affaires--Partenaires-manufacturiers_R2614139",
@@ -635329,6 +635418,7 @@
   "/job/Montral/Conseiller-principal-ou-conseillre-principale-en-architecture-d-entreprise_R2612952-1",
   "/job/Montral/Conseiller-principal-ou-conseillre-principale-en-architecture-de-domaine--March-des-capitaux_R2612551-1",
   "/job/Montral/Conseiller-principal-ou-conseillre-principale-en-architecture-de-solution--Intelligence-artificielle_R2611958-1",
+  "/job/Montral/Conseiller-principal-ou-conseillre-principale-en-architecture-de-solutions-applicatives_R2614523",
   "/job/Montral/Conseiller-principal-ou-conseillre-principale-en-communications-stratgiques-et-organisationnelles--Risques_R2612518-2",
   "/job/Montral/Conseiller-principal-ou-conseillre-principale-en-conformit_R2611031-1",
   "/job/Montral/Conseiller-principal-ou-conseillre-principale-en-cybermtrie_R2614256-1",
@@ -635524,6 +635614,7 @@
   "/job/Qubec/Conseiller-ou-conseillre--Placement-et-financement_R2500852-1",
   "/job/Qubec/Conseiller-ou-conseillre--Ressources-humaines_R2612699-1",
   "/job/Qubec/Conseiller-ou-conseillre--Scurit-financire_R2500847-1",
+  "/job/Qubec/Conseiller-ou-conseillre-en-accompagnement-des-instances_R2612749-2",
   "/job/Qubec/Conseiller-principal-ou-conseillre-principale--Dveloppement-march-prioritaire_R2614092-1",
   "/job/Qubec/Directeur-ou-directrice--Dveloppement-de-march_R2612092-2",
   "/job/Qubec/Directeur-ou-directrice--Services-aux-membres-et-soutien-aux-ventes_R2611582-1",
@@ -635568,6 +635659,7 @@
   "/job/Saint-Anaclet/Agent-conseil-ou-agente-conseil--Exprience-membre-et-client_R2610097-1",
   "/job/Saint-Anaclet/Agent-conseil-ou-agente-conseil--Exprience-membre-et-client_R2612897-1",
   "/job/Saint-Anaclet/Conseiller-ou-conseillre--Finances-personnelles_R2611418",
+  "/job/Saint-Andr-Avellin/Agent-conseil-ou-agente-conseil--Exprience-membre-et-client_R2614528-1",
   "/job/Saint-Anselme/Agent-conseil-ou-agente-conseil--Exprience-membre-et-client_R2607725-1",
   "/job/Saint-Anselme/Agent-ou-agente--Conseil--Exprience-membre-et-client_R2612832-1",
   "/job/Saint-Anselme/Agent-ou-agente--Services-financiers--Clientle_R2612181-1",
@@ -637159,6 +637251,7 @@
   "/job/New-York-NY/Senior-Implementation-Consultant---Investment-Management_R46358",
   "/job/New-York-NY/Senior-Product-Manager_R46045",
   "/job/New-York-NY/Senior-Sales-Rep_R42334",
+  "/job/New-York-NY/Sr-Director-of-Digital-Assets-Tokenization---US-PA27Q1DIGSALJH122_R47489",
   "/job/New-York-NY/Sr-Principal-Architect--AI-Solutions_R45880",
   "/job/New-York-NY/Strategic-Client-Executive---Brokerage_R47043",
   "/job/New-York-NY/Treasury---Portfolio-Financing-Analyst--LH-BPO-_R38151",
@@ -642791,7 +642884,9 @@
   "53784",
   "53851",
   "53982",
-  "53983"
+  "53983",
+  "54510",
+  "54511"
  ],
  "Schroders": [
   "1030",
@@ -646831,7 +646926,8 @@
   "1454586300",
   "1454895200",
   "1454956700",
-  "1454995500"
+  "1454995500",
+  "1455296300"
  ],
  "Millennium Management": [
   "755930336205",
@@ -654507,14 +654603,19 @@
   "377014",
   "377016",
   "377018",
+  "377019",
   "377025",
   "377026",
   "377028",
   "377071",
   "377074",
+  "377075",
   "377081",
   "377083",
-  "377084"
+  "377084",
+  "377107",
+  "377111",
+  "377116"
  ],
  "EY": [
   "1002000601",
@@ -665707,7 +665808,8 @@
   "140332",
   "140337",
   "140339",
-  "140342"
+  "140342",
+  "140344"
  ],
  "East West Bank": [
   "11769",
@@ -666018,7 +666120,8 @@
   "13847",
   "13848",
   "13849",
-  "13874"
+  "13874",
+  "13907"
  ],
  "Fulton Financial": [
   "20143",
@@ -669128,6 +669231,7 @@
   "5001239408406",
   "5001239551406",
   "5001239553306",
+  "5001239660306",
   "5001239671806",
   "5001239691506",
   "5001239797206",
@@ -671640,7 +671744,8 @@
   "29280",
   "29292",
   "29295",
-  "29296"
+  "29296",
+  "29297"
  ],
  "Credit Agricole CIB": [
   "100302",
@@ -673180,6 +673285,7 @@
   "b36cbd99-adeb-407e-b7fd-499b0b592161",
   "b4654a2d-f6a9-4705-8476-f511ada1d5b1",
   "b5125c50-23ac-4135-b0d1-1fcbfe05b466",
+  "b799397c-da07-4d7e-907b-f2196aa7d7f8",
   "b83e7cb1-7a88-4494-80f1-0093f18ddc74",
   "b9445410-a2c3-48c4-a42b-af9e35f55bba",
   "b9842bd9-0743-4299-a7db-9284ed00934f",
@@ -675713,7 +675819,9 @@
   "9201241237568_1",
   "9201243828273_7",
   "9201245387225_6",
-  "9201248744824_24"
+  "9201248744824_24",
+  "9201254639119_15",
+  "9201254641372_14"
  ],
  "ConnectOne Bank": [
   "3564687",
@@ -685017,7 +685125,8 @@
   "1454971500",
   "1455101100",
   "1455248400",
-  "1455248900"
+  "1455248900",
+  "1455289300"
  ],
  "Bread Financial": [
   "BFBBFDUSR1012843EXTERNALENUS",
@@ -685058,6 +685167,7 @@
   "BFBBFDUSR1013309EXTERNALENUS",
   "BFBBFDUSR1013312EXTERNALENUS",
   "BFBBFDUSR1013318EXTERNALENUS",
+  "BFBBFDUSR1013319EXTERNALENUS",
   "BFBBFDUSR1013320EXTERNALENUS",
   "BFBBFDUSR1013336EXTERNALENUS",
   "BFBBFDUSR1013341EXTERNALENUS",
@@ -687155,7 +687265,8 @@
   "1455248500",
   "1455248800",
   "1455263100",
-  "1455269700"
+  "1455269700",
+  "1455273400"
  ],
  "ACI Worldwide": [
   "16107",
@@ -688839,7 +688950,8 @@
   "116405",
   "116421",
   "116422",
-  "116427"
+  "116427",
+  "116431"
  ],
  "Expand Energy": [
   "1255492800",
@@ -694933,7 +695045,11 @@
   "744000164862950",
   "744000164863141",
   "744000164863780",
-  "744000164864559"
+  "744000164864559",
+  "744000164864722",
+  "744000164866019",
+  "744000164867389",
+  "744000164869369"
  ],
  "Qualcomm": [
   "446704270279",
@@ -703499,6 +703615,21 @@
   "5001240964406",
   "5001240967806",
   "5001240973706",
+  "5001240987206",
+  "5001240987806",
+  "5001240988706",
+  "5001241002606",
+  "5001241003806",
+  "5001241017806",
+  "5001241019206",
+  "5001241081206",
+  "5001241081406",
+  "5001241082106",
+  "5001241087606",
+  "5001241091406",
+  "5001241101606",
+  "5001241131706",
+  "5001241132606",
   "5001241151206",
   "5001241187300",
   "5001241188500",
@@ -703516,13 +703647,16 @@
   "5001241203100",
   "5001241203600",
   "5001241208200",
+  "5001241209006",
   "5001241211700",
   "5001241213400",
   "5001241214800",
   "5001241216500",
+  "5001241219106",
   "5001241220700",
   "5001241223400",
-  "5001241224200"
+  "5001241224200",
+  "5001241267406"
  ],
  "Underdog": [
   "4715995005",
@@ -750677,6 +750811,7 @@
   "8360585",
   "8371246",
   "8394605",
+  "8397026",
   "8400280",
   "8400346",
   "8414098",
@@ -757204,6 +757339,7 @@
   "/job/Austria---Vienna/Product-Manager---Self-service-Solutions_JR0000895",
   "/job/Austria---Vienna/Senior-IT-Project-Manager_JR0000716-1",
   "/job/Austria---Vienna/Solution-Specialist-Payments_JR0005582",
+  "/job/Belgium---Zaventem/Sales-Representative--Payments-_JR0000997",
   "/job/Belgium---Zaventem/Sales-Support-Administration-Diplomat-Service_JR0005970",
   "/job/Center-Valley-PA-Office/Account-Executive_JR0000827",
   "/job/Center-Valley-PA-Office/Accountant--Senior_JR0000981",
@@ -757252,10 +757388,17 @@
   "/job/Malaysia---Kuala-Lumpur/Senior-BI-Suppport-Engineer_JR0000887-1",
   "/job/Mnster-Germany-Office/HR-Business-Partner_JR0000858",
   "/job/Morrisville-NC-Office/Customer-Service-Representative_JR0000630",
+  "/job/Netherlands---De-Bijenkorf-Amsterdam/Refund-Operator_JR0001020-1",
+  "/job/Netherlands---Schiphol/Refund-Operator_JR0001021",
+  "/job/Netherlands---Schiphol/Refund-Operator_JR0001036",
   "/job/Norway---Fornebu/Payment-Specialist_JR0005635",
   "/job/Poland---Warsaw/Solution-Specialist_JR0000785",
+  "/job/Portugal---Aeroporto-de-Lisboa/Refund-Operator_JR0001018",
+  "/job/Portugal---Aeroporto-de-Lisboa/Refund-Operator_JR0001059",
+  "/job/Portugal---Lisbon/Solution-Specialist---Lisboa_JR0001029",
   "/job/Portugal---Porto/IT-Internal-Auditor--Senior_JR0000159",
   "/job/Portugal---Porto/Senior-Internal-Auditor_JR0000543",
+  "/job/Portugal---Porto/Solution-Specialist---Porto_JR0001027",
   "/job/Remote---Colombia/Technical-Account-Manager_JR0000542",
   "/job/Remote---Poland/Senior-DevOps-Engineer_JR0000922",
   "/job/Remote---Portugal/Sales-Enablement--Lead_JR0000846-1",
@@ -757263,6 +757406,7 @@
   "/job/Remote---United-Kingdom/Fraud--Associate_JR0000463",
   "/job/Remote-Worker---AZ/Senior-Manager--Sales_JR0000792",
   "/job/Remote-Worker---CA/Solution-Specialist-3_JR0000381",
+  "/job/Remote-Worker---FL/Solution-Specialist_JR0000953",
   "/job/Remote-Worker---GA/Onsite-POS-Installer--Sr-Associate_JR0000830",
   "/job/Remote-Worker---GA/Senior-ISO-Channel-Sales-Executive_JR0000531",
   "/job/Remote-Worker---IL/Solution-Specialist--SC_JR0000146",
@@ -757280,6 +757424,7 @@
   "/job/Slovakia---Bratislava/Fraud-Prevention-Representative_JR0000880",
   "/job/Slovakia---Bratislava/Salesforce-Developer_JR0005968-1",
   "/job/Spain---Barcelona-Office/Solution-Specialist-Payments_JR0000958",
+  "/job/Spain---Lounge-Madrid/GB-Lounge-Assistant_JR0005947",
   "/job/Spain---Madrid-HQ/Field-Service-Engineer_JR0000458",
   "/job/Switzerland---Brttisellen/Sales-Manager_JR0000823",
   "/job/Tampa-FL-Office/Contracts-Manager---Global-Templates_JR0000523",
@@ -760994,7 +761139,9 @@
   "5565982",
   "5566005",
   "5566054",
-  "5566172"
+  "5566172",
+  "5566501",
+  "5566646"
  ],
  "AgCarolina Farm Credit": [
   "4655",
@@ -761590,7 +761737,8 @@
   "5565714",
   "5565914",
   "5565963",
-  "5566265"
+  "5566265",
+  "5566457"
  ],
  "Hotchkis & Wiley": [
   "66",
@@ -761853,7 +762001,10 @@
   "9201463254498_8",
   "9201465817306_2",
   "9201465817322_7",
-  "9201465817404_8"
+  "9201465817404_8",
+  "9201468717245_14",
+  "9201468717245_48",
+  "9201469546850_50"
  ],
  "Peapack-Gladstone Bank": [
   "10348adb-9919-4c54-93d3-8e25a6e72d44",
@@ -762122,6 +762273,7 @@
  ],
  "Colonial Farm Credit": [
   "5094",
+  "5112",
   "5126"
  ],
  "AgGeorgia Farm Credit": [
@@ -766125,7 +766277,8 @@
   "1454536400",
   "1454733700",
   "1454739500",
-  "1454843900"
+  "1454843900",
+  "1455273900"
  ],
  "Glacier Bank": [
   "10479",
@@ -766599,6 +766752,7 @@
   "868980"
  ],
  "Celtic Bank": [
+  "0487FF7F2E",
   "346163F28D",
   "39461E7B9B",
   "4955B1F9B1",
@@ -766687,6 +766841,7 @@
   "c22233f6-3143-4cb4-9c0c-8119e7ae7629",
   "c2fe7b67-15bc-44fc-b6bf-c57ad648a671",
   "c36c74bf-5e65-466e-997b-3adb451daa1d",
+  "c5f68842-aa42-40be-b99c-0f6936a66f3a",
   "ca065802-07db-449d-983d-8239958d2f07",
   "ceb3d811-e03c-4240-93a5-613137716948",
   "d123a2aa-7c3c-4833-bfc2-4d3356db1041",
@@ -769277,6 +769432,7 @@
   "10603351",
   "10603353",
   "10603380",
+  "10603385",
   "10603394",
   "10603397",
   "10603399",
@@ -770876,6 +771032,7 @@
   "10619013",
   "10619029",
   "10619030",
+  "10619039",
   "10619065",
   "10619069",
   "10619071",
@@ -770892,6 +771049,7 @@
   "10619109",
   "10619110",
   "10619112",
+  "10619113",
   "10619114",
   "10619116",
   "10619118",
@@ -770922,6 +771080,12 @@
   "10619336",
   "10619343",
   "10619346",
+  "10619363",
+  "10619378",
+  "10619380",
+  "10619383",
+  "10619385",
+  "10619398",
   "3112437",
   "3138361",
   "3139328",
@@ -771762,7 +771926,8 @@
   "1455188800",
   "1455222000",
   "1455251000",
-  "1455263500"
+  "1455263500",
+  "1455295200"
  ],
  "Marathon Capital": [
   "585265",
@@ -775996,6 +776161,7 @@
   "37102",
   "37103",
   "37112",
+  "37117",
   "37118",
   "37121",
   "37143",
@@ -781820,6 +781986,7 @@
   "172681",
   "172682",
   "172684",
+  "172685",
   "172690",
   "172691",
   "172692",
@@ -784453,6 +784620,7 @@
   "179133",
   "179138",
   "179139",
+  "179143",
   "179165",
   "179175",
   "179177",
@@ -785482,6 +785650,7 @@
   "190772",
   "190789",
   "190791",
+  "190796",
   "40077",
   "40587",
   "40811",
