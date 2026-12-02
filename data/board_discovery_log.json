@@ -873,8 +873,9 @@
  },
  "arcesium": {
   "name": "Arcesium",
-  "date": "2026-11-10",
-  "found": null
+  "date": "2026-12-02",
+  "found": "greenhouse arcesiumllc",
+  "note": "board API read live 2026-12-02 through a web reader (54 jobs, 15 in New York)"
  },
  "adenza": {
   "name": "Adenza",
@@ -2672,9 +2673,9 @@
  },
  "mutualofamerica": {
   "name": "Mutual of America",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-02",
+  "found": "ukg MUT1001",
+  "note": "board link on mutualofamerica.com/careers; not fetched live, verify with --check"
  },
  "axiscapital": {
   "name": "AXIS Capital",
@@ -18057,5 +18058,53 @@
   "date": "2026-12-02",
   "found": "workday simcorp/SimCorp_Jobs",
   "note": "added by hand from the board's own job URLs; not fetched live from the sandbox (no egress), verify with --check"
+ },
+ "daiwacapitalmarketsamerica": {
+  "name": "Daiwa Capital Markets America",
+  "date": "2026-12-02",
+  "found": "adp_wfn cid d72c1443",
+  "note": "job-requisitions list read live 2026-12-02 through a web reader (8 New York jobs matching Daiwa's postings)"
+ },
+ "houlihanlokeycampus": {
+  "name": "Houlihan Lokey (Campus)",
+  "date": "2026-12-02",
+  "found": "workday hl/Campus",
+  "note": "Apply link on hl.com/careers/early-careers; not fetched live, verify with --check"
+ },
+ "tudorinvestmentcorporation": {
+  "name": "Tudor Investment Corporation",
+  "date": "2026-12-02",
+  "found": "greenhouse tudorgroup",
+  "note": "board API read live 2026-12-02 through a web reader (4 jobs)"
+ },
+ "oldmissioncapital": {
+  "name": "Old Mission Capital",
+  "date": "2026-12-02",
+  "found": "greenhouse oldmissioncapital",
+  "note": "board API read live 2026-12-02 through a web reader (41 jobs)"
+ },
+ "capulainvestmentmanagement": {
+  "name": "Capula Investment Management",
+  "date": "2026-12-02",
+  "found": "workable capula-investment-management-ltd",
+  "note": "job page on apply.workable.com read 2026-12-02; list not fetched live, verify with --check"
+ },
+ "axainclaxaxl": {
+  "name": "AXA (incl. AXA XL)",
+  "date": "2026-12-02",
+  "found": "jibe careers.axa.com",
+  "note": "unfiltered /api/jobs read live 2026-12-02; the country filter value is unverified, verify with --check"
+ },
+ "allianz": {
+  "name": "Allianz",
+  "date": "2026-12-02",
+  "found": "phenom careers.allianz.com AISAIPGB",
+  "note": "Phenom confirmed by the site's /global/en/ sitemaps; refNum and pageId from a public scraper, unverified, verify with --check"
+ },
+ "partnersgroup": {
+  "name": "Partners Group",
+  "date": "2026-12-02",
+  "found": "successfactors jobs.partnersgroup.com",
+  "note": "SuccessFactors job URLs; RSS feed not fetched (robots block for the web reader), verify with --check"
  }
 }
