@@ -8,6 +8,7 @@ BLOCKED = [
     "Candidates requiring immigration support, such as H-1B or STEM OPT, will not be considered.",
     "Toyota does not offer support or sponsorship of job applicants for employment-based visas or any other work authorization for this role now or in the future. You must have the right to work in the United States and not require Toyota support or sponsorship for immigration-related employment (e.g., H-1B, O-1, E-3, H-1B1, TN, F-1 OPT, F-1 STEM OPT, F-1 CPT, etc.) now or in the future.",
     "This role is limited to persons with an indefinite right to work in the United States.",
+    "You must be authorized to work for any employer in the U.S.",
 ]
 OPT_ONLY = [
     "Please note: We are unable to provide any type of sponsorship for this position at this time.",
