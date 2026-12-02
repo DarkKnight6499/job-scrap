@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]  # keep in step with --fetch-shard's /12 below
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]  # keep in step with --fetch-shard's /20 below; 20 is the free plan's concurrent-job cap
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,7 +55,7 @@ jobs:
           python-version: "3.12"
 
       - name: Fetch shard
-        run: python job_scout.py --fetch-shard ${{ matrix.shard }}/12 --out shard_${{ matrix.shard }}.json
+        run: python job_scout.py --fetch-shard ${{ matrix.shard }}/20 --out shard_${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:
