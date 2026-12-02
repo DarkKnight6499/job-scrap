@@ -1700,6 +1700,11 @@
    "name": "Webster Bank",
    "reason": "Workday site returns zero postings and careers.websteronline.com answers 403 to scripts (checked 2026-12-02)",
    "url": "https://careers.websteronline.com/jobs"
+  },
+  {
+   "name": "Nomura Campus",
+   "reason": "Campus board nomuracampus.tal.net (linked from nomura.com early careers) shows a human check on its board page and refuses the Atom feed the tal fetcher reads (checked 2026-12-02)",
+   "url": "https://www.nomura.com/careers/early-careers/applications-faqs/"
   }
  ]
 }

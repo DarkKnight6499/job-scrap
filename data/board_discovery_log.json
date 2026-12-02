@@ -18112,5 +18112,47 @@
   "date": "2026-12-02",
   "found": "tal jefferies.tal.net",
   "note": "campus board; Oracle board covers lateral only, 2027 Risk Management Associate Program was missed (2026-12-02)"
+ },
+ "rothschildcocampus": {
+  "name": "Rothschild & Co Campus",
+  "date": "2026-12-02",
+  "found": "tal rothschildandco.tal.net",
+  "note": "campus board linked from rothschildandco.com students pages; feed read 2026-12-02 (31 postings, Europe and Asia, none in the US yet); Rothschild had no board before"
+ },
+ "moeliscompanycampus": {
+  "name": "Moelis & Company Campus",
+  "date": "2026-12-02",
+  "found": "tal moelis-careers.tal.net",
+  "note": "Student Opportunities board linked from moelis.com explore-opportunities; Workday Experienced-Hires covers lateral only; feed read 2026-12-02 (20 postings, all US)"
+ },
+ "morganstanleycampus": {
+  "name": "Morgan Stanley Campus",
+  "date": "2026-12-02",
+  "found": "tal morganstanley.tal.net",
+  "note": "Global Programs board (no Atom feed, read from the board page); Workday External covers lateral only; board page showed 47 postings 2026-12-02; posting pages not read from the sandbox, untested"
+ },
+ "pjtpartnerscampus": {
+  "name": "PJT Partners Campus",
+  "date": "2026-12-02",
+  "found": "workday pjtpartners.wd1.myworkdayjobs.com",
+  "note": "Workday Students site linked from pjtpartners.com/careers/students; Careers site covers lateral only; untested (Workday not reachable from the sandbox)"
+ },
+ "mufgcampus": {
+  "name": "MUFG Campus",
+  "date": "2026-12-02",
+  "found": "workday mufgub.wd3.myworkdayjobs.com",
+  "note": "Workday MUFG-EarlyCareers site linked from careers.mufgamericas.com (Search Early Careers); untested (Workday not reachable from the sandbox)"
+ },
+ "rbccampus": {
+  "name": "RBC Campus",
+  "date": "2026-12-02",
+  "found": "workday rbc.wd3.myworkdayjobs.com",
+  "note": "Workday RBCEARLYTALENT1 site linked from rbccm.com/en/careers/programs (US summer and full-time postings); untested (Workday not reachable from the sandbox)"
+ },
+ "ubscampus": {
+  "name": "UBS Campus",
+  "date": "2026-12-02",
+  "found": "brassring jobs.ubs.com",
+  "note": "BrassRing graduate and intern site (siteid 5131) linked as Apply now from ubs.com Graduate Talent Program page; existing UBS board is siteid 5012; untested"
  }
 }
