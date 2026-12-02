@@ -94,6 +94,8 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
         candidates = [t for t in (fetched_at, timestamp) if t and t <= now]
         last_fetch_ok[name] = max(candidates).isoformat(timespec="seconds").replace("+00:00", "Z") if candidates else None
     missing, failed, incomplete, zero = [], [], [], []
+    carried = previous.get("slow_boards")
+    slow = set(carried if isinstance(carried, list) else ()) & set(names)  # stays listed until the board fetches again
     failed_causes = {"shard_budget": 0, "rate_limited": 0, "other": 0}
     ok, complete, verified, jobs_count = 0, 0, 0, 0
     missing_posted, listing_desc_unknown = 0, 0
@@ -111,6 +113,8 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
         if row.get("err") is not None:
             failed.append(name)
             failed_causes[_failure_cause(row["err"])] += 1
+            if "after running most of it" in str(row["err"]):
+                slow.add(name)
             continue
         jobs = row.get("jobs")
         if not isinstance(jobs, list) or not isinstance(row.get("complete"), bool) or any(not isinstance(j, dict) or not _nonempty(j.get("id")) for j in jobs):
@@ -180,7 +184,12 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
         "description_failures": observed["description_failures"],
         "input_errors": sorted(set(errors)), "last_success": last_success,
         "last_fetch_ok": last_fetch_ok,
+        "slow_boards": sorted(slow - {n for n in names if _fetched_ok(fetched.get(n))}),
     }
+
+
+def _fetched_ok(row):
+    return isinstance(row, dict) and row.get("err") is None
 
 
 def _failure_cause(err):

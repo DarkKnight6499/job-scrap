@@ -3399,37 +3399,46 @@ def _timed_fetch(c):
 
 SHARD_BUDGET_SECONDS = 720  # a shard job is killed at 15 min, which cancelled the whole run; stragglers become errors (skip, close nothing) instead
 SHARD_BUDGET_ERROR = "fetch exceeded the {budget}s shard budget"  # health.py counts this text as a time-limit failure
-WORKDAY_WORKERS = 4  # Workday rate-limits per IP across all tenants: 12 boards at once got 286 HTTP 429s in run 46931688170
+SHARD_SLOW_ERROR = SHARD_BUDGET_ERROR + " after running most of it"  # health.py lists these boards in slow_boards
+SLOW_FRACTION = 0.5  # unfinished after running this share of the budget marks a board slow
+WORKDAY_WORKERS = 12  # 4 read only 2 of 477 Workday boards in run 46935348505: 429 retries held the slots
 HEALTH_PATH = REPO_DIR / "health.json"  # committed by every run; its last_fetch_ok orders each shard's queue
 
 
-def _fetch_order(companies, last_ok=None):
-    """Boards read longest ago go first, never-read ones before all, so a board cut off by the shard budget in one
-    run is near the front of the next run's queue and no board starves. Ties keep the shard's own order."""
-    last_ok = last_ok or {}
-    return sorted(companies, key=lambda c: (last_ok.get(c["name"]) is not None, last_ok.get(c["name"]) or ""))
+def _fetch_order(companies, last_ok=None, slow=()):
+    """Boards read longest ago go first, never-read ones before all, so a board that never got a worker in one run
+    is near the front of the next. Slow boards (ran most of the budget without finishing) go last, so they cannot
+    hold every worker first. Ties keep the shard's own order."""
+    last_ok, slow = last_ok or {}, set(slow or ())
+    return sorted(companies, key=lambda c: (c["name"] in slow, last_ok.get(c["name"]) is not None, last_ok.get(c["name"]) or ""))
 
 
-def fetch_all(companies, budget=SHARD_BUDGET_SECONDS, last_ok=None):
+def fetch_all(companies, budget=SHARD_BUDGET_SECONDS, last_ok=None, slow=()):
     """Fetches every company in two pools sharing one deadline: Workday boards (WORKDAY_WORKERS at once, since its
     rate limit is per IP) and the rest (FETCH_WORKERS). Each pool's queue is least-recently-read first. A board still
-    queued or running at the deadline gets SHARD_BUDGET_ERROR and no timing, so it does not skew fetch_times.json."""
-    fetched, secs = {}, {}
-    ordered = _fetch_order(companies, last_ok)
+    queued or running at the deadline gets a budget error and no timing, so it does not skew fetch_times.json."""
+    fetched, secs, started = {}, {}, {}
+    ordered = _fetch_order(companies, last_ok, slow)
+
+    def run(c):
+        started[c["name"]] = time.monotonic()
+        return _timed_fetch(c)
     workday = [c for c in ordered if c.get("ats") == "workday"]
     rest = [c for c in ordered if c.get("ats") != "workday"]
     pools = [ThreadPoolExecutor(max_workers=n) for n, group in ((WORKDAY_WORKERS, workday), (FETCH_WORKERS, rest)) if group]
     futures = {}
     for pool, group in zip(pools, [g for g in (workday, rest) if g]):
-        futures.update({pool.submit(_timed_fetch, c): c for c in group})
+        futures.update({pool.submit(run, c): c for c in group})
     done, pending = wait(futures, timeout=budget) if futures else (set(), set())
+    deadline = time.monotonic()
     for fut in done:
         name, jobs, complete, err, took = fut.result()
         fetched[name] = (jobs, complete, err)
         secs[name] = took
     for fut in pending:
         name = futures[fut]["name"]
-        fetched[name] = (None, None, SHARD_BUDGET_ERROR.format(budget=budget))
+        ran_long = name in started and deadline - started[name] >= budget * SLOW_FRACTION
+        fetched[name] = (None, None, (SHARD_SLOW_ERROR if ran_long else SHARD_BUDGET_ERROR).format(budget=budget))
         secs[name] = None
     for pool in pools:
         pool.shutdown(wait=False, cancel_futures=True)
@@ -3481,8 +3490,10 @@ def cmd_fetch_shard(args):
     _load_title_terms(cfg)
     index, total = (int(x) for x in args.fetch_shard.split("/"))
     mine = shard_companies(cfg["companies"], index, total, load_json(FETCH_TIMES_PATH, {}))
-    last_ok = load_json(HEALTH_PATH, {}).get("last_fetch_ok")
-    fetched, secs = fetch_all(mine, last_ok=last_ok if isinstance(last_ok, dict) else None)
+    report = load_json(HEALTH_PATH, {})
+    last_ok, slow = report.get("last_fetch_ok"), report.get("slow_boards")
+    fetched, secs = fetch_all(mine, last_ok=last_ok if isinstance(last_ok, dict) else None,
+                              slow=slow if isinstance(slow, list) else ())
     out = {name: dict(jobs=jobs, complete=complete, err=None if err is None else str(err), secs=secs[name],
                       **({"live": LIVE_TOTALS[name]} if name in LIVE_TOTALS else {}))
            for name, (jobs, complete, err) in fetched.items()}

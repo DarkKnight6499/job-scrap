@@ -46,7 +46,7 @@ def test_boards_cut_off_get_the_budget_error_and_no_timing(monkeypatch):
         return c["name"], [], True, None, 0.0
     monkeypatch.setattr(js, "_timed_fetch", fake)
     fetched, secs = js.fetch_all([_co("Slow"), _co("Quick")], budget=0.3)
-    assert fetched["Slow"] == (None, None, "fetch exceeded the 0.3s shard budget")
+    assert fetched["Slow"] == (None, None, "fetch exceeded the 0.3s shard budget after running most of it")
     assert secs["Slow"] is None and fetched["Quick"] == ([], True, None)
     assert health._failure_cause(fetched["Slow"][2]) == "shard_budget"
 
@@ -81,3 +81,34 @@ def test_health_counts_failures_by_cause():
     assert (c["failed_fetches"], c["failed_shard_budget"], c["failed_rate_limited"], c["failed_other"]) == (3, 1, 1, 1)
     md = health.render_markdown(out)
     assert "| Failed: cut off by the shard time budget | 1 |" in md and "| Failed: rate limited (HTTP 429) | 1 |" in md
+
+
+def test_slow_boards_go_to_the_back():
+    cos = [_co("Slow"), _co("Never"), _co("Old")]
+    last = {"Old": "2026-12-02T10:00:00Z"}
+    assert [c["name"] for c in js._fetch_order(cos, last, ["Slow"])] == ["Never", "Old", "Slow"]
+
+
+def test_only_a_board_that_ran_most_of_the_budget_is_marked_slow(monkeypatch):
+    def fake(c):
+        time.sleep(1.0)
+        return c["name"], [], True, None, 1.0
+    monkeypatch.setattr(js, "_timed_fetch", fake)
+    monkeypatch.setattr(js, "FETCH_WORKERS", 1)
+    fetched, _ = js.fetch_all([_co("Hog"), _co("Queued")], budget=0.4)
+    assert fetched["Hog"][2].endswith("after running most of it")
+    assert fetched["Queued"][2] == "fetch exceeded the 0.4s shard budget"
+    assert health._failure_cause(fetched["Hog"][2]) == "shard_budget"
+
+
+def test_health_keeps_a_slow_board_until_it_fetches():
+    now = datetime(2026, 12, 2, 20, tzinfo=timezone.utc)
+    rows = {
+        "NewSlow": {"jobs": None, "complete": None, "err": "fetch exceeded the 720s shard budget after running most of it"},
+        "StillSlow": {"jobs": None, "complete": None, "err": "fetch exceeded the 720s shard budget"},
+        "Recovered": {"jobs": [], "complete": True, "err": None},
+    }
+    out = health.build_summary([], {}, rows, now=now, companies=list(rows),
+                               previous={"slow_boards": ["StillSlow", "Recovered", "Removed"]})
+    assert out["slow_boards"] == ["NewSlow", "StillSlow"]
+
