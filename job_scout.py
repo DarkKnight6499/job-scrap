@@ -2970,15 +2970,47 @@ def bofa_campus(c):
     return out, False
 
 
+_TAL_DESC_LABEL_RE = re.compile(r'hform_lbl_text"\s*>\s*((?:job|programme|program)\s+description)', re.I)
+_TAL_TITLE_PAREN_RE = re.compile(r"\(([^()]+)\)\s*$")
+_TAL_TITLE_DASH_RE = re.compile(r"\s[-\u2013\u2014]\s+")
+
+
+def _tal_title_place(title):
+    """The place a title ends with ("(Los Angeles)", "- London"), or "". A trailing segment that is neither a US site
+    nor one the location filter rejects (a team name) is not read as a place."""
+    m = _TAL_TITLE_PAREN_RE.search(title)
+    seg = (m.group(1) if m else _TAL_TITLE_DASH_RE.split(title)[-1]).strip()
+    if seg == title.strip():
+        return ""
+    return seg if _us_site(seg) or not _location_ok(seg, load_json(HOME / "config.json", {}).get("filters", {})) else ""
+
+
 def _tal_fields(page):
     """Label -> value for the read-only form fields on a Tal.net posting page (Region, Location, Group, ...), plus the
     job description text (the field that follows the "Job description" label)."""
     fields = {}
     for m in re.finditer(r'hform_lbl_text"\s*>\s*(.*?)\s*</span>.*?form-control-static"[^>]*>\s*(.*?)\s*</div>', page, re.S):
         fields.setdefault(strip_html(m.group(1)), strip_html(m.group(2)))
-    i = page.find("Job description")
+    m = _TAL_DESC_LABEL_RE.search(page)
+    i = m.start(1) if m else page.find("Job description")
     fields["_desc"] = strip_html(re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", page[i:]))[:30000] if i >= 0 else ""
     return fields
+
+
+_TAL_OPP_LINK_RE = re.compile(r'<a\b[^>]*\bhref="([^"]*/opp/(\d+)-[^"]*)"[^>]*>(.*?)</a>', re.S | re.I)
+_TAL_RESULTS_RE = re.compile(r"(\d+)\s+results?\s+match", re.I)
+
+
+def _tal_board_page(page):
+    """({id: (posting url, title)}, stated result count or None) from a Tal.net job board page. A posting can have
+    more than one link (title and button); the longest link text is taken as its title."""
+    found = {}
+    for m in _TAL_OPP_LINK_RE.finditer(page):
+        url, jid, text = html.unescape(m.group(1)), m.group(2), strip_html(m.group(3))
+        if jid not in found or len(text) > len(found[jid][1]):
+            found[jid] = (found.get(jid, (url, ""))[0], text)
+    total = _TAL_RESULTS_RE.search(strip_html(page))
+    return {k: v for k, v in found.items() if v[1]}, int(total.group(1)) if total else None
 
 
 def tal(c):
@@ -2986,11 +3018,25 @@ def tal(c):
     /vx/mobile-0/appcentre-1/candidate/jobboard/vacancy/N/feed (title, posting date, posting URL) and the career site's
     ALTCHA gate only guards applying, not reading. The feed has no place, so each posting page is read once for its
     Location (and Region) field and description, 8 at a time. Needs host and vacancies (board numbers, default [1]).
-    Verified live 2026-10-11 against Evercore (vacancies 2 and 3: 96 jobs)."""
+    Verified live 2026-10-11 against Evercore (vacancies 2 and 3: 96 jobs).
+    Some sites publish no feed (Morgan Stanley's campus board answers the feed URL with an error). For those, set
+    board_path to the site's own job board page with {n} for the board number, e.g.
+    "vx/lang-en-GB/mobile-0/brand-2/candidate/jobboard/vacancy/{n}/adv/": that page links every posting as
+    .../opp/<id>-<slug> with its title and states "<N> results match"; fewer links than N flags the list incomplete.
+    The board page carries no posting date, so posted stays empty for those boards."""
     base = f"https://{c['host']}"
     ns = {"a": "http://www.w3.org/2005/Atom"}
-    entries, ok = {}, True
+    entries, listed_ok = {}, True
+    board_path = c.get("board_path")
     for n in c.get("vacancies") or [1]:
+        if board_path:
+            page = http(f"{base}/{board_path.lstrip('/').format(n=n)}", raw=True, timeout=40,
+                        headers={"Accept": "text/html, */*", "User-Agent": BROWSER_UA}).decode("utf-8", "ignore")
+            found, total = _tal_board_page(page)
+            for jid, (url, title) in found.items():
+                entries.setdefault(jid, (urllib.parse.urljoin(base + "/", url), title, ""))
+            listed_ok = listed_ok and (total is None or len(found) >= total)
+            continue
         root = ET.fromstring(http(f"{base}/vx/mobile-0/appcentre-1/candidate/jobboard/vacancy/{n}/feed", raw=True, timeout=40,
                                   headers={"User-Agent": BROWSER_UA}))
         for e in root.findall("a:entry", ns):
@@ -3007,12 +3053,16 @@ def tal(c):
             return None
         loc = f.get("Location", "")
         region = f.get("Region", "")
-        return dict(id=jid, title=title, url=url, posted=posted, desc=f["_desc"],
-                    location=loc if not region or region in loc else f"{loc}, {region}" if loc else region)
+        place = loc if not region or region in loc else f"{loc}, {region}" if loc else region
+        if not place:  # campus sites label the place City or Country, or only name it in the title
+            place = ", ".join(x for x in (f.get("City"), f.get("Country")) if x)
+        if not place and c.get("place_from_title"):
+            place = _tal_title_place(title)
+        return dict(id=jid, title=title, url=url, posted=posted, desc=f["_desc"], location=place)
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         rows = list(pool.map(one, entries.items()))
-    ok = all(r is not None for r in rows)
+    ok = listed_ok and all(r is not None for r in rows)
     return [r for r in rows if r], ok and bool(entries)
 
 

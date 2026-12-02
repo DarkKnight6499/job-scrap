@@ -24298,6 +24298,71 @@
    "vacancies": [
     2
    ]
+  },
+  {
+   "name": "Rothschild & Co Campus",
+   "ats": "tal",
+   "host": "rothschildandco.tal.net",
+   "vacancies": [
+    2
+   ]
+  },
+  {
+   "name": "Moelis & Company Campus",
+   "ats": "tal",
+   "host": "moelis-careers.tal.net",
+   "place_from_title": true,
+   "vacancies": [
+    2
+   ]
+  },
+  {
+   "name": "Morgan Stanley Campus",
+   "ats": "tal",
+   "host": "morganstanley.tal.net",
+   "vacancies": [
+    1
+   ],
+   "board_path": "vx/lang-en-GB/mobile-0/brand-2/candidate/jobboard/vacancy/{n}/adv/"
+  },
+  {
+   "name": "PJT Partners Campus",
+   "ats": "workday",
+   "host": "pjtpartners.wd1.myworkdayjobs.com",
+   "tenant": "pjtpartners",
+   "site": "Students",
+   "max_per_term": 100
+  },
+  {
+   "name": "MUFG Campus",
+   "ats": "workday",
+   "host": "mufgub.wd3.myworkdayjobs.com",
+   "tenant": "mufgub",
+   "site": "MUFG-EarlyCareers",
+   "max_per_term": 100
+  },
+  {
+   "name": "RBC Campus",
+   "ats": "workday",
+   "host": "rbc.wd3.myworkdayjobs.com",
+   "tenant": "rbc",
+   "site": "RBCEARLYTALENT1",
+   "max_per_term": 100
+  },
+  {
+   "name": "UBS Campus",
+   "ats": "brassring",
+   "host": "jobs.ubs.com",
+   "partnerid": "25008",
+   "siteid": "5131",
+   "linkid": "6552"
+  },
+  {
+   "name": "Schroders Campus",
+   "ats": "oracle",
+   "host": "ekbq.fa.em2.oraclecloud.com",
+   "site": "CX_2",
+   "max_per_term": 100
   }
  ],
  "keywords": [
