@@ -39,3 +39,21 @@ def test_gap_roles_kept(title):
 ])
 def test_senior_titles_still_excluded(title):
     assert not js.matches(_job(title), FILTERS)
+
+
+@pytest.mark.parametrize("title", [
+    "Manager, Data Scientist - Model Risk Office",
+    "Front Office Quantitative Analytics (Latin America Rates & FX) - Associate / Vice President",
+    "Latin America Credit Risk Officer - Assistant Vice President",
+])
+def test_model_risk_scientist_and_latam_risk_kept(title):
+    assert js.matches(_job(title), FILTERS)
+
+
+@pytest.mark.parametrize("title", [
+    "Senior Associate, Data Scientist - Consumer Credit Underwriting",
+    "Treasury Sales Officer, Latin America",
+    "LATAM Corporate Banking Associate",
+])
+def test_other_scientist_and_latam_still_excluded(title):
+    assert not js.matches(_job(title), FILTERS)

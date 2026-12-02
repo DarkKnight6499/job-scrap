@@ -236,8 +236,6 @@
    "nurse",
    "nursing",
    "sanctions",
-   "latam",
-   "latin america",
    "portuguese",
    "marketing",
    "personal banker",
@@ -287,7 +285,6 @@
    "warehouse associate",
    "automotive parts",
    "clinical research associate",
-   "scientist",
    "vaccines",
    "manufacturing and control",
    "clinical trial associate",
@@ -2471,6 +2468,27 @@
     ],
     "unless": [
      "vice president"
+    ]
+   },
+   {
+    "terms": [
+     "scientist"
+    ],
+    "unless": [
+     "model risk"
+    ]
+   },
+   {
+    "terms": [
+     "latam",
+     "latin america"
+    ],
+    "unless": [
+     "risk",
+     "quant",
+     "quantitative",
+     "rates",
+     "valuation"
     ]
    }
   ]
