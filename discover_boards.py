@@ -10,6 +10,7 @@ company name, so those rows print "verify".
 
     py -3 discover_boards.py "Company A" "Company B" [--domain "Company A=a.com"]
     py -3 discover_boards.py --from-linkedin          # companies in data/linkedin_candidates.json not in config
+    py -3 discover_boards.py --from-cfa               # employers in data/cfa_candidates.json (cfa_candidates.py output)
     py -3 discover_boards.py --from-file names.txt    # one name per line
     add --write to append hits to data/config.json (indent=1, UTF-8)
 Companies on Taleo, UKG, ADP or custom sites print "no board found"; check them by hand.
@@ -28,6 +29,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CONFIG = HERE / "data" / "config.json"
 LINKEDIN_FILE = HERE / "data" / "linkedin_candidates.json"
+CFA_FILE = HERE / "data" / "cfa_candidates.json"
 LOG_FILE = HERE / "data" / "board_discovery_log.json"  # companies already tried, so later sessions skip them
 RETRY_AFTER_DAYS = 30
 WORKERS = 6
@@ -244,6 +246,7 @@ def main():
     ap.add_argument("names", nargs="*")
     ap.add_argument("--domain", action="append", default=[], help='"Company=domain.com" (repeatable)')
     ap.add_argument("--from-linkedin", action="store_true")
+    ap.add_argument("--from-cfa", action="store_true")
     ap.add_argument("--from-file")
     ap.add_argument("--retry", action="store_true", help="re-probe companies logged as tried within the retry window")
     ap.add_argument("--write", action="store_true", help="append hits to data/config.json (skips NAME MISMATCH and Workday)")
@@ -255,11 +258,12 @@ def main():
     names = list(a.names)
     if a.from_file:
         names += [x.strip() for x in Path(a.from_file).read_text(encoding="utf-8").splitlines() if x.strip()]
-    if a.from_linkedin:
-        cnt = {}
-        for r in json.loads(LINKEDIN_FILE.read_text(encoding="utf-8")):
-            cnt[r["company"]] = cnt.get(r["company"], 0) + 1
-        names += [n for n, _ in sorted(cnt.items(), key=lambda x: -x[1])]
+    for flag, src in ((a.from_linkedin, LINKEDIN_FILE), (a.from_cfa, CFA_FILE)):
+        if flag:
+            cnt = {}
+            for r in json.loads(src.read_text(encoding="utf-8")):
+                cnt[r["company"]] = cnt.get(r["company"], 0) + 1
+            names += [n for n, _ in sorted(cnt.items(), key=lambda x: -x[1])]
     log = json.loads(LOG_FILE.read_text(encoding="utf-8")) if LOG_FILE.exists() else {}
     today = datetime.date.today()
 
