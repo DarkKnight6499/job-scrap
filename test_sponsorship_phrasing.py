@@ -16,6 +16,8 @@ OPT_ONLY = [
     "Sponsorship: Not available for this position",
     "Employment-based non-immigrant visa sponsorship and/or assistance is not offered for this specific job opportunity.",
     "Sponsorship will not be provided for this role",
+    "Must be eligible to work in the United States; no H1-B visa sponsorship available",
+    "No H-1B sponsorship is offered for this position.",
     "Visa sponsorship will not be provided for this position.",
     "Sponsorship Offered: No",
     "Visa Sponsorship? No",

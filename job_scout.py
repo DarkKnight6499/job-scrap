@@ -153,6 +153,7 @@ BLOCK_PATTERNS = [
     r"unable\s+to\s+(?:provide|offer|consider|support|accommodate)\b[^.]{0,60}?\bsponsorship",
     r"\bnot\s+(?:currently\s+)?offering\s+(?:\w+\s+){0,3}sponsorship",
     r"\bsponsorship(?:\s+(?:and/or|or|and)\s+assistance)?(?:\s*:)?\s+(?:(?:is|are|will)\s+)?not\s+(?:be\s+)?(?:available|offered|provided)",
+    r"\bno\s+h-?1-?b\s+(?:visa\s+)?sponsorship\s+(?:(?:is|will\s+be)\s+)?(?:available|offered|provided)",  # CoreWeave 2026-12-02
 ]
 BLOCK_RES = [re.compile(p, re.I) for p in BLOCK_PATTERNS]
 
