@@ -44,6 +44,7 @@ import random
 import re
 import secrets
 import sys
+import threading
 import time
 import unicodedata
 import urllib.error
@@ -284,6 +285,49 @@ def _load_title_terms(cfg):
 
 
 
+class _RateGate:
+    """Paces one host family's requests inside this process: starts at most `per_second` requests a second, and a
+    429 pauses every thread for the backoff, not only the thread that got it. Without this, 4 Workday boards each
+    paging 12 at once sent up to 48 requests in a burst from one runner IP; the 429s that followed put every thread
+    into its own exponential backoff while the rest kept firing, and 475 of 477 Workday boards ran out the 720s shard
+    budget or failed on 429 (run 46935348505)."""
+
+    def __init__(self, per_second):
+        self.lock = threading.Lock()
+        self.next_at = 0.0  # monotonic time the next request may start
+        self.set_rate(per_second)
+
+    def set_rate(self, per_second):
+        self.interval = 1.0 / float(per_second) if per_second and float(per_second) > 0 else 0.0
+
+    def wait(self):
+        with self.lock:
+            now = time.monotonic()
+            start = max(now, self.next_at)
+            self.next_at = start + self.interval
+        if start > now:
+            time.sleep(start - now)
+
+    def pause(self, seconds):
+        """Holds back every later request until `seconds` from now (a 429's Retry-After or backoff)."""
+        with self.lock:
+            self.next_at = max(self.next_at, time.monotonic() + seconds)
+
+
+WORKDAY_REQUESTS_PER_SECOND = 2.0  # per process (one shard runner); config "workday_requests_per_second" overrides
+_WORKDAY_GATE = _RateGate(WORKDAY_REQUESTS_PER_SECOND)
+
+
+def _load_rate_limits(cfg):
+    _WORKDAY_GATE.set_rate((cfg or {}).get("workday_requests_per_second", WORKDAY_REQUESTS_PER_SECOND))
+
+
+def _gate_for(url):
+    """The shared gate for a URL's host family, or None. Workday's CXS API is the one that rate-limits per IP
+    across tenants."""
+    return _WORKDAY_GATE if "/wday/cxs/" in url else None
+
+
 def http(url, data=None, headers=None, timeout=20, raw=False):
     h = dict(UA)
     body = None
@@ -295,7 +339,10 @@ def http(url, data=None, headers=None, timeout=20, raw=False):
     if headers:
         h.update(headers)
     req = urllib.request.Request(url, data=body, headers=h)
+    gate = _gate_for(url)
     for attempt in range(RETRY_429_MAX + 1):
+        if gate:
+            gate.wait()
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 payload = r.read()
@@ -307,6 +354,8 @@ def http(url, data=None, headers=None, timeout=20, raw=False):
                 delay = float(e.headers.get("Retry-After"))
             except (TypeError, ValueError):
                 delay = 2 ** (attempt + 1)
+            if gate and e.code == 429:
+                gate.pause(delay)  # every thread on this host family backs off, not just this one
             time.sleep(delay + random.random())
         except (urllib.error.URLError, ConnectionError, TimeoutError):
             if attempt == RETRY_429_MAX:  # connection resets mid-pagination must not lose a whole deep fetch
@@ -3479,6 +3528,7 @@ def cmd_fetch_shard(args):
     if cfg is None:
         sys.exit(f"No config at {HOME / 'config.json'}.")
     _load_title_terms(cfg)
+    _load_rate_limits(cfg)
     index, total = (int(x) for x in args.fetch_shard.split("/"))
     mine = shard_companies(cfg["companies"], index, total, load_json(FETCH_TIMES_PATH, {}))
     last_ok = load_json(HEALTH_PATH, {}).get("last_fetch_ok")
@@ -6080,6 +6130,7 @@ def run(args):
     if cfg is None:
         sys.exit(f"No config at {HOME / 'config.json'}. Run: python job_scout.py --init")
     _load_title_terms(cfg)
+    _load_rate_limits(cfg)
     filters = cfg.get("filters", {})
     keywords = cfg.get("keywords", [])
     state = load_json(HOME / "state.json", {})
