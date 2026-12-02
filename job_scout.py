@@ -390,6 +390,11 @@ def greenhouse(c):
     d = http(f"https://boards-api.greenhouse.io/v1/boards/{c['slug']}/jobs")
     jobs = [dict(id=str(j["id"]), title=j["title"], location=(j.get("location") or {}).get("name", ""),
                  url=j["absolute_url"], posted=(j.get("first_published") or "")[:10]) for j in d.get("jobs", [])]
+    if not jobs:
+        # Trumid and Sound Point read empty every run since Nov 12 while this same URL lists 6 and 1 jobs when read
+        # from elsewhere; logging the API's own total shows whether the runner gets an empty board or a short answer.
+        print(f"! {c['name']} (greenhouse {c['slug']}): 0 jobs returned, API total {(d.get('meta') or {}).get('total')}",
+              file=sys.stderr)
     return jobs, True  # single uncapped call: always the full board
 
 

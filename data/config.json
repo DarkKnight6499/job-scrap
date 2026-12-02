@@ -2626,7 +2626,8 @@
     "corporate development",
     "finance manager"
    ],
-   "max_per_term": 100
+   "max_per_term": 100,
+   "board_read_max": 2000
   },
   {
    "name": "Hewlett Packard Enterprise",
@@ -5180,6 +5181,16 @@
    "name": "Marshall Wace",
    "ats": "greenhouse",
    "slug": "marshallwace"
+  },
+  {
+   "name": "Marshall Wace Graduate Programmes",
+   "ats": "greenhouse",
+   "slug": "mw-tech-grad"
+  },
+  {
+   "name": "Marshall Wace North America Internships",
+   "ats": "greenhouse",
+   "slug": "mwnaintern"
   },
   {
    "name": "Voloridge Investment Management",
@@ -11731,7 +11742,8 @@
     "finance manager"
    ],
    "max_per_term": 100,
-   "term_workers": 4
+   "term_workers": 4,
+   "board_read_max": 2000
   },
   {
    "name": "Sonoco",
