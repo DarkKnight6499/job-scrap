@@ -2927,6 +2927,37 @@ def marketaxess(c):
     return out, True
 
 
+def bofa_campus(c):
+    """Bank of America student/campus programs (careers.bankofamerica.com/en-us/students): public
+    /services/campusjobssearchservlet JSON, start/rows paging, no login. The lateral roles live on the Workday
+    `Lateral-US` site, this is the separate analyst/intern/apprenticeship feed. Verified live 2026-12-01 (28 jobs);
+    rows carry the full description and a MM/DD/YYYY posted date, so no describe() call is needed."""
+    out, seen = [], set()
+    start, rows_per = 0, 100
+    while start < int(c.get("max_rows", 3000)):
+        d = http(f"https://careers.bankofamerica.com/services/campusjobssearchservlet?search=getAllJobs&start={start}&rows={rows_per}",
+                 headers={"Accept": "application/json"}, timeout=40)
+        rows = d.get("jobsList") or []
+        for r in rows:
+            jid = str(r.get("jobRequisitionId") or "")
+            if not jid or jid in seen or not r.get("postingTitle"):
+                continue
+            seen.add(jid)
+            loc = ", ".join(x for x in (r.get("city"), r.get("state"), r.get("country")) if x)
+            try:
+                posted = datetime.strptime(r.get("postedDate") or "", "%m/%d/%Y").date().isoformat()
+            except ValueError:
+                posted = ""
+            out.append(dict(id=jid, title=r["postingTitle"], location=loc,
+                            url="https://careers.bankofamerica.com" + (r.get("jcrURL") or f"/en-us/students/job-detail/{jid}"),
+                            posted=posted, desc=strip_html(r.get("jobDescriptionExternal") or "")))
+        start += rows_per
+        total = d.get("totalMatches")
+        if len(rows) < rows_per or (isinstance(total, int) and start >= total):
+            return out, True
+    return out, False
+
+
 def _tal_fields(page):
     """Label -> value for the read-only form fields on a Tal.net posting page (Region, Location, Group, ...), plus the
     job description text (the field that follows the "Job description" label)."""
@@ -3275,7 +3306,7 @@ def uncareers(c):
 
 FETCH = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=smartrecruiters, workday=workday,
              uncareers=uncareers, oracle=oracle, personio=personio, goldman=goldman, successfactors=successfactors, icims=icims, eightfold=eightfold, talentbrew=talentbrew, avature=avature, kpmg=kpmg, adp_rm=adp_rm, adp_wfn=adp_wfn, ukg=ukg, ukg_ready=ukg_ready, taleo_be=taleo_be, taleo_cws=taleo_cws, csod=csod, peoplesoft_hrs=peoplesoft_hrs, talentsoft=talentsoft, bpce=bpce, paylocity=paylocity, deshaw=deshaw, brassring=brassring, jibe=jibe, taleo=taleo, hrmdirect=hrmdirect, commerzbank=commerzbank, dzbank=dzbank, societegenerale=societegenerale, marketaxess=marketaxess, phenom=phenom,
-             balyasny=balyasny, tal=tal, amazon=amazon,
+             balyasny=balyasny, tal=tal, amazon=amazon, bofa_campus=bofa_campus,
              dayforce=dayforce, rippling=rippling, careerpuck=careerpuck, sitecore_search=sitecore_search, bamboohr=bamboohr,
              jazzhr=jazzhr, workable=workable, nas_recruitment=nas_recruitment,
              teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, sitemap=sitemap, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, yc=yc)
