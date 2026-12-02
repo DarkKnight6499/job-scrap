@@ -164,7 +164,10 @@
    "fx trading",
    "margin",
    "repo",
-   "evaluator"
+   "evaluator",
+   "analyst program",
+   "credit loss",
+   "stress loss"
   ],
   "title_exclude": [
    "warehouse team",
@@ -257,13 +260,10 @@
    "associate buyer",
    "university associate",
    "apprentice",
-   "chief",
    "data engineer",
-   "head of",
    "intern",
    "internship",
    "managing director",
-   "executive director",
    "senior director",
    "recruiter",
    "software",
@@ -2276,7 +2276,10 @@
      "stress testing",
      "ccar",
      "credit risk",
-     "fixed income"
+     "fixed income",
+     "collateral",
+     "valuation",
+     "interest rate risk"
     ]
    },
    {
@@ -2297,7 +2300,10 @@
      "stress testing",
      "ccar",
      "credit risk",
-     "fixed income"
+     "fixed income",
+     "collateral",
+     "valuation",
+     "interest rate risk"
     ]
    },
    {
@@ -2438,6 +2444,33 @@
      "asset",
      "lending",
      "liquidity"
+    ]
+   },
+   {
+    "terms": [
+     "chief"
+    ],
+    "unless": [
+     "chief investment office",
+     "chief financial office",
+     "tcio"
+    ]
+   },
+   {
+    "terms": [
+     "head of"
+    ],
+    "unless": [
+     "vp",
+     "vice president"
+    ]
+   },
+   {
+    "terms": [
+     "executive director"
+    ],
+    "unless": [
+     "vice president"
     ]
    }
   ]
