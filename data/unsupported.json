@@ -1688,10 +1688,6 @@
    "url": "https://www.southernfirst.com/careers"
   },
   {
-   "name": "ORIX USA",
-   "reason": "No public ATS board found (checked 2026-12-02); roles seen on ZipRecruiter"
-  },
-  {
    "name": "BTG Pactual",
    "reason": "Greenhouse boards found only for Latin America and Brazil internships (btgpactualla, btgpactualestagioferias); no US board found (checked 2026-12-02)"
   },
@@ -1699,6 +1695,11 @@
    "name": "PCAOB",
    "reason": "No public ATS board found (checked 2026-12-02); roles seen on ZipRecruiter",
    "url": "https://pcaobus.org/careers"
+  },
+  {
+   "name": "Webster Bank",
+   "reason": "Workday site returns zero postings and careers.websteronline.com answers 403 to scripts (checked 2026-12-02)",
+   "url": "https://careers.websteronline.com/jobs"
   }
  ]
 }

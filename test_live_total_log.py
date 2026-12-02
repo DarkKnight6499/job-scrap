@@ -22,6 +22,6 @@ def test_workday_logs_live_total_for_small_whole_board():
     from unittest import mock
     from test_big_board_read import _board, _co
     js.LIVE_TOTALS.clear()
-    with mock.patch.object(js, "http", _board(226, "real")):
+    with mock.patch.object(js, "http", _board(226, "real")), mock.patch.object(js, "TITLE_TERMS", []):
         jobs, complete = js.workday(_co())
     assert len(jobs) == 226 and complete and js.LIVE_TOTALS["Big"] == 226

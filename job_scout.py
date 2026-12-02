@@ -1896,7 +1896,7 @@ def talentbrew(c):
         m = re.search(r'data-total-pages="(\d+)"', h)
         if m:
             total_pages = int(m.group(1))
-        for card in re.finditer(r'<a href="(/[^"]+/job/[^"]+)" data-job-id="(\d+)">(.*?)</a>', h, re.S):
+        for card in re.finditer(r'<a href="((?:/[^"/]+)*/job/[^"]+)" data-job-id="(\d+)"[^>]*>(.*?)</a>', h, re.S):
             jid = card.group(2)
             if jid in seen:
                 continue
@@ -2649,11 +2649,13 @@ def jibe(c):
     Needs host and job_path (the site's public job URL prefix, e.g. "us/jobs"). Verified live 2026-10-02
     against Principal Financial (careers.principal.com, 139 jobs). Each job carries title, location
     fields, the full description/responsibilities/qualifications and an exact posted_date, so no
-    describe() call is needed."""
+    describe() call is needed. Optional `params` (dict) adds the site's own list filters to every call,
+    e.g. {"country": "United States"} for a global portal such as AXA's careers.axa.com."""
     out, seen = [], set()
     page, limit = 1, 100
+    extra = ("&" + urllib.parse.urlencode(c["params"])) if c.get("params") else ""
     while page <= int(c.get("max_pages", 30)):
-        d = http(f"https://{c['host']}/api/jobs?page={page}&limit={limit}", headers={"Accept": "application/json"}, timeout=40)
+        d = http(f"https://{c['host']}/api/jobs?page={page}&limit={limit}{extra}", headers={"Accept": "application/json"}, timeout=40)
         rows = d.get("jobs") or []
         for r in rows:
             j = r.get("data") or {}

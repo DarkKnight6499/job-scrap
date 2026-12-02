@@ -57,3 +57,12 @@ def test_model_risk_scientist_and_latam_risk_kept(title):
 ])
 def test_other_scientist_and_latam_still_excluded(title):
     assert not js.matches(_job(title), FILTERS)
+
+
+def test_talentbrew_reads_cards_with_extra_attributes_and_no_locale_prefix():
+    from unittest import mock
+    card = ('<section data-total-pages="1"><a href="/job/mountain-view/staff-financial-risk-analyst/27595/104" data-job-id="24484" '
+            'class="sr-item" data-title="x"><h2>Staff Financial Risk Analyst</h2><span class="job-location">Multiple Locations</span></a>')
+    with mock.patch.object(js, "http", lambda *a, **k: {"results": card}):
+        jobs, complete = js.talentbrew({"host": "jobs.intuit.com"})
+    assert complete and jobs[0]["title"] == "Staff Financial Risk Analyst" and jobs[0]["url"].endswith("/27595/104")
