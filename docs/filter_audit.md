@@ -1,59 +1,52 @@
-# Filter audit (2026-11-28)
+# Filter audit (2026-12-02)
 
-12457 roles hidden by title rules across 1149 companies; 205 look like core fits, 27 new since the last audit.
+12600 roles hidden by title rules across 1157 companies; 222 look like core fits, 20 new since the last audit.
 
 ## New flagged roles (check each rule)
-- Centene: [Actuary – Valuation & Reserving](https://centene.wd5.myworkdayjobs.com/Centene_External/job/Remote-IL/Actuary---Valuation---Reserving_1673722) (49 Locations (Remote IL)) hidden by title_exclude: **actuary**
-- Citi: [Lead Java Back End Developer Credit Risk Technology - Vice President](https://citi.wd5.myworkdayjobs.com/2/job/Irving-Texas-United-States/Lead-Java-Back-End-Developer-Credit-Risk-Technology---Vice-President_261007703) (Irving Texas United States) hidden by title_exclude: **java**
-- Deutsche Bank: [Quantitative Trading Engineer (Java) - Vice President](https://db.wd3.myworkdayjobs.com/DBWebsite/job/New-York-1-Columbus-Circle/Quantitative-Trading-Engineer--Java----Vice-President_R0425800-1) (New York, 1 Columbus Circle) hidden by title_exclude: **java**
-- FHLBank Chicago: [Sr.Application Developer-Treasury, Asset Liability & Loan Pricing](https://fhlbc.wd1.myworkdayjobs.com/Search/job/Chicago/SrApplication-Developer-Treasury--Asset-Liability---Loan-Pricing_R2600554) (Chicago) hidden by title_exclude: **application developer**
-- Hancock Whitney: [Treasury Services Implementation Representative 2](https://hancockwhitney.wd5.myworkdayjobs.com/Careers/job/UNO-Center---New-Orleans-LA/Treasury-Services-Implementation-Representative-2_R018103) (2 Locations (UNO Center   New Orleans LA)) hidden by title_exclude: **representative**
-- Lincoln Financial: [AVP & Actuary, New Business ALM and Emerging Risk Pricing](https://jobs.lincolnfinancial.com/job/Radnor-AVP-&-Actuary%2C-New-Business-ALM-and-Emerging-Risk-Pricing-PA/1446515100/) (Radnor, PA, US) hidden by title_exclude: **actuary**
-- Lincoln Financial: [Lead Actuary, Variable Annuity & RILA Valuation](https://jobs.lincolnfinancial.com/job/Radnor-Lead-Actuary%2C-Variable-Annuity-&-RILA-Valuation-PA/1446973200/) (Radnor, PA, US) hidden by title_exclude: **actuary**
-- Morgan Stanley: [Lead Equity Flow Derivatives Java Dev - Vice President](https://ms.wd5.myworkdayjobs.com/External/job/New-York-New-York-United-States-of-America/Lead-Equity-Flow-Derivatives-Java-Dev---Vice-President_PT-JR042136) (New York, New York, United States of America) hidden by title_exclude: **java**
-- NVIDIA: [AI and Quant DevTech Engineering Intern – Summer 2027](https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/AI-and-Quant-DevTech-Engineering-Intern---Summer-2027_JR2030517) (US, CA, Santa Clara) hidden by title_exclude: **engineering intern**
-- National Life Group: [Actuary – Annuity Valuation ](https://job-boards.greenhouse.io/nationallifeinsurancecompany/jobs/4430842009) (Addison, TX; Montpelier, VT) hidden by title_exclude: **actuary**
-- National Life Group: [Actuary/Sr. Actuary-ALM](https://job-boards.greenhouse.io/nationallifeinsurancecompany/jobs/4055298009) (Addison, TX; Montpelier, VT) hidden by title_exclude: **actuary**
-- National Life Group: [Associate Actuary, Life Valuation](https://job-boards.greenhouse.io/nationallifeinsurancecompany/jobs/4430976009) (Addison, TX; Montpelier, VT) hidden by title_exclude: **actuary**
-- National Life Group: [AVP & Actuary – Head of Life Insurance Valuation ](https://job-boards.greenhouse.io/nationallifeinsurancecompany/jobs/4340293009) (Addison, TX; Montpelier, VT) hidden by title_exclude: **actuary**
-- Nationwide: [Actuary — Life Insurance Valuation - Fully Remote](https://nationwide.wd1.myworkdayjobs.com/Nationwide_Career/job/Ohio---Columbus-One-Nationwide-Plaza/Actuary---Life-Insurance-Valuation---Fully-Remote_101217) () hidden by title_exclude: **actuary**
-- Pacific Life: [Senior Actuary, Model Risk](https://pacificlife.wd1.myworkdayjobs.com/pacificlifecareers/job/Newport-Beach-CA-700/Senior-Actuary--Model-Risk_R18074) (Newport Beach CA-700) hidden by title_exclude: **actuary**
-- Pacific Life: [Senior Actuary (FSA), Consumer Markets Division, FP&A](https://pacificlife.wd1.myworkdayjobs.com/pacificlifecareers/job/Newport-Beach-CA-700/Senior-Actuary--FSA-_R17937) (3 Locations (Newport Beach CA 700)) hidden by title_exclude: **actuary**
-- Pacific Life: [Senior Actuary (FSA) - Fixed Annuity Valuation](https://pacificlife.wd1.myworkdayjobs.com/pacificlifecareers/job/Newport-Beach-CA-700/Senior-Actuary--FSA----Fixed-Annuity-Valuation_R17860) (3 Locations (Newport Beach CA 700)) hidden by title_exclude: **actuary**
-- Protective Life: [Actuary, Variable Annuity Valuation (Associate Actuary or Actuary)](https://jobs.lever.co/protective/89415e85-126f-4499-80f0-5cf20ca077d1) (Work From Home) hidden by title_exclude: **actuary**
-- RGA: [VP  Actuary - Valuation Policy and Standards](https://rgare.wd1.myworkdayjobs.com/Careers/job/United-States-Chesterfield-MO-RGA-HQ/VP--Actuary---Valuation-Policy-and-Standards_J29160-1) (United States, Chesterfield, MO, RGA HQ) hidden by title_exclude: **actuary**
-- RGA (Reinsurance Group of America): [VP  Actuary - Valuation Policy and Standards](https://www.rgarecareers.com/us/en/job/RGORGOUSJ29160EXTERNALENUS/VP-Actuary-Valuation-Policy-and-Standards) (Chesterfield, Missouri, United States of America) hidden by title_exclude: **actuary**
-- Resolution Life: [Actuary, Model Validation](https://resolutionlife.wd5.myworkdayjobs.com/resolutionlife_jobs/job/PA-West-Chester---Dunwoody-Dr/Actuary--Model-Validation_JR749700-1) (PA-West Chester - Dunwoody Dr) hidden by title_exclude: **actuary**
-- Sammons Financial Group: [Actuary - ALM](https://sammonsfinancialgroup.jibeapply.com/jobs/3839) (West Des Moines, Iowa) hidden by title_exclude: **actuary**
-- Santander: [PolyPath Market Risk Technology Specialist (Java/Python)](https://santander.wd3.myworkdayjobs.com/SantanderCareers/job/New-York/PolyPath-Market-Risk-Technology-Specialist--Java-Python-_Req1596400) (4 Locations (New York)) hidden by title_exclude: **java**
-- State Street: [Derivatives Operations, Assistant Vice President](https://statestreet.wd1.myworkdayjobs.com/Global/job/Quincy-Massachusetts/Derivatives-Operations--Assistant-Vice-President_R-801065) (Quincy, Massachusetts) hidden by title_exclude: **derivatives operations**
-- The Hartford: [Senior Risk Analyst or Assistant Director & Associate Actuary](https://thehartford.wd5.myworkdayjobs.com/Careers_External/job/Hartford-CT/Senior-Risk-Analyst-or-Assistant-Director---Associate-Actuary_R2627205) (3 Locations (Hartford CT)) hidden by title_exclude: **actuary**
-- UBS: [Financing Quant Lead AI Engineer](https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=25008&siteid=5012&PageType=JobDetails&jobid=353893) (United States - New York) hidden by title_exclude: **ai engineer**
-- WaFd Bank: [Treasury Onboarding Specialist](https://careers-wafd.icims.com/jobs/5350/2026-5350/job) (Boise, ID, US) hidden by title_exclude: **onboarding specialist**
+- Balyasny: [Senior Quantitative Developer, Commodities](https://bambusdev.my.site.com/s/details?jobReq=Senior-Quantitative-Developer--Commodities-_REQ8776) (New York | London) hidden by title_exclude: **quantitative developer**
+- Capital One: [Director, FP&A- Capital One Shopping](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Director--FP-A--Capital-One-Shopping_R247815-1) (McLean, VA) hidden by title_exclude: **capital one shopping**
+- Citi: [Business Development - Treasury, Card & Trade Sales - Vice President - Frankfurt](https://citi.wd5.myworkdayjobs.com/2/job/TAURUS/Business-Development---Treasury--Card---Trade-Sales---Vice-President---Frankfurt_261010974) (TAURUS) hidden by title_exclude: **business development**
+- Etsy: [Staff Quantitative UX Researcher](https://etsy.wd5.myworkdayjobs.com/Private_Etsy_Careers/job/Brooklyn-New-York/UX-Research-IC4_JR5886) (Brooklyn, New York) hidden by title_exclude: **ux researcher**
+- Glacier Bank: [Loan Funding Desk Reviewer](https://www.gbcijobs.com/jobs/12424) (Mount Pleasant, Texas; Paris, Texas) hidden by title_exclude: **loan funding**
+- Hancock Whitney: [Treasury Services Client Support Associate 1](https://hancockwhitney.wd5.myworkdayjobs.com/Careers/job/UNO-Center---New-Orleans-LA/Treasury-Services-Client-Support-Associate-1_R018138) (2 Locations (UNO Center   New Orleans LA)) hidden by title_exclude: **client support associate**
+- JPMorgan Chase: [Senior Product Delivery Associate – Credit Risk Decisioning & Pricing](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210784933) (Columbus, OH, United States) hidden by title_exclude: **product delivery associate**
+- JPMorgan Chase: [Treasury Management Officer - Life Sciences - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210778002) (Boston, MA, United States) hidden by title_exclude: **life sciences**
+- JPMorgan Chase: [Asset Management-  Equities Quantitative Developer - Vice President/Associate](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210779070) (New York, NY, United States) hidden by title_exclude: **quantitative developer**
+- Morgan Stanley: [Fixed Income Division - Vice President, Quantitative Developer (New York)](https://ms.wd5.myworkdayjobs.com/External/job/New-York-New-York-United-States-of-America/Fixed-Income-Division---Vice-President--Quantitative-Developer--New-York-_JR046309) (New York, New York, United States of America) hidden by title_exclude: **quantitative developer**
+- Nearwater Capital: [Derivatives Lawyer](https://job-boards.greenhouse.io/nearwatercapital/jobs/4452066009) (New York) hidden by title_exclude: **lawyer**
+- Ondo Finance: [Senior UX Researcher, Quantitative](https://job-boards.greenhouse.io/ondofinance/jobs/4471345009) (Remote (US)) hidden by title_exclude: **ux researcher**
+- PNC: [Business Banking Treasury Management Advisor - Relationship Manager I](https://pnc.wd5.myworkdayjobs.com/External/job/TX---Dallas-75201/Business-Banking-Treasury-Management-Advisor---Relationship-Manager-I_R243314-2) (3 Locations (TX   Dallas 75201)) hidden by title_exclude: **relationship manager**
+- PNC: [Business Banking Treasury Management Advisor - Relationship Manager I](https://pnc.wd5.myworkdayjobs.com/External/job/TX---Austin-78701/Business-Banking-Treasury-Management-Advisor---Relationship-Manager-I_R243313-1) (2 Locations (TX   Austin 78701)) hidden by title_exclude: **relationship manager**
+- Scotiabank: [Funding Analyst, Funding Operations - Mortgage Capital Markets Operations](https://jobs.scotiabank.com/job/Dallas-Funding-Analyst%2C-Funding-Operations-Mortgage-Capital-Markets-Operations-TX-77002/608538517/) (Dallas, TX, US, 77002) hidden by title_exclude: **capital markets operations**
+- Societe Generale: [Liquidity Product & Relationship Manager - Corporate & Investment banking](https://careers.societegenerale.com/en/job-offers/liquidity-product-relationship-manager-26000LPV-en) (New York, United States) hidden by title_exclude: **relationship manager**
+- Stripe: [Product Designer, Treasury](https://stripe.com/jobs/search?gh_jid=8205126) (US / Canada) hidden by title_exclude: **designer**
+- Verition Fund Management: [Quantitative Developer](https://www.verition.com/open-positions?gh_jid=4011276007) (Dubai, Dubai, United Arab Emirates; Greenwich, Connecticut, United States; Hong Kong; London, England, United Kingdom; New York, New York, United States; Norwalk, CT; Singapore) hidden by title_exclude: **quantitative developer**
+- Wells Fargo: [Lead Java Software Engineer- Fixed Income Spread Technology](https://wf.wd1.myworkdayjobs.com/WellsFargoJobs/job/CHARLOTTE-NC/Lead-Java-Software-Engineer--Fixed-Income-Spread-Technology_R-579042) (CHARLOTTE, NC) hidden by title_exclude: **java**
+- Xantium: [Quantitative Developer](https://job-boards.greenhouse.io/xantium/jobs/4179765009) (London, New York City, Salt Lake City) hidden by title_exclude: **quantitative developer**
 
 ## Top rules by roles hidden
-- sales associate: 524
-- associate banker: 367
-- personal banker: 350
-- client service associate: 336
-- tax: 334
-- summer: 295
-- intern: 270
-- marketing: 232
-- part time: 204
-- wealth management associate: 194
-- scientist: 187
-- warehouse associate: 182
-- software: 155
-- wealth management client associate: 143
-- counsel: 131
-- inventory associate: 123
-- senior director: 116
-- head of: 110
-- engineer: 109
+- sales associate: 527
+- associate banker: 363
+- client service associate: 343
+- tax: 339
+- summer: 338
+- personal banker: 331
+- intern: 274
+- marketing: 237
+- wealth management associate: 193
+- scientist: 186
+- part time: 186
+- warehouse associate: 166
+- software: 160
+- wealth management client associate: 142
+- counsel: 137
+- inventory associate: 125
+- senior director: 113
 - relationship manager: 109
-- transformation: 104
-- fund accounting: 104
-- service associate: 100
-- internship: 98
-- client associate: 95
+- engineer: 108
+- head of: 106
+- service associate: 101
+- transformation: 100
+- internship: 99
+- sales representative: 95
+- client associate: 94
