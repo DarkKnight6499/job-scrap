@@ -2,6 +2,8 @@
 HTML page (board_path) for posting links and titles, then each posting page for Location, as for feed boards."""
 from unittest import mock
 
+import pytest
+
 import job_scout as js
 
 BOARD = """<html><body><h2>47 results match</h2>
@@ -54,3 +56,38 @@ def test_tal_html_board_complete_when_count_matches():
     with mock.patch.object(js, "http", lambda url, **kw: (board if "/jobboard/" in url else PAGE).encode()):
         jobs, complete = js.tal(dict(host="ms.tal.net", board_path="vx/x/jobboard/vacancy/{n}/adv/"))
     assert complete and len(jobs) == 2
+
+
+def _label(name, value):
+    return f'<div><label><span class="hform_lbl_text"  >{name}</span></label><div class="form-control-static" role="definition">{value}</div></div>'
+
+
+def _fetch(page, title="Analyst Program", **cfg):
+    board = f'<h2>1 results match</h2><a href="/x/opp/1-a/en-GB">{title}</a>'
+    with mock.patch.object(js, "http", lambda url, **kw: (board if "/jobboard/" in url else page).encode()):
+        jobs, _ = js.tal(dict(host="a.tal.net", board_path="x/jobboard/vacancy/{n}/", **cfg))
+    return jobs[0]
+
+
+@pytest.mark.parametrize("label", ["City", "Country"])
+def test_city_or_country_label_gives_location(label):
+    assert _fetch(_label(label, "Luxembourg"))["location"] == "Luxembourg"
+
+
+@pytest.mark.parametrize("label", ["Job Description", "Programme Description"])
+def test_description_label_variants(label):
+    assert "Join the risk program." in _fetch(_label(label, "<p>Join the risk program.</p>"))["desc"]
+
+
+@pytest.mark.parametrize("title,place", [
+    ("2027 Investment Banking Spring Insight - London", "London"),
+    ("2027 Analyst, Shareholder Advisory (Los Angeles)", "Los Angeles"),
+    ("2027 Summer Associate \u2013 Generalist \u2013 New York", "New York"),
+    ("2027 Analyst - Shareholder Advisory", ""),
+    ("2027 Analyst Program", ""),
+])
+def test_place_from_title(title, place):
+    cfg = {"filters": {"locations_exclude": ["london"]}}
+    with mock.patch.object(js, "load_json", lambda path, default=None: cfg):
+        assert _fetch(_label("Level", "Analyst"), title, place_from_title=True)["location"] == place
+

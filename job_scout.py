@@ -2970,13 +2970,29 @@ def bofa_campus(c):
     return out, False
 
 
+_TAL_DESC_LABEL_RE = re.compile(r'hform_lbl_text"\s*>\s*((?:job|programme|program)\s+description)', re.I)
+_TAL_TITLE_PAREN_RE = re.compile(r"\(([^()]+)\)\s*$")
+_TAL_TITLE_DASH_RE = re.compile(r"\s[-\u2013\u2014]\s+")
+
+
+def _tal_title_place(title):
+    """The place a title ends with ("(Los Angeles)", "- London"), or "". A trailing segment that is neither a US site
+    nor one the location filter rejects (a team name) is not read as a place."""
+    m = _TAL_TITLE_PAREN_RE.search(title)
+    seg = (m.group(1) if m else _TAL_TITLE_DASH_RE.split(title)[-1]).strip()
+    if seg == title.strip():
+        return ""
+    return seg if _us_site(seg) or not _location_ok(seg, load_json(HOME / "config.json", {}).get("filters", {})) else ""
+
+
 def _tal_fields(page):
     """Label -> value for the read-only form fields on a Tal.net posting page (Region, Location, Group, ...), plus the
     job description text (the field that follows the "Job description" label)."""
     fields = {}
     for m in re.finditer(r'hform_lbl_text"\s*>\s*(.*?)\s*</span>.*?form-control-static"[^>]*>\s*(.*?)\s*</div>', page, re.S):
         fields.setdefault(strip_html(m.group(1)), strip_html(m.group(2)))
-    i = page.find("Job description")
+    m = _TAL_DESC_LABEL_RE.search(page)
+    i = m.start(1) if m else page.find("Job description")
     fields["_desc"] = strip_html(re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", page[i:]))[:30000] if i >= 0 else ""
     return fields
 
@@ -3037,8 +3053,12 @@ def tal(c):
             return None
         loc = f.get("Location", "")
         region = f.get("Region", "")
-        return dict(id=jid, title=title, url=url, posted=posted, desc=f["_desc"],
-                    location=loc if not region or region in loc else f"{loc}, {region}" if loc else region)
+        place = loc if not region or region in loc else f"{loc}, {region}" if loc else region
+        if not place:  # campus sites label the place City or Country, or only name it in the title
+            place = ", ".join(x for x in (f.get("City"), f.get("Country")) if x)
+        if not place and c.get("place_from_title"):
+            place = _tal_title_place(title)
+        return dict(id=jid, title=title, url=url, posted=posted, desc=f["_desc"], location=place)
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         rows = list(pool.map(one, entries.items()))
