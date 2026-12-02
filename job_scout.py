@@ -88,7 +88,7 @@ FLOOD_FRACTION = 0.5       # matches) as new is almost surely an id-scheme or se
 ALERT_MAX_ATTEMPTS = 3     # failed alerts are retried on later runs until this many total attempts
 ALERT_CAP_PER_RUN = 30     # per-run ceiling on individual alerts; the rest queue silently and roll into one summary
 ENRICH_RETRY_BUDGET = 40    # per run: failed description fetches and undated entries of DETAIL_DATED_ATS retried at most this many times
-DETAIL_DATED_ATS = frozenset({"workday", "icims", "avature", "kpmg", "adp_rm", "talentsoft"})  # describe() can supply the posting date
+DETAIL_DATED_ATS = frozenset({"workday", "icims", "avature", "kpmg", "adp_rm", "talentsoft", "talentbrew"})  # describe() can supply the posting date
 ENRICH_MAX_ATTEMPTS = 5    # then the entry is left as it is (one try per day)
 RECALL_MAX = 150           # --recall queues at most this many never-queued matching roles per run
 PRUNE_AFTER_DAYS = 60      # queue.json only ever accumulates (matches() re-runs at intake, never
@@ -1913,6 +1913,23 @@ def eightfold(c):
     if not out and first_err:
         raise first_err  # nothing read at all: a real failure, not an empty board
     return out, complete
+
+
+def _talentbrew_first_index(raw):
+    """The day a TalentBrew (Radancy) site first indexed a job, from its gtm_firstindex meta tag (M/D/YYYY), as an ISO
+    date; "" when absent or in the future. Intuit's search cards and job pages carry no posted date or datePosted, so this
+    is the closest the site gives: two Intuit pages read 2026-12-02 showed 12/1/2026 and 12/2/2026, while the page's
+    own site-page-timestamp is a render time and is not used. Marked "approx" because it is the index date, not a
+    published posting date."""
+    m = re.search(r"<meta\b[^>]*firstindex[^>]*>", raw or "", re.I)
+    d = m and re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", m.group(0))
+    if not d:
+        return ""
+    try:
+        day = date(int(d.group(3)), int(d.group(1)), int(d.group(2)))
+    except ValueError:
+        return ""
+    return "" if day > date.today() else day.isoformat()
 
 
 def _jsonld_description(url):
@@ -3842,7 +3859,14 @@ def describe(c, job):
             posted = ""
         return _jsonld_text(raw), posted, "exact" if posted else ""
     if ats == "talentbrew":
-        return _jsonld_description(job["url"]), "", ""
+        raw = http(job["url"], raw=True, timeout=40, headers={"Accept": "text/html, */*"}).decode("utf-8", "ignore")
+        if job.get("posted"):  # the search card's own date (Moody's and others) is exact: keep it
+            return _jsonld_text(raw), "", ""
+        posted = _page_date(raw)
+        if posted:
+            return _jsonld_text(raw), posted, "exact"
+        posted = _talentbrew_first_index(raw)
+        return _jsonld_text(raw), posted, "approx" if posted else ""
     if ats == "taleo":
         raw = http(job["url"], raw=True, timeout=40, headers={"Accept": "text/html, */*"}).decode("utf-8", "ignore")
         i = raw.find("api.fillList('requisitionDescriptionInterface', 'descRequisition'")
