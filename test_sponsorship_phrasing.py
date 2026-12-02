@@ -10,6 +10,13 @@ BLOCKED = [
     "This role is limited to persons with an indefinite right to work in the United States.",
 ]
 OPT_ONLY = [
+    "Please note: We are unable to provide any type of sponsorship for this position at this time.",
+    "NOTE: We are unable to consider candidates who require visa sponsorship for this position",
+    "We are currently not offering employment sponsorship for this opportunity.",
+    "Sponsorship: Not available for this position",
+    "Employment-based non-immigrant visa sponsorship and/or assistance is not offered for this specific job opportunity.",
+    "Sponsorship will not be provided for this role",
+    "Visa sponsorship will not be provided for this position.",
     "Sponsorship Offered: No",
     "Visa Sponsorship? No",
     "Education Requirement: Bachelor degree Sponsorship: No Come Drive Innovation with Us.",
@@ -25,6 +32,7 @@ OPT_ONLY = [
     "Visa Sponsorship through PayPal is not available for this position now or any time in the future.",
 ]
 HARD_BLOCKED = [
+    "Candidates must possess unrestricted work authorization and not require future sponsorship.",
     "This position is for a government client and we can only hire US citizens.",
     "For this client engagement we will only consider U.S. citizens.",
     "We do not offer any type of employment-based immigration sponsorship for this role. Likewise, the firm will not provide any assistance or sign any documentation in support of any other form of immigration sponsorship or benefit, including optional practical training (OPT) or curricular practical training (CPT).",
@@ -43,6 +51,7 @@ HARD_BLOCKED = [
     "No sponsorship available. Candidates on STEM OPT or CPT are not considered.",
 ]
 UNCLEAR = [
+    "Sponsorship for this role is not guaranteed.",
     "Sponsorship: No longer needed once you join the program.",
     "Our members are not sponsored by agencies of the United States.",
     "We will not sponsor new industry registrations for this fund.",

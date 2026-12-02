@@ -147,6 +147,10 @@ BLOCK_PATTERNS = [
     r"not\s+eligible\s+for[^.]{0,80}(?:immigration|visa)\s+(?:support|assistance)",
     r"requir\w*\s+(?:\w+\s+){0,3}(?:immigration|visa|employer)\s+(?:support|assistance|sponsorship)[^.]{0,150}(?:not\s+(?:be\s+)?(?:considered|eligible)|ineligible)",
     r"(?:authorized|eligible)\s+to\s+work[^.]{0,80}without[^.]{0,60}(?:sponsor|employer\s+support|visa\s+support|immigration)",
+    # 2026-12-02 misses (GM Financial and cached JDs)
+    r"unable\s+to\s+(?:provide|offer|consider|support|accommodate)\b[^.]{0,60}?\bsponsorship",
+    r"\bnot\s+(?:currently\s+)?offering\s+(?:\w+\s+){0,3}sponsorship",
+    r"\bsponsorship(?:\s+(?:and/or|or|and)\s+assistance)?(?:\s*:)?\s+(?:(?:is|are|will)\s+)?not\s+(?:be\s+)?(?:available|offered|provided)",
 ]
 BLOCK_RES = [re.compile(p, re.I) for p in BLOCK_PATTERNS]
 
@@ -180,7 +184,7 @@ HARD_BLOCK_PATTERNS += [
     r"authori[sz]ed\s+to\s+work\s+(?:\w+\s+){0,3}(?:permanently|indefinitely)",
     r"permanently\s+authori[sz]ed\s+to\s+work",
     r"authori[sz]ed\s+to\s+work[^.]{0,60}\bon\s+a\s+permanent\s+basis",
-    r"\b(?:must|required|need)[^.]{0,60}\b(?:permanent|indefinite)\s+(?:right\s+to\s+work|(?:work\s+)?authori[sz]ation)",
+    r"\b(?:must|required|need)[^.]{0,60}\b(?:permanent|indefinite|unrestricted)\s+(?:right\s+to\s+work|(?:work\s+)?authori[sz]ation)",
     r"\b(?:cpt|opt)\b[^.]{0,40}\b(?:are|is)\s+restricted",
     r"(?:not|n't)\s+[^.]{0,80}?\bparticipate\s+in[^.]{0,30}\b(?:opt|cpt)\b",  # PNC 2026-10-17
 ]
