@@ -2,6 +2,7 @@
 import argparse
 from datetime import date
 import json
+from pathlib import Path
 
 import pytest
 
@@ -19,6 +20,7 @@ def inputs(tmp_path, monkeypatch):
         (tmp_path / filename).write_text(json.dumps(content), encoding="utf-8")
     monkeypatch.setattr(js, "HOME", tmp_path)
     monkeypatch.setattr(js, "FETCH_TIMES_PATH", tmp_path / "fetch_times.json")
+    monkeypatch.setattr(js, "BOARD_FRESHNESS_PATH", tmp_path / "board_freshness.json")
     monkeypatch.setattr(js, "_reverify_recent_posted", lambda *args: None)
     monkeypatch.setattr(js, "describe", lambda *args: ("", "", ""))
     shards = tmp_path / "shards"
@@ -69,3 +71,11 @@ def test_dry_run_from_shards_never_writes_or_delivers_network_alerts(inputs, mon
     js.run(argparse.Namespace(from_fetched=str(shards), dry_run=True, check=False))
     assert {p: p.read_bytes() for p in home.rglob("*.json")} == before
     assert "[dry-run]" in capsys.readouterr().out
+
+
+def test_shard_run_leaves_the_real_freshness_file_alone(inputs):
+    home, shards = inputs
+    real = Path(js.__file__).parent / "data" / "board_freshness.json"
+    before = real.read_bytes() if real.exists() else None
+    js.run(argparse.Namespace(from_fetched=str(shards), dry_run=False, check=False))
+    assert (real.read_bytes() if real.exists() else None) == before
