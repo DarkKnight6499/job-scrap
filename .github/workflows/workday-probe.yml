@@ -27,12 +27,12 @@ jobs:
           echo "direct trace:"; curl -s https://www.cloudflare.com/cdn-cgi/trace | grep -E "^(warp|colo|loc)="
           echo "warp trace:"; curl -s --socks5-hostname 127.0.0.1:40000 https://www.cloudflare.com/cdn-cgi/trace | grep -E "^(warp|colo|loc)="
 
-      - name: Probe Workday direct and through WARP
+      - name: Probe Workday request rates through WARP
         run: |
           python3 - <<'PY'
           import json, subprocess, time
           cfg = json.load(open("data/config.json", encoding="utf-8"))
-          boards = [c for c in cfg["companies"] if c.get("ats") == "workday"][::48][:10]
+          fresh = [c for c in cfg["companies"] if c.get("ats") == "workday"][24::48][:4]  # tenants the earlier probes never touched
           body = json.dumps({"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
           def hit(c, warp):
               site = c["site"][0] if isinstance(c["site"], list) else c["site"]
@@ -43,18 +43,11 @@ jobs:
                   cmd[1:1] = ["--socks5-hostname", "127.0.0.1:40000"]
               out = subprocess.run(cmd, capture_output=True, text=True).stdout
               code = out.rsplit("CODE:", 1)[-1]
-              mitigated = "challenge" if "cf-mitigated: challenge" in out.lower() else ""
-              return code, mitigated
-          print("PASS 1: first request to each tenant, direct then WARP, 3 s apart", flush=True)
-          for c in boards:
-              for warp in (False, True):
-                  print(f"{c['tenant']:<20} {'warp' if warp else 'direct':<7} {' '.join(hit(c, warp))}", flush=True)
-                  time.sleep(3)
-          for warp in (False, True):
-              print(f"PASS 2 ({'warp' if warp else 'direct'}): 20 requests to one tenant at 2 a second", flush=True)
+              return code + ("c" if "cf-mitigated: challenge" in out.lower() else "")  # c = Cloudflare challenge, bare 429 = plain rate limit
+          for c, warp, gap, n in [(fresh[0], True, 1.0, 30), (fresh[1], True, 2.0, 20), (fresh[2], True, 0.5, 20), (fresh[3], False, 0.5, 20)]:
               codes = []
-              for i in range(20):
-                  codes.append(hit(boards[0], warp)[0])
-                  time.sleep(0.5)
-              print(" ".join(codes), flush=True)
+              for i in range(n):
+                  codes.append(hit(c, warp))
+                  time.sleep(gap)
+              print(f"{c['tenant']:<18} {'warp' if warp else 'direct':<6} one per {gap}s x{n}: {' '.join(codes)}", flush=True)
           PY
