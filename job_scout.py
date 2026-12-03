@@ -4042,9 +4042,30 @@ def effective_location(job):
     return m.group(1) if m else ""
 
 
-# Spring 2027 internships are wanted even though the generic intern/summer/co-op excludes drop other internships.
+# Spring 2027 rows get the report's "Spring only" chip.
 _SPRING_2027_RE = re.compile(r"\b(?:spring\s*(?:of\s*|semester\s*|term\s*)?(?:20)?27|2027\s*spring)\b", re.I)
+# Spring, winter and off-cycle internships are wanted even though the generic intern/summer/co-op excludes drop other
+# internships, but only in the target areas: the title still needs a title_include hit other than a season term such
+# as "spring 2027", which stays in title_include as a search term. Summer-only internships stay excluded.
 _INTERN_EXCLUDE_TERMS = {"intern", "internship", "summer", "co-op"}
+_OFF_CYCLE_SEASON_RE = re.compile(r"\b(?:spring|winter|off[\s-]*cycle)\b", re.I)
+_INTERN_WORD_RE = re.compile(r"\b(?:intern|interns|internship|internships|co[\s-]*ops?|coop|off[\s-]*cycle)\b", re.I)
+_YEAR_RE = re.compile(r"\b20(\d\d)\b|\b(?:spring|winter)\s*'?(\d\d)\b", re.I)
+
+
+def is_off_cycle_internship(title):
+    """True for a spring, winter or off-cycle internship or co-op that is not for a past year: a title that names
+    years must name 2027 or later, so "Spring 2026 Intern" is stale but "Winter 2026/2027 Intern" is not."""
+    t = title or ""
+    if not _OFF_CYCLE_SEASON_RE.search(t) or not _INTERN_WORD_RE.search(t):
+        return False
+    years = [int(a or b) for a, b in _YEAR_RE.findall(t)]
+    return not years or max(years) >= 27
+
+
+def _area_terms(inc):
+    """title_include minus season terms ("spring 2027"), which find roles in searches but say nothing about the area."""
+    return [x for x in inc if not _OFF_CYCLE_SEASON_RE.search(x)]
 
 
 def company_title_ok(c, title):
@@ -4059,10 +4080,9 @@ def title_filter_reason(job, f):
     not reported: they were never candidates."""
     t = " ".join(job["title"].split())
     inc, exc = f.get("title_include", []), f.get("title_exclude", [])
-    spring_2027 = bool(_SPRING_2027_RE.search(t))
-    if spring_2027:
+    if is_off_cycle_internship(t):
         exc = [x for x in exc if x.lower() not in _INTERN_EXCLUDE_TERMS]
-    if inc and not spring_2027 and not contains_any(t, inc):
+    if inc and not contains_any(t, _area_terms(inc)):
         return None
     term = first_match(t, exc)
     if term:
@@ -4199,10 +4219,9 @@ def matches(job, f):
     exc = f.get("title_exclude", [])
     locs = [x.lower() for x in f.get("locations_include", [])]
     loc_exc = f.get("locations_exclude", [])
-    spring_2027 = bool(_SPRING_2027_RE.search(t))
-    if spring_2027:
+    if is_off_cycle_internship(t):
         exc = [x for x in exc if x.lower() not in _INTERN_EXCLUDE_TERMS]
-    if inc and not spring_2027 and not contains_any(t, inc):
+    if inc and not contains_any(t, _area_terms(inc)):
         return False
     if contains_any(t, exc):
         return False
@@ -5664,7 +5683,7 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
         opt_data = ' data-opt="1"' if e.get("sponsorship_status") == "OPT Only" else ""
         if e.get("sponsorship_status") == "Blocked":
             opt_data += ' data-spons="Blocked"'  # the dedup page tags these rows now that the column is gone
-        if _SPRING_2027_RE.search(e.get("role") or ""):
+        if _SPRING_2027_RE.search(e.get("role") or "") or is_off_cycle_internship(e.get("role")):
             opt_data += ' data-spring="1"'
         row_class = e["state"] + (" closed" if closed else "")
         if e.get("posted_source") == "approx":
@@ -5818,7 +5837,7 @@ tr.hidden-by-filter {{ display: none; }}
 <div class="fb-row" id="fbToggles">
 <span class="lbl">Show</span>
 <label class="chip" id="optOnlyLbl" title="Show only roles that refuse employer sponsorship but do not exclude OPT or STEM OPT"><input type="checkbox" id="optOnlyBtn"> No H1B only</label>
-<label class="chip" id="springLbl" title="Filter Spring 2027 internships and programs"><input type="checkbox" id="springBtn"> Spring only</label>
+<label class="chip" id="springLbl" title="Filter Spring 2027 programs and spring, winter or off-cycle internships"><input type="checkbox" id="springBtn"> Spring only</label>
 {unsupported_html}
 <button type="button" id="expReset">Reset all filters</button>
 </div>
