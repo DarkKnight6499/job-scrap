@@ -21,3 +21,12 @@ data/applied_missing_names.txt
 data/_conflict_backup_*/
 data/*.bak_*
 data/probe/
+
+# workday_local.py loop files on the laptop
+workday_snapshot.json.gz
+*.gz.tmp
+workday_read_times.json
+workday_local.log
+workday_local.stop
+workday_local.lock
+*.json.tmp
