@@ -125,6 +125,7 @@ jobs:
             echo "no workday-local branch yet"
           elif git show FETCH_HEAD:workday_snapshot.json.gz > "$RUNNER_TEMP/workday_snapshot.json.gz"; then
             python job_scout.py --merge-local-workday "$RUNNER_TEMP/workday_snapshot.json.gz" --into shards
+            echo "JOB_SCOUT_WORKDAY_SNAPSHOT=$RUNNER_TEMP/workday_snapshot.json.gz" >> "$GITHUB_ENV"
           else
             echo "::warning::workday-local branch has no workday_snapshot.json.gz"
           fi

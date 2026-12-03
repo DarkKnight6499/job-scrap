@@ -26,6 +26,7 @@ data/probe/
 workday_snapshot.json.gz
 *.gz.tmp
 workday_read_times.json
+workday_jd_sent.json
 workday_local.log
 workday_local.stop
 workday_local.lock
