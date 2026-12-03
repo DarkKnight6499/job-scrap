@@ -16,7 +16,6 @@ import subprocess
 import sys
 import threading
 import time
-from collections import deque
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -29,7 +28,7 @@ RATE = 1.0                  # Workday requests a second; 1.5 to 4 drew rising 42
 PUBLISH_EVERY = 600         # seconds
 PINNED_EVERY_HOURS = 3      # job_scout.WORKDAY_PINNED are re-read this often, ahead of the pass
 KEEP_HOURS = 6              # job_scout.LOCAL_WORKDAY_MAX_AGE_HOURS
-REFUSED_SHARE, REFUSED_WINDOW, COOL_OFF = 0.4, 100, 1800  # over 40% refused in the last 100 requests: rest 30 min
+REFUSED_SHARE, REFUSED_MIN, REFUSED_BOARDS, COOL_OFF = 0.5, 15, 2, 1800  # a board over half refused is dropped; 2 in a row: rest 30 min
 
 
 def stamp(now=None):
@@ -87,6 +86,42 @@ def next_board(queue, pinned, times, now=None):
     return queue.pop(0) if queue else None
 
 
+class Refused(Exception):
+    """Raised before a request once the current board is mostly refused, so one tenant cannot burn the loop's time."""
+
+
+class BoardGuard:
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.streak = 0  # refused boards in a row
+        self.start()
+
+    def start(self):
+        self.requests = self.refusals = 0
+        self.dropped = False
+
+    def request(self):
+        with self.lock:
+            if self.requests >= REFUSED_MIN and self.refusals / self.requests > REFUSED_SHARE:
+                self.dropped = True
+            if self.dropped:
+                raise Refused(f"HTTP 429 on {self.refusals} of {self.requests} requests, board dropped")
+            self.requests += 1
+
+    def refusal(self):
+        with self.lock:
+            self.refusals += 1
+
+    def finish(self, err):
+        """True when this board makes REFUSED_BOARDS refused ones in a row: time to rest."""
+        refused = self.dropped or (err is not None and "429" in str(err))
+        self.streak = self.streak + 1 if refused else 0
+        if self.streak >= REFUSED_BOARDS:
+            self.streak = 0
+            return True
+        return False
+
+
 def publish():
     """One-commit orphan branch, force-pushed, so the repo history does not grow with every snapshot."""
     blob = git("hash-object", "-w", str(SNAPSHOT))
@@ -95,26 +130,42 @@ def publish():
     git("push", "-q", "-f", "origin", f"{commit}:refs/heads/{BRANCH}")
 
 
+def request_merge():
+    """Asks GitHub for a laptop-only run (queue update and page deploy) when no run is active; an active or later
+    hourly run merges the snapshot anyway, and dispatching over one would replace the single pending run."""
+    def gh(*args):
+        return subprocess.run(["gh", *args], cwd=REPO, capture_output=True, text=True, check=True, timeout=120,
+                              creationflags=NO_WINDOW).stdout
+    try:
+        runs = json.loads(gh("run", "list", "--workflow", "job-scout", "--limit", "5", "--json", "status"))
+        if any(r["status"] != "completed" for r in runs):
+            say("a job-scout run is active; it or the next one merges this snapshot")
+            return False
+        gh("workflow", "run", "job-scout", "--ref", "main", "-f", "local_only=true")
+        say("asked GitHub to merge the snapshot into the queue and redeploy")
+        return True
+    except (subprocess.SubprocessError, OSError, ValueError) as e:
+        say(f"merge request failed, the hourly run will merge: {str(getattr(e, 'stderr', e))[:200]}")
+        return False
+
+
 def one_pass(max_boards, push):
     sys.path.insert(0, str(REPO))
     import job_scout as js
     cfg = js.load_json(js.HOME / "config.json", None)
     js._load_title_terms(cfg)
     js._WORKDAY_GATE.set_rate(RATE)
-    recent, lock = deque(maxlen=REFUSED_WINDOW), threading.Lock()
+    guard = BoardGuard()
     real_wait, real_pause = js._RateGate.wait, js._RateGate.pause
 
     def wait(gate):
         if gate is js._WORKDAY_GATE:
-            with lock:
-                recent.append(0)
+            guard.request()
         real_wait(gate)
 
     def pause(gate, seconds):
         if gate is js._WORKDAY_GATE:
-            with lock:
-                if recent:
-                    recent[-1] = 1
+            guard.refusal()
         real_pause(gate, seconds)
     js._RateGate.wait, js._RateGate.pause = wait, pause
 
@@ -131,7 +182,10 @@ def one_pass(max_boards, push):
     say(f"pass start: {len(queue)} Workday boards at {RATE} requests a second")
     while queue and not STOP.exists() and (max_boards is None or done < max_boards):
         c = next_board(queue, pinned, times)
+        guard.start()
         name, jobs, complete, err, took = js._timed_fetch(c)
+        if guard.dropped:  # a partial read after dropping must never count as the board's listing
+            jobs, complete, err = None, None, f"HTTP 429 on {guard.refusals} of {guard.requests} requests, board dropped"
         done += 1
         times[name] = stamp()  # tried: a refused pinned board must not be retried back to back
         write_json(TIMES, times)
@@ -154,24 +208,30 @@ def one_pass(max_boards, push):
                     publish()
                     say(f"published {len(boards)} boards to {BRANCH}")
                     dirty = False
+                    request_merge()
                 except subprocess.SubprocessError as e:
                     say(f"publish failed, will retry: {str(getattr(e, 'stderr', e))[:200]}")
             published = time.time()
-        with lock:
-            share = sum(recent) / len(recent) if len(recent) == REFUSED_WINDOW else 0
-        if share > REFUSED_SHARE:
-            say(f"{share:.0%} of the last {REFUSED_WINDOW} requests refused: resting {COOL_OFF // 60} min")
+        if guard.finish(err):
+            say(f"{REFUSED_BOARDS} boards in a row refused: resting {COOL_OFF // 60} min")
+            if dirty and push:  # nothing read waits out the rest
+                try:
+                    write_snapshot(boards)
+                    publish()
+                    dirty = False
+                    request_merge()
+                except subprocess.SubprocessError as e:
+                    say(f"publish failed, will retry: {str(getattr(e, 'stderr', e))[:200]}")
             for _ in range(COOL_OFF // 10):
                 if STOP.exists():
                     break
                 time.sleep(10)
-            with lock:
-                recent.clear()
     if dirty:
         write_snapshot(boards)
         if push:
             publish()
             say(f"published {len(boards)} boards to {BRANCH}")
+            request_merge()
     sys.stdout.flush()
     os._exit(0)
 

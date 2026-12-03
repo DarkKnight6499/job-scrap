@@ -3506,6 +3506,15 @@ def rotation_split(companies, slot, per_run=WORKDAY_BIG_PER_RUN):
 LOCAL_WORKDAY_MAX_AGE_HOURS = 6  # an older laptop read is not used
 
 
+def write_skip_shards(directory, companies=None):
+    """A shard file marking every board unread, so a laptop-only run closes nothing and merge_local_workday fills it."""
+    if companies is None:
+        companies = load_json(HOME / "config.json", {}).get("companies", [])
+    Path(directory).mkdir(parents=True, exist_ok=True)
+    rows = {c["name"]: dict(jobs=None, complete=None, err=ROTATION_SKIP_ERROR, secs=None) for c in companies}
+    (Path(directory) / "unread.json").write_text(json.dumps(rows), encoding="utf-8")
+
+
 def merge_local_workday(snapshot_path, shards_dir, marker_path=None, now=None):
     """Fills this run's unread Workday boards from the laptop loop's snapshot (workday_local.py). A board this run read
     itself keeps its own newer result. Each laptop read is used once (marker per board), because reusing one would count
@@ -6404,7 +6413,7 @@ def run(args):
         atomic_json.write(str(HOME / "state.json"), state)
         _write_filtered(filtered_fresh, unverified)
         # sig only after a clean, uncapped recall; otherwise the next run retries the leftovers
-        if getattr(args, "recall", False) and counts["errors"] == 0 and counts.get("recalled", 0) < RECALL_MAX:
+        if getattr(args, "recall", False) and counts["errors"] == 0 and not counts["rotation_skipped"] and counts.get("recalled", 0) < RECALL_MAX:
             atomic_json.write(str(HOME / "filters_sig.json"), dict(sig=filters_sig, on=date.today().isoformat()))
     print(f"done: {counts['companies']} companies ({counts['errors']} errors), {counts['matched']} new matches, "
           f"{counts['blocked']} auto-blocked on sponsorship, {counts['queued']} queued, {counts['alerted']} alerts, "
@@ -6823,9 +6832,12 @@ def main():
     ap.add_argument("--from-fetched", metavar="DIR", help="run using shard result files instead of fetching")
     ap.add_argument("--merge-local-workday", metavar="SNAPSHOT", help="fill unread Workday boards in --into from a workday_local.py snapshot")
     ap.add_argument("--into", metavar="DIR", help="with --merge-local-workday: the shard result directory")
+    ap.add_argument("--skip-shards", metavar="DIR", help="write a shard file marking every board unread (laptop-only merge run)")
     args = ap.parse_args()
     if args.fetch_shard:
         return cmd_fetch_shard(args)
+    if args.skip_shards:
+        return write_skip_shards(args.skip_shards)
     if args.merge_local_workday:
         print(merge_local_workday(args.merge_local_workday, args.into))
         return None
