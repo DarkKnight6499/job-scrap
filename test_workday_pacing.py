@@ -102,3 +102,7 @@ def test_a_non_workday_429_does_not_touch_the_gate(monkeypatch):
     monkeypatch.setattr(js.urllib.request, "urlopen", fake_urlopen)
     monkeypatch.setattr(js.random, "random", lambda: 0.0)
     assert js.http("https://boards-api.greenhouse.io/v1/boards/acme/jobs") == {}
+
+
+def test_default_rate_is_one_request_a_second():
+    assert js.WORKDAY_REQUESTS_PER_SECOND == 1.0  # 2.0 still drew 429s on 305 of 454 Workday boards (run 47179251969)

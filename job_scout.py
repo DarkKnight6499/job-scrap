@@ -317,7 +317,7 @@ class _RateGate:
             self.next_at = max(self.next_at, time.monotonic() + seconds)
 
 
-WORKDAY_REQUESTS_PER_SECOND = 2.0  # per process (one shard runner); config "workday_requests_per_second" overrides
+WORKDAY_REQUESTS_PER_SECOND = 1.0  # per process (one shard runner); config "workday_requests_per_second" overrides. Was 2.0: run 47179251969 still lost 305 of 454 Workday boards to 429s
 _WORKDAY_GATE = _RateGate(WORKDAY_REQUESTS_PER_SECOND)
 
 
