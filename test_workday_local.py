@@ -1,5 +1,6 @@
 """The laptop loop fills Workday boards the hosted run could not read, each laptop read once."""
 import json
+import subprocess
 from datetime import datetime, timedelta, timezone
 
 import health
@@ -124,3 +125,19 @@ def test_merge_is_requested_only_when_no_run_is_active(monkeypatch):
     assert wl.request_merge() is False and calls == [["run", "list"]]
     status[0] = "completed"
     assert wl.request_merge() is True and calls[-1] == ["workflow", "run"]
+
+
+def test_published_snapshot_keeps_its_exact_file_name(tmp_path, monkeypatch):
+    remote, repo = tmp_path / "remote.git", tmp_path / "repo"
+    for args in (["init", "-q", "--bare", str(remote)], ["init", "-q", str(repo)],
+                 ["-C", str(repo), "remote", "add", "origin", str(remote)],
+                 ["-C", str(repo), "config", "user.name", "t"], ["-C", str(repo), "config", "user.email", "t@example.com"]):
+        subprocess.run(["git", *args], check=True)
+    snapshot = tmp_path / "snap.gz"
+    snapshot.write_bytes(b"data")
+    monkeypatch.setattr(wl, "REPO", repo)
+    monkeypatch.setattr(wl, "SNAPSHOT", snapshot)
+    wl.publish()
+    names = subprocess.run(["git", "-C", str(remote), "ls-tree", "--name-only", "-z", wl.BRANCH],
+                           check=True, capture_output=True).stdout
+    assert names == wl.FILE.encode() + b"\0"
