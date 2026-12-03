@@ -3733,6 +3733,13 @@ def describe(c, job):
         return job["desc"], "", ""
     if ats == "ukg":
         return _ukg_detail(c, job), "", ""
+    if ats == "amazon":  # the list call carries the text; a queued row has none, so look the job up by its id
+        q = urllib.parse.urlencode({"base_query": job["id"], "country": c.get("country", "USA"), "result_limit": 10})
+        rows = http(f"https://www.amazon.jobs/en/search.json?{q}", headers={"Accept": "application/json"}, timeout=40).get("jobs") or []
+        r = next((r for r in rows if str(r.get("id_icims") or "") == str(job["id"])), None)
+        if not r:
+            return "", "", ""
+        return " ".join(strip_html(r.get(k) or "") for k in ("description", "basic_qualifications", "preferred_qualifications")).strip(), "", ""
     if ats == "greenhouse":
         d = http(f"https://boards-api.greenhouse.io/v1/boards/{c['slug']}/jobs/{job['id']}")
         pay = ""
