@@ -24468,6 +24468,31 @@
    "search": [
     "treasury"
    ]
+  },
+  {
+   "name": "Cummins",
+   "ats": "oracle",
+   "host": "fa-espx-saasfaprod1.fa.ocs.oraclecloud.com",
+   "site": "CX_1"
+  },
+  {
+   "name": "Bunge",
+   "ats": "successfactors",
+   "host": "jobs.bunge.com",
+   "locale": "en_US"
+  },
+  {
+   "name": "Rabobank",
+   "ats": "workday",
+   "host": "rabobank.wd3.myworkdayjobs.com",
+   "tenant": "rabobank",
+   "site": "jobs"
+  },
+  {
+   "name": "Pella",
+   "ats": "oracle",
+   "host": "ebgj.fa.us2.oraclecloud.com",
+   "site": "CX_1"
   }
  ],
  "keywords": [
