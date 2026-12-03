@@ -1,5 +1,5 @@
-"""Each run reads one fixed third of the Workday boards (run 47179251969 drew 429s on 305 of 454 reading all of them),
-so every board is read once in any three consecutive runs and an off-turn board is a skip, not a failure."""
+"""Small Workday boards and the pinned ones are read every run, big boards in turns (run 47179251969 drew 429s on 305 of 454
+reading all of them), and an off-turn board is a skip, not a failure."""
 import json
 import pathlib
 from types import SimpleNamespace
@@ -12,24 +12,41 @@ WORKDAY = [c for c in CFG["companies"] if c.get("ats") == "workday"]
 OTHER = [c for c in CFG["companies"] if c.get("ats") != "workday"]
 
 
+BIG = js._workday_lanes()[1]
+TURNS = -(-len({c["name"] for c in WORKDAY} & BIG - set(js.WORKDAY_PINNED)) // js.WORKDAY_BIG_PER_RUN)
+
+
 def test_no_slot_reads_everything():
     read, skipped = js.rotation_split(CFG["companies"], None)
     assert len(read) == len(CFG["companies"]) and skipped == []
 
 
-def test_three_runs_read_every_workday_board_exactly_once():
+def test_every_run_reads_small_pinned_and_other_ats_boards():
+    read, skipped = js.rotation_split(CFG["companies"], 7)
+    names = {c["name"] for c in read}
+    assert {c["name"] for c in OTHER} <= names and set(js.WORKDAY_PINNED) <= names
+    assert {c["name"] for c in WORKDAY if c["name"] not in BIG} <= names
+    assert all(c.get("ats") == "workday" and c["name"] in BIG for c in skipped)
+    assert len({c["name"] for c in read} & BIG - set(js.WORKDAY_PINNED)) <= js.WORKDAY_BIG_PER_RUN
+
+
+def test_big_boards_each_get_exactly_one_turn_per_cycle():
     seen = []
-    for slot in (7, 8, 9):
-        read, skipped = js.rotation_split(CFG["companies"], slot)
-        assert all(c.get("ats") == "workday" for c in skipped)
-        assert {c["name"] for c in OTHER} <= {c["name"] for c in read}
-        seen += [c["name"] for c in read if c.get("ats") == "workday"]
-    assert sorted(seen) == sorted(c["name"] for c in WORKDAY)
+    for slot in range(40, 40 + TURNS):
+        read, _ = js.rotation_split(CFG["companies"], slot)
+        seen += [c["name"] for c in read if c.get("ats") == "workday" and c["name"] in BIG and c["name"] not in js.WORKDAY_PINNED]
+    assert sorted(seen) == sorted({c["name"] for c in WORKDAY} & BIG - set(js.WORKDAY_PINNED))
 
 
-def test_groups_are_roughly_even():
-    sizes = [sum(js._rotation_group(c["name"]) == g for c in WORKDAY) for g in range(js.WORKDAY_ROTATION)]
-    assert min(sizes) >= 0.8 * len(WORKDAY) / js.WORKDAY_ROTATION, sizes
+def test_pinned_first_then_tiny_mid_big(monkeypatch):
+    monkeypatch.setattr(js, "_workday_lanes", lambda: ({"Tiny"}, {"Big", "Citi"}))
+    boards = [{"name": n, "ats": "workday"} for n in ("Big", "Mid", "Tiny", "PNC", "Citi")]
+    order = [c["name"] for c in js._fetch_order(boards, slow=["Citi"])]
+    assert set(order[:2]) == {"Citi", "PNC"} and order[2:] == ["Tiny", "Mid", "Big"]
+
+
+def test_pinned_names_are_configured_workday_boards():
+    assert set(js.WORKDAY_PINNED) <= {c["name"] for c in WORKDAY}
 
 
 def test_slot_comes_from_the_environment(monkeypatch):
