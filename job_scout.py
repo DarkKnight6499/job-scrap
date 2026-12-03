@@ -3583,7 +3583,7 @@ BOARD_FRESHNESS_PATH = HOME / "board_freshness.json"  # per company: posting cou
 
 def update_board_freshness(fetched, path=None, live=None):
     """Records when each board's set of posting ids last changed, so a frozen or emptied board can be reported by board_freshness.py."""
-    path = Path(path or BOARD_FRESHNESS_PATH)
+    path = Path(path or HOME / BOARD_FRESHNESS_PATH.name)  # read HOME at call time so a test that moves HOME never writes the real file
     rec = load_json(path, {})
     today = date.today().isoformat()
     for name, (jobs, complete, err) in fetched.items():
