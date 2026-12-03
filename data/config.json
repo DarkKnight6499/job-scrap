@@ -188,7 +188,18 @@
    "loan review",
    "credit modeler",
    "credit policy",
-   "credit strategy"
+   "credit strategy",
+   "graduate program",
+   "graduate programme",
+   "full time analyst",
+   "full-time analyst",
+   "associate program",
+   "analyst class",
+   "class of 2027",
+   "new grad",
+   "early career",
+   "campus hire",
+   "development program"
   ],
   "title_exclude": [
    "warehouse team",
@@ -24397,6 +24408,66 @@
    "host": "ekbq.fa.em2.oraclecloud.com",
    "site": "CX_2",
    "max_per_term": 100
+  },
+  {
+   "name": "Lead Edge Capital",
+   "ats": "greenhouse",
+   "slug": "leadedgecapitalmanagement"
+  },
+  {
+   "name": "Headlands Technologies",
+   "ats": "greenhouse",
+   "slug": "headlandstechnologiesllc"
+  },
+  {
+   "name": "Wintermute",
+   "ats": "lever",
+   "slug": "wintermute-trading"
+  },
+  {
+   "name": "Agentis Capital Advisors",
+   "ats": "ashby",
+   "slug": "Agentis-Capital-Advisors"
+  },
+  {
+   "name": "Kline Hill Partners",
+   "ats": "bamboohr",
+   "slug": "klinehill"
+  },
+  {
+   "name": "Renaissance Strategic Advisors",
+   "ats": "rippling",
+   "slug": "renaissance-strategic-advisors"
+  },
+  {
+   "name": "Baird",
+   "ats": "workday",
+   "host": "wd1.myworkdaysite.com",
+   "tenant": "baird",
+   "site": "Careers",
+   "url_base": "https://wd1.myworkdaysite.com/recruiting/baird",
+   "search": [
+    "treasury"
+   ]
+  },
+  {
+   "name": "BlackRock Campus",
+   "ats": "tal",
+   "host": "blackrock.tal.net",
+   "vacancies": [
+    1
+   ],
+   "board_path": "vx/lang-en-GB/mobile-0/brand-3/candidate/jobboard/vacancy/{n}/adv/"
+  },
+  {
+   "name": "Shell",
+   "ats": "workday",
+   "host": "shell.wd3.myworkdayjobs.com",
+   "tenant": "shell",
+   "site": "ShellCareers",
+   "search": [
+    "treasury"
+   ]
   }
  ],
  "keywords": [
