@@ -3,7 +3,12 @@ name: job-scout
 on:
   schedule:
     - cron: "37 * * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      local_only:
+        description: "Only merge the laptop's Workday snapshot into the queue and redeploy (workday_local.py)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,6 +44,7 @@ jobs:
 
   fetch:
     needs: validate
+    if: ${{ !inputs.local_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -96,6 +102,7 @@ jobs:
           python-version: "3.12"
 
       - uses: actions/download-artifact@v4
+        if: ${{ !inputs.local_only }}
         with:
           pattern: shard-*
           path: shards
@@ -106,6 +113,10 @@ jobs:
         with:
           name: sg-cache
           path: data
+
+      - name: Mark every board unread for a laptop-only merge
+        if: ${{ inputs.local_only }}
+        run: python job_scout.py --skip-shards shards
 
       - name: Fill unread Workday boards from the laptop loop (workday_local.py)
         continue-on-error: true
@@ -127,11 +138,11 @@ jobs:
           python -u job_scout.py --from-fetched shards 2>&1 | tee scout.log
 
       - name: Summarize scout health
-        if: ${{ always() }}
+        if: ${{ always() && !inputs.local_only }}
         run: python health.py --shards shards --scout-log scout.log --output health.json --summary "$GITHUB_STEP_SUMMARY"
 
       - name: Upload scout health
-        if: ${{ always() }}
+        if: ${{ always() && !inputs.local_only }}
         uses: actions/upload-artifact@v4
         with:
           name: scout-health

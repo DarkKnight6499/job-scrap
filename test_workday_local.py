@@ -71,3 +71,56 @@ def test_pinned_boards_come_back_every_few_hours():
     fresh = {"Citi": wl.stamp(NOW)}
     assert wl.next_board(queue, pinned, fresh, now=NOW)["name"] == "Tiny"
     assert wl.next_board(queue, pinned, fresh, now=NOW + timedelta(hours=wl.PINNED_EVERY_HOURS + 1))["name"] == "Citi"
+
+
+def test_a_mostly_refused_board_is_dropped():
+    g = wl.BoardGuard()
+    for _ in range(wl.REFUSED_MIN):
+        g.request()
+        g.refusal()
+    try:
+        g.request()
+    except wl.Refused:
+        pass
+    else:
+        raise AssertionError("not dropped")
+    assert g.dropped
+
+
+def test_a_healthy_board_with_a_few_refusals_is_kept():
+    g = wl.BoardGuard()
+    for i in range(100):
+        g.request()
+        if i % 5 == 0:
+            g.refusal()
+    assert not g.dropped
+
+
+def test_rest_only_after_two_refused_boards_in_a_row():
+    g = wl.BoardGuard()
+    err = "HTTP Error 429: Too Many Requests"
+    assert not g.finish(err) and not g.finish(None) and not g.finish(err)
+    assert g.finish(err) and not g.finish(err)
+
+
+def test_laptop_only_run_marks_every_board_unread_then_fills_the_read_ones(tmp_path):
+    names = [{"name": "WdA"}, {"name": "Gh"}]
+    js.write_skip_shards(tmp_path / "shards", names)
+    snap = tmp_path / "snap.json"
+    snap.write_text(json.dumps({"boards": {"WdA": _row("2026-12-03T20:30:00Z")}}))
+    js.merge_local_workday(snap, tmp_path / "shards", tmp_path / "u.json", now=NOW)
+    merged = js.load_fetched(tmp_path / "shards", names)
+    assert merged["WdA"][2] is None and merged["Gh"][2] == js.ROTATION_SKIP_ERROR
+
+
+def test_merge_is_requested_only_when_no_run_is_active(monkeypatch):
+    calls = []
+    status = ["in_progress"]
+
+    def run(cmd, **kw):
+        calls.append(cmd[1:3])
+        return type("R", (), {"stdout": json.dumps([{"status": status[0]}])})()
+    monkeypatch.setattr(wl.subprocess, "run", run)
+    assert wl.request_merge() is False and calls == [["run", "list"]]
+    status[0] = "completed"
+    assert wl.request_merge() is True and calls[-1] == ["workflow", "run"]
