@@ -5669,6 +5669,12 @@ def _filtered_section(sidecar):
             f'<div class="closed-slot">Loading filtered rows...</div></details>')
 
 
+WORKDAY_NOTICE = ("Workday coverage is compromised since 2 December 2026: Workday's bot protection refuses most reads from "
+                  "GitHub's servers, so most Workday boards (Citi, BlackRock, PNC and about 475 others) are not read on a "
+                  "given run. Roles there can be missing or late; check LinkedIn alerts, Indeed, ZipRecruiter or the "
+                  "company's career site.")  # set to "" once Workday reads recover
+
+
 def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=None, search_links=False):
     """Static page, no server: q is already sorted newest-posted-first by cmd_queue. Each row is a
     plain <a> to the live posting so double-clicking the file and clicking a link is the whole workflow.
@@ -5774,6 +5780,8 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
 
     updated_label = updated_at.strftime("%Y-%m-%d %H:%M %Z") if updated_at else "unknown"
     updated_iso = updated_at.isoformat(timespec="seconds") if updated_at else ""
+    workday_notice_html = (f'<div id="workday-notice" style="background:#fff4e5;color:#663c00;border:1px solid #ffb74d;'
+                           f'padding:10px 14px;border-radius:6px;margin:8px 0">{html.escape(WORKDAY_NOTICE)}</div>' if WORKDAY_NOTICE else "")
     # Employers the scout cannot poll yet, from data/unsupported.json; empty file means no dropdown
     uns = [c for c in load_json(HOME / "unsupported.json", {}).get("companies", []) if c.get("name")]
     unsupported_html = ""
@@ -5844,6 +5852,7 @@ tr.hidden-by-filter {{ display: none; }}
 <h1>Job Scout Queue - {len(open_q)} open, {len(closed_q)} closed</h1>
 <p class="meta">Data last updated {updated_label} &middot; <span class="approx-marker">~</span> before a Posted date means approximate (day-count bucket, not an exact timestamp) - hover any date for details</p>
 <div id="stale-banner" hidden style="background:#b00020;color:#fff;padding:10px 14px;border-radius:6px;margin:8px 0;font-weight:600"></div>
+{workday_notice_html}
 <script>
 (function() {{
   var updated = new Date("{updated_iso}");
