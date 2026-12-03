@@ -3477,25 +3477,29 @@ SHARD_SLOW_ERROR = SHARD_BUDGET_ERROR + " after running most of it"  # health.py
 SLOW_FRACTION = 0.5  # unfinished after running this share of the budget marks a board slow
 WORKDAY_WORKERS = 12  # 4 read only 2 of 477 Workday boards in run 46935348505: 429 retries held the slots
 HEALTH_PATH = REPO_DIR / "health.json"  # committed by every run; its last_fetch_ok orders each shard's queue
-WORKDAY_ROTATION = 3  # each run reads one of this many fixed Workday groups: reading all 454 in run 47179251969 drew 429s on 305
+WORKDAY_PINNED = ("Citi", "PNC")  # read every run and before any other Workday board (Yazad, 2026-12-03)
+WORKDAY_BIG_PER_RUN = 20  # big boards read per run, in turn: reading all Workday boards in run 47179251969 drew 429s on 305 of 454
+WORKDAY_LANES_PATH = HOME / "workday_lanes.json"  # tiny and big board names, from the last pre-block timings; any other board is mid-sized
 ROTATION_SKIP_ERROR = "skipped: not in this run's Workday rotation group"  # health.py and run() count this as a skip, not a failure
 
 
-def _rotation_group(name, groups=WORKDAY_ROTATION):
-    return int(hashlib.md5(name.encode("utf-8")).hexdigest(), 16) % groups  # md5, not hash(): every shard process must agree
+def _workday_lanes():
+    d = load_json(WORKDAY_LANES_PATH, {})
+    return set(d.get("tiny") or ()), set(d.get("big") or ())
 
 
-def rotation_split(companies, slot, groups=WORKDAY_ROTATION):
-    """(read, skipped). With a run slot, a Workday board is read only when its fixed group is slot % groups, so each
-    board is read every `groups` runs and each run sends Workday about 1/groups of the requests. Other ATSs are always
-    read. Without a slot (local runs) everything is read."""
-    if slot is None or groups <= 1:
+def rotation_split(companies, slot, per_run=WORKDAY_BIG_PER_RUN):
+    """(read, skipped). With a run slot, every small Workday board and the pinned ones are read each run, and the big
+    boards take turns, `per_run` at a time in name order, so each big board comes round every ceil(big / per_run) runs.
+    Other ATSs are always read. Without a slot (local runs) everything is read."""
+    if slot is None:
         return list(companies), []
-    read, skipped = [], []
-    for c in companies:
-        off_turn = c.get("ats") == "workday" and _rotation_group(c["name"], groups) != slot % groups
-        (skipped if off_turn else read).append(c)
-    return read, skipped
+    big = _workday_lanes()[1]
+    queue = sorted(c["name"] for c in companies if c.get("ats") == "workday" and c["name"] in big and c["name"] not in WORKDAY_PINNED)
+    turns = -(-len(queue) // per_run) if queue else 1
+    start = (slot % turns) * per_run
+    off_turn = set(queue) - set(queue[start:start + per_run])
+    return [c for c in companies if c["name"] not in off_turn], [c for c in companies if c["name"] in off_turn]
 
 
 def _rotation_slot():
@@ -3504,11 +3508,18 @@ def _rotation_slot():
 
 
 def _fetch_order(companies, last_ok=None, slow=()):
-    """Boards read longest ago go first, never-read ones before all, so a board that never got a worker in one run
-    is near the front of the next. Slow boards (ran most of the budget without finishing) go last, so they cannot
-    hold every worker first. Ties keep the shard's own order."""
+    """Pinned Workday boards first, then Workday boards by size (tiny, mid, big), because a refusal limit is a request
+    budget and small boards cost few requests. Within a tier, boards read longest ago go first, never-read ones before
+    all. Slow boards (ran most of the budget without finishing) go last, so they cannot hold every worker first."""
     last_ok, slow = last_ok or {}, set(slow or ())
-    return sorted(companies, key=lambda c: (c["name"] in slow, last_ok.get(c["name"]) is not None, last_ok.get(c["name"]) or ""))
+    tiny, big = _workday_lanes()
+
+    def key(c):
+        name, wd = c["name"], c.get("ats") == "workday"
+        pinned = wd and name in WORKDAY_PINNED
+        tier = (0 if name in tiny else 2 if name in big else 1) if wd else 1
+        return (not pinned, not pinned and name in slow, tier, last_ok.get(name) is not None, last_ok.get(name) or "")
+    return sorted(companies, key=key)
 
 
 def fetch_all(companies, budget=SHARD_BUDGET_SECONDS, last_ok=None, slow=()):
