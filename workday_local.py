@@ -3,6 +3,7 @@
 Cloudflare challenges GitHub runner IPs on most Workday requests since 2026-12-02, while a home IP passes at a slow
 pace. The loop reads one board at 1 request a second, keeps each good read for 6 hours in one snapshot, and force-pushes
 that file to the workday-local branch every 10 minutes; scout.yml uses it to fill boards the run itself could not read.
+It also reads the descriptions of new matches (and of queue rows added since the break) and ships them in the snapshot.
 
   pythonw workday_local.py            run until stopped (updates itself to origin/main before each pass)
   py -3 workday_local.py --stop       ask a running loop to stop after the current board
@@ -23,11 +24,15 @@ REPO = Path(__file__).resolve().parent
 BRANCH, FILE = "workday-local", "workday_snapshot.json.gz"  # gzip: 6 boards are already 2 MB raw
 SNAPSHOT, TIMES = REPO / FILE, REPO / "workday_read_times.json"
 LOG, STOP, LOCK = REPO / "workday_local.log", REPO / "workday_local.stop", REPO / "workday_local.lock"
+SENT = REPO / "workday_jd_sent.json"  # backfill rows already read, so each is asked for once a week
 NO_WINDOW = 0x08000000 if os.name == "nt" else 0  # no console flash from child processes under pythonw
 RATE = 1.0                  # Workday requests a second; 1.5 to 4 drew rising 429s from this IP
 PUBLISH_EVERY = 600         # seconds
 PINNED_EVERY_HOURS = 3      # job_scout.WORKDAY_PINNED are re-read this often, ahead of the pass
 KEEP_HOURS = 6              # job_scout.LOCAL_WORKDAY_MAX_AGE_HOURS
+DETAIL_MAX = 60             # description reads per board visit
+BACKFILL_SINCE = "2026-12-01"  # the runner has been refused since then; older rows were cached before
+SENT_DAYS = 7
 REFUSED_SHARE, REFUSED_MIN, REFUSED_BOARDS, COOL_OFF = 0.5, 15, 2, 1800  # a board over half refused is dropped; 2 in a row: rest 30 min
 
 
@@ -124,6 +129,33 @@ class BoardGuard:
         return False
 
 
+def detail_targets(name, new_jobs, queue_rows, have, sent):
+    """Postings of one board that need a description: new matches, then queue rows that are failed or shown and recent."""
+    out = {str(j["id"]): j for j in new_jobs}
+    rows = [e for e in queue_rows if e.get("company") == name and not e.get("closed_on") and e["id"] not in sent
+            and (e.get("description_status") == "failed"
+                 or (e.get("state") in ("new", "opt_only") and e.get("first_seen", "") >= BACKFILL_SINCE))]
+    for e in sorted(rows, key=lambda e: e.get("first_seen", ""), reverse=True):
+        jid = e["id"].split(":", 1)[1]
+        out.setdefault(jid, dict(id=jid, url=e.get("link"), site=e.get("site"), title=e.get("role"), location=e.get("location", "")))
+    return [j for i, j in out.items() if i not in have][:DETAIL_MAX]
+
+
+def read_details(js, c, targets, guard):
+    found = {}
+    for j in targets:
+        if STOP.exists() or guard.dropped:
+            break
+        job = dict(j)  # describe() may rewrite the location
+        try:
+            text, posted, source = js.describe(c, job)
+        except Exception:  # noqa: BLE001  one posting's failure must not end the pass
+            continue
+        if text:
+            found[str(j["id"])] = dict(text=text, posted=posted, posted_source=source, location=job.get("location", ""))
+    return found
+
+
 def publish():
     """One-commit orphan branch, force-pushed, so the repo history does not grow with every snapshot."""
     blob = git("hash-object", "-w", str(SNAPSHOT))
@@ -180,6 +212,9 @@ def one_pass(max_boards, push):
     pinned = [c for c in workday if c["name"] in js.WORKDAY_PINNED]
     state = js.load_json(js.HOME / "state.json", {})
     boards = prune(read_snapshot())
+    queue_rows = js.load_json(js.HOME / "queue.json", [])
+    old = stamp(datetime.now(timezone.utc) - timedelta(days=SENT_DAYS))
+    sent = {i: t for i, t in read_json(SENT, {}).items() if t >= old}
     dirty, published, done = False, time.time(), 0
     say(f"pass start: {len(queue)} Workday boards at {RATE} requests a second")
     while queue and not STOP.exists() and (max_boards is None or done < max_boards):
@@ -194,10 +229,18 @@ def one_pass(max_boards, push):
         if err is None:
             seen = set(state.get(name) or ())
             new = [j for j in jobs if str(j["id"]) not in seen and js.matches(j, cfg["filters"])]
-            boards[name] = dict(jobs=jobs, complete=complete, err=None, read_at=stamp(),
+            listed = {str(j["id"]) for j in jobs}
+            details = {i: d for i, d in ((boards.get(name) or {}).get("details") or {}).items() if i in listed}
+            targets = detail_targets(name, new, queue_rows, details, sent)
+            found = read_details(js, c, targets, guard)
+            details.update(found)
+            sent.update({f"{name}:{i}": stamp() for i in found})
+            write_json(SENT, sent)
+            boards[name] = dict(jobs=jobs, complete=complete, err=None, read_at=stamp(), details=details,
                                 **({"live": js.LIVE_TOTALS[name]} if name in js.LIVE_TOTALS else {}))
             dirty = True
-            say(f"OK {name}: {len(jobs)} jobs in {took:.0f}s, {len(new)} new matching{'' if complete else ' (incomplete)'} [{done}, {len(queue)} left]")
+            say(f"OK {name}: {len(jobs)} jobs in {took:.0f}s, {len(new)} new matching{'' if complete else ' (incomplete)'}"
+                f"{f', {len(found)}/{len(targets)} descriptions' if targets else ''} [{done}, {len(queue)} left]")
             for j in new[:8]:
                 say(f"   NEW {name} | {j['title']} | {j.get('location', '')}")
         else:

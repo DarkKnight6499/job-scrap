@@ -3515,18 +3515,39 @@ def write_skip_shards(directory, companies=None):
     (Path(directory) / "unread.json").write_text(json.dumps(rows), encoding="utf-8")
 
 
+def _read_local_snapshot(path):
+    """The laptop loop's snapshot (gzip or plain JSON) as a dict with "boards", or None."""
+    try:
+        raw = Path(path).read_bytes()
+        snap = json.loads(gzip.decompress(raw) if raw[:2] == bytes((31, 139)) else raw)  # gzip magic
+    except (OSError, ValueError, EOFError):
+        return None
+    return snap if isinstance(snap, dict) and isinstance(snap.get("boards"), dict) else None
+
+
+_LOCAL_DETAILS = (None, {})  # (snapshot path, {queue id: detail})
+
+
+def _local_detail(eid):
+    """The description the laptop loop read for this posting, from the snapshot named by JOB_SCOUT_WORKDAY_SNAPSHOT."""
+    global _LOCAL_DETAILS
+    path = os.environ.get("JOB_SCOUT_WORKDAY_SNAPSHOT")
+    if not path:
+        return None
+    if _LOCAL_DETAILS[0] != path:
+        boards = (_read_local_snapshot(path) or {}).get("boards", {})
+        _LOCAL_DETAILS = (path, {f"{n}:{i}": d for n, r in boards.items() for i, d in (r.get("details") or {}).items()})
+    return _LOCAL_DETAILS[1].get(eid)
+
+
 def merge_local_workday(snapshot_path, shards_dir, marker_path=None, now=None):
     """Fills this run's unread Workday boards from the laptop loop's snapshot (workday_local.py). A board this run read
     itself keeps its own newer result. Each laptop read is used once (marker per board), because reusing one would count
     a single absence twice and close roles early. Replaced rows are removed from the shard files, since health.py
     reports one board in two files as a conflict. Returns a status line."""
     marker_path = Path(marker_path or HOME / "workday_local_used.json")
-    try:
-        raw = Path(snapshot_path).read_bytes()
-        snap = json.loads(gzip.decompress(raw) if raw[:2] == bytes((31, 139)) else raw)  # gzip magic
-    except (OSError, ValueError, EOFError):
-        snap = None
-    if not isinstance(snap, dict) or not isinstance(snap.get("boards"), dict):
+    snap = _read_local_snapshot(snapshot_path)
+    if snap is None:
         return "no local Workday snapshot"
     now = now or datetime.now(timezone.utc)
     used = load_json(marker_path, {})
@@ -3842,6 +3863,11 @@ def describe(c, job):
         secs = (d.get("jobAd") or {}).get("sections") or {}
         return strip_html(" ".join((s or {}).get("text", "") for s in secs.values())), "", ""
     if ats == "workday":
+        hit = _local_detail(f"{c['name']}:{job['id']}")
+        if hit:  # read from the laptop: the runner is refused on most detail calls
+            if hit.get("location") and _MULTI_LOC_RE.match((job.get("location") or "").split(" (")[0]):
+                job["location"] = hit["location"]
+            return hit["text"], hit.get("posted", ""), hit.get("posted_source", "")
         cand = [job["site"]] if job.get("site") else (c["site"] if isinstance(c["site"], list) else [c["site"]])
         d, err = None, None
         for site in cand:  # queue entries without a per-job site try each configured site
@@ -4952,7 +4978,8 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
     for e in queue:
         if budget <= 0:
             break
-        if e.get("closed_on") or e.get("enrich_next", "") > today or e.get("enrich_attempts", 0) >= ENRICH_MAX_ATTEMPTS:
+        local = _local_detail(e["id"]) is not None  # costs no request, so the daily and total limits do not apply
+        if e.get("closed_on") or (not local and (e.get("enrich_next", "") > today or e.get("enrich_attempts", 0) >= ENRICH_MAX_ATTEMPTS)):
             continue
         c = by_company.get(e["company"])
         if not c:
@@ -4961,16 +4988,17 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
         undated = c.get("ats") in DETAIL_DATED_ATS and not e.get("posted")
         if not (desc_failed or undated):
             continue
-        budget -= 1
-        e["enrich_attempts"] = e.get("enrich_attempts", 0) + 1
-        e["enrich_next"] = (date.today() + timedelta(days=1)).isoformat()
+        if not local:
+            budget -= 1
+            e["enrich_attempts"] = e.get("enrich_attempts", 0) + 1
+            e["enrich_next"] = (date.today() + timedelta(days=1)).isoformat()
         job = dict(id=e["id"].split(":", 1)[1], url=e["link"], site=e.get("site"), title=e["role"], location=e["location"])
         try:
             text, posted, posted_source = describe(c, job)
         except Exception:  # noqa: BLE001  still failing: try again tomorrow, up to the attempt limit
             continue
         finally:
-            if c.get("ats") == "workday":
+            if c.get("ats") == "workday" and not local:
                 time.sleep(0.3)  # Workday 429s on bursts
         if job["location"] != e["location"]:
             e["location"] = job["location"]  # describe() replaced "N Locations (city)" with every site

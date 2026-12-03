@@ -103,6 +103,7 @@ def main():
     cfgs = _company_cfgs()
     todo = [e for e in rows if not (OUT_DIR / f"{jd_key(e['id'])}.txt").exists() and e["company"] in cfgs]
     print(f"{len(rows)} shown rows, {len(todo)} without a cached JD")
+    todo.sort(key=lambda e: job_scout._local_detail(e["id"]) is None)  # laptop-read ones cost nothing, so they go first
     deadline = time.time() + args.budget
     cache, done, failed = {}, 0, 0
 
