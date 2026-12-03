@@ -1,0 +1,48 @@
+name: workday-probe
+
+# One-off diagnostic: does a fresh GitHub runner get HTTP 429 from Workday on its first requests?
+# Run by hand (gh workflow run workday-probe); it reads no state and commits nothing.
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probe Workday from this runner
+        run: |
+          python - <<'PY'
+          import json, time, urllib.request, urllib.error
+          cfg = json.load(open("data/config.json", encoding="utf-8"))
+          boards = [c for c in cfg["companies"] if c.get("ats") == "workday"][::48][:10]
+          UA = {"bot": "job-scout/1.0", "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
+          def hit(c, ua):
+              site = c["site"][0] if isinstance(c["site"], list) else c["site"]
+              url = f"https://{c['host']}/wday/cxs/{c['tenant']}/{site}/jobs"
+              req = urllib.request.Request(url, data=json.dumps({"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""}).encode(),
+                                           headers={"User-Agent": ua, "Accept": "application/json", "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      code, h = r.status, r.headers
+              except urllib.error.HTTPError as e:
+                  code, h = e.code, e.headers
+              except Exception as e:  # noqa: BLE001
+                  return f"ERR {type(e).__name__}", {}
+              return code, {k: v for k, v in h.items() if k.lower() in ("retry-after", "server", "cf-ray", "cf-mitigated")}
+          print("PASS 1: first request to each tenant, 3 s apart", flush=True)
+          for c in boards:
+              for label, ua in UA.items():
+                  code, h = hit(c, UA[label])
+                  print(f"{c['tenant']:<20} {label:<8} {code} {h}", flush=True)
+                  time.sleep(3)
+          print("PASS 2: 20 requests to one tenant at 2 a second", flush=True)
+          for i in range(20):
+              code, h = hit(boards[0], UA["bot"])
+              print(f"{i:>2} {boards[0]['tenant']} {code} {h.get('Retry-After', '')}", flush=True)
+              time.sleep(0.5)
+          PY
