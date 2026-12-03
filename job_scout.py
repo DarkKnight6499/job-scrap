@@ -3471,7 +3471,7 @@ def _timed_fetch(c):
     return name, jobs, complete, err, time.time() - start
 
 
-SHARD_BUDGET_SECONDS = 2400  # the fetch job is killed at 45 min (scout.yml), which cancels the whole run; stragglers become errors (skip, close nothing) instead. Was 720 under a 15 min limit, too short for paced Workday reads
+SHARD_BUDGET_SECONDS = 720  # a shard job is killed at 15 min, which cancelled the whole run; stragglers become errors (skip, close nothing) instead. 2400 did not help: Cloudflare challenges runner IPs on Workday whatever the time
 SHARD_BUDGET_ERROR = "fetch exceeded the {budget}s shard budget"  # health.py counts this text as a time-limit failure
 SHARD_SLOW_ERROR = SHARD_BUDGET_ERROR + " after running most of it"  # health.py lists these boards in slow_boards
 SLOW_FRACTION = 0.5  # unfinished after running this share of the budget marks a board slow

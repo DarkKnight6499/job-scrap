@@ -19,10 +19,6 @@ def test_budget_leaves_margin_under_fetch_job_limit():
     assert margin >= 180, margin  # checkout, setup-python and the artifact upload need a few minutes
 
 
-def test_budget_is_longer_than_the_old_twelve_minutes():
-    assert job_scout.SHARD_BUDGET_SECONDS >= 1800
-
-
 def test_runs_queue_instead_of_overlapping():
     text = WORKFLOW.read_text()
     top = text.split("\njobs:\n", 1)[0]
