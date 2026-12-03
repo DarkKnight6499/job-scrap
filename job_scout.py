@@ -36,6 +36,7 @@ topic is NOT stored here, see notify() below), state.json, queue.json.
 Override the data dir with JOB_SCOUT_HOME.
 """
 import argparse
+import gzip
 import html
 import hashlib
 import json
@@ -3502,6 +3503,47 @@ def rotation_split(companies, slot, per_run=WORKDAY_BIG_PER_RUN):
     return [c for c in companies if c["name"] not in off_turn], [c for c in companies if c["name"] in off_turn]
 
 
+LOCAL_WORKDAY_MAX_AGE_HOURS = 6  # an older laptop read is not used
+
+
+def merge_local_workday(snapshot_path, shards_dir, marker_path=None, now=None):
+    """Fills this run's unread Workday boards from the laptop loop's snapshot (workday_local.py). A board this run read
+    itself keeps its own newer result. Each laptop read is used once (marker per board), because reusing one would count
+    a single absence twice and close roles early. Replaced rows are removed from the shard files, since health.py
+    reports one board in two files as a conflict. Returns a status line."""
+    marker_path = Path(marker_path or HOME / "workday_local_used.json")
+    try:
+        raw = Path(snapshot_path).read_bytes()
+        snap = json.loads(gzip.decompress(raw) if raw[:2] == bytes((31, 139)) else raw)  # gzip magic
+    except (OSError, ValueError, EOFError):
+        snap = None
+    if not isinstance(snap, dict) or not isinstance(snap.get("boards"), dict):
+        return "no local Workday snapshot"
+    now = now or datetime.now(timezone.utc)
+    used = load_json(marker_path, {})
+    fresh = {}
+    for name, row in snap["boards"].items():
+        stamp = row.get("read_at") or ""
+        if not stamp or row.get("err") is not None or stamp <= used.get(name, ""):
+            continue
+        if now - datetime.fromisoformat(stamp.replace("Z", "+00:00")) <= timedelta(hours=LOCAL_WORKDAY_MAX_AGE_HOURS):
+            fresh[name] = row
+    shards = {p: json.loads(p.read_text(encoding="utf-8")) for p in sorted(Path(shards_dir).glob("*.json"))}
+    own = {n for rows in shards.values() for n, r in rows.items() if r.get("err") is None}
+    fill = {n: dict(jobs=r["jobs"], complete=r["complete"], err=None, secs=None, **({"live": r["live"]} if "live" in r else {}))
+            for n, r in fresh.items() if n not in own}  # secs None: laptop timings must not steer the shard split
+    for p, rows in shards.items():
+        kept = {k: v for k, v in rows.items() if k not in fill}
+        if len(kept) != len(rows):
+            p.write_text(json.dumps(kept), encoding="utf-8")
+    if fill:
+        (Path(shards_dir) / "workday_local.json").write_text(json.dumps(fill), encoding="utf-8")
+    if fresh:
+        used.update({n: r["read_at"] for n, r in fresh.items()})
+        atomic_json.write(str(marker_path), used)
+    return f"local Workday snapshot: {len(snap['boards'])} boards, {len(fresh)} new reads, {len(fill)} used to fill boards this run did not read"
+
+
 def _rotation_slot():
     raw = os.environ.get("JOB_SCOUT_ROTATION_SLOT", "").strip()  # scout.yml passes github.run_number, the same for every shard
     return int(raw) if raw.isdigit() else None
@@ -6779,9 +6821,14 @@ def main():
     ap.add_argument("--fetch-shard", metavar="I/N", help="fetch only shard I of N and write --out, no state changes")
     ap.add_argument("--out", metavar="PATH", help="with --fetch-shard: result file")
     ap.add_argument("--from-fetched", metavar="DIR", help="run using shard result files instead of fetching")
+    ap.add_argument("--merge-local-workday", metavar="SNAPSHOT", help="fill unread Workday boards in --into from a workday_local.py snapshot")
+    ap.add_argument("--into", metavar="DIR", help="with --merge-local-workday: the shard result directory")
     args = ap.parse_args()
     if args.fetch_shard:
         return cmd_fetch_shard(args)
+    if args.merge_local_workday:
+        print(merge_local_workday(args.merge_local_workday, args.into))
+        return None
     if args.init:
         return cmd_init()
     if args.queue:

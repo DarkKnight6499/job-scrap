@@ -1,0 +1,225 @@
+"""Reads Workday boards one at a time from this machine and feeds them to the hourly GitHub run.
+
+Cloudflare challenges GitHub runner IPs on most Workday requests since 2026-12-02, while a home IP passes at a slow
+pace. The loop reads one board at 1 request a second, keeps each good read for 6 hours in one snapshot, and force-pushes
+that file to the workday-local branch every 10 minutes; scout.yml uses it to fill boards the run itself could not read.
+
+  pythonw workday_local.py            run until stopped (updates itself to origin/main before each pass)
+  py -3 workday_local.py --stop       ask a running loop to stop after the current board
+  py -3 workday_local.py --max 3 --no-push   read 3 boards, publish nothing
+"""
+import argparse
+import gzip
+import json
+import os
+import subprocess
+import sys
+import threading
+import time
+from collections import deque
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent
+BRANCH, FILE = "workday-local", "workday_snapshot.json.gz"  # gzip: 6 boards are already 2 MB raw
+SNAPSHOT, TIMES = REPO / FILE, REPO / "workday_read_times.json"
+LOG, STOP, LOCK = REPO / "workday_local.log", REPO / "workday_local.stop", REPO / "workday_local.lock"
+NO_WINDOW = 0x08000000 if os.name == "nt" else 0  # no console flash from child processes under pythonw
+RATE = 1.0                  # Workday requests a second; 1.5 to 4 drew rising 429s from this IP
+PUBLISH_EVERY = 600         # seconds
+PINNED_EVERY_HOURS = 3      # job_scout.WORKDAY_PINNED are re-read this often, ahead of the pass
+KEEP_HOURS = 6              # job_scout.LOCAL_WORKDAY_MAX_AGE_HOURS
+REFUSED_SHARE, REFUSED_WINDOW, COOL_OFF = 0.4, 100, 1800  # over 40% refused in the last 100 requests: rest 30 min
+
+
+def stamp(now=None):
+    return (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def git(*args, inp=None):
+    return subprocess.run(["git", "-C", str(REPO), *args], input=inp, capture_output=True, text=True, check=True,
+                          timeout=300, creationflags=NO_WINDOW).stdout.strip()
+
+
+def say(text):
+    line = f"{stamp()} {text}"
+    print(line, flush=True)
+
+
+def read_json(path, default):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def write_json(path, data):
+    tmp = Path(str(path) + ".tmp")
+    tmp.write_text(json.dumps(data), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def read_snapshot():
+    try:
+        return json.loads(gzip.decompress(SNAPSHOT.read_bytes())).get("boards", {})
+    except (OSError, ValueError, EOFError):
+        return {}
+
+
+def write_snapshot(boards):
+    tmp = Path(str(SNAPSHOT) + ".tmp")
+    tmp.write_bytes(gzip.compress(json.dumps({"generated_at": stamp(), "boards": boards}).encode("utf-8")))
+    os.replace(tmp, SNAPSHOT)
+
+
+def prune(boards, now=None):
+    cut = stamp((now or datetime.now(timezone.utc)) - timedelta(hours=KEEP_HOURS))
+    return {n: r for n, r in boards.items() if r.get("read_at", "") >= cut}
+
+
+def next_board(queue, pinned, times, now=None):
+    """The pinned board that has gone unread longest past PINNED_EVERY_HOURS, else the next board of the pass."""
+    cut = stamp((now or datetime.now(timezone.utc)) - timedelta(hours=PINNED_EVERY_HOURS))
+    due = sorted((c for c in pinned if times.get(c["name"], "") < cut), key=lambda c: times.get(c["name"], ""))
+    if due:
+        queue[:] = [c for c in queue if c["name"] != due[0]["name"]]
+        return due[0]
+    return queue.pop(0) if queue else None
+
+
+def publish():
+    """One-commit orphan branch, force-pushed, so the repo history does not grow with every snapshot."""
+    blob = git("hash-object", "-w", str(SNAPSHOT))
+    tree = git("mktree", inp=f"100644 blob {blob}\t{FILE}\n")
+    commit = git("commit-tree", tree, "-m", f"Workday snapshot {stamp()}")
+    git("push", "-q", "-f", "origin", f"{commit}:refs/heads/{BRANCH}")
+
+
+def one_pass(max_boards, push):
+    sys.path.insert(0, str(REPO))
+    import job_scout as js
+    cfg = js.load_json(js.HOME / "config.json", None)
+    js._load_title_terms(cfg)
+    js._WORKDAY_GATE.set_rate(RATE)
+    recent, lock = deque(maxlen=REFUSED_WINDOW), threading.Lock()
+    real_wait, real_pause = js._RateGate.wait, js._RateGate.pause
+
+    def wait(gate):
+        if gate is js._WORKDAY_GATE:
+            with lock:
+                recent.append(0)
+        real_wait(gate)
+
+    def pause(gate, seconds):
+        if gate is js._WORKDAY_GATE:
+            with lock:
+                if recent:
+                    recent[-1] = 1
+        real_pause(gate, seconds)
+    js._RateGate.wait, js._RateGate.pause = wait, pause
+
+    workday = [c for c in cfg["companies"] if c.get("ats") == "workday"]
+    report = js.load_json(js.HEALTH_PATH, {})
+    times = read_json(TIMES, {})
+    last = dict(report.get("last_fetch_ok") or {})
+    last.update({n: t for n, t in times.items() if t > (last.get(n) or "")})
+    queue = js._fetch_order(workday, last, report.get("slow_boards") or ())
+    pinned = [c for c in workday if c["name"] in js.WORKDAY_PINNED]
+    state = js.load_json(js.HOME / "state.json", {})
+    boards = prune(read_snapshot())
+    dirty, published, done = False, time.time(), 0
+    say(f"pass start: {len(queue)} Workday boards at {RATE} requests a second")
+    while queue and not STOP.exists() and (max_boards is None or done < max_boards):
+        c = next_board(queue, pinned, times)
+        name, jobs, complete, err, took = js._timed_fetch(c)
+        done += 1
+        times[name] = stamp()  # tried: a refused pinned board must not be retried back to back
+        write_json(TIMES, times)
+        if err is None:
+            seen = set(state.get(name) or ())
+            new = [j for j in jobs if str(j["id"]) not in seen and js.matches(j, cfg["filters"])]
+            boards[name] = dict(jobs=jobs, complete=complete, err=None, read_at=stamp(),
+                                **({"live": js.LIVE_TOTALS[name]} if name in js.LIVE_TOTALS else {}))
+            dirty = True
+            say(f"OK {name}: {len(jobs)} jobs in {took:.0f}s, {len(new)} new matching{'' if complete else ' (incomplete)'} [{done}, {len(queue)} left]")
+            for j in new[:8]:
+                say(f"   NEW {name} | {j['title']} | {j.get('location', '')}")
+        else:
+            say(f"FAIL {name}: {str(err)[:120]} [{done}, {len(queue)} left]")
+        boards = prune(boards)
+        if dirty and (time.time() - published >= PUBLISH_EVERY or not queue):
+            write_snapshot(boards)
+            if push:
+                try:
+                    publish()
+                    say(f"published {len(boards)} boards to {BRANCH}")
+                    dirty = False
+                except subprocess.SubprocessError as e:
+                    say(f"publish failed, will retry: {str(getattr(e, 'stderr', e))[:200]}")
+            published = time.time()
+        with lock:
+            share = sum(recent) / len(recent) if len(recent) == REFUSED_WINDOW else 0
+        if share > REFUSED_SHARE:
+            say(f"{share:.0%} of the last {REFUSED_WINDOW} requests refused: resting {COOL_OFF // 60} min")
+            for _ in range(COOL_OFF // 10):
+                if STOP.exists():
+                    break
+                time.sleep(10)
+            with lock:
+                recent.clear()
+    if dirty:
+        write_snapshot(boards)
+        if push:
+            publish()
+            say(f"published {len(boards)} boards to {BRANCH}")
+    sys.stdout.flush()
+    os._exit(0)
+
+
+def supervise():
+    """Holds the single-instance lock and runs one pass per child process, on the newest code and state."""
+    lock = open(LOCK, "a+")
+    if os.name == "nt":
+        import msvcrt
+        try:
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError:
+            say("another loop is already running")
+            return
+    STOP.unlink(missing_ok=True)
+    say(f"loop start (pid {os.getpid()})")
+    while not STOP.exists():
+        try:
+            git("fetch", "-q", "origin", "main")
+            git("checkout", "-q", "-f", "--detach", "origin/main")
+        except subprocess.SubprocessError as e:
+            say(f"update failed, using current code: {str(getattr(e, 'stderr', e))[:200]}")
+        child = subprocess.run([sys.executable, "-X", "utf8", str(REPO / "workday_local.py"), "--pass"],
+                               stdout=sys.stdout, stderr=sys.stdout, creationflags=NO_WINDOW)
+        if child.returncode:
+            say(f"pass exited {child.returncode}, retrying in 5 min")
+            time.sleep(300)
+    say("loop stopped")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--stop", action="store_true")
+    ap.add_argument("--pass", dest="single", action="store_true", help="one pass in this process")
+    ap.add_argument("--max", type=int, help="stop after this many boards")
+    ap.add_argument("--no-push", action="store_true")
+    args = ap.parse_args()
+    if args.stop:
+        STOP.write_text("stop", encoding="utf-8")
+        print("the loop stops after the current board")
+        return
+    if args.single or args.max:
+        one_pass(args.max, not args.no_push)
+    if sys.stdout is None or os.path.basename(sys.executable).lower().startswith("pythonw"):
+        sys.stdout = sys.stderr = open(LOG, "a", encoding="utf-8", buffering=1)
+    supervise()
+
+
+if __name__ == "__main__":
+    main()

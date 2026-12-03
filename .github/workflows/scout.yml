@@ -107,6 +107,15 @@ jobs:
           name: sg-cache
           path: data
 
+      - name: Fill unread Workday boards from the laptop loop (workday_local.py)
+        continue-on-error: true
+        run: |
+          if git fetch -q --depth 1 origin workday-local && git show FETCH_HEAD:workday_snapshot.json.gz > "$RUNNER_TEMP/workday_snapshot.json.gz"; then
+            python job_scout.py --merge-local-workday "$RUNNER_TEMP/workday_snapshot.json.gz" --into shards
+          else
+            echo "no workday-local branch yet"
+          fi
+
       - name: Validate company config before scout
         run: python validate_config.py
 
@@ -164,6 +173,7 @@ jobs:
           git add data/filtered.json 2>/dev/null || true
           git add data/state.json data/queue.json data/fetch_times.json data/board_freshness.json data/multisite_cache.json health.json
           git add data/societegenerale_cache.json 2>/dev/null || true
+          git add data/workday_local_used.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Update job-scout state [skip ci]"
           for i in 1 2 3 4 5; do
