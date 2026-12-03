@@ -36,8 +36,10 @@ def stamp(now=None):
 
 
 def git(*args, inp=None):
-    return subprocess.run(["git", "-C", str(REPO), *args], input=inp, capture_output=True, text=True, check=True,
-                          timeout=300, creationflags=NO_WINDOW).stdout.strip()
+    # Bytes in: text mode on Windows turns the newline mktree reads into CRLF, which ends up in the file name.
+    done = subprocess.run(["git", "-C", str(REPO), *args], input=None if inp is None else inp.encode("utf-8"),
+                          capture_output=True, check=True, timeout=300, creationflags=NO_WINDOW)
+    return done.stdout.decode("utf-8", "replace").strip()
 
 
 def say(text):

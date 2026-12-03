@@ -121,10 +121,12 @@ jobs:
       - name: Fill unread Workday boards from the laptop loop (workday_local.py)
         continue-on-error: true
         run: |
-          if git fetch -q --depth 1 origin workday-local && git show FETCH_HEAD:workday_snapshot.json.gz > "$RUNNER_TEMP/workday_snapshot.json.gz"; then
+          if ! git fetch -q --depth 1 origin workday-local; then
+            echo "no workday-local branch yet"
+          elif git show FETCH_HEAD:workday_snapshot.json.gz > "$RUNNER_TEMP/workday_snapshot.json.gz"; then
             python job_scout.py --merge-local-workday "$RUNNER_TEMP/workday_snapshot.json.gz" --into shards
           else
-            echo "no workday-local branch yet"
+            echo "::warning::workday-local branch has no workday_snapshot.json.gz"
           fi
 
       - name: Validate company config before scout
