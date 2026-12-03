@@ -55,6 +55,8 @@ jobs:
           python-version: "3.12"
 
       - name: Fetch shard
+        env:
+          JOB_SCOUT_ROTATION_SLOT: ${{ github.run_number }}  # same for all shards, so each run reads one Workday group (job_scout.WORKDAY_ROTATION)
         run: python job_scout.py --fetch-shard ${{ matrix.shard }}/20 --out shard_${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4

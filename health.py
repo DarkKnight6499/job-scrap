@@ -97,6 +97,7 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
     carried = previous.get("slow_boards")
     slow = set(carried if isinstance(carried, list) else ()) & set(names)  # stays listed until the board fetches again
     failed_causes = {"shard_budget": 0, "rate_limited": 0, "other": 0}
+    rotation_skipped = 0
     ok, complete, verified, jobs_count = 0, 0, 0, 0
     missing_posted, listing_desc_unknown = 0, 0
     empty_descriptions = set()
@@ -109,6 +110,9 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
         if not isinstance(row, dict):
             failed.append(name)
             errors.append(f"{name}: malformed fetch result")
+            continue
+        if row.get("err") is not None and "Workday rotation group" in str(row["err"]):  # job_scout.ROTATION_SKIP_ERROR
+            rotation_skipped += 1
             continue
         if row.get("err") is not None:
             failed.append(name)
@@ -158,7 +162,7 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
         "complete_boards": complete, "verified_nonempty_boards": verified,
         "missing_fetches": len(missing), "failed_fetches": len(failed),
         "failed_shard_budget": failed_causes["shard_budget"], "failed_rate_limited": failed_causes["rate_limited"],
-        "failed_other": failed_causes["other"],
+        "failed_other": failed_causes["other"], "rotation_skipped": rotation_skipped,
         "incomplete_boards": len(incomplete), "zero_result_companies": len(zero),
         "jobs_returned": jobs_count, "missing_posted_dates": missing_posted,
         "missing_descriptions_observed": len(description_missing),
@@ -211,6 +215,7 @@ def render_markdown(summary, limit=20):
         ("Missing fetches", "missing_fetches"), ("Failed fetches", "failed_fetches"),
         ("Failed: cut off by the shard time budget", "failed_shard_budget"),
         ("Failed: rate limited (HTTP 429)", "failed_rate_limited"), ("Failed: other errors", "failed_other"),
+        ("Skipped: not this run's Workday rotation group", "rotation_skipped"),
         ("Incomplete boards", "incomplete_boards"), ("Zero-result companies", "zero_result_companies"),
         ("Jobs returned (unique company IDs)", "jobs_returned"),
         ("Missing posted dates in listings", "missing_posted_dates"),

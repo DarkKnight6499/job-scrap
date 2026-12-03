@@ -3477,6 +3477,30 @@ SHARD_SLOW_ERROR = SHARD_BUDGET_ERROR + " after running most of it"  # health.py
 SLOW_FRACTION = 0.5  # unfinished after running this share of the budget marks a board slow
 WORKDAY_WORKERS = 12  # 4 read only 2 of 477 Workday boards in run 46935348505: 429 retries held the slots
 HEALTH_PATH = REPO_DIR / "health.json"  # committed by every run; its last_fetch_ok orders each shard's queue
+WORKDAY_ROTATION = 3  # each run reads one of this many fixed Workday groups: reading all 454 in run 47179251969 drew 429s on 305
+ROTATION_SKIP_ERROR = "skipped: not in this run's Workday rotation group"  # health.py and run() count this as a skip, not a failure
+
+
+def _rotation_group(name, groups=WORKDAY_ROTATION):
+    return int(hashlib.md5(name.encode("utf-8")).hexdigest(), 16) % groups  # md5, not hash(): every shard process must agree
+
+
+def rotation_split(companies, slot, groups=WORKDAY_ROTATION):
+    """(read, skipped). With a run slot, a Workday board is read only when its fixed group is slot % groups, so each
+    board is read every `groups` runs and each run sends Workday about 1/groups of the requests. Other ATSs are always
+    read. Without a slot (local runs) everything is read."""
+    if slot is None or groups <= 1:
+        return list(companies), []
+    read, skipped = [], []
+    for c in companies:
+        off_turn = c.get("ats") == "workday" and _rotation_group(c["name"], groups) != slot % groups
+        (skipped if off_turn else read).append(c)
+    return read, skipped
+
+
+def _rotation_slot():
+    raw = os.environ.get("JOB_SCOUT_ROTATION_SLOT", "").strip()  # scout.yml passes github.run_number, the same for every shard
+    return int(raw) if raw.isdigit() else None
 
 
 def _fetch_order(companies, last_ok=None, slow=()):
@@ -3564,7 +3588,8 @@ def cmd_fetch_shard(args):
     _load_title_terms(cfg)
     _load_rate_limits(cfg)
     index, total = (int(x) for x in args.fetch_shard.split("/"))
-    mine = shard_companies(cfg["companies"], index, total, load_json(FETCH_TIMES_PATH, {}))
+    active, skipped = rotation_split(cfg["companies"], _rotation_slot())
+    mine = shard_companies(active, index, total, load_json(FETCH_TIMES_PATH, {}))
     report = load_json(HEALTH_PATH, {})
     last_ok, slow = report.get("last_fetch_ok"), report.get("slow_boards")
     fetched, secs = fetch_all(mine, last_ok=last_ok if isinstance(last_ok, dict) else None,
@@ -3572,6 +3597,8 @@ def cmd_fetch_shard(args):
     out = {name: dict(jobs=jobs, complete=complete, err=None if err is None else str(err), secs=secs[name],
                       **({"live": LIVE_TOTALS[name]} if name in LIVE_TOTALS else {}))
            for name, (jobs, complete, err) in fetched.items()}
+    if index == 0:  # one shard records the off-turn boards, so the merge does not report them as missing
+        out.update({c["name"]: dict(jobs=None, complete=None, err=ROTATION_SKIP_ERROR, secs=None) for c in skipped})
     Path(args.out).write_text(json.dumps(out), encoding="utf-8")
     print(f"shard {index}/{total}: fetched {len(out)} companies -> {args.out}")
     sys.stdout.flush()
@@ -6211,7 +6238,7 @@ def run(args):
     queued_ids = {e["id"] for e in queue}
     run_id = "scout_" + date.today().isoformat()
     counts = dict(companies=0, errors=0, matched=0, blocked=0, queued=0, alerted=0,
-                  closed=0, reopened=0, reposts=0, pruned=0)
+                  closed=0, reopened=0, reposts=0, pruned=0, rotation_skipped=0)
     filters_sig = _filters_signature(filters)
     if not args.dry_run and not args.check and not getattr(args, "recall", False)             and (HOME / "filters_sig.json").exists()             and load_json(HOME / "filters_sig.json", {}).get("sig") != filters_sig:
         args.recall = True  # filters changed since the last clean run: roles seen under the old filters may match now
@@ -6240,6 +6267,9 @@ def run(args):
             jobs, complete, err = fetched[name]
             if err is None and complete and jobs:
                 unverified.discard(name)
+            if err == ROTATION_SKIP_ERROR:  # not this run's turn: close nothing, and not an error (errors block recall)
+                counts["rotation_skipped"] += 1
+                continue
             if err is not None:
                 counts["errors"] += 1
                 print(f"! {name} ({c['ats']}): {err}", file=sys.stderr)
