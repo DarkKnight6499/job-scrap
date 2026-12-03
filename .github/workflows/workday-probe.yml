@@ -1,6 +1,6 @@
 name: workday-probe
 
-# One-off diagnostic: does a fresh GitHub runner get HTTP 429 from Workday on its first requests?
+# One-off diagnostic: does Workday (behind Cloudflare) refuse this runner's IP, and does Cloudflare WARP change that?
 # Run by hand (gh workflow run workday-probe); it reads no state and commits nothing.
 on:
   workflow_dispatch:
@@ -8,41 +8,53 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Probe Workday from this runner
+
+      - name: Start Cloudflare WARP in proxy mode (SOCKS5 on 127.0.0.1:40000)
+        continue-on-error: true
         run: |
-          python - <<'PY'
-          import json, time, urllib.request, urllib.error
+          curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
+          sudo apt-get update -q && sudo apt-get install -y -q cloudflare-warp
+          sleep 5
+          warp-cli --accept-tos registration new || warp-cli --accept-tos register
+          warp-cli --accept-tos mode proxy || warp-cli --accept-tos set-mode proxy
+          warp-cli --accept-tos connect
+          sleep 8
+          warp-cli --accept-tos status || true
+          echo "direct trace:"; curl -s https://www.cloudflare.com/cdn-cgi/trace | grep -E "^(warp|colo|loc)="
+          echo "warp trace:"; curl -s --socks5-hostname 127.0.0.1:40000 https://www.cloudflare.com/cdn-cgi/trace | grep -E "^(warp|colo|loc)="
+
+      - name: Probe Workday direct and through WARP
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, time
           cfg = json.load(open("data/config.json", encoding="utf-8"))
           boards = [c for c in cfg["companies"] if c.get("ats") == "workday"][::48][:10]
-          UA = {"bot": "job-scout/1.0", "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
-          def hit(c, ua):
+          body = json.dumps({"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
+          def hit(c, warp):
               site = c["site"][0] if isinstance(c["site"], list) else c["site"]
-              url = f"https://{c['host']}/wday/cxs/{c['tenant']}/{site}/jobs"
-              req = urllib.request.Request(url, data=json.dumps({"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""}).encode(),
-                                           headers={"User-Agent": ua, "Accept": "application/json", "Content-Type": "application/json"})
-              try:
-                  with urllib.request.urlopen(req, timeout=20) as r:
-                      code, h = r.status, r.headers
-              except urllib.error.HTTPError as e:
-                  code, h = e.code, e.headers
-              except Exception as e:  # noqa: BLE001
-                  return f"ERR {type(e).__name__}", {}
-              return code, {k: v for k, v in h.items() if k.lower() in ("retry-after", "server", "cf-ray", "cf-mitigated")}
-          print("PASS 1: first request to each tenant, 3 s apart", flush=True)
+              cmd = ["curl", "-s", "-o", "/dev/null", "-D", "-", "-w", "CODE:%{http_code}", "--max-time", "20", "-X", "POST",
+                     "-H", "User-Agent: job-scout/1.0", "-H", "Accept: application/json", "-H", "Content-Type: application/json",
+                     "--data", body, f"https://{c['host']}/wday/cxs/{c['tenant']}/{site}/jobs"]
+              if warp:
+                  cmd[1:1] = ["--socks5-hostname", "127.0.0.1:40000"]
+              out = subprocess.run(cmd, capture_output=True, text=True).stdout
+              code = out.rsplit("CODE:", 1)[-1]
+              mitigated = "challenge" if "cf-mitigated: challenge" in out.lower() else ""
+              return code, mitigated
+          print("PASS 1: first request to each tenant, direct then WARP, 3 s apart", flush=True)
           for c in boards:
-              for label, ua in UA.items():
-                  code, h = hit(c, UA[label])
-                  print(f"{c['tenant']:<20} {label:<8} {code} {h}", flush=True)
+              for warp in (False, True):
+                  print(f"{c['tenant']:<20} {'warp' if warp else 'direct':<7} {' '.join(hit(c, warp))}", flush=True)
                   time.sleep(3)
-          print("PASS 2: 20 requests to one tenant at 2 a second", flush=True)
-          for i in range(20):
-              code, h = hit(boards[0], UA["bot"])
-              print(f"{i:>2} {boards[0]['tenant']} {code} {h.get('Retry-After', '')}", flush=True)
-              time.sleep(0.5)
+          for warp in (False, True):
+              print(f"PASS 2 ({'warp' if warp else 'direct'}): 20 requests to one tenant at 2 a second", flush=True)
+              codes = []
+              for i in range(20):
+                  codes.append(hit(boards[0], warp)[0])
+                  time.sleep(0.5)
+              print(" ".join(codes), flush=True)
           PY
