@@ -40,7 +40,7 @@ jobs:
   fetch:
     needs: validate
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45  # job_scout.SHARD_BUDGET_SECONDS (40 min) plus setup and upload; a run then outlasts the hour, and the concurrency group above queues the next one instead of overlapping it
     strategy:
       fail-fast: false
       matrix:
