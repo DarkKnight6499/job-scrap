@@ -97,6 +97,12 @@ def schedule_retry(retries, tries, c, err, pinned_names, now=None):
     return RETRY_AFTER_HOURS[n]
 
 
+def pass_order(ordered, fresh, mirrored, pinned_names):
+    """Boards with no read still in the snapshot go first, unmirrored before mirrored (a career site already covers a
+    mirrored one), so a restart or a long rest does not read the same small boards again while others wait."""
+    return sorted(ordered, key=lambda c: (c["name"] not in pinned_names, c["name"] in fresh, c["name"] in mirrored))
+
+
 def next_board(queue, pinned, times, now=None, retries=None):
     """The pinned board that has gone unread longest past PINNED_EVERY_HOURS, else a refused board whose retry is due,
     else the next board of the pass."""
@@ -237,6 +243,7 @@ def one_pass(max_boards, push):
     sent = {i: t for i, t in read_json(SENT, {}).items() if t >= old}
     dirty, published, done = False, time.time(), 0
     retries, tries, pinned_names = {}, {}, {c["name"] for c in pinned}
+    queue = pass_order(queue, set(boards), mirrored, pinned_names)
     say(f"pass start: {len(queue)} Workday boards at {RATE} requests a second")
     while not STOP.exists() and (max_boards is None or done < max_boards):
         ready = any(due_at <= stamp() for due_at, _ in retries.values())
