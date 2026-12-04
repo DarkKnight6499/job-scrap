@@ -219,3 +219,38 @@ def test_a_seed_moves_the_start_point_inside_each_group_only():
         assert sorted(names[:6]) == [f"u{i}" for i in range(6)] and sorted(names[6:]) == sorted(mirrored)
         assert "".join(names[:6]) in "".join(f"u{i}" for i in range(6)) * 2  # rotated, not shuffled
     assert len({names[0] for names in runs}) > 1
+
+
+def test_a_board_is_reused_only_when_total_and_first_page_match_a_recent_whole_read():
+    class Js:
+        total = 40
+
+        def http(self, url, data=None):
+            return {"total": self.total, "jobPostings": [{"externalPath": "/job/a"}]}
+    c = {"host": "h", "tenant": "t", "site": "S"}
+    mark = wl.first_pages(Js(), c)
+    entry = {"mark": mark, "full_at": wl.stamp()}
+    assert wl.unchanged(entry, mark) and not wl.unchanged(None, mark) and not wl.unchanged(entry, None)
+    assert not wl.unchanged(dict(entry, full_at="2020-01-01T00:00:00Z"), mark)
+    changed = Js()
+    changed.total = 41
+    assert not wl.unchanged(entry, wl.first_pages(changed, c))
+    changed.total = 2000  # the cap: no way to tell
+    assert wl.first_pages(changed, c) is None
+
+
+def test_workday_job_api_requests_name_a_language_and_others_do_not(monkeypatch):
+    import io
+    import urllib.request
+
+    import job_scout as js
+    seen = {}
+    monkeypatch.setattr(js._WORKDAY_GATE, "wait", lambda: None)
+
+    def fake(req, timeout=None):
+        seen[req.full_url] = (req.get_header("Accept-language"), req.get_header("User-agent"))
+        return io.BytesIO(b"{}")
+    monkeypatch.setattr(urllib.request, "urlopen", fake)
+    js.http("https://a.wd1.myworkdayjobs.com/wday/cxs/a/S/jobs", data={})
+    js.http("https://example.com/jobs")
+    assert [v for v in seen.values()] == [("en", "job-scout/1.0"), (None, "job-scout/1.0")]

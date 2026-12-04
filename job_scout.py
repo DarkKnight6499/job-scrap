@@ -360,8 +360,10 @@ def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
         body = data
     if headers:
         h.update(headers)
-    req = urllib.request.Request(url, data=body, headers=h)
     gate = _gate_for(url)
+    if gate:
+        h.setdefault("Accept-Language", "en")  # Workday's job API; the parsers read English text
+    req = urllib.request.Request(url, data=body, headers=h)
     key = _challenge_key(url)
     for attempt in range(RETRY_429_MAX + 1):
         if key in _CHALLENGED:  # same status as the challenge, so callers still read it as unread, never as gone

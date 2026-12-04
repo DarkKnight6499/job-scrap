@@ -26,6 +26,7 @@ BRANCH, FILE = "workday-local", "workday_snapshot.json.gz"  # gzip: 6 boards are
 SNAPSHOT, TIMES = REPO / FILE, REPO / "workday_read_times.json"
 LOG, STOP, LOCK = REPO / "workday_local.log", REPO / "workday_local.stop", REPO / "workday_local.lock"
 SENT = REPO / "workday_jd_sent.json"  # backfill rows already read, so each is asked for once a week
+PAGES = REPO / "workday_page_cache.json.gz"  # last whole listing of each board and its first page
 NO_WINDOW = 0x08000000 if os.name == "nt" else 0  # no console flash from child processes under pythonw
 RATE = 1.0                  # Workday requests a second; 1.5 to 4 drew rising 429s from this IP
 PUBLISH_EVERY = 600         # seconds
@@ -34,6 +35,8 @@ KEEP_HOURS = 6              # job_scout.LOCAL_WORKDAY_MAX_AGE_HOURS
 DETAIL_MAX = 60             # description reads per board visit
 BACKFILL_SINCE = "2026-12-01"  # the runner has been refused since then; older rows were cached before
 SENT_DAYS = 7
+FULL_EVERY_HOURS = 24       # an unchanged board is still read whole this often, which is when postings can close
+TOTAL_CAP = 2000            # Workday stops counting here, so a total at the cap cannot show a change
 REFUSED_SHARE, REFUSED_MIN, REFUSED_BOARDS = 0.5, 15, 2  # a board over half refused is dropped; 2 in a row: rest
 RESTS, GOOD_RUN = (600,), 20  # on trial at a flat 10 min; add longer steps here if the log shows refusals returning at once
 RETRY_AFTER_HOURS = (1, 2, 4)  # a refused board comes back this long after each refusal, then waits for the next pass
@@ -116,6 +119,41 @@ def pass_order(ordered, fresh, mirrored, pinned_names, tried=(), seed=None):
             out[start:i] = out[start + cut:i] + out[start:start + cut]
             start = i
     return out
+
+
+def first_pages(js, c):
+    """[[site, total, first page paths]] at one request a site; None when it cannot show whether the board changed."""
+    mark = []
+    for site in c["site"] if isinstance(c["site"], list) else [c["site"]]:
+        try:
+            d = js.http(f"https://{c['host']}/wday/cxs/{c['tenant']}/{site}/jobs",
+                        data={"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""})
+        except Exception:  # noqa: BLE001  the full read that follows reports the failure
+            return None
+        total = d.get("total")
+        if not isinstance(total, int) or total >= TOTAL_CAP:
+            return None
+        mark.append([site, total, [p.get("externalPath") for p in d.get("jobPostings") or []]])
+    return mark
+
+
+def unchanged(entry, mark, now=None):
+    """True when the board's total and first page match its last whole read, and that read is recent enough."""
+    cut = stamp((now or datetime.now(timezone.utc)) - timedelta(hours=FULL_EVERY_HOURS))
+    return bool(entry and mark and entry.get("mark") == mark and entry.get("full_at", "") >= cut)
+
+
+def read_pages():
+    try:
+        return json.loads(gzip.decompress(PAGES.read_bytes()))
+    except (OSError, ValueError, EOFError):
+        return {}
+
+
+def write_pages(pages):
+    tmp = Path(str(PAGES) + ".tmp")
+    tmp.write_bytes(gzip.compress(json.dumps(pages).encode("utf-8"), 3))
+    os.replace(tmp, PAGES)
 
 
 def next_board(queue, pinned, times, now=None, retries=None):
@@ -265,6 +303,7 @@ def one_pass(max_boards, push):
     pinned = [c for c in workday if c["name"] in js.WORKDAY_PINNED]
     state = js.load_json(js.HOME / "state.json", {})
     boards = prune(read_snapshot())
+    pages = read_pages()
     queue_rows = js.load_json(js.HOME / "queue.json", [])
     old = stamp(datetime.now(timezone.utc) - timedelta(days=SENT_DAYS))
     sent = {i: t for i, t in read_json(SENT, {}).items() if t >= old}
@@ -281,7 +320,19 @@ def one_pass(max_boards, push):
         c = next_board(queue, pinned, times, retries=retries)
         js.clear_challenged()
         guard.start()
-        name, jobs, complete, err, took = js._timed_fetch(c)
+        started, mark = time.monotonic(), first_pages(js, c)
+        kept = pages.get(c["name"])
+        reused = unchanged(kept, mark)
+        if reused:  # incomplete on purpose: a reused listing may add postings and never closes one
+            name, jobs, complete, err, took = c["name"], kept["jobs"], False, None, time.monotonic() - started
+            if kept.get("live") is not None:
+                js.LIVE_TOTALS[name] = kept["live"]
+        else:
+            name, jobs, complete, err, took = js._timed_fetch(c)
+            if err is None and complete and mark and not guard.dropped:
+                pages[name] = dict(mark=mark, jobs=jobs, full_at=stamp(), live=js.LIVE_TOTALS.get(name))
+            elif err is None:
+                pages.pop(name, None)
         if guard.dropped:  # a partial read after dropping must never count as the board's listing
             jobs, complete, err = None, None, f"HTTP 429 on {guard.refusals} of {guard.requests} requests, board dropped"
         done += 1
@@ -300,7 +351,8 @@ def one_pass(max_boards, push):
             boards[name] = dict(jobs=jobs, complete=complete, err=None, read_at=stamp(), details=details,
                                 **({"live": js.LIVE_TOTALS[name]} if name in js.LIVE_TOTALS else {}))
             dirty = True
-            say(f"OK {name}: {len(jobs)} jobs in {took:.0f}s, {len(new)} new matching{'' if complete else ' (incomplete)'}"
+            say(f"OK {name}: {len(jobs)} jobs in {took:.0f}s, {len(new)} new matching"
+                f"{' (unchanged)' if reused else '' if complete else ' (incomplete)'}"
                 f"{f', {len(found)}/{len(targets)} descriptions' if targets else ''} [{done}, {len(queue)} left]")
             for j in new[:8]:
                 say(f"   NEW {name} | {j['title']} | {j.get('location', '')}")
@@ -311,6 +363,7 @@ def one_pass(max_boards, push):
         boards = prune(boards)
         if dirty and (time.time() - published >= PUBLISH_EVERY or not queue):
             write_snapshot(boards)
+            write_pages(pages)
             if push:
                 try:
                     publish()
@@ -326,6 +379,7 @@ def one_pass(max_boards, push):
             if dirty and push:  # nothing read waits out the rest
                 try:
                     write_snapshot(boards)
+                    write_pages(pages)
                     publish()
                     dirty = False
                     request_merge()
@@ -337,6 +391,7 @@ def one_pass(max_boards, push):
                 time.sleep(10)
     if dirty:
         write_snapshot(boards)
+        write_pages(pages)
         if push:
             publish()
             say(f"published {len(boards)} boards to {BRANCH}")
