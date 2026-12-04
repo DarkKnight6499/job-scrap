@@ -3477,12 +3477,14 @@ def _workday_id(c, apply_url):
     """(site, path) in the exact form the Workday listing uses, from a career site's apply link; None if it is not
     this company's board, so a mirror row can never get an id Workday would not."""
     parts = urllib.parse.urlsplit((apply_url or "").strip())
-    m = re.match(r"^/(?:[a-z]{2}-[A-Z]{2}/)?([^/]+)(/job/.+?)(?:/apply)?/?$", parts.path)
+    m = re.match(r"^/(?:[a-z]{2}-[A-Z]{2}/)?(?:recruiting/([^/]+)/)?([^/]+)(/job/.+?)(?:/apply)?/?$", parts.path)
     if parts.netloc.lower() != c["host"].lower() or not m:
         return None
+    if m.group(1) and m.group(1).lower() != str(c.get("tenant", "")).lower():  # a shared host: another employer's job
+        return None
     sites = c["site"] if isinstance(c["site"], list) else [c["site"]]
-    site = next((s for s in sites if s.lower() == m.group(1).lower()), None)
-    return (site, m.group(2)) if site else None
+    site = next((s for s in sites if s.lower() == m.group(2).lower()), None)
+    return (site, m.group(3)) if site else None
 
 
 def _mirror_row(c, found, title, location, career_url, posted):
@@ -3549,7 +3551,7 @@ def _talentbrew_mirror(c):
 
 
 MIRROR_PAGE_CAP = 120  # new job pages a sitemap mirror opens per board per run; the rest wait for later runs
-MIRROR_JOB_URL = re.compile(r"/(?:jobs?|jobdetails|vacanc(?:y|ies))/[^?#]*\d|/jobdetails\?id=[A-Z]*\d", re.I)
+MIRROR_JOB_URL = re.compile(r"/(?:jobs?|jobdetails|vacanc(?:y|ies))/[^?#]*\d|/jobdetails\?id=[A-Z]*\d|/job-detail/\d", re.I)
 _OTHER_LANGUAGE = re.compile(r"/(?:fr|fr-ca|de|es|pl|zh|zh-cn|ja|pt|pt-br)/", re.I)
 
 
@@ -3591,6 +3593,15 @@ def _robots_ok(url, rules):
     return rules[parts.netloc].can_fetch(UA["User-Agent"], url)
 
 
+def _live_host(page, sitemap):
+    """A sitemap generated on a test copy (careers-sit1.acme.com) names pages that live on the sitemap's own host."""
+    listed, own = urllib.parse.urlsplit(page), urllib.parse.urlsplit(sitemap).netloc
+    label, _, rest = own.partition(".")
+    if re.fullmatch(r"%s-(?:sit|uat|qa|stg|stage|test|dev)\d*\.%s" % (re.escape(label), re.escape(rest)), listed.netloc, re.I):
+        return listed._replace(netloc=own).geturl()
+    return page
+
+
 def _sitemap_job_urls(url, rules):
     """[(lastmod, job page url)] under a sitemap or sitemap index, staying on the employer's own domain."""
     found, queue, read = {}, [url], 0
@@ -3612,7 +3623,7 @@ def _sitemap_job_urls(url, rules):
             continue
         for block in re.findall(r"<url>(.*?)</url>", text, re.S):
             hit, mod = re.search(loc, block), re.search(r"<lastmod>\s*([^<\s]+)", block)
-            page = html.unescape(hit.group(1)) if hit else ""
+            page = _live_host(html.unescape(hit.group(1)) if hit else "", url)
             if MIRROR_JOB_URL.search(page) and not _OTHER_LANGUAGE.search(page) and _site_of(page) == _site_of(url):
                 found[page] = mod.group(1) if mod else ""
     return [(m, u) for u, m in found.items()]
