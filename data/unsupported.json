@@ -1705,6 +1705,15 @@
    "name": "Nomura Campus",
    "reason": "Campus board nomuracampus.tal.net (linked from nomura.com early careers) shows a human check on its board page and refuses the Atom feed the tal fetcher reads (checked 2026-12-02)",
    "url": "https://www.nomura.com/careers/early-careers/applications-faqs/"
+  },
+  {
+   "name": "Sumitomo Mitsui Trust Bank, New York Branch",
+   "reason": "The New York Branch (SMTBNY) posts its roles, such as Financial Analyst, only through job aggregators; no ATS board was found. The SmartRecruiters board in config.json belongs to Sumitomo Mitsui Trust Bank (U.S.A.) Limited, a separate entity, and stays polled"
+  },
+  {
+   "name": "China Merchants Bank, New York Branch",
+   "reason": "Lists openings on a static page of its own site (ny.cmbchina.com, Careers under About Us) with no ATS or feed",
+   "url": "https://ny.cmbchina.com/EN/AboutUs/NYDesc/ryzp_en.htm"
   }
  ]
 }
