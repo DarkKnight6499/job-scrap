@@ -99,10 +99,11 @@
   "live": 933
  },
  "PNC": {
-  "n": 1701,
-  "sig": "cd0952bb91ef",
+  "n": 900,
+  "sig": "cb1ad7aadc1b",
   "checked": "2026-12-04",
-  "changed": "2026-12-04"
+  "changed": "2026-12-04",
+  "live": 1684
  },
  "Northern Trust": {
   "n": 638,
@@ -3712,11 +3713,11 @@
   "changed": "2026-12-04"
  },
  "Aviva": {
-  "n": 124,
-  "sig": "6ad096dd9dc9",
+  "n": 128,
+  "sig": "e4bad028684c",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 124
+  "live": 128
  },
  "Hiscox": {
   "n": 101,
@@ -3770,17 +3771,17 @@
  },
  "Sonoco": {
   "n": 289,
-  "sig": "e968e2dfa0a6",
+  "sig": "6a151ede7632",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
   "live": 289
  },
  "Cadence Design Systems": {
-  "n": 695,
-  "sig": "686ce38f077e",
+  "n": 696,
+  "sig": "79bee8bd49d7",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 695
+  "live": 696
  },
  "Empower": {
   "n": 8,
@@ -3829,18 +3830,18 @@
   "changed": "2026-12-04"
  },
  "Western Union": {
-  "n": 87,
-  "sig": "621c8b328f7e",
+  "n": 92,
+  "sig": "5767facee87b",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 88
+  "live": 93
  },
  "AES": {
-  "n": 128,
-  "sig": "e6636b1b7782",
+  "n": 131,
+  "sig": "e3bfca062f38",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 128
+  "live": 131
  },
  "Xcel Energy": {
   "n": 14,
@@ -3896,15 +3897,15 @@
   "live": 0
  },
  "Avis Budget Group": {
-  "n": 442,
-  "sig": "59d01ae73467",
+  "n": 487,
+  "sig": "aca638f886de",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 442
+  "live": 488
  },
  "Entegris": {
-  "n": 616,
-  "sig": "9d300f5da9c7",
+  "n": 615,
+  "sig": "2aaca5e44a4d",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
   "live": 616
@@ -4022,11 +4023,11 @@
   "live": 149
  },
  "eBay": {
-  "n": 290,
-  "sig": "b92d62212f91",
+  "n": 293,
+  "sig": "93af42db1c65",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 290
+  "live": 293
  },
  "Etsy": {
   "n": 68,
@@ -4088,25 +4089,25 @@
   "live": 25
  },
  "Unum": {
-  "n": 55,
-  "sig": "3eb5bafa4e5d",
+  "n": 58,
+  "sig": "8d1bef0fb7b8",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 55
+  "live": 58
  },
  "Kemper": {
-  "n": 352,
-  "sig": "0061bae8848e",
+  "n": 351,
+  "sig": "59a632443d93",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 352
+  "live": 351
  },
  "Corebridge Financial": {
-  "n": 134,
-  "sig": "b25b11f28256",
+  "n": 135,
+  "sig": "7e57f79d6345",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 134
+  "live": 135
  },
  "Sixth Street": {
   "n": 21,
@@ -4135,11 +4136,11 @@
   "changed": "2026-12-04"
  },
  "HP Inc": {
-  "n": 889,
-  "sig": "7605d515bda0",
+  "n": 887,
+  "sig": "a743db568918",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 890
+  "live": 887
  },
  "Duke Energy": {
   "n": 62,
@@ -4149,11 +4150,11 @@
   "live": 62
  },
  "AEP": {
-  "n": 217,
-  "sig": "8acdb5ea4be1",
+  "n": 238,
+  "sig": "3fc62aba6975",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 217
+  "live": 238
  },
  "Walt Disney Company": {
   "n": 6,
@@ -4200,18 +4201,18 @@
   "changed": "2026-12-04"
  },
  "Nelnet": {
-  "n": 63,
-  "sig": "a4aef9b033ef",
-  "checked": "2026-12-04",
-  "changed": "2026-12-04",
-  "live": 63
- },
- "Advisor Group": {
   "n": 64,
-  "sig": "ac00f13428ff",
+  "sig": "deb1f5742adf",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
   "live": 64
+ },
+ "Advisor Group": {
+  "n": 65,
+  "sig": "845c8a6e5139",
+  "checked": "2026-12-04",
+  "changed": "2026-12-04",
+  "live": 65
  },
  "Finastra": {
   "n": 121,
@@ -4292,11 +4293,11 @@
   "changed": "2026-10-24"
  },
  "Dexcom": {
-  "n": 20,
-  "sig": "9d774d90a9dd",
+  "n": 292,
+  "sig": "7aa2c4cc906d",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 290
+  "live": 292
  },
  "Nike": {
   "n": 26,
@@ -4337,11 +4338,11 @@
   "changed": "2026-10-24"
  },
  "Marvell": {
-  "n": 435,
-  "sig": "3cda94b0b5a9",
+  "n": 437,
+  "sig": "28ccc909ede5",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 435
+  "live": 437
  },
  "Motorola Solutions": {
   "n": 856,
@@ -4357,18 +4358,18 @@
   "changed": "2026-10-23"
  },
  "Ryder": {
-  "n": 425,
-  "sig": "d6d25cc750fe",
+  "n": 419,
+  "sig": "b5801bd6eb4f",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 425
+  "live": 419
  },
  "Trimble": {
-  "n": 160,
-  "sig": "bb7608739892",
+  "n": 164,
+  "sig": "e1d419d152b1",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 160
+  "live": 164
  },
  "Jabil": {
   "n": 47,
@@ -4424,11 +4425,11 @@
   "live": 7
  },
  "Huron Consulting": {
-  "n": 257,
-  "sig": "f129661a7530",
+  "n": 258,
+  "sig": "14c49af99b51",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 257
+  "live": 258
  },
  "Stout": {
   "n": 43,
@@ -4485,11 +4486,11 @@
   "changed": "2026-10-24"
  },
  "Ingredion": {
-  "n": 196,
-  "sig": "e648dbb1e131",
+  "n": 197,
+  "sig": "3e11e2c0ce01",
   "checked": "2026-12-04",
   "changed": "2026-12-04",
-  "live": 196
+  "live": 197
  },
  "Portland General Electric": {
   "n": 31,
