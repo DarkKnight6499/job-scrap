@@ -9,9 +9,10 @@ public list API, then:
   - collects every Workday link and checks it with job_scout._workday_id, so a link only counts when it carries
     this company's own Workday host and site,
   - compares the ids it gets with the ids data/state.json and data/queue.json already hold for that board,
-  - for pages with a requisition id and no Workday link, counts how many known ids end in it. Workday adds -1, -2
-    to reposted requisitions and puts location and title in the id, so a requisition alone never gives the id of
-    a new posting: such a site is reported as "req_id" and never proposed as a mirror.
+  - for pages with a requisition id and no Workday link, joins it to the one known id that carries it, with
+    career_req_map.py (PR 32) when it is present and knows the employer. Workday adds -1, -2 to reposted
+    requisitions and puts location and title in the id, so a requisition never gives the id of a new posting:
+    such a site is reported as "req_id", with the exact known id per requisition, and never proposed as a mirror.
 
 Results (one row per company) go to career_domain_probe.json:
   status    proven   apply links carry this host and site, at least one id is already known, nothing points elsewhere
@@ -53,6 +54,11 @@ from pathlib import Path
 import job_scout as js
 from find_career_mirrors import candidates
 
+try:  # PR 32: per-employer requisition formats and the req -> known id join; optional until it is merged
+    import career_req_map as crm
+except ImportError:
+    crm = None
+
 UA = "job-scout/1.0"
 
 # Known career sites by the company name in data/config.json, found by web search on 2026-12-04 and not yet read:
@@ -77,7 +83,7 @@ START = {
     "DaVita": ["https://careers.davita.com/"],
     "Chewy": ["https://careers.chewy.com/"],
     "Applied Materials": ["https://careers.appliedmaterials.com/"],
-    "Protiviti": ["https://www.protiviti.com/us-en/careers"],
+    "Protiviti": ["https://careers.roberthalf.com/", "https://www.protiviti.com/us-en/careers"],
 }
 # The Eightfold list API needs the employer's domain parameter.
 EIGHTFOLD_DOMAIN = {"Morgan Stanley": "morganstanley.com", "M&T Bank": "mtb.com"}
@@ -214,6 +220,18 @@ def known_by_req(known_ids):
     return index
 
 
+def page_reqs(name, url, text, known, by_req):
+    """[(req, exact known id or None)] on one career page. Uses career_req_map (its per-employer formats, its URL
+    patterns and labelled page text, its one-known-id rule) when that module has the employer, else any R-/JR-
+    shaped id on a job page that some known id ends in."""
+    if crm and name in crm.REQ_FORMATS:
+        req = crm.req_from_url(name, url) or crm.req_from_text(name, text)
+        return [(req, crm.resolve(name, req, crm.build_index(known)))] if req else []
+    if not JOB_PATH.search(url):
+        return []
+    return [(rid, by_req[rid][0] if len(by_req[rid]) == 1 else None) for rid in sorted(set(REQ.findall(text))) if rid in by_req]
+
+
 def known_ids(name, state, queue):
     """Workday ids the scout already holds for one company: state.json keys plus queue.json "Company:/job/..." ids."""
     ids = set(state.get(name) or [])
@@ -284,9 +302,9 @@ def note(r):
     if r["method"] == "apply_link":
         return "some apply links point to another Workday host or site; check before mirroring"
     if r["method"] == "req_id":
-        unique = sum(1 for v in r["req_only"].values() if v["known"] == 1)
-        return (f"requisition ids only ({unique} of {len(r['req_only'])} map to one known id); a new posting's Workday "
-                "id cannot be built from a requisition, so not mirrorable this way")
+        exact = sum(1 for v in r["req_only"].values() if v["id"])
+        return (f"requisition ids only ({exact} of {len(r['req_only'])} join to exactly one known id); a new posting's "
+                "Workday id cannot be built from a requisition, so not a mirror (see career_req_map.py)")
     if r["redirected_to_workday"] or r["board_links"]:
         return "career site links straight to the Workday board"
     if r["pages_read"]:
@@ -329,10 +347,9 @@ def probe_company(p, c, starts, known, max_pages, eightfold_domain=None, guesses
         if any(js._workday_id(c, u) for u in found) and not r["career_host"]:
             r["career_host"] = host
         links.update(found)
-        if not found and JOB_PATH.search(final):
-            for rid in REQ.findall(text):
-                if rid in by_req:
-                    r["req_only"][rid] = {"page": final, "known": len(by_req[rid])}
+        if not found:
+            for rid, exact in page_reqs(c["name"], final, text, known, by_req):
+                r["req_only"][rid] = {"page": final, "known": len(by_req.get(rid, [])), "id": exact}
         queue[0:0] = job_links(final, text, 3)
         if host not in sitemap_hosts:
             sitemap_hosts.add(host)

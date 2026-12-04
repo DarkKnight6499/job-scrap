@@ -44,6 +44,7 @@ class FakeOpener:
 
 
 def run(pages, starts, known=KNOWN, **k):
+    pcd.crm = None  # generic requisition rule unless a test sets career_req_map
     opener = FakeOpener(pages)
     p = pcd.Probe(gap=0, opener=opener)
     return pcd.probe_company(p, C, starts, known, 12, **k), opener, p
@@ -116,7 +117,9 @@ def test_requisition_only_pages_are_reported_but_never_proposed():
              "https://careers.acme.com/job/risk-202": "Risk Analyst R-2020"}
     r, _, _ = run(pages, ["https://careers.acme.com/"])
     assert r["method"] == "req_id" and r["status"] == "partial" and r["mirror"] is None
-    assert r["req_only"]["R-1010"]["known"] == 1 and r["req_only"]["R-2020"]["known"] == 2  # R-2020 and its -1 repost
+    assert r["req_only"]["R-1010"] == {"page": "https://careers.acme.com/job/treasury-analyst-101", "known": 1,
+                                       "id": "/job/New-York-NY/Treasury-Analyst_R-1010"}
+    assert r["req_only"]["R-2020"]["known"] == 2 and r["req_only"]["R-2020"]["id"] is None  # R-2020 and its -1 repost: ambiguous
     assert r["sitemap_jobs"] == 1
 
 
@@ -140,3 +143,32 @@ def test_main_writes_results_and_proposals(tmp_path, monkeypatch):
     rows = json.loads(out.read_text())
     assert [r["name"] for r in rows] == ["Acme"]  # an already mirrored company is skipped
     assert json.loads(prop.read_text()) == {"Acme": {"ats": "phenom", "host": "careers.acme.com", "path": "/us/en/search-results"}}
+
+
+def test_career_req_map_is_used_when_it_knows_the_employer(monkeypatch):
+    class FakeMap:
+        REQ_FORMATS = {"Acme": r"R-\d{4}"}
+
+        @staticmethod
+        def req_from_url(name, url):
+            return "R-1010" if url.endswith("/jobs/r-1010/") else None
+
+        @staticmethod
+        def req_from_text(name, text):
+            return None
+
+        @staticmethod
+        def build_index(ids):
+            return {"R-1010": ["/job/New-York-NY/Treasury-Analyst_R-1010"]}
+
+        @staticmethod
+        def resolve(name, req, index):
+            paths = index.get(req, [])
+            return paths[0] if len(paths) == 1 else None
+
+    pages = {"https://careers.acme.com/robots.txt": 404, "https://careers.acme.com/en/jobs/r-1010/": "no labels here"}
+    opener = FakeOpener(pages)
+    monkeypatch.setattr(pcd, "crm", FakeMap)
+    r = pcd.probe_company(pcd.Probe(gap=0, opener=opener), C, ["https://careers.acme.com/en/jobs/r-1010/"], KNOWN, 12)
+    assert r["method"] == "req_id" and r["mirror"] is None
+    assert r["req_only"]["R-1010"]["id"] == "/job/New-York-NY/Treasury-Analyst_R-1010"
