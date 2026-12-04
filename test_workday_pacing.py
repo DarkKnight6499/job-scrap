@@ -102,3 +102,26 @@ def test_a_non_workday_429_does_not_touch_the_gate(monkeypatch):
     monkeypatch.setattr(js.urllib.request, "urlopen", fake_urlopen)
     monkeypatch.setattr(js.random, "random", lambda: 0.0)
     assert js.http("https://boards-api.greenhouse.io/v1/boards/acme/jobs") == {}
+
+import pytest  # noqa: E402
+
+
+@pytest.mark.parametrize("real, told, requests_at_most, complete", [
+    (66, 66, 6, True),     # a mid-sized board once cost 99 pages whatever its size
+    (60, 60, 6, True),
+    (200, 66, 12, False),  # the total understates the board: never call that listing whole
+])
+def test_a_whole_board_read_stops_just_past_its_total(monkeypatch, real, told, requests_at_most, complete):
+    asked = []
+
+    def fake(url, data=None, **k):
+        asked.append(data["offset"])
+        rows = [{"externalPath": f"/job/x/R{i}", "title": "Analyst", "locationsText": "New York"}
+                for i in range(data["offset"], min(data["offset"] + data["limit"], real))]
+        return {"total": told if data["offset"] == 0 else 0, "jobPostings": rows}
+    monkeypatch.setattr(js, "http", fake)
+    out = js.workday({"name": "Acme", "ats": "workday", "host": "acme.wd1.myworkdayjobs.com", "tenant": "acme",
+                      "site": "Careers", "search": ["treasury", "risk"]})
+    jobs, whole = out if isinstance(out, tuple) else (out, getattr(out, "complete", None))
+    assert len(asked) <= requests_at_most and whole is complete
+    assert len(jobs) == (real if complete else len(jobs))

@@ -1378,6 +1378,8 @@ def workday(c):
         limit = max(cap, min(total, ceiling)) if total is not None else cap  # page past cap, up to ceiling
         if len(rows) < page or (total is not None and page >= total):
             return rows, [], True, limit, total
+        if total and total + page < limit:  # stop one spare page past the total; completeness then needs a short page
+            return rows, list(range(page, total + page, page)), False, limit, None
         return rows, list(range(page, limit, page)), False, limit, total
 
     def later_page(task):
