@@ -1,0 +1,27 @@
+name: mirror-probe
+
+# Weekly look for career sites that can stand in for more Workday boards; reports only, config changes go through a PR.
+on:
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Probe Workday employers without a career-site mirror
+        run: |
+          set -o pipefail
+          python -u find_career_mirrors.py --workers 12 | tee probe.log
+          { echo "## Career sites that can be added"; grep FOUND probe.log || echo "none new"; } >> "$GITHUB_STEP_SUMMARY"
