@@ -13,6 +13,7 @@ import argparse
 import gzip
 import json
 import os
+import random
 import subprocess
 import sys
 import threading
@@ -98,14 +99,23 @@ def schedule_retry(retries, tries, c, err, pinned_names, now=None):
     return RETRY_AFTER_HOURS[n]
 
 
-def pass_order(ordered, fresh, mirrored, pinned_names, tried=()):
+def pass_order(ordered, fresh, mirrored, pinned_names, tried=(), seed=None):
     """Boards with no read still in the snapshot go first, unmirrored before mirrored (a career site already covers a
     mirrored one), so a restart or a long rest does not read the same small boards again while others wait. A pinned
     board leads only when it is due; one tried recently waits at the end, and next_board brings it back when due."""
     def key(c):
         pinned = c["name"] in pinned_names
         return (1 if not pinned else 2 if c["name"] in tried else 0, c["name"] in fresh, c["name"] in mirrored)
-    return sorted(ordered, key=key)
+    out = sorted(ordered, key=key)
+    if seed is None:
+        return out
+    pick, start = random.Random(seed), 0
+    for i in range(1, len(out) + 1):  # each group starts at a random point, so restarts do not open on the same boards
+        if i == len(out) or key(out[i]) != key(out[start]):
+            cut = pick.randrange(i - start)
+            out[start:i] = out[start + cut:i] + out[start:start + cut]
+            start = i
+    return out
 
 
 def next_board(queue, pinned, times, now=None, retries=None):
@@ -261,8 +271,9 @@ def one_pass(max_boards, push):
     dirty, published, done = False, time.time(), 0
     retries, tries, pinned_names = {}, {}, {c["name"] for c in pinned}
     recent = stamp(datetime.now(timezone.utc) - timedelta(hours=PINNED_EVERY_HOURS))
-    queue = pass_order(queue, set(boards), mirrored, pinned_names, {n for n, t in times.items() if t >= recent})
-    say(f"pass start: {len(queue)} Workday boards at {RATE} requests a second")
+    seed = random.randrange(10000)
+    queue = pass_order(queue, set(boards), mirrored, pinned_names, {n for n, t in times.items() if t >= recent}, seed)
+    say(f"pass start: {len(queue)} Workday boards at {RATE} requests a second, start seed {seed}")
     while not STOP.exists() and (max_boards is None or done < max_boards):
         ready = any(due_at <= stamp() for due_at, _ in retries.values())
         if not queue and not ready:  # retries not yet due are left to the next pass

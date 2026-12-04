@@ -209,3 +209,13 @@ def test_a_pinned_board_tried_recently_does_not_lead_and_its_refusal_starts_no_r
     g = wl.BoardGuard()
     assert not g.finish("HTTP 429", True) and not g.finish("HTTP 429", True)
     assert not g.finish("HTTP 429") and not g.finish("HTTP 429", True) and g.finish("HTTP 429")
+
+
+def test_a_seed_moves_the_start_point_inside_each_group_only():
+    ordered = [{"name": f"u{i}"} for i in range(6)] + [{"name": f"m{i}"} for i in range(4)]
+    mirrored = {f"m{i}" for i in range(4)}
+    runs = [[c["name"] for c in wl.pass_order(ordered, set(), mirrored, set(), seed=s)] for s in range(20)]
+    for names in runs:
+        assert sorted(names[:6]) == [f"u{i}" for i in range(6)] and sorted(names[6:]) == sorted(mirrored)
+        assert "".join(names[:6]) in "".join(f"u{i}" for i in range(6)) * 2  # rotated, not shuffled
+    assert len({names[0] for names in runs}) > 1
