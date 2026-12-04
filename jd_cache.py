@@ -40,7 +40,8 @@ def fetch_text(entry, c, board_cache):
     for attempt in range(3):  # session-based sites fail intermittently
         try:
             text, _, _ = job_scout.describe(c, {"id": job_id, "site": entry.get("site"), "url": entry.get("link"),
-                                                "location": entry.get("location", "")})
+                                                "location": entry.get("location", ""),
+                                                   "career_url": entry.get("career_link")})
             if text:
                 return text
         except Exception as e:  # noqa: BLE001
