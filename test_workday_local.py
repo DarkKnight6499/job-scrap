@@ -185,3 +185,9 @@ def test_detail_reads_stop_once_the_board_is_dropped():
             guard.dropped = True
             raise wl.Refused("429")
     assert wl.read_details(Js(), {}, [{"id": "a"}, {"id": "b"}], guard) == {} and calls == ["a"]
+
+
+def test_unread_unmirrored_boards_are_read_first():
+    ordered = [{"name": n} for n in ("Fresh", "Mirrored", "Unread", "Citi", "FreshMirrored")]
+    got = wl.pass_order(ordered, {"Fresh", "FreshMirrored", "Citi"}, {"Mirrored", "FreshMirrored"}, {"Citi"})
+    assert [c["name"] for c in got] == ["Citi", "Unread", "Mirrored", "Fresh", "FreshMirrored"]
