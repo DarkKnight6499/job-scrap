@@ -191,3 +191,11 @@ def test_unread_unmirrored_boards_are_read_first():
     ordered = [{"name": n} for n in ("Fresh", "Mirrored", "Unread", "Citi", "FreshMirrored")]
     got = wl.pass_order(ordered, {"Fresh", "FreshMirrored", "Citi"}, {"Mirrored", "FreshMirrored"}, {"Citi"})
     assert [c["name"] for c in got] == ["Citi", "Unread", "Mirrored", "Fresh", "FreshMirrored"]
+
+
+def test_the_rest_starts_short_grows_while_refusals_return_and_resets_after_a_good_run():
+    g = wl.BoardGuard()
+    assert [g.rest_seconds() for _ in range(4)] == [600, 1200, 1800, 1800]
+    for _ in range(wl.GOOD_RUN):
+        g.finish(None)
+    assert g.rest_seconds() == 600 and g.since == wl.GOOD_RUN and g.good == 0
