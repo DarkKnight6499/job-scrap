@@ -21,6 +21,7 @@ import job_scout as js
 SUFFIXES = r"\b(inc|incorporated|corp|corporation|company|co|group|holdings|plc|llc|ltd|the|financial|services|bank|and)\b"
 SEARCH_PATHS = ("/us/en/search-results", "/global/en/search-results", "/en/search-results", "/ca/en/search-results")
 MIN_MATCH = 0.9  # share of a site's first page whose apply links are this Workday board
+SAMPLE = 5  # job pages opened to accept a sitemap mirror
 
 
 def candidates(c):
@@ -28,7 +29,8 @@ def candidates(c):
     full = re.sub(r"[^a-z0-9]", "", name)
     short = re.sub(r"[^a-z0-9]", "", re.sub(SUFFIXES, " ", name))
     slugs = [s for s in dict.fromkeys((c["tenant"].lower(), full, short)) if len(s) > 2]
-    return [f"{p}.{s}.com" for s in slugs for p in ("careers", "jobs")]
+    known = js.load_json(js.HOME / "career_hosts.json", {}).get(c["name"], [])  # found by hand; guesses follow
+    return list(dict.fromkeys(known + [f"{p}.{s}.com" for s in slugs for p in ("careers", "jobs")]))
 
 
 def fetch(opener, url, data=None, headers=None, timeout=15):
@@ -89,10 +91,28 @@ def try_talentbrew(c, opener, host):
     return None
 
 
+def try_sitemap(c, host):
+    rules = {}
+    try:
+        if not js._robots_ok(f"https://{host}/", rules):
+            return None
+        starts = [s for s in rules[host].site_maps() or [] if js._site_of(s) == js._site_of(f"https://{host}/")]
+        for start in starts[:3] or [f"https://{host}/sitemap.xml"]:
+            listed = sorted(js._sitemap_job_urls(start, rules), reverse=True)
+            sample = [u for _, u in listed[:SAMPLE] if js._robots_ok(u, rules)]
+            hit = sum(js._page_workday_id(c, js._career_get(u, rules, timeout=30, headers={"Accept": "text/html"}).decode("utf-8", "ignore")) is not None
+                      for u in sample)
+            if len(sample) == SAMPLE and hit >= SAMPLE - 1:
+                return {"ats": "sitemap", "sitemap": start}, len(listed), f"{hit}/{len(sample)} pages"
+    except Exception:  # noqa: BLE001  next host
+        return None
+    return None
+
+
 def probe(c):
     notes = []
     for host in candidates(c):
-        opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
+        opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()), js.CareerRedirects({}))
         try:
             home_url, home = fetch(opener, f"https://{host}/")
         except Exception as e:  # noqa: BLE001  most guesses do not resolve
@@ -105,6 +125,7 @@ def probe(c):
             found = try_phenom(c, opener, final, home_url, home)
         elif re.search(r"talentbrew|tbcdn", home, re.I):
             found = try_talentbrew(c, opener, final)
+        found = found or try_sitemap(c, final)
         if found:
             return c["name"], found, notes
         notes.append(f"{host} -> {final} no usable Workday mirror")

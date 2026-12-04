@@ -71,6 +71,22 @@ jobs:
           path: shard_${{ matrix.shard }}.json
           retention-days: 1
 
+      # each sitemap mirror board is read by one shard, so only the files this shard changed go to the committing job
+      - name: Collect career-site page caches
+        id: pages
+        if: ${{ always() }}
+        run: |
+          git status --porcelain --untracked-files=all -- data/mirror_pages | cut -c4- > changed.txt
+          if [ -s changed.txt ]; then mkdir -p pages_out && xargs -a changed.txt cp -t pages_out && echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.pages.outputs.changed == 'true' }}
+        with:
+          name: mirror-pages-${{ matrix.shard }}
+          path: pages_out
+          retention-days: 1
+          overwrite: true
+
       # only the shard that fetched Societe Generale changes its row cache; hand it to the committing job
       - name: Check Societe Generale cache
         id: sg
@@ -113,6 +129,13 @@ jobs:
         with:
           name: sg-cache
           path: data
+
+      - uses: actions/download-artifact@v4
+        continue-on-error: true  # absent when no career-site cache changed
+        with:
+          pattern: mirror-pages-*
+          path: data/mirror_pages
+          merge-multiple: true
 
       - name: Mark every board unread for a laptop-only merge
         if: ${{ inputs.local_only }}
@@ -188,6 +211,7 @@ jobs:
           git add data/state.json data/queue.json data/fetch_times.json data/board_freshness.json data/multisite_cache.json health.json
           git add data/societegenerale_cache.json 2>/dev/null || true
           git add data/workday_local_used.json 2>/dev/null || true
+          git add data/mirror_pages 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Update job-scout state [skip ci]"
           for i in 1 2 3 4 5; do
@@ -199,6 +223,8 @@ jobs:
               git add data/filtered.json data/fetch_times.json data/board_freshness.json data/multisite_cache.json health.json
               git checkout --theirs data/societegenerale_cache.json 2>/dev/null || true
               git add data/societegenerale_cache.json 2>/dev/null || true
+              git checkout --theirs data/mirror_pages 2>/dev/null || true
+              git add data/mirror_pages 2>/dev/null || true
               GIT_EDITOR=true git rebase --continue || { git rebase --abort; echo "state conflict, aborting"; exit 1; }
             fi
             sleep $((RANDOM % 10 + 1))
