@@ -3549,7 +3549,7 @@ def _talentbrew_mirror(c):
 
 
 MIRROR_PAGE_CAP = 120  # new job pages a sitemap mirror opens per board per run; the rest wait for later runs
-MIRROR_JOB_URL = re.compile(r"/(?:jobs?|vacanc(?:y|ies))/[^?#]*\d", re.I)
+MIRROR_JOB_URL = re.compile(r"/(?:jobs?|jobdetails|vacanc(?:y|ies))/[^?#]*\d|/jobdetails\?id=[A-Z]*\d", re.I)
 _OTHER_LANGUAGE = re.compile(r"/(?:fr|fr-ca|de|es|pl|zh|zh-cn|ja|pt|pt-br)/", re.I)
 
 
@@ -3672,7 +3672,7 @@ def _sitemap_mirror(c):
     rules = {}
     listed = _sitemap_job_urls(c["mirror"]["sitemap"], rules)
     include = [_title_words(t) for t in _area_terms(load_json(HOME / "config.json", {}).get("filters", {}).get("title_include", []))]
-    if include:  # the title is in the URL, so pages that cannot match are never opened
+    if include and c["mirror"].get("title_in_url", True):  # then pages that cannot match are never opened
         listed = [(m, u) for m, u in listed if contains_any(_title_words(urllib.parse.unquote(urllib.parse.urlsplit(u).path)), include)]
     store = HOME / "mirror_pages" / (re.sub(r"[^a-z0-9]+", "-", c["name"].lower()).strip("-") + ".json")
     known = load_json(store, {})

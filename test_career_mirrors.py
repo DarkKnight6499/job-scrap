@@ -166,3 +166,17 @@ def test_a_redirect_onto_workday_or_a_disallowed_page_is_not_followed(target):
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_job_pages_without_a_title_in_the_address_are_still_read(tmp_path, monkeypatch):
+    monkeypatch.setattr(js, "HOME", tmp_path)
+    (tmp_path / "config.json").write_text(json.dumps({"filters": {"title_include": ["treasury"]}}))
+    base = "https://www.acme.com"
+    page = f"{base}/us-en/careers/jobdetails?id=R00360012_en"
+    pages = {f"{base}/robots.txt": "", f"{base}/map.xml": f"<url><loc>{page}</loc></url>"
+             f"<url><loc>{base}/search/jobdetails/treasury-lead/c5f8c7eb-d411</loc></url>",
+             page: '<meta property="og:title" content="Treasury Lead"><a href="https://acme.wd5.myworkdayjobs.com/Careers/job/NY/Lead_R9">a</a>',
+             f"{base}/search/jobdetails/treasury-lead/c5f8c7eb-d411": "no link"}
+    monkeypatch.setattr(js, "http", lambda url, **k: pages[url].encode())
+    c = dict(C, mirror={"ats": "sitemap", "sitemap": f"{base}/map.xml", "title_in_url": False})
+    assert [j["id"] for j in js.workday_mirror(c)[0]] == ["/job/NY/Lead_R9"]

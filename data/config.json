@@ -2637,6 +2637,7 @@
   {
    "name": "Accenture",
    "ats": "workday",
+   "mirror": {"ats": "sitemap", "sitemap": "https://www.accenture.com/us-en/jobpostings-sitemap.xml", "title_in_url": false},
    "host": "accenture.wd103.myworkdayjobs.com",
    "tenant": "accenture",
    "site": "AccentureCareers",
@@ -6252,6 +6253,7 @@
   {
    "name": "Huntington Bancshares",
    "ats": "workday",
+   "mirror": {"ats": "sitemap", "sitemap": "https://huntington-careers.com/sitemap.xml"},
    "host": "huntington.wd12.myworkdayjobs.com",
    "tenant": "huntington",
    "site": "HNBcareers",
@@ -6903,6 +6905,7 @@
   {
    "name": "Cardinal Health",
    "ats": "workday",
+   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.cardinalhealth.com/sitemap.xml"},
    "host": "cardinalhealth.wd1.myworkdayjobs.com",
    "tenant": "cardinalhealth",
    "site": "EXT",
@@ -6943,6 +6946,7 @@
   {
    "name": "Cinemark",
    "ats": "workday",
+   "mirror": {"ats": "sitemap", "sitemap": "https://careers.cinemark.com/sitemap.xml"},
    "host": "cinemark.wd1.myworkdayjobs.com",
    "tenant": "cinemark",
    "site": "cinemark",
@@ -8249,6 +8253,7 @@
   {
    "name": "USAA",
    "ats": "workday",
+   "mirror": {"ats": "sitemap", "sitemap": "https://www.usaajobs.com/sitemap.xml"},
    "host": "usaa.wd1.myworkdayjobs.com",
    "tenant": "usaa",
    "site": "USAAJOBSWD",
@@ -10121,6 +10126,7 @@
   {
    "name": "Pacific Life",
    "ats": "workday",
+   "mirror": {"ats": "phenom", "host": "careers.pacificlife.com", "path": "/us/en/search-results"},
    "host": "pacificlife.wd1.myworkdayjobs.com",
    "tenant": "pacificlife",
    "site": "pacificlifecareers",
@@ -11358,6 +11364,7 @@
   {
    "name": "GE Vernova",
    "ats": "workday",
+   "mirror": {"ats": "sitemap", "sitemap": "https://careers.gevernova.com/sitemap.xml"},
    "host": "gevernova.wd5.myworkdayjobs.com",
    "tenant": "gevernova",
    "site": "Vernova_ExternalSite",
@@ -11394,6 +11401,7 @@
   {
    "name": "General Motors",
    "ats": "workday",
+   "mirror": {"ats": "sitemap", "sitemap": "https://search-careers.gm.com/sitemap.xml"},
    "host": "generalmotors.wd5.myworkdayjobs.com",
    "tenant": "generalmotors",
    "site": "Careers_GM",
@@ -13552,6 +13560,7 @@
   {
    "name": "Procter & Gamble",
    "ats": "workday",
+   "mirror": {"ats": "phenom", "host": "www.pgcareers.com", "path": "/us/en/search-results"},
    "host": "pg.wd5.myworkdayjobs.com",
    "tenant": "pg",
    "site": "1000",
@@ -16626,6 +16635,7 @@
   {
    "name": "TIAA",
    "ats": "workday",
+   "mirror": {"ats": "sitemap", "sitemap": "https://careers.tiaa.org/sitemap.xml"},
    "host": "tiaa.wd1.myworkdayjobs.com",
    "tenant": "tiaa",
    "site": "Search",
@@ -24115,6 +24125,7 @@
   {
    "name": "Cornell University",
    "ats": "workday",
+   "mirror": {"ats": "phenom", "host": "jobs.hr.cornell.edu", "path": "/us/en/search-results"},
    "host": "cornell.wd1.myworkdayjobs.com",
    "tenant": "cornell",
    "site": "CornellCareerPage",
