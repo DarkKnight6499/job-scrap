@@ -65,3 +65,13 @@ def test_both_links_show_on_the_page(tmp_path):
     js.write_queue_html([row], str(page))
     text = page.read_text(encoding="utf-8")
     assert text.index(row["link"]) < text.index(row["career_link"])
+
+
+def test_found_mirrors_are_added_to_the_config_without_rewriting_it(tmp_path):
+    import find_career_mirrors as finder
+    assert "careers.acme.com" in finder.candidates(dict(C, name="Acme Financial Group"))
+    cfg = tmp_path / "config.json"
+    cfg.write_bytes(b'{"companies": [\r\n {\r\n  "name": "Acme",\r\n  "ats": "workday",\r\n  "host": "h"\r\n }\r\n]}\r\n')
+    finder.add_to_config({"Acme": {"ats": "talentbrew", "host": "careers.acme.com"}}, cfg)
+    out = cfg.read_bytes()
+    assert json.loads(out)["companies"][0]["mirror"]["host"] == "careers.acme.com" and out.count(b"\r\n") == 8
