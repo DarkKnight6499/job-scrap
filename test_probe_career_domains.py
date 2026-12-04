@@ -1,7 +1,11 @@
 """probe_career_domains.py reads career sites only, keeps robots.txt and refusals, and proves ids against known ones."""
 import io
 import json
+import threading
 import urllib.error
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import pytest
 
 import probe_career_domains as pcd
 
@@ -36,6 +40,8 @@ class FakeOpener:
         url = req.full_url
         self.asked.append((url, req.get_header("User-agent")))
         page = self.pages.get(url, 404)
+        if isinstance(page, tuple) and page[0] == "302":
+            raise urllib.error.HTTPError(url, 302, "x", {"Location": page[1]}, io.BytesIO(b""))
         if isinstance(page, int):
             raise urllib.error.HTTPError(url, page, "x", {}, io.BytesIO(b""))
         if isinstance(page, tuple):
@@ -73,6 +79,47 @@ def test_workday_hosts_are_never_requested_even_on_a_redirect():
     assert r["redirected_to_workday"] == ["https://acme.wd5.myworkdayjobs.com/Careers"]
     assert r["status"] == "none" and r["mirror"] is None
     assert r["note"] == "career site links straight to the Workday board"
+
+
+def test_each_redirect_hop_is_checked_before_it_is_requested():
+    pages = {"https://www.acme.com/robots.txt": 404, "https://www.acme.com/a": ("302", "https://acme.wd5.myworkdayjobs.com/Careers"),
+             "https://www.acme.com/b": ("302", "https://careers.acme.com/private/1"),
+             "https://careers.acme.com/robots.txt": "User-agent: *\nDisallow: /private\n"}
+    r, opener, _ = run(pages, ["https://www.acme.com/a", "https://www.acme.com/b"])
+    asked = [u for u, _ in opener.asked]
+    assert not any("myworkdayjobs" in u or "/private" in u for u in asked)
+    assert r["redirected_to_workday"] == ["https://acme.wd5.myworkdayjobs.com/Careers"]
+    assert "https://www.acme.com/b: disallowed by robots.txt" in r["refused"]
+
+
+def test_the_real_opener_does_not_follow_a_redirect_by_itself():
+    asked = []
+
+    class Site(BaseHTTPRequestHandler):
+        def do_GET(self):
+            asked.append(self.path)
+            self.send_response(302)
+            self.send_header("Location", "/elsewhere")
+            self.end_headers()
+
+        def log_message(self, *a):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Site)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with pytest.raises(urllib.error.HTTPError) as hit:
+            pcd.Probe(gap=0)._open(f"http://127.0.0.1:{server.server_port}/a")
+        assert hit.value.code == 302 and asked == ["/a"]
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_an_ordinary_page_with_recaptcha_is_not_a_challenge():
+    body = '<script src="https://www.google.com/recaptcha/api.js"></script><script src="/cdn-cgi/challenge-platform/x.js"></script>'
+    r, _, p = run({"https://careers.acme.com/robots.txt": 404, "https://careers.acme.com/x": body + PHENOM}, ["https://careers.acme.com/x"])
+    assert not p.stopped and r["status"] == "proven"
 
 
 def test_robots_disallow_is_honoured():

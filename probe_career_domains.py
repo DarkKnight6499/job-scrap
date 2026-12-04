@@ -60,6 +60,7 @@ except ImportError:
     crm = None
 
 UA = "job-scout/1.0"
+MAX_HOPS = 4  # redirects followed per page
 
 # Known career sites by the company name in data/config.json, found by web search on 2026-12-04 and not yet read:
 # the probe is what checks them. Guessed careers./jobs. hosts are tried after these.
@@ -91,7 +92,8 @@ READERS = ("phenom", "talentbrew")  # mirror types job_scout reads today
 
 WORKDAY_HOST = re.compile(r"(^|\.)(myworkdayjobs|myworkdaysite|myworkday)\.com$", re.I)
 WORKDAY_LINK = re.compile(r"https?:(?:\\?/){2}[a-z0-9.-]+\.(?:myworkdayjobs|myworkdaysite)\.com(?:\\?/[^\s\"'<>\\]*)*", re.I)
-CHALLENGE = re.compile(r"cf-chl|challenge-platform|cf_chl_opt|Just a moment\.\.\.|Attention Required!|captcha|"
+# ordinary pages load reCAPTCHA and Cloudflare's detection script, so neither word alone means a challenge
+CHALLENGE = re.compile(r"cf-chl|cf_chl_opt|Just a moment\.\.\.|Attention Required!|"
                        r"_Incapsula_Resource|px-captcha|<title>Access Denied", re.I)
 PLATFORMS = (("phenom", r"phenompeople|phApp\.ddo"), ("talentbrew", r"talentbrew|tbcdn\.talentbrew"),
              ("eightfold", r"eightfold|static\.vscdn\.net"), ("beesite", r"beesite"), ("avature", r"avature"),
@@ -100,10 +102,23 @@ JOB_PATH = re.compile(r"(/jobs?/|jobdetail|job-detail|/details?/|search-roles/.+
 REQ = re.compile(r"\b((?:PT-)?JR\d{5,}|R-?\d{4,})\b")
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """urllib would follow a redirect before any check, so each hop comes back to get() instead."""
+
+    def redirect_request(self, *a):
+        return None
+
+
+def redirect_target(url, error):
+    """Where a 3xx answer points, or None."""
+    location = error.headers.get("Location") if 300 <= error.code < 400 and error.headers else None
+    return urllib.parse.urljoin(url, location) if location else None
+
+
 class Probe:
     def __init__(self, gap=1.5, opener=None):
         self.gap = gap
-        self.opener = opener or urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
+        self.opener = opener or urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()), _NoRedirect())
         self.robots = {}  # host -> RobotFileParser, True (no rules) or a reason string (blocked)
         self.stopped = {}  # host -> why it was stopped this run
         self.last = {}  # host -> time of the last request
@@ -132,7 +147,16 @@ class Probe:
         with self._host_lock("robots:" + host):
             if host not in self.robots:
                 try:
-                    _, _, text, _ = self._open(f"https://{host}/robots.txt")
+                    url = f"https://{host}/robots.txt"
+                    for hop in range(MAX_HOPS + 1):
+                        try:
+                            _, _, text, _ = self._open(url)
+                            break
+                        except urllib.error.HTTPError as e:
+                            target = redirect_target(url, e)
+                            if not target or hop == MAX_HOPS or WORKDAY_HOST.search(urllib.parse.urlsplit(target).netloc):
+                                raise
+                            url = target
                     rules = urllib.robotparser.RobotFileParser()
                     rules.parse(text.splitlines())
                     self.robots[host] = rules
@@ -146,7 +170,7 @@ class Probe:
         rules = self._rules(host)
         return list(rules.site_maps() or []) if isinstance(rules, urllib.robotparser.RobotFileParser) else []
 
-    def get(self, url, headers=None):
+    def get(self, url, headers=None, hops=0):
         """(status, final url, text); status None with a reason when the page may not or could not be read."""
         parts = urllib.parse.urlsplit(url)
         host = parts.netloc.lower()
@@ -165,6 +189,13 @@ class Probe:
         try:
             status, final, text, hdrs = self._open(url, headers)
         except urllib.error.HTTPError as e:
+            target = redirect_target(url, e)
+            if target:
+                if WORKDAY_HOST.search(urllib.parse.urlsplit(target).netloc):  # noted, never requested
+                    return e.code, target, ""
+                if hops >= MAX_HOPS:
+                    return None, "too many redirects", ""
+                return self.get(target, headers, hops + 1)  # the new address passes every check again
             if e.code in (401, 403, 429) or (e.headers and e.headers.get("cf-mitigated")):
                 self.stopped[host] = f"HTTP {e.code}"  # a refusal: no retry and no other route
             return e.code, url, ""
