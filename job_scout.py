@@ -332,6 +332,23 @@ def _gate_for(url):
     return _WORKDAY_GATE if "/wday/cxs/" in url else None
 
 
+BOT_CHALLENGE = "bot challenge, host skipped for this run"
+_CHALLENGED = {}  # _challenge_key(url) -> status of the challenge reply
+
+
+def _challenge_key(url):
+    """The host, plus the tenant on Workday's CXS API because *.myworkdaysite.com hosts are shared."""
+    parts = urllib.parse.urlsplit(url)
+    path = parts.path.split("/")
+    tenant = path[3] if path[1:3] == ["wday", "cxs"] and len(path) > 3 else ""
+    return f"{parts.netloc}/{tenant}"
+
+
+def clear_challenged():
+    """The laptop loop runs for hours, so each board visit asks again."""
+    _CHALLENGED.clear()
+
+
 def http(url, data=None, headers=None, timeout=20, raw=False):
     h = dict(UA)
     body = None
@@ -344,7 +361,10 @@ def http(url, data=None, headers=None, timeout=20, raw=False):
         h.update(headers)
     req = urllib.request.Request(url, data=body, headers=h)
     gate = _gate_for(url)
+    key = _challenge_key(url)
     for attempt in range(RETRY_429_MAX + 1):
+        if key in _CHALLENGED:  # same status as the challenge, so callers still read it as unread, never as gone
+            raise urllib.error.HTTPError(url, _CHALLENGED[key], BOT_CHALLENGE, {}, None)
         if gate:
             gate.wait()
         try:
@@ -352,6 +372,12 @@ def http(url, data=None, headers=None, timeout=20, raw=False):
                 payload = r.read()
             break
         except urllib.error.HTTPError as e:
+            if e.headers and e.headers.get("cf-mitigated") == "challenge":  # retrying a bot check never passes it
+                _CHALLENGED[key] = e.code
+                e.msg = f"{e.msg} ({BOT_CHALLENGE})"
+                if gate:
+                    gate.pause(0)  # no wait; workday_local.py counts refusals here
+                raise
             if e.code not in (429, 502, 503, 504) or attempt == RETRY_429_MAX:
                 raise
             try:

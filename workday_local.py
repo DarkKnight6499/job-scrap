@@ -34,6 +34,7 @@ DETAIL_MAX = 60             # description reads per board visit
 BACKFILL_SINCE = "2026-12-01"  # the runner has been refused since then; older rows were cached before
 SENT_DAYS = 7
 REFUSED_SHARE, REFUSED_MIN, REFUSED_BOARDS, COOL_OFF = 0.5, 15, 2, 1800  # a board over half refused is dropped; 2 in a row: rest 30 min
+RETRY_AFTER_HOURS = (1, 2, 4)  # a refused board comes back this long after each refusal, then waits for the next pass
 
 
 def stamp(now=None):
@@ -83,13 +84,30 @@ def prune(boards, now=None):
     return {n: r for n, r in boards.items() if r.get("read_at", "") >= cut}
 
 
-def next_board(queue, pinned, times, now=None):
-    """The pinned board that has gone unread longest past PINNED_EVERY_HOURS, else the next board of the pass."""
+def schedule_retry(retries, tries, c, err, pinned_names, now=None):
+    """Queues a refused board for a later try in this pass; returns the wait in hours, or None."""
+    name = c["name"]
+    if err is None or "429" not in str(err) or name in pinned_names:  # pinned boards already come back on their own
+        return None
+    n = tries.get(name, 0)
+    if n >= len(RETRY_AFTER_HOURS):
+        return None
+    tries[name] = n + 1
+    retries[name] = (stamp((now or datetime.now(timezone.utc)) + timedelta(hours=RETRY_AFTER_HOURS[n])), c)
+    return RETRY_AFTER_HOURS[n]
+
+
+def next_board(queue, pinned, times, now=None, retries=None):
+    """The pinned board that has gone unread longest past PINNED_EVERY_HOURS, else a refused board whose retry is due,
+    else the next board of the pass."""
     cut = stamp((now or datetime.now(timezone.utc)) - timedelta(hours=PINNED_EVERY_HOURS))
     due = sorted((c for c in pinned if times.get(c["name"], "") < cut), key=lambda c: times.get(c["name"], ""))
     if due:
         queue[:] = [c for c in queue if c["name"] != due[0]["name"]]
         return due[0]
+    ready = sorted((due_at, n) for n, (due_at, _) in (retries or {}).items() if due_at <= stamp(now))
+    if ready:
+        return retries.pop(ready[0][1])[1]
     return queue.pop(0) if queue else None
 
 
@@ -216,9 +234,14 @@ def one_pass(max_boards, push):
     old = stamp(datetime.now(timezone.utc) - timedelta(days=SENT_DAYS))
     sent = {i: t for i, t in read_json(SENT, {}).items() if t >= old}
     dirty, published, done = False, time.time(), 0
+    retries, tries, pinned_names = {}, {}, {c["name"] for c in pinned}
     say(f"pass start: {len(queue)} Workday boards at {RATE} requests a second")
-    while queue and not STOP.exists() and (max_boards is None or done < max_boards):
-        c = next_board(queue, pinned, times)
+    while not STOP.exists() and (max_boards is None or done < max_boards):
+        ready = any(due_at <= stamp() for due_at, _ in retries.values())
+        if not queue and not ready:  # retries not yet due are left to the next pass
+            break
+        c = next_board(queue, pinned, times, retries=retries)
+        js.clear_challenged()
         guard.start()
         name, jobs, complete, err, took = js._timed_fetch(c)
         if guard.dropped:  # a partial read after dropping must never count as the board's listing
@@ -244,7 +267,9 @@ def one_pass(max_boards, push):
             for j in new[:8]:
                 say(f"   NEW {name} | {j['title']} | {j.get('location', '')}")
         else:
-            say(f"FAIL {name}: {str(err)[:120]} [{done}, {len(queue)} left]")
+            wait_hours = schedule_retry(retries, tries, c, err, pinned_names)
+            say(f"FAIL {name}: {str(err)[:120]} [{done}, {len(queue)} left]"
+                f"{f', retry in {wait_hours} h' if wait_hours else ''}")
         boards = prune(boards)
         if dirty and (time.time() - published >= PUBLISH_EVERY or not queue):
             write_snapshot(boards)
