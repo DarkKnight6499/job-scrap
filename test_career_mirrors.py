@@ -180,3 +180,21 @@ def test_job_pages_without_a_title_in_the_address_are_still_read(tmp_path, monke
     monkeypatch.setattr(js, "http", lambda url, **k: pages[url].encode())
     c = dict(C, mirror={"ats": "sitemap", "sitemap": f"{base}/map.xml", "title_in_url": False})
     assert [j["id"] for j in js.workday_mirror(c)[0]] == ["/job/NY/Lead_R9"]
+
+
+@pytest.mark.parametrize("link, expected", [
+    ("https://wd3.myworkdaysite.com/recruiting/acme/Careers/job/London/Lead_R1/apply", ("Careers", "/job/London/Lead_R1")),
+    ("https://wd3.myworkdaysite.com/en-US/recruiting/acme/Careers/job/London/Lead_R1", ("Careers", "/job/London/Lead_R1")),
+    ("https://wd3.myworkdaysite.com/recruiting/other/Careers/job/London/Lead_R1", None),
+])
+def test_shared_workday_host_links_give_ids_only_for_this_employer(link, expected):
+    c = {"host": "wd3.myworkdaysite.com", "tenant": "acme", "site": "Careers"}
+    assert js._workday_id(c, link) == expected
+
+
+def test_pages_listed_on_a_test_copy_are_read_from_the_live_host():
+    sitemap = "https://careers.acme.com/sitemap.xml"
+    assert js._live_host("https://careers-sit1.acme.com/en-us/job-detail/1/x", sitemap) == "https://careers.acme.com/en-us/job-detail/1/x"
+    for other in ("https://careers-eu.acme.com/job/1", "https://careers-sit1.evil.com/job/1", "https://jobs.acme.com/job/1"):
+        assert js._live_host(other, sitemap) == other
+    assert js.MIRROR_JOB_URL.search("https://careers.acme.com/en-us/job-detail/26040468/analyst")
