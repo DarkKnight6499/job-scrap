@@ -4718,6 +4718,7 @@
   {
    "name": "RGA",
    "ats": "workday",
+   "mirror": {"ats": "phenom", "host": "www.rgarecareers.com", "path": "/us/en/search-results"},
    "host": "rgare.wd1.myworkdayjobs.com",
    "tenant": "rgare",
    "site": "Careers",
@@ -9739,6 +9740,7 @@
   {
    "name": "FIS",
    "ats": "workday",
+   "mirror": {"ats": "phenom", "host": "careers.fisglobal.com", "path": "/us/en/search-results"},
    "host": "fis.wd5.myworkdayjobs.com",
    "tenant": "fis",
    "site": "SearchJobs",
@@ -19598,6 +19600,7 @@
   {
    "name": "Beth Israel Lahey Health",
    "ats": "workday",
+   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.bilh.org/sitemap.xml"},
    "host": "bilh.wd1.myworkdayjobs.com",
    "tenant": "bilh",
    "site": "External",
