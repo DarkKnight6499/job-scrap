@@ -34,7 +34,7 @@ DETAIL_MAX = 60             # description reads per board visit
 BACKFILL_SINCE = "2026-12-01"  # the runner has been refused since then; older rows were cached before
 SENT_DAYS = 7
 REFUSED_SHARE, REFUSED_MIN, REFUSED_BOARDS = 0.5, 15, 2  # a board over half refused is dropped; 2 in a row: rest
-RESTS, GOOD_RUN = (600, 1200, 1800), 20  # the rest grows while fewer than GOOD_RUN boards are read between rests
+RESTS, GOOD_RUN = (600,), 20  # on trial at a flat 10 min; add longer steps here if the log shows refusals returning at once
 RETRY_AFTER_HOURS = (1, 2, 4)  # a refused board comes back this long after each refusal, then waits for the next pass
 
 

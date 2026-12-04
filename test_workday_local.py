@@ -193,7 +193,8 @@ def test_unread_unmirrored_boards_are_read_first():
     assert [c["name"] for c in got] == ["Citi", "Unread", "Mirrored", "Fresh", "FreshMirrored"]
 
 
-def test_the_rest_starts_short_grows_while_refusals_return_and_resets_after_a_good_run():
+def test_the_rest_starts_short_grows_while_refusals_return_and_resets_after_a_good_run(monkeypatch):
+    monkeypatch.setattr(wl, "RESTS", (600, 1200, 1800))
     g = wl.BoardGuard()
     assert [g.rest_seconds() for _ in range(4)] == [600, 1200, 1800, 1800]
     for _ in range(wl.GOOD_RUN):
