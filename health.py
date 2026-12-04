@@ -17,6 +17,7 @@ import atomic_json
 
 
 ROOT = Path(__file__).resolve().parent
+UNREAD_DAYS = 3  # a board with no error-free read this long is listed with its age
 
 
 def _timestamp(value):
@@ -154,6 +155,9 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
     fetch_stale = [name for name in names if last_fetch_ok[name] is not None
                    and _timestamp(last_fetch_ok[name]) < now - timedelta(hours=stale_hours)]
     fetch_unknown = [name for name in names if last_fetch_ok[name] is None]
+    unread = sorted((_timestamp(last_fetch_ok[name]), name) for name in names if last_fetch_ok[name] is not None
+                    and _timestamp(last_fetch_ok[name]) <= now - timedelta(days=UNREAD_DAYS))
+    unread_days = [f"{name} ({(now - read).days} days)" for read, name in unread]  # longest unread first
     pending = [e for e in queue if e.get("alert_pending")]
     eligible = [e for e in pending if not e.get("closed_on") and e.get("state") == "new"
                 and e.get("alert_attempts", 1) < alert_max_attempts]
@@ -177,6 +181,7 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
         "no_success_lately": len(stale) + len(unknown), "success_history_unknown": len(unknown),
         "no_fetch_lately": len(fetch_stale) + len(fetch_unknown), "fetch_history_unknown": len(fetch_unknown),
         "companies_without_seeded_state": sum(name not in state for name in names),
+        "unread_for_days": len(unread_days),
     }
     return {
         "version": 1, "run_id": run_id, "generated_at": generated,
@@ -184,7 +189,7 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
         "counts": counts,
         "companies": {"missing": missing, "failed": failed, "incomplete": incomplete,
                       "zero_results": zero, "stale_success": stale, "unknown_success": unknown,
-                      "stale_fetch": fetch_stale, "unknown_fetch": fetch_unknown},
+                      "stale_fetch": fetch_stale, "unknown_fetch": fetch_unknown, "unread_days": unread_days},
         "description_failures": observed["description_failures"],
         "input_errors": sorted(set(errors)), "last_success": last_success,
         "last_fetch_ok": last_fetch_ok,
@@ -232,6 +237,7 @@ def render_markdown(summary, limit=20):
         ("Success history unknown", "success_history_unknown"),
         ("No successful fetch of any kind lately (the real stale list)", "no_fetch_lately"),
         ("Fetch history unknown", "fetch_history_unknown"),
+        (f"Not read for {UNREAD_DAYS} days or more", "unread_for_days"),
     ]
     lines = ["## Job scout health", "", f"Generated: {summary['generated_at']}.", "",
              f"Scout completed: {'yes' if summary['scout_finished'] else 'not confirmed'}.", "",
@@ -242,7 +248,8 @@ def render_markdown(summary, limit=20):
     lines.extend(["", "Fetched OK includes empty and incomplete responses. Fetch freshness (last_fetch_ok) advances on every error-free response, so an empty or unchanged board still counts as scraped. Content history (last_success) advances only on complete, nonempty listings.", "",
                   "Descriptions omitted from a bulk listing are unknown, not failed. Observed missing descriptions count distinct company/title pairs from explicit empty descriptions and logged detail failures. Queue description_status flags report unresolved failures when present; legacy rows have unknown status. Description bodies are not stored.", "",
                   f"Freshness window: {summary['stale_hours']} hours. Legacy state IDs and queue sighting dates do not prove a successful complete fetch. Unknown history is shown separately. Closed/reopened counters come from the final scout log, not daily date fields."])
-    groups = [("Missing fetches", summary["companies"]["missing"]),
+    groups = [(f"Not read for {UNREAD_DAYS} days or more, longest first", summary["companies"]["unread_days"]),
+              ("Missing fetches", summary["companies"]["missing"]),
               ("Failed fetches", summary["companies"]["failed"]),
               ("Incomplete boards", summary["companies"]["incomplete"]),
               ("Zero-result companies", summary["companies"]["zero_results"]),
