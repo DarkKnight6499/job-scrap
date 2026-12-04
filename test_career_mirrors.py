@@ -1,6 +1,12 @@
 """A Workday board's career site stands in for it: same ids, never complete, both links kept."""
 import json
+import threading
+import urllib.error
+import urllib.robotparser
 from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import pytest
 
 import job_scout as js
 
@@ -75,3 +81,88 @@ def test_found_mirrors_are_added_to_the_config_without_rewriting_it(tmp_path):
     finder.add_to_config({"Acme": {"ats": "talentbrew", "host": "careers.acme.com"}}, cfg)
     out = cfg.read_bytes()
     assert json.loads(out)["companies"][0]["mirror"]["host"] == "careers.acme.com" and out.count(b"\r\n") == 8
+
+
+def test_a_sitemap_mirror_opens_each_page_once(tmp_path, monkeypatch):
+    monkeypatch.setattr(js, "HOME", tmp_path)
+    (tmp_path / "config.json").write_text(json.dumps({"filters": {"title_include": ["treasury"]}}))
+    base = "https://jobs.acme.com"
+    posting = json.dumps({"@type": "JobPosting", "title": "Treasury Analyst", "datePosted": "2026-12-01",
+                          "jobLocation": [{"address": {"addressLocality": "New York", "addressCountry": "US"}}]})
+    pages = {f"{base}/robots.txt": "User-agent: *\nDisallow: /search-jobs/\n",
+             f"{base}/sitemap.xml": "".join(f"<url><loc>{base}/job/ny/{s}</loc></url>" for s in ("treasury-analyst/1", "treasury-lead/2", "chef/3")),
+             f"{base}/job/ny/treasury-analyst/1": '<script type="application/ld+json">%s</script>'
+             '<a href="https://acme.wd5.myworkdayjobs.com/en-US/Careers/job/NY/Analyst_R1/apply">Apply</a>' % posting,
+             f"{base}/job/ny/treasury-lead/2": '<a href="https://acme.wd5.myworkdayjobs.com/Careers/login">Sign in</a>'}
+    asked = []
+
+    def http(url, **k):
+        asked.append(url)
+        return pages[url].encode()
+    monkeypatch.setattr(js, "http", http)
+    c = dict(C, mirror={"ats": "sitemap", "sitemap": f"{base}/sitemap.xml"})
+    for _ in range(2):
+        jobs, complete = js.workday_mirror(c)
+        assert not complete and [(j["id"], j["location"]) for j in jobs] == [("/job/NY/Analyst_R1", "New York, US")]
+    assert asked.count(f"{base}/job/ny/treasury-analyst/1") == 1 and asked.count(f"{base}/job/ny/treasury-lead/2") == 1
+    assert f"{base}/job/ny/chef/3" not in asked
+
+
+def test_a_page_linking_several_postings_gives_no_id():
+    link = '<a href="https://acme.wd5.myworkdayjobs.com/Careers/job/NY/Analyst_R%d">x</a>'
+    assert js._page_workday_id(C, link % 1 + link % 2) is None
+
+
+def test_pages_without_job_data_use_the_page_title():
+    assert js._og_title('<meta content="Analyst, Treasury | Acme Careers" property="og:title"/>') == "Analyst, Treasury"
+    place = {"address": [{"addressLocality": "Irving", "addressRegion": "Irving"}]}
+    assert js._jsonld_us_location({"jobLocation": [place]}) == "Irving"
+
+
+def test_a_sitemap_mirror_reads_the_description_from_the_job_page(monkeypatch):
+    posting = {"@graph": [{"@type": "JobPosting", "description": "Manage liquidity. " * 20}]}
+    page = '<script type="application/ld+json">%s</script>' % json.dumps(posting)
+    monkeypatch.setattr(js, "_local_detail", lambda eid: None)
+    asked = []
+
+    def http(url, **k):
+        asked.append(url)
+        return page.encode()
+    monkeypatch.setattr(js, "http", http)
+    c = dict(C, mirror={"ats": "sitemap", "sitemap": "https://jobs.acme.com/sitemap.xml"})
+    text = js.describe(c, _job("R1", career_url="https://jobs.acme.com/job/ny/analyst/1"))[0]
+    assert text.startswith("Manage liquidity.") and asked == ["https://jobs.acme.com/job/ny/analyst/1"]
+
+
+@pytest.mark.parametrize("target", ["https://acme.wd5.myworkdayjobs.com/Careers", "BLOCKED"])
+def test_a_redirect_onto_workday_or_a_disallowed_page_is_not_followed(target):
+    asked = []
+
+    class Site(BaseHTTPRequestHandler):
+        def do_GET(self):
+            asked.append(self.path)
+            if self.path == "/robots.txt":
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b"User-agent: *\nDisallow: /private\n")
+                return
+            self.send_response(302)
+            self.send_header("Location", f"http://{self.headers['Host']}/private/1" if target == "BLOCKED" else target)
+            self.end_headers()
+
+        def log_message(self, *a):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Site)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        rules = {}
+        robots = urllib.robotparser.RobotFileParser()
+        robots.parse(["User-agent: *", "Disallow: /private"])
+        rules[f"127.0.0.1:{server.server_port}"] = robots
+        with pytest.raises(urllib.error.HTTPError, match="not followed|disallowed"):
+            js._career_get(f"http://127.0.0.1:{server.server_port}/job/1", rules, timeout=5)
+        assert asked == ["/job/1"]
+    finally:
+        server.shutdown()
+        server.server_close()

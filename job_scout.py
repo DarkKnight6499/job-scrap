@@ -51,6 +51,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+import urllib.robotparser
 from http.cookiejar import CookieJar
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
@@ -349,7 +350,7 @@ def clear_challenged():
     _CHALLENGED.clear()
 
 
-def http(url, data=None, headers=None, timeout=20, raw=False):
+def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
     h = dict(UA)
     body = None
     if data is not None and not raw:
@@ -368,7 +369,7 @@ def http(url, data=None, headers=None, timeout=20, raw=False):
         if gate:
             gate.wait()
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with (opener.open if opener else urllib.request.urlopen)(req, timeout=timeout) as r:
                 payload = r.read()
             break
         except urllib.error.HTTPError as e:
@@ -3494,7 +3495,7 @@ def _phenom_mirror(c):
     m = c["mirror"]
     host, search = m["host"], m["path"]
     base = search.rsplit("/", 1)[0]  # "/us/en/search-results" -> "/us/en", where job pages live
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()), CareerRedirects())
     hdr = {"User-Agent": UA["User-Agent"]}
     page = opener.open(urllib.request.Request(f"https://{host}{search}", headers=hdr), timeout=40).read().decode("utf-8", "ignore")
 
@@ -3547,10 +3548,166 @@ def _talentbrew_mirror(c):
     return [r for r in _pool_map(resolve, wanted, 4) if r]
 
 
+MIRROR_PAGE_CAP = 120  # new job pages a sitemap mirror opens per board per run; the rest wait for later runs
+MIRROR_JOB_URL = re.compile(r"/(?:jobs?|vacanc(?:y|ies))/[^?#]*\d", re.I)
+_OTHER_LANGUAGE = re.compile(r"/(?:fr|fr-ca|de|es|pl|zh|zh-cn|ja|pt|pt-br)/", re.I)
+
+
+_WORKDAY_DOMAIN = re.compile(r"(^|\.)(myworkdayjobs|myworkdaysite|myworkday)\.com$", re.I)
+
+
+class CareerRedirects(urllib.request.HTTPRedirectHandler):
+    """urllib follows redirects by itself, so a career site could hand a request to Workday or past robots.txt."""
+
+    def __init__(self, rules=None):
+        self.rules = rules
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if _WORKDAY_DOMAIN.search(urllib.parse.urlsplit(newurl).hostname or ""):
+            raise urllib.error.HTTPError(req.full_url, code, "redirect onto Workday not followed", headers, fp)
+        if self.rules is not None and not _robots_ok(newurl, self.rules):
+            raise urllib.error.HTTPError(req.full_url, code, "redirect disallowed by robots.txt", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _career_get(url, rules=None, **kw):
+    return http(url, raw=True, opener=urllib.request.build_opener(CareerRedirects(rules)), **kw)
+
+
+def _site_of(url):
+    return ".".join(urllib.parse.urlsplit(url).netloc.lower().split(".")[-2:])
+
+
+def _robots_ok(url, rules):
+    parts = urllib.parse.urlsplit(url)
+    if parts.netloc not in rules:
+        parser = urllib.robotparser.RobotFileParser()
+        try:
+            text = _career_get(f"https://{parts.netloc}/robots.txt", timeout=20, headers={"Accept": "text/plain, */*"})
+            parser.parse(text.decode("utf-8", "ignore").splitlines())
+        except urllib.error.HTTPError as e:
+            parser.parse([] if 400 <= e.code < 500 and e.code not in (401, 403, 429) else ["User-agent: *", "Disallow: /"])
+        rules[parts.netloc] = parser
+    return rules[parts.netloc].can_fetch(UA["User-Agent"], url)
+
+
+def _sitemap_job_urls(url, rules):
+    """[(lastmod, job page url)] under a sitemap or sitemap index, staying on the employer's own domain."""
+    found, queue, read = {}, [url], 0
+    while queue and read < SITEMAP_CHILD_CAP:
+        current = queue.pop(0)
+        if not _robots_ok(current, rules):
+            continue
+        read += 1
+        try:
+            text = _career_get(current, rules, timeout=60, headers={"Accept": "application/xml, text/xml, */*"}).decode("utf-8", "ignore")
+        except Exception:
+            if current == url:
+                raise
+            continue
+        loc = r"<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]\s]+)"
+        if "<sitemapindex" in text:
+            children = [html.unescape(u) for u in re.findall(loc, text)]
+            queue += sorted((u for u in children if _site_of(u) == _site_of(url)), key=lambda u: not re.search("job|vacan", u, re.I))
+            continue
+        for block in re.findall(r"<url>(.*?)</url>", text, re.S):
+            hit, mod = re.search(loc, block), re.search(r"<lastmod>\s*([^<\s]+)", block)
+            page = html.unescape(hit.group(1)) if hit else ""
+            if MIRROR_JOB_URL.search(page) and not _OTHER_LANGUAGE.search(page) and _site_of(page) == _site_of(url):
+                found[page] = mod.group(1) if mod else ""
+    return [(m, u) for u, m in found.items()]
+
+
+def _page_workday_id(c, page):
+    """The one Workday posting a job page links to; None when it links to none or to several."""
+    links = re.findall(r"https://%s/[^\"'<>\s\\]+?/job/[^\"'<>\s\\?#&]+" % re.escape(c["host"]), html.unescape(page), re.I)
+    ids = {f for f in (_workday_id(c, re.sub(r"/apply(/.*)?$", "", u.rstrip("/"))) for u in links) if f}
+    return ids.pop() if len(ids) == 1 else None
+
+
+def _jsonld_us_location(posting):
+    places = posting.get("jobLocation")
+    out = []
+    addresses = []
+    for place in places if isinstance(places, list) else [places]:
+        found = place.get("address") if isinstance(place, dict) else None
+        addresses += found if isinstance(found, list) else [found]
+    for addr in addresses:
+        if not isinstance(addr, dict):
+            continue
+        country = addr.get("addressCountry")
+        country = country.get("name") if isinstance(country, dict) else country
+        parts = (addr.get("addressLocality"), addr.get("addressRegion"), country)
+        out.append(", ".join(dict.fromkeys(html.unescape(x).strip() for x in parts if isinstance(x, str) and x.strip())))
+    return next((p for p in out if _US_LOCATION.search(p)), out[0] if out else "")
+
+
+def _og_title(page):
+    """The page's og:title without the site-name tail, for career sites that publish no JobPosting data."""
+    tag = next((t for t in re.findall(r"<meta\b[^>]*>", page, re.I) if re.search(r"""["']og:title["']""", t)), "")
+    hit = re.search(r"""\bcontent=(["'])(.*?)\1""", tag, re.S)
+    return " ".join(html.unescape(hit.group(2)).split(" | ")[0].split()) if hit else ""
+
+
+def _quoted_url(url):
+    return urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%")  # some sitemaps list non-ASCII paths
+
+
+def _career_page_text(url):
+    """Description from a sitemap mirror's job page; empty when the page publishes no JobPosting text."""
+    raw = _career_get(_quoted_url(url), {}, timeout=40, headers={"Accept": "text/html, */*"}).decode("utf-8", "ignore")
+    text = _jsonld_text(raw)
+    if text:
+        return text
+    body = (_jsonld_jobposting(raw) or {}).get("description")  # a list or @graph block
+    return strip_html(html.unescape(body)) + _jsonld_pay(raw) if isinstance(body, str) else ""
+
+
+def _title_words(text):
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", text.lower()).split())
+
+
+def _sitemap_mirror(c):
+    """A career site's own sitemap and job pages. Each page is opened once; what it held is kept in data/mirror_pages."""
+    rules = {}
+    listed = _sitemap_job_urls(c["mirror"]["sitemap"], rules)
+    include = [_title_words(t) for t in _area_terms(load_json(HOME / "config.json", {}).get("filters", {}).get("title_include", []))]
+    if include:  # the title is in the URL, so pages that cannot match are never opened
+        listed = [(m, u) for m, u in listed if contains_any(_title_words(urllib.parse.unquote(urllib.parse.urlsplit(u).path)), include)]
+    store = HOME / "mirror_pages" / (re.sub(r"[^a-z0-9]+", "-", c["name"].lower()).strip("-") + ".json")
+    known = load_json(store, {})
+    wanted = [(m, u) for m, u in sorted(listed, reverse=True) if u not in known][:int(c["mirror"].get("page_cap", MIRROR_PAGE_CAP))]
+
+    def resolve(item):
+        mod, url = item
+        try:
+            if not _robots_ok(url, rules):
+                return None
+            page = _career_get(_quoted_url(url), rules, timeout=30, headers={"Accept": "text/html, */*"}).decode("utf-8", "ignore")
+        except Exception:  # noqa: BLE001  not remembered, so a later run tries again
+            return None
+        found, posting = _page_workday_id(c, page), _jsonld_jobposting(page)
+        title = html.unescape(str((posting or {}).get("title") or "")).strip() or _og_title(page)
+        if not (found and title):
+            return url, 0
+        return url, [found[0], found[1], title, _jsonld_us_location(posting or {}), iso_date((posting or {}).get("datePosted")) or iso_date(mod)]
+    fresh = dict(r for r in _pool_map(resolve, wanted, 4) if r)
+    live = {u for _, u in listed}
+    kept = {u: v for u, v in {**known, **fresh}.items() if u in live}
+    if kept != known:
+        store.parent.mkdir(parents=True, exist_ok=True)
+        atomic_json.write(str(store), dict(sorted(kept.items())))
+    rows = {}
+    for url, v in kept.items():
+        if v:
+            rows.setdefault(v[1], _mirror_row(c, (v[0], v[1]), v[2], v[3], url, v[4]))
+    return list(rows.values())
+
+
 def workday_mirror(c):
     """The employer's own career site, as a stand-in for a Workday board. Ids match the Workday listing, and the read
     is always incomplete, so it adds postings and never closes one."""
-    jobs = {"phenom": _phenom_mirror, "talentbrew": _talentbrew_mirror}[c["mirror"]["ats"]](c)
+    jobs = {"phenom": _phenom_mirror, "talentbrew": _talentbrew_mirror, "sitemap": _sitemap_mirror}[c["mirror"]["ats"]](c)
     if not jobs:
         raise ValueError("career site returned no postings")
     return jobs, False
@@ -4000,7 +4157,10 @@ def describe(c, job):
             return hit["text"], hit.get("posted", ""), hit.get("posted_source", "")
         if c.get("mirror") and job.get("career_url"):  # same text as Workday, from a host that answers the runner
             try:
-                text = describe(dict(c, ats=c["mirror"]["ats"], host=c["mirror"]["host"]), dict(job, url=job["career_url"]))[0]
+                if c["mirror"]["ats"] == "sitemap":
+                    text = _career_page_text(job["career_url"])
+                else:
+                    text = describe(dict(c, ats=c["mirror"]["ats"], host=c["mirror"]["host"]), dict(job, url=job["career_url"]))[0]
             except Exception:  # noqa: BLE001  fall back to Workday
                 text = ""
             if len(text) >= 200:
