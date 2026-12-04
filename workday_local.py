@@ -33,7 +33,8 @@ KEEP_HOURS = 6              # job_scout.LOCAL_WORKDAY_MAX_AGE_HOURS
 DETAIL_MAX = 60             # description reads per board visit
 BACKFILL_SINCE = "2026-12-01"  # the runner has been refused since then; older rows were cached before
 SENT_DAYS = 7
-REFUSED_SHARE, REFUSED_MIN, REFUSED_BOARDS, COOL_OFF = 0.5, 15, 2, 1800  # a board over half refused is dropped; 2 in a row: rest 30 min
+REFUSED_SHARE, REFUSED_MIN, REFUSED_BOARDS = 0.5, 15, 2  # a board over half refused is dropped; 2 in a row: rest
+RESTS, GOOD_RUN = (600, 1200, 1800), 20  # the rest grows while fewer than GOOD_RUN boards are read between rests
 RETRY_AFTER_HOURS = (1, 2, 4)  # a refused board comes back this long after each refusal, then waits for the next pass
 
 
@@ -125,6 +126,7 @@ class BoardGuard:
     def __init__(self):
         self.lock = threading.Lock()
         self.streak = 0  # refused boards in a row
+        self.good, self.level = 0, -1  # boards read since the last rest; step on RESTS
         self.start()
 
     def start(self):
@@ -147,10 +149,18 @@ class BoardGuard:
         """True when this board makes REFUSED_BOARDS refused ones in a row: time to rest."""
         refused = self.dropped or (err is not None and "429" in str(err))
         self.streak = self.streak + 1 if refused else 0
+        self.good += err is None and not refused
         if self.streak >= REFUSED_BOARDS:
             self.streak = 0
             return True
         return False
+
+    def rest_seconds(self):
+        """The shortest rest after a good run; one step longer each time the refusals come back quickly."""
+        self.since = self.good
+        self.level = 0 if self.good >= GOOD_RUN or self.level < 0 else min(self.level + 1, len(RESTS) - 1)
+        self.good = 0
+        return RESTS[self.level]
 
 
 def detail_targets(name, new_jobs, queue_rows, have, sent):
@@ -292,7 +302,8 @@ def one_pass(max_boards, push):
                     say(f"publish failed, will retry: {str(getattr(e, 'stderr', e))[:200]}")
             published = time.time()
         if guard.finish(err):
-            say(f"{REFUSED_BOARDS} boards in a row refused: resting {COOL_OFF // 60} min")
+            rest, read = guard.rest_seconds(), guard.since
+            say(f"{REFUSED_BOARDS} boards in a row refused after {read} read: resting {rest // 60} min")
             if dirty and push:  # nothing read waits out the rest
                 try:
                     write_snapshot(boards)
@@ -301,7 +312,7 @@ def one_pass(max_boards, push):
                     request_merge()
                 except subprocess.SubprocessError as e:
                     say(f"publish failed, will retry: {str(getattr(e, 'stderr', e))[:200]}")
-            for _ in range(COOL_OFF // 10):
+            for _ in range(rest // 10):
                 if STOP.exists():
                     break
                 time.sleep(10)
