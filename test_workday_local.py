@@ -200,3 +200,12 @@ def test_the_rest_starts_short_grows_while_refusals_return_and_resets_after_a_go
     for _ in range(wl.GOOD_RUN):
         g.finish(None)
     assert g.rest_seconds() == 600 and g.since == wl.GOOD_RUN and g.good == 0
+
+
+def test_a_pinned_board_tried_recently_does_not_lead_and_its_refusal_starts_no_rest():
+    ordered = [{"name": n} for n in ("PNC", "Citi", "Other")]
+    got = wl.pass_order(ordered, set(), set(), {"PNC", "Citi"}, {"PNC"})
+    assert [c["name"] for c in got] == ["Citi", "Other", "PNC"]
+    g = wl.BoardGuard()
+    assert not g.finish("HTTP 429", True) and not g.finish("HTTP 429", True)
+    assert not g.finish("HTTP 429") and not g.finish("HTTP 429", True) and g.finish("HTTP 429")

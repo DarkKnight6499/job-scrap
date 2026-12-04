@@ -98,10 +98,14 @@ def schedule_retry(retries, tries, c, err, pinned_names, now=None):
     return RETRY_AFTER_HOURS[n]
 
 
-def pass_order(ordered, fresh, mirrored, pinned_names):
+def pass_order(ordered, fresh, mirrored, pinned_names, tried=()):
     """Boards with no read still in the snapshot go first, unmirrored before mirrored (a career site already covers a
-    mirrored one), so a restart or a long rest does not read the same small boards again while others wait."""
-    return sorted(ordered, key=lambda c: (c["name"] not in pinned_names, c["name"] in fresh, c["name"] in mirrored))
+    mirrored one), so a restart or a long rest does not read the same small boards again while others wait. A pinned
+    board leads only when it is due; one tried recently waits at the end, and next_board brings it back when due."""
+    def key(c):
+        pinned = c["name"] in pinned_names
+        return (1 if not pinned else 2 if c["name"] in tried else 0, c["name"] in fresh, c["name"] in mirrored)
+    return sorted(ordered, key=key)
 
 
 def next_board(queue, pinned, times, now=None, retries=None):
@@ -145,9 +149,12 @@ class BoardGuard:
         with self.lock:
             self.refusals += 1
 
-    def finish(self, err):
-        """True when this board makes REFUSED_BOARDS refused ones in a row: time to rest."""
+    def finish(self, err, pinned=False):
+        """True when this board makes REFUSED_BOARDS refused ones in a row: time to rest. A refused pinned board is
+        left out of the count: the two largest are refused on their own, which says little about the next board."""
         refused = self.dropped or (err is not None and "429" in str(err))
+        if refused and pinned:
+            return False
         self.streak = self.streak + 1 if refused else 0
         self.good += err is None and not refused
         if self.streak >= REFUSED_BOARDS:
@@ -253,7 +260,8 @@ def one_pass(max_boards, push):
     sent = {i: t for i, t in read_json(SENT, {}).items() if t >= old}
     dirty, published, done = False, time.time(), 0
     retries, tries, pinned_names = {}, {}, {c["name"] for c in pinned}
-    queue = pass_order(queue, set(boards), mirrored, pinned_names)
+    recent = stamp(datetime.now(timezone.utc) - timedelta(hours=PINNED_EVERY_HOURS))
+    queue = pass_order(queue, set(boards), mirrored, pinned_names, {n for n, t in times.items() if t >= recent})
     say(f"pass start: {len(queue)} Workday boards at {RATE} requests a second")
     while not STOP.exists() and (max_boards is None or done < max_boards):
         ready = any(due_at <= stamp() for due_at, _ in retries.values())
@@ -301,7 +309,7 @@ def one_pass(max_boards, push):
                 except subprocess.SubprocessError as e:
                     say(f"publish failed, will retry: {str(getattr(e, 'stderr', e))[:200]}")
             published = time.time()
-        if guard.finish(err):
+        if guard.finish(err, c["name"] in pinned_names):
             rest, read = guard.rest_seconds(), guard.since
             say(f"{REFUSED_BOARDS} boards in a row refused after {read} read: resting {rest // 60} min")
             if dirty and push:  # nothing read waits out the rest
