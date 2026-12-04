@@ -2001,18 +2001,18 @@ def talentbrew(c):
         m = re.search(r'data-total-pages="(\d+)"', h)
         if m:
             total_pages = int(m.group(1))
-        for card in re.finditer(r'<a href="((?:/[^"/]+)*/job/[^"]+)" data-job-id="(\d+)"[^>]*>(.*?)</a>', h, re.S):
+        for card in re.finditer(r'<a href="((?:/[^"/]+)*/job/[^"]+)"[^>]*? data-job-id="(\d+)"[^>]*>(.*?)</a>(\s*<div class="job-location">.*?</div>)?', h, re.S):
             jid = card.group(2)
             if jid in seen:
                 continue
             seen.add(jid)
-            body = card.group(3)
+            body = card.group(3) + (card.group(4) or "")
             if c.get("filter") and c["filter"].casefold() not in html.unescape(card.group(1) + " " + strip_html(body)).casefold():
                 continue
             title = re.search(r"<h2[^>]*>(.*?)</h2>", body, re.S)
-            loc = re.search(r'class="job-location">(.*?)</span>', body, re.S)
+            loc = re.search(r'class="job-location">(.*?)</(?:span|div)>', body, re.S)
             posted = re.search(r'class="job-date-posted">(\d{2})/(\d{2})/(\d{4})', body)
-            out.append(dict(id=jid, title=strip_html(title.group(1)) if title else "",
+            out.append(dict(id=jid, title=strip_html(title.group(1) if title else card.group(3)),
                             location=strip_html(loc.group(1)) if loc else "",
                             url=f"https://{c['host']}{card.group(1)}",
                             posted=f"{posted.group(3)}-{posted.group(1)}-{posted.group(2)}" if posted else ""))
@@ -3467,6 +3467,95 @@ def uncareers(c):
             return out, False
 
 
+USE_MIRRORS = True  # workday_local.py turns this off: its job is the Workday listing itself
+MIRRORED = set()  # companies this process read from the employer's career site instead of Workday
+_US_LOCATION = re.compile(r"United States|\bUSA\b|, US\b")
+
+
+def _workday_id(c, apply_url):
+    """(site, path) in the exact form the Workday listing uses, from a career site's apply link; None if it is not
+    this company's board, so a mirror row can never get an id Workday would not."""
+    parts = urllib.parse.urlsplit((apply_url or "").strip())
+    m = re.match(r"^/(?:[a-z]{2}-[A-Z]{2}/)?([^/]+)(/job/.+?)(?:/apply)?/?$", parts.path)
+    if parts.netloc.lower() != c["host"].lower() or not m:
+        return None
+    sites = c["site"] if isinstance(c["site"], list) else [c["site"]]
+    site = next((s for s in sites if s.lower() == m.group(1).lower()), None)
+    return (site, m.group(2)) if site else None
+
+
+def _mirror_row(c, found, title, location, career_url, posted):
+    site, path = found
+    return dict(id=path, title=title, location=location, site=site, posted=posted, career_url=career_url,
+                url=f"{c.get('url_base') or 'https://' + c['host']}/{site}{path}")
+
+
+def _phenom_mirror(c):
+    m = c["mirror"]
+    host, search = m["host"], m["path"]
+    base = search.rsplit("/", 1)[0]  # "/us/en/search-results" -> "/us/en", where job pages live
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
+    hdr = {"User-Agent": UA["User-Agent"]}
+    page = opener.open(urllib.request.Request(f"https://{host}{search}", headers=hdr), timeout=40).read().decode("utf-8", "ignore")
+
+    def setting(key):
+        hit = re.search(r'"%s"\s*:\s*"([^"]+)"' % key, page)
+        if not hit:
+            raise ValueError(f"{host}: no {key} on the search page")
+        return hit.group(1)
+    body = {"sortBy": "", "subsearch": "", "jobs": True, "counts": True, "pageName": "search-results", "size": 100,
+            "all_fields": ["category", "country", "state", "city", "type"], "clearAll": False, "jdsource": "facets",
+            "isSliderEnable": False, "pageId": setting("pageId"), "siteType": "external", "keywords": "", "global": True,
+            "selected_fields": {}, "sort": {"order": "desc", "field": "postedDate"}, "lang": setting("locale"),
+            "deviceType": "desktop", "country": setting("country"), "refNum": setting("refNum"), "ddoKey": "refineSearch"}
+    out, seen, offset = [], set(), 0
+    while offset < int(m.get("max_jobs", 6000)):
+        raw = opener.open(urllib.request.Request(f"https://{host}/widgets", data=json.dumps(dict(body, **{"from": offset})).encode(),
+                                                 headers=dict(hdr, **{"Content-Type": "application/json"})), timeout=60).read()
+        data = json.loads(raw).get("refineSearch") or {}
+        rows = (data.get("data") or {}).get("jobs") or []
+        for r in rows:
+            found = _workday_id(c, r.get("applyUrl"))
+            if not found or found in seen:
+                continue
+            seen.add(found)
+            places = [p for p in (r.get("multi_location") or []) if isinstance(p, str)]
+            location = next((p for p in places if _US_LOCATION.search(p)), r.get("location") or r.get("cityStateCountry") or "")
+            slug = re.sub(r"[^A-Za-z0-9]+", "-", r.get("title") or "").strip("-")
+            out.append(_mirror_row(c, found, r.get("title") or "", location, f"https://{host}{base}/job/{r.get('jobSeqNo')}/{slug}",
+                                   str(r.get("postedDate") or "")[:10]))
+        offset += len(rows)
+        if not rows or offset >= int(data.get("totalHits") or 0):
+            break
+    return out
+
+
+def _talentbrew_mirror(c):
+    """TalentBrew lists carry no Workday link, so only postings that pass the filters are opened to read it."""
+    filters = load_json(HOME / "config.json", {}).get("filters", {})
+    listed, _ = talentbrew({"host": c["mirror"]["host"]})
+    wanted = [j for j in listed if matches(j, filters)]
+
+    def resolve(j):
+        try:
+            page = http(j["url"], raw=True, timeout=40, headers={"Accept": "text/html, */*"}).decode("utf-8", "ignore")
+        except Exception:  # noqa: BLE001  one page that fails is left out of an already partial read
+            return None
+        links = re.findall(r'https://[^"\'<> ]+/job/[^"\'<> ?]+/apply', html.unescape(page))
+        found = next((f for f in (_workday_id(c, u) for u in links) if f), None)
+        return _mirror_row(c, found, j["title"], j["location"], j["url"], j["posted"]) if found else None
+    return [r for r in _pool_map(resolve, wanted, 4) if r]
+
+
+def workday_mirror(c):
+    """The employer's own career site, as a stand-in for a Workday board. Ids match the Workday listing, and the read
+    is always incomplete, so it adds postings and never closes one."""
+    jobs = {"phenom": _phenom_mirror, "talentbrew": _talentbrew_mirror}[c["mirror"]["ats"]](c)
+    if not jobs:
+        raise ValueError("career site returned no postings")
+    return jobs, False
+
+
 FETCH = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=smartrecruiters, workday=workday,
              uncareers=uncareers, oracle=oracle, personio=personio, goldman=goldman, successfactors=successfactors, icims=icims, eightfold=eightfold, talentbrew=talentbrew, avature=avature, kpmg=kpmg, adp_rm=adp_rm, adp_wfn=adp_wfn, ukg=ukg, ukg_ready=ukg_ready, taleo_be=taleo_be, taleo_cws=taleo_cws, csod=csod, peoplesoft_hrs=peoplesoft_hrs, talentsoft=talentsoft, bpce=bpce, paylocity=paylocity, deshaw=deshaw, brassring=brassring, jibe=jibe, taleo=taleo, hrmdirect=hrmdirect, commerzbank=commerzbank, dzbank=dzbank, societegenerale=societegenerale, marketaxess=marketaxess, phenom=phenom,
              balyasny=balyasny, tal=tal, amazon=amazon, bofa_campus=bofa_campus,
@@ -3480,6 +3569,13 @@ FETCH_WORKERS = 12  # fetches are I/O-bound (network wait); parallelizing across
 def fetch_company(c):
     """Runs on a worker thread. Retries once after a 5s sleep on any error - absorbs a scheduled
     run firing right as the runner's network isn't fully up yet."""
+    if USE_MIRRORS and c.get("mirror"):
+        try:
+            jobs, complete = workday_mirror(c)
+            MIRRORED.add(c["name"])
+            return c["name"], jobs, complete, None
+        except Exception as e:  # noqa: BLE001  fall back to Workday itself
+            print(f"! {c['name']}: career site read failed: {e}", file=sys.stderr)
     try:
         jobs, complete = FETCH[c["ats"]](c)
         return c["name"], jobs, complete, None
@@ -3522,7 +3618,8 @@ def rotation_split(companies, slot, per_run=WORKDAY_BIG_PER_RUN):
     if slot is None:
         return list(companies), []
     big = _workday_lanes()[1]
-    queue = sorted(c["name"] for c in companies if c.get("ats") == "workday" and c["name"] in big and c["name"] not in WORKDAY_PINNED)
+    queue = sorted(c["name"] for c in companies if c.get("ats") == "workday" and c["name"] in big and c["name"] not in WORKDAY_PINNED
+                   and not c.get("mirror"))  # a career-site read costs Workday nothing, so it happens every run
     turns = -(-len(queue) // per_run) if queue else 1
     start = (slot % turns) * per_run
     off_turn = set(queue) - set(queue[start:start + per_run])
@@ -3585,9 +3682,15 @@ def merge_local_workday(snapshot_path, shards_dir, marker_path=None, now=None):
         if now - datetime.fromisoformat(stamp.replace("Z", "+00:00")) <= timedelta(hours=LOCAL_WORKDAY_MAX_AGE_HOURS):
             fresh[name] = row
     shards = {p: json.loads(p.read_text(encoding="utf-8")) for p in sorted(Path(shards_dir).glob("*.json"))}
-    own = {n for rows in shards.values() for n, r in rows.items() if r.get("err") is None}
+    own = {n for rows in shards.values() for n, r in rows.items() if r.get("err") is None and not r.get("mirror")}
+    mirrored = {n: r for rows in shards.values() for n, r in rows.items() if r.get("mirror")}
     fill = {n: dict(jobs=r["jobs"], complete=r["complete"], err=None, secs=None, **({"live": r["live"]} if "live" in r else {}))
             for n, r in fresh.items() if n not in own}  # secs None: laptop timings must not steer the shard split
+    for n in set(fill) & set(mirrored):  # the Workday listing decides closures; the career site adds its links and newer postings
+        site = {j["id"]: j for j in mirrored[n]["jobs"]}
+        both = [dict(j, career_url=site[j["id"]]["career_url"]) if j["id"] in site else j for j in fill[n]["jobs"]]
+        have = {j["id"] for j in both}
+        fill[n]["jobs"] = both + [j for i, j in site.items() if i not in have]
     for p, rows in shards.items():
         kept = {k: v for k, v in rows.items() if k not in fill}
         if len(kept) != len(rows):
@@ -3704,7 +3807,8 @@ def cmd_fetch_shard(args):
     fetched, secs = fetch_all(mine, last_ok=last_ok if isinstance(last_ok, dict) else None,
                               slow=slow if isinstance(slow, list) else ())
     out = {name: dict(jobs=jobs, complete=complete, err=None if err is None else str(err), secs=secs[name],
-                      **({"live": LIVE_TOTALS[name]} if name in LIVE_TOTALS else {}))
+                      **({"live": LIVE_TOTALS[name]} if name in LIVE_TOTALS else {}),
+                      **({"mirror": True} if name in MIRRORED else {}))
            for name, (jobs, complete, err) in fetched.items()}
     if index == 0:  # one shard records the off-turn boards, so the merge does not report them as missing
         out.update({c["name"]: dict(jobs=None, complete=None, err=ROTATION_SKIP_ERROR, secs=None) for c in skipped})
@@ -3894,6 +3998,13 @@ def describe(c, job):
             if hit.get("location") and _MULTI_LOC_RE.match((job.get("location") or "").split(" (")[0]):
                 job["location"] = hit["location"]
             return hit["text"], hit.get("posted", ""), hit.get("posted_source", "")
+        if c.get("mirror") and job.get("career_url"):  # same text as Workday, from a host that answers the runner
+            try:
+                text = describe(dict(c, ats=c["mirror"]["ats"], host=c["mirror"]["host"]), dict(job, url=job["career_url"]))[0]
+            except Exception:  # noqa: BLE001  fall back to Workday
+                text = ""
+            if len(text) >= 200:
+                return text, "", ""
         cand = [job["site"]] if job.get("site") else (c["site"] if isinstance(c["site"], list) else [c["site"]])
         d, err = None, None
         for site in cand:  # queue entries without a per-job site try each configured site
@@ -5018,7 +5129,8 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
             budget -= 1
             e["enrich_attempts"] = e.get("enrich_attempts", 0) + 1
             e["enrich_next"] = (date.today() + timedelta(days=1)).isoformat()
-        job = dict(id=e["id"].split(":", 1)[1], url=e["link"], site=e.get("site"), title=e["role"], location=e["location"])
+        job = dict(id=e["id"].split(":", 1)[1], url=e["link"], site=e.get("site"), title=e["role"], location=e["location"],
+                   career_url=e.get("career_link"))
         try:
             text, posted, posted_source = describe(c, job)
         except Exception:  # noqa: BLE001  still failing: try again tomorrow, up to the attempt limit
@@ -5822,6 +5934,9 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
             role = f'<span class="optbadge" title="{_ev}">No H1B</span>' + role
         role_cell = (f'<a href="{html.escape(e["link"])}" target="_blank" rel="noopener">{role}</a>'
                      if not closed else role)
+        if e.get("career_link") and not closed:  # after the role link: page scripts read the first anchor
+            role_cell += (f' <a class="career" href="{html.escape(e["career_link"])}" target="_blank" rel="noopener"'
+                          f' title="the same posting on the employer\'s own career site">career site</a>')
         row_title = ""
         if closed:
             row_title = (f' title="closed {html.escape(e["closed_on"])} ({html.escape(e.get("closed_reason") or "")}); '
@@ -6567,6 +6682,7 @@ def _process_company(c, name, fresh, descriptions, first_run, jobs, complete, se
                      posted=posted, posted_source=posted_source, posted_reverified=False,
                      description_status="failed" if j.get("desc_failed") else "ok",
                      site=j.get("site"),  # which Workday site this came from, for multi-site companies
+                     **({"career_link": j["career_url"]} if j.get("career_url") else {}),
                      source="job-scout", first_seen=today,
                      sponsorship_status=spons, sponsorship_evidence=evidence,
                      experience=experience, experience_evidence=experience_evidence,
@@ -6758,6 +6874,7 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
         return
     live_ids = {j["id"] for j in jobs}
     listed_posted = {j["id"]: j.get("posted") or "" for j in jobs}
+    career = {j["id"]: j["career_url"] for j in jobs if j.get("career_url")}
     today = date.today().isoformat()
     mine = [e for e in queue if e["company"] == name]
     open_mine = [e for e in mine if not e.get("closed_on")]
@@ -6768,6 +6885,8 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
             continue
         e["last_seen_live"] = today
         e["miss_count"] = 0
+        if e["id"].split(":", 1)[1] in career:
+            e["career_link"] = career[e["id"].split(":", 1)[1]]
         if c and c.get("ats") == "workday":
             _note_possible_refresh(e, c, listed_posted.get(e["id"].split(":", 1)[1], ""))
         if e.get("closed_on") and e.get("closed_reason") != "manual":  # same id came back: a real reopen

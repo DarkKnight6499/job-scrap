@@ -12,7 +12,7 @@ WORKDAY = [c for c in CFG["companies"] if c.get("ats") == "workday"]
 OTHER = [c for c in CFG["companies"] if c.get("ats") != "workday"]
 
 
-BIG = js._workday_lanes()[1]
+BIG = js._workday_lanes()[1] - {c["name"] for c in WORKDAY if c.get("mirror")}  # mirrored boards do not rotate
 TURNS = -(-len({c["name"] for c in WORKDAY} & BIG - set(js.WORKDAY_PINNED)) // js.WORKDAY_BIG_PER_RUN)
 
 

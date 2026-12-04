@@ -207,6 +207,7 @@ def one_pass(max_boards, push):
     cfg = js.load_json(js.HOME / "config.json", None)
     js._load_title_terms(cfg)
     js._WORKDAY_GATE.set_rate(RATE)
+    js.USE_MIRRORS = False
     guard = BoardGuard()
     real_wait, real_pause = js._RateGate.wait, js._RateGate.pause
 
@@ -224,7 +225,8 @@ def one_pass(max_boards, push):
     workday = [c for c in cfg["companies"] if c.get("ats") == "workday"]
     report = js.load_json(js.HEALTH_PATH, {})
     times = read_json(TIMES, {})
-    last = dict(report.get("last_fetch_ok") or {})
+    mirrored = {c["name"] for c in workday if c.get("mirror")}  # their hosted read is the career site, not Workday
+    last = {n: t for n, t in (report.get("last_fetch_ok") or {}).items() if n not in mirrored}
     last.update({n: t for n, t in times.items() if t > (last.get(n) or "")})
     queue = js._fetch_order(workday, last, report.get("slow_boards") or ())
     pinned = [c for c in workday if c["name"] in js.WORKDAY_PINNED]

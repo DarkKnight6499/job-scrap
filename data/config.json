@@ -2776,6 +2776,7 @@
   {
    "name": "RBC",
    "ats": "workday",
+   "mirror": {"ats": "phenom", "host": "jobs.rbc.com", "path": "/ca/en/search-results"},
    "term_workers": 1,
    "page_workers": 10,
    "host": "rbc.wd3.myworkdayjobs.com",
@@ -2813,6 +2814,7 @@
   {
    "name": "Barclays",
    "ats": "workday",
+   "mirror": {"ats": "talentbrew", "host": "search.jobs.barclays"},
    "host": "barclays.wd3.myworkdayjobs.com",
    "tenant": "barclays",
    "site": "External_Career_Site_Barclays",
@@ -2884,6 +2886,7 @@
   {
    "name": "State Street",
    "ats": "workday",
+   "mirror": {"ats": "phenom", "host": "careers.statestreet.com", "path": "/global/en/search-results"},
    "term_workers": 4,
    "host": "statestreet.wd1.myworkdayjobs.com",
    "tenant": "statestreet",
@@ -2920,6 +2923,7 @@
   {
    "name": "PNC",
    "ats": "workday",
+   "mirror": {"ats": "phenom", "host": "careers.pnc.com", "path": "/global/en/search-results"},
    "term_workers": 3,
    "host": "pnc.wd5.myworkdayjobs.com",
    "tenant": "pnc",
@@ -3239,6 +3243,7 @@
   {
    "name": "Truist",
    "ats": "workday",
+   "mirror": {"ats": "phenom", "host": "careers.truist.com", "path": "/us/en/search-results"},
    "host": "truist.wd1.myworkdayjobs.com",
    "tenant": "truist",
    "site": "Careers",
@@ -3274,6 +3279,7 @@
   {
    "name": "US Bancorp",
    "ats": "workday",
+   "mirror": {"ats": "phenom", "host": "careers.usbank.com", "path": "/global/en/search-results"},
    "host": "usbank.wd1.myworkdayjobs.com",
    "tenant": "usbank",
    "site": "US_Bank_Careers",
@@ -3977,6 +3983,7 @@
   {
    "name": "BMO Financial Group",
    "ats": "workday",
+   "mirror": {"ats": "phenom", "host": "jobs.bmo.com", "path": "/us/en/search-results"},
    "term_workers": 4,
    "host": "bmo.wd3.myworkdayjobs.com",
    "tenant": "bmo",
