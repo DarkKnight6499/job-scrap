@@ -362,7 +362,7 @@ def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
         h.update(headers)
     gate = _gate_for(url)
     if gate:
-        h.setdefault("Accept-Language", "en")  # Workday's job API; the parsers read English text
+        h.setdefault("Accept-Language", "en-US")  # bare "en" gets HTTP 500 from some tenants (Truist, Regions)
     req = urllib.request.Request(url, data=body, headers=h)
     key = _challenge_key(url)
     for attempt in range(RETRY_429_MAX + 1):

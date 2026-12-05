@@ -253,4 +253,4 @@ def test_workday_job_api_requests_name_a_language_and_others_do_not(monkeypatch)
     monkeypatch.setattr(urllib.request, "urlopen", fake)
     js.http("https://a.wd1.myworkdayjobs.com/wday/cxs/a/S/jobs", data={})
     js.http("https://example.com/jobs")
-    assert [v for v in seen.values()] == [("en", "job-scout/1.0"), (None, "job-scout/1.0")]
+    assert [v for v in seen.values()] == [("en-US", "job-scout/1.0"), (None, "job-scout/1.0")]
