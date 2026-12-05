@@ -4673,12 +4673,15 @@ def matches(job, f):
     return _location_ok(job_loc, f)
 
 
+NO_DESCRIPTION = "Description unavailable; not checked."
+
+
 def classify_sponsorship(text):
     """Blocked on language that rules out OPT too (citizenship, clearance, permanent authorization, OPT
     exclusion), "OPT Only" on plain no-sponsorship language, "Allowed" on an explicit offer of sponsorship
     (only when no block wording is present), else Unclear."""
     if not text:
-        return "Unclear", "Description unavailable; not checked."
+        return "Unclear", NO_DESCRIPTION
     normalized = _normalize_abbreviations(text)  # same length as `text` - offsets stay valid
 
     def evidence(m):
@@ -5302,7 +5305,7 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
     by_company = {c["name"]: c for c in cfg["companies"]}
     today = date.today().isoformat()
     budget, fixed = ENRICH_RETRY_BUDGET, 0
-    for e in queue:
+    for e in sorted(queue, key=lambda x: x.get("first_seen") or "", reverse=True):  # newest first: those are about to be scored
         if budget <= 0:
             break
         local = _local_detail(e["id"]) is not None  # costs no request, so the daily and total limits do not apply
@@ -5311,7 +5314,8 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
         c = by_company.get(e["company"])
         if not c:
             continue
-        desc_failed = e.get("description_status") == "failed"
+        desc_failed = e.get("description_status") == "failed" or (e.get("state") in ("new", "opt_only")
+                                                                  and e.get("sponsorship_evidence") == NO_DESCRIPTION)
         undated = c.get("ats") in DETAIL_DATED_ATS and not e.get("posted")
         if not (desc_failed or undated):
             continue
@@ -6870,7 +6874,7 @@ def _process_company(c, name, fresh, descriptions, first_run, jobs, complete, se
         posted_source = j.get("posted_source") or (("exact" if c["ats"] != "workday" else "approx") if posted else "")
         entry = dict(id=eid, company=name, role=j["title"], location=j["location"], link=j["url"],
                      posted=posted, posted_source=posted_source, posted_reverified=False,
-                     description_status="failed" if j.get("desc_failed") else "ok",
+                     description_status="failed" if j.get("desc_failed") or not text else "ok",  # an empty reply is unchecked too
                      site=j.get("site"),  # which Workday site this came from, for multi-site companies
                      **({"career_link": j["career_url"]} if j.get("career_url") else {}),
                      source="job-scout", first_seen=today,

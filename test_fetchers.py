@@ -388,3 +388,11 @@ def test_phenom_pages_and_dates():
         jobs, complete = js.phenom(dict(host="h.example", ref_num="R", page_id="page1"))
     assert complete and len(jobs) == 53
     assert jobs[0]["posted"] == "2026-10-02" and jobs[0]["url"] == "https://h.example/us/en/job/R0/Treasury-Analyst-0"
+
+
+def test_retry_enrichment_rechecks_rows_marked_ok_with_no_description_2026_12_05(monkeypatch):
+    e = dict(id="X:1", company="X", role="Analyst", location="NY", link="https://x/1", state="new", first_seen="2026-12-05",
+             sponsorship_status="Unclear", sponsorship_evidence=js.NO_DESCRIPTION, description_status="ok", site=None)
+    monkeypatch.setattr(js, "describe", lambda c, j: ("U.S. citizenship is required.", "", ""))
+    js._retry_enrichment([e], dict(companies=[dict(name="X", ats="fake")]), [])
+    assert e["description_status"] == "ok" and e["sponsorship_status"] == "Blocked" and e["state"] == "auto_blocked"
