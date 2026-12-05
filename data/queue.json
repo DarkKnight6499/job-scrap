@@ -23489,7 +23489,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-05",
-  "miss_count": 14,
+  "miss_count": 15,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -175417,7 +175417,7 @@
   "state": "dismissed",
   "first_run": false,
   "last_seen_live": "2026-12-05",
-  "miss_count": 14,
+  "miss_count": 15,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -175454,7 +175454,7 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-05",
-  "miss_count": 14,
+  "miss_count": 15,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -175488,7 +175488,7 @@
   "state": "dismissed",
   "first_run": false,
   "last_seen_live": "2026-12-05",
-  "miss_count": 14,
+  "miss_count": 15,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -188041,7 +188041,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-05",
-  "miss_count": 12,
+  "miss_count": 13,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -195722,7 +195722,7 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-05",
-  "miss_count": 14,
+  "miss_count": 15,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -562141,7 +562141,9 @@
   "lineage_root": "State of Michigan:5540274",
   "lineage_first_seen": "2026-11-21",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "AgCarolina Farm Credit:5091",
@@ -562510,7 +562512,9 @@
   "lineage_root": "Causeway Capital Management:179",
   "lineage_first_seen": "2026-11-21",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Causeway Capital Management:177",
@@ -562544,7 +562548,9 @@
   "lineage_root": "Causeway Capital Management:177",
   "lineage_first_seen": "2026-11-21",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Prospect Capital Corporation:169",
@@ -581987,9 +581993,9 @@
   "source": "job-scout",
   "first_seen": "2026-11-22",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 5,
+  "experience_evidence": "ivalent education and related training. Five years of relevant accounting or accounting po",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [],
@@ -582007,7 +582013,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "career_link": "https://careers.truist.com/us/en/job/TBJTBFUSR0121904EXTERNALENUS/Financial-Reporting-Manager"
+  "career_link": "https://careers.truist.com/us/en/job/TBJTBFUSR0121904EXTERNALENUS/Financial-Reporting-Manager",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Truist:/job/Charlotte-NC---214-North-Tryon-Street/Analytics-Consultant_R0121857",
@@ -582081,7 +582089,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Truist:/job/Atlanta-GA/Deposit-Pricing-Analytics-Consultant_R0117716-1",
@@ -582116,7 +582126,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Truist:/job/Atlanta-GA/Senior-Deposit-Pricing-Analyst_R0120141-1",
@@ -582132,12 +582144,14 @@
   "source": "job-scout",
   "first_seen": "2026-11-22",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 4,
+  "experience_evidence": "and related training or experience. 2. 4-6 years of experience in Banking, Finance, Deci",
   "salary": "Unclear",
   "salary_evidence": "",
-  "kw_hits": [],
+  "kw_hits": [
+   "quantitative"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-05",
@@ -582152,8 +582166,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-11-23",
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-06",
   "career_link": "https://careers.truist.com/us/en/job/TBJTBFUSR0120141EXTERNALENUS/Senior-Deposit-Pricing-Analyst"
  },
  {
@@ -584629,8 +584643,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-11-23"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Morgan Stanley:/job/New-York-New-York-United-States-of-America/Client-Engagement-Analytics---Financial-Planning-Analytics-Lead--Vice-President_PT-JR044983",
@@ -584666,8 +584680,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-11-23"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Morgan Stanley:/job/Tampa-Florida-United-States-of-America/Capacity-Planning---Analytics--VP_PT-JR044000",
@@ -584743,8 +584757,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-11-23"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Morgan Stanley:/job/New-York-New-York-United-States-of-America/Senior-Low-Latency-Engineer---Vice-President_PT-JR038925",
@@ -585603,7 +585617,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Fidelity Investments:/job/Smithfield-RI/Senior-Manager--Data-Analytics-and-Insights_2138269",
@@ -585828,7 +585844,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Fidelity Investments:/job/100-New-Millennium-Way-Bldg-2-Durham-NC/Director--Advanced-Data-Analytics-and-Insights_2137726",
@@ -585863,7 +585881,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Fidelity Investments:/job/Merrimack-NH/Senior-Manager--Data-Analytics-and-Insights_2136477-1",
@@ -585898,7 +585918,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Fidelity Investments:/job/Boston-MA/Manager--Advanced-Data-Analytics-and-Insights_2137593",
@@ -585933,7 +585955,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Fidelity Investments:/job/200-Seaport-Blvd-Boston-MA/Manager--Advanced-Data-Analytics-and-Insights_2127573-1",
@@ -586077,7 +586101,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Fidelity Investments:/job/NC-Work-From-Home/Financial-Planning-Consultant---Charlotte--NC--REMOTE-_2135997",
@@ -586427,12 +586453,16 @@
   "source": "job-scout",
   "first_seen": "2026-11-22",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
   "salary": "Unclear",
   "salary_evidence": "",
-  "kw_hits": [],
+  "kw_hits": [
+   "capital",
+   "quantitative",
+   "equity"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-05",
@@ -586447,8 +586477,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-11-23"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "American Express:26011980",
@@ -586541,11 +586571,11 @@
   "source": "job-scout",
   "first_seen": "2026-11-22",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 5,
+  "experience_evidence": "ions. Qualifications: Typically between 5-7 years of relevant experience and post-seconda",
+  "salary": "$75,000 - $160,000",
+  "salary_evidence": "en decision making - In-depth. Salary : $75,000.00 - $160,000.00 Pay Type: Salaried The above represents",
   "kw_hits": [],
   "state": "new",
   "first_run": true,
@@ -586561,7 +586591,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "career_link": "https://jobs.bmo.com/us/en/job/BOMOGLOBALR260031201EXTERNALENUS/Finance-Manager-US-P-BB"
+  "career_link": "https://jobs.bmo.com/us/en/job/BOMOGLOBALR260031201EXTERNALENUS/Finance-Manager-US-P-BB",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "BMO Financial Group:/job/New-York-NY-USA/Director--Client-Enablement-Analytics_R260031644",
@@ -586577,12 +586609,18 @@
   "source": "job-scout",
   "first_seen": "2026-11-22",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 10,
+  "experience_evidence": "t professional designation is required. 10+ years of data, analytics, and reporting exper",
+  "salary": "$150,000",
+  "salary_evidence": "alary The salary range for this role is $150,000 up to $200,000 USD (subject to the candi",
+  "kw_hits": [
+   "treasury",
+   "capital",
+   "python",
+   "operational risk",
+   "capital markets"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-05",
@@ -586597,7 +586635,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "career_link": "https://jobs.bmo.com/us/en/job/BOMOGLOBALR260031644EXTERNALENUS/Director-Client-Enablement-Analytics"
+  "career_link": "https://jobs.bmo.com/us/en/job/BOMOGLOBALR260031644EXTERNALENUS/Director-Client-Enablement-Analytics",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "S&P Global:/job/New-York-NY/VP-Investor-Relations_332997",
@@ -586674,7 +586714,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "S&P Global:/job/US---FL---VIRTUAL/Deputy-Director-of-Investor-Relations_330446-2",
@@ -586710,8 +586752,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-11-23"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "S&P Global:/job/London-UK/Finance-Manager--Sales-Compensation--Strategic-Center-of-Excellence-_331575-1",
@@ -586816,7 +586858,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Capital Group:/job/Irvine/Global-Finance-Manager---Product--Enablement---Experience_JR7041-1",
@@ -586975,7 +587019,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "posted_before_refresh": "2026-11-27"
+  "posted_before_refresh": "2026-11-27",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Neuberger Berman:/job/New-York-NY/Investment-Strategist_R0012752-1",
@@ -587011,8 +587057,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-11-23"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Neuberger Berman:/job/New-York-NY/Investment-Strategist_R0011863-1",
@@ -587048,8 +587094,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-11-23"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "AllianceBernstein:/job/Nashville-Tennessee/Data-Architect---Investment-Data---Analytics_R0019703-2",
@@ -587198,7 +587244,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "FHLBank Atlanta:/job/Atlanta-Georgia/Analytics-Engineer_JR325",
@@ -587421,7 +587469,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Broadridge:/job/New-York-NY/Vice-President--Corporate-Development_JR1086641",
@@ -587456,7 +587506,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Broadridge:/job/New-York-NY/Strategic-Pricing-Manager--Hybrid---NYC-or-Brentwood--LI-_JR1086827",
@@ -587529,8 +587581,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-11-23"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Broadridge:/job/New-York-NY/Director--Data-Science---Analytics--Finance---Hybrid---NYC--_JR1086289",
@@ -587566,8 +587618,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-11-23"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "CME Group:/job/New-York---300-Vesey-Street/Technical-Solutions-Lead---External-Data---Analytics-Catalog_34888",
@@ -588219,14 +588271,14 @@
   "site": "GAIG_External",
   "source": "job-scout",
   "first_seen": "2026-11-22",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...d enabled to perform at their best. This position is not eligible for employment visa sponsorship. Applicants must be authorized to work in the...",
+  "experience": 4,
+  "experience_evidence": "Science or a related field. Experience: 4 or more years of advanced experience in business anal",
+  "salary": "$90,000 - $115,000",
+  "salary_evidence": "siness Data and Analytics Salary Range: $90,000.00 -$115,000.00 Benefits: We offer competitive benefits",
   "kw_hits": [],
-  "state": "new",
+  "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2026-12-05",
   "miss_count": 0,
@@ -588240,8 +588292,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-11-23"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Oaktree Capital Management:/job/Los-Angeles-California/Associate--Investor-Relations--Global-Opportunities-_2026-584-1",
@@ -588355,7 +588407,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "posted_before_refresh": "2026-11-05"
+  "posted_before_refresh": "2026-11-05",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Oaktree Capital Management:/job/Stamford-Connecticut/Senior-Associate--Investor-Relations---Emerging-Markets-Equities_2026-511",
@@ -588430,8 +588484,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-11-23"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Blue Owl Capital:/job/New-York-City-NY/Institutional-Capital--Product-Management---Investor-Relations--Real-Assets---Vice-President---Principal_R-102470",
@@ -588503,7 +588557,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Blue Owl Capital:/job/New-York-City-NY/Vice-President--Investor-Relations_R-102342-1",
@@ -588539,7 +588595,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "posted_before_refresh": "2026-11-03"
+  "posted_before_refresh": "2026-11-03",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Houlihan Lokey:/job/Chicago-IL-USA/Vice-President--Transaction-Advisory-Services--Accounting-and-Financial-Reporting---Chicago_R3269",
@@ -588877,7 +588935,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Allstate:/job/USA---IL-Remote/Data---Analytics-Lead-Consultant_R36445",
@@ -588912,7 +588972,9 @@
   "lineage_first_seen": "2026-11-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-06"
  },
  {
   "id": "Allstate:/job/Chicago-River-Point/Vice-President--Investor-Relations_R35110",
@@ -592976,7 +593038,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-05",
-  "miss_count": 15,
+  "miss_count": 16,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -724879,7 +724941,7 @@
   "link": "https://pwc.wd3.myworkdayjobs.com/US_Experienced_Careers/job/NY-New-York/Strategy----Strategy-Consulting-Business-Model-Reinvention---Senior-Associate_777921WD-1",
   "posted": "2026-12-03",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "US_Experienced_Careers",
   "career_link": "https://jobs-us.pwc.com/us/en/job/PUVPUIUS777921WDEXTERNALENUS/Strategy-Strategy-Consulting-Business-Model-Reinvention-Senior-Associate",
@@ -735978,7 +736040,7 @@
   "link": "https://santander.wd3.myworkdayjobs.com/SantanderCareers/job/REMOTE---Massachusetts/Associate--Strategic-Accounts_Req1636695",
   "posted": "2026-12-03",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "SantanderCareers",
   "source": "job-scout",
@@ -736122,7 +736184,7 @@
   "link": "https://santander.wd3.myworkdayjobs.com/SantanderCareers/job/CT-Southington/Manager-Portfolio-Management_Req1640513-2",
   "posted": "2026-12-02",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "SantanderCareers",
   "source": "job-scout",
@@ -740413,9 +740475,9 @@
   "role": "New Grad Broker",
   "location": "Philadelphia, Pennsylvania, United States of America",
   "link": "https://colliers.wd3.myworkdayjobs.com/Colliers-External-Career-Site/job/Philadelphia-Pennsylvania-United-States-of-America/New-Grad-Broker_JR18758",
-  "posted": "",
-  "posted_source": "",
-  "posted_reverified": false,
+  "posted": "2026-10-26",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Colliers-External-Career-Site",
   "source": "job-scout",
@@ -748907,7 +748969,7 @@
   "link": "https://simcorp.wd3.myworkdayjobs.com/SimCorp_Jobs/job/Toronto/Lead-Business-Consultant--Alternative-Investments-and-Private-Credit_R-213075",
   "posted": "2026-12-01",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "SimCorp_Jobs",
   "source": "job-scout",
@@ -750008,7 +750070,7 @@
   "link": "https://rbc.wd3.myworkdayjobs.com/RBCGLOBAL1/job/90-WESTERN-PKYBEDFORD/Associate-Director--Solution-Architect_R-0000194062-1",
   "posted": "2026-12-03",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "RBCGLOBAL1",
   "source": "job-scout",
@@ -752405,7 +752467,7 @@
   "link": "https://ebay.wd5.myworkdayjobs.com/apply/job/San-Jose/Senior-Manager--Data-Science---Analytics_R0077474",
   "posted": "2026-12-04",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "apply",
   "source": "job-scout",
@@ -752589,7 +752651,7 @@
   "link": "https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Investment-Banking-Sr-Associate---FIG---Insurance_261014280",
   "posted": "2026-12-04",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "2",
   "career_link": "https://jobs.citi.com/job/new-york/investment-banking-sr-associate-fig-insurance/287/104186861008",
@@ -753956,7 +754018,7 @@
   "link": "https://otppb.wd3.myworkdayjobs.com/OntarioTeachers_Careers/job/San-Francisco-USA/Investment-Associate--Teachers--Venture-Growth_7382",
   "posted": "2026-12-04",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "OntarioTeachers_Careers",
   "source": "job-scout",
