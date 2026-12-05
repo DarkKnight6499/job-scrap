@@ -3,6 +3,8 @@ import json
 from datetime import date, timedelta
 from unittest import mock
 
+import pytest
+
 import job_scout as js
 
 
@@ -396,3 +398,17 @@ def test_retry_enrichment_rechecks_rows_marked_ok_with_no_description_2026_12_05
     monkeypatch.setattr(js, "describe", lambda c, j: ("U.S. citizenship is required.", "", ""))
     js._retry_enrichment([e], dict(companies=[dict(name="X", ats="fake")]), [])
     assert e["description_status"] == "ok" and e["sponsorship_status"] == "Blocked" and e["state"] == "auto_blocked"
+
+
+RSM_TEXT = ("RSM does not intend to hire entry level candidates who will require sponsorship now OR in the future (i.e. F-1 visa holders). "
+            "If you are a recent graduate with 1-2 years of experience you may be eligible for hire as an experienced associate.")
+
+
+@pytest.mark.parametrize("title,status", [("Data and Analytics Technical Manager", "OPT Only"), ("Risk Consulting Senior Associate", "OPT Only"),
+                                          ("Risk Consulting Associate", "Blocked")])
+def test_entry_level_only_refusal_depends_on_title_2026_12_05(title, status):
+    assert js.classify_sponsorship(RSM_TEXT, title)[0] == status
+
+
+def test_entry_level_only_refusal_still_blocks_on_citizenship_2026_12_05():
+    assert js.classify_sponsorship(RSM_TEXT + " U.S. citizenship is required.", "Senior Associate")[0] == "Blocked"

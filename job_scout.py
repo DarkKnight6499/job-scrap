@@ -4676,7 +4676,12 @@ def matches(job, f):
 NO_DESCRIPTION = "Description unavailable; not checked."
 
 
-def classify_sponsorship(text):
+# RSM boilerplate refuses sponsorship for entry-level hires only (2026-12-05): other levels are OPT Only, entry-level titles stay Blocked.
+_ENTRY_ONLY_REFUSAL_RE = re.compile(r"does not intend to hire entry[\s-]*level candidates who will (?:require|need) sponsorship[^(]{0,60}\([^)]*\)", re.I)
+_ABOVE_ENTRY_TITLE_RE = re.compile(r"\b(?:senior|sr|experienced|manager|director|supervisor|lead|principal)\b", re.I)
+
+
+def classify_sponsorship(text, title=None):
     """Blocked on language that rules out OPT too (citizenship, clearance, permanent authorization, OPT
     exclusion), "OPT Only" on plain no-sponsorship language, "Allowed" on an explicit offer of sponsorship
     (only when no block wording is present), else Unclear."""
@@ -4687,6 +4692,11 @@ def classify_sponsorship(text):
     def evidence(m):
         s, e = max(0, m.start() - 50), min(len(text), m.end() + 50)
         return "..." + text[s:e].strip() + "..."
+    entry_only = _ENTRY_ONLY_REFUSAL_RE.search(text)
+    if entry_only and (title is None or _ABOVE_ENTRY_TITLE_RE.search(title)):
+        rest = text[:entry_only.start()] + " " * (entry_only.end() - entry_only.start()) + text[entry_only.end():]
+        status, found = classify_sponsorship(rest, title)
+        return (status, found) if status in ("Blocked", "OPT Only") else ("OPT Only", "[entry level only] " + evidence(entry_only))
     for rx in HARD_BLOCK_RES:
         m = rx.search(normalized)
         if m:
@@ -5339,7 +5349,7 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
             e["posted"], e["posted_source"] = posted, posted_source
             fixed += 1
         if desc_failed and text:
-            e["sponsorship_status"], e["sponsorship_evidence"] = classify_sponsorship(text)
+            e["sponsorship_status"], e["sponsorship_evidence"] = classify_sponsorship(text, e["role"])
             e["experience"], e["experience_evidence"] = classify_experience(e["role"], text)
             e["salary"], e["salary_evidence"] = classify_salary(text)
             e["kw_hits"] = keyword_hits(e["role"], text, keywords)
@@ -6836,7 +6846,7 @@ def _process_company(c, name, fresh, descriptions, first_run, jobs, complete, se
         counts["matched"] += 1
         eid = f"{name}:{j['id']}"
         text = descriptions.get(j["id"], "")
-        spons, evidence = classify_sponsorship(text)
+        spons, evidence = classify_sponsorship(text, j["title"])
         experience, experience_evidence = classify_experience(j["title"], text)
         salary, salary_evidence = classify_salary(text)
         fp = role_fingerprint(j["title"], j["location"])

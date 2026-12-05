@@ -78,7 +78,7 @@ def main():
             text, _posted, _src = job_scout.describe(c, job)
         except Exception as e:
             return entry, None, f"error: {e}"
-        spons, evidence = job_scout.classify_sponsorship(text)
+        spons, evidence = job_scout.classify_sponsorship(text, entry.get("role"))
         return entry, (spons, evidence), None
 
     with ThreadPoolExecutor(max_workers=DESCRIBE_WORKERS) as pool:
