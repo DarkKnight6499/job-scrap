@@ -47,3 +47,37 @@ def test_filter_reason_mirrors_matches():
     assert j.title_filter_reason({"title": "Treasury Intern - Spring 2027"}, FILTERS) is None
     assert j.title_filter_reason({"title": "Treasury Intern - Summer 2027"}, FILTERS) == ("title_exclude", "intern")
     assert j.title_filter_reason({"title": "Finance Intern, Spring 2027"}, FILTERS) is None
+
+
+def test_risk_and_finance_co_ops_with_no_summer_or_fall_term_pass():
+    # Titles from filtered.json on 2026-12-05 (FHLB Des Moines, Bain Capital, Insulet).
+    assert _ok("Model Risk Co-Op")
+    assert _ok("Risk Analytics Co-Op")
+    assert _ok("Capital Markets Co-Op")
+    assert _ok("Risk Management Co-op")
+    assert _ok("Co-op, Financial Planning & Analysis: January- June 2027 (Hybrid)")
+    assert _ok("Credit Risk Intern January - May 2027")
+    assert _ok("Treasury Co-op, Jan-Jun 2027")
+
+
+def test_co_ops_and_month_ranges_that_are_summer_fall_stale_or_one_school_drop():
+    assert not _ok("Treasury Co-op Summer 2027")
+    assert not _ok("Market Risk Co-op Fall 2026")
+    assert not _ok("Market Risk Co-op 2026")
+    assert not _ok("Credit Risk Intern June-August 2027")
+    assert not _ok("Risk Intern, September - December 2027")
+    assert not _ok("Risk and Controls Co-op with Drexel University")
+    assert not _ok("Engineering Co-op")
+
+
+def test_month_range_alone_is_not_an_internship():
+    assert not j.is_off_cycle_internship("Market Risk Analyst, January - June 2027 contract")
+
+
+def test_off_cycle_roles_need_more_than_a_generic_area_word():
+    assert not _ok("Assembly Associate Co-op")
+    assert not _ok("2027 Co-op: Capital Projects")
+    assert not _ok("2027 Co-op Data Analytics & Digital Tools (IOPS)")
+    assert not _ok("Desktop Engineering Associate Intern - Full-time Internship (Jan - June 2027)")
+    assert _ok("Capital Markets Co-Op")
+    assert _ok("Intern, Internal Audit (2027 February to May)")
