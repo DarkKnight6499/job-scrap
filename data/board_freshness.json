@@ -42,14 +42,15 @@
   "changed": "2026-12-04"
  },
  "BlackRock": {
-  "n": 139,
-  "sig": "3741cc39b881",
+  "n": 246,
+  "sig": "4352870525c8",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 246
  },
  "Capital One": {
-  "n": 469,
-  "sig": "b54cdc185d1b",
+  "n": 2034,
+  "sig": "871a30871daa",
   "checked": "2026-12-05",
   "changed": "2026-12-05"
  },
@@ -210,7 +211,8 @@
   "n": 65,
   "sig": "85a7f2cc7aba",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 65
  },
  "SoFi": {
   "n": 58,
@@ -3256,8 +3258,8 @@
   "changed": "2026-12-04"
  },
  "GlobalFoundries": {
-  "n": 891,
-  "sig": "e670500c179f",
+  "n": 892,
+  "sig": "7451ee5bf87a",
   "checked": "2026-12-05",
   "changed": "2026-12-05",
   "live": 892
@@ -3742,16 +3744,18 @@
   "changed": "2026-12-05"
  },
  "Labcorp": {
-  "n": 35,
-  "sig": "4931af52c2df",
+  "n": 1646,
+  "sig": "9ffcd4e92bc4",
   "checked": "2026-12-05",
-  "changed": "2026-12-04"
+  "changed": "2026-12-05",
+  "live": 1646
  },
  "GE HealthCare": {
   "n": 1103,
   "sig": "458c8fcc0495",
   "checked": "2026-12-05",
-  "changed": "2026-12-04"
+  "changed": "2026-12-04",
+  "live": 1103
  },
  "Lowe's": {
   "n": 3869,
@@ -3774,10 +3778,11 @@
   "live": 697
  },
  "Empower": {
-  "n": 8,
-  "sig": "a5aeee157521",
+  "n": 112,
+  "sig": "0944ac4a6106",
   "checked": "2026-12-05",
-  "changed": "2026-12-04"
+  "changed": "2026-12-05",
+  "live": 112
  },
  "Brown Advisory": {
   "n": 27,
@@ -3808,10 +3813,11 @@
   "live": 528
  },
  "Gartner": {
-  "n": 66,
-  "sig": "2a2aae63a3b7",
+  "n": 784,
+  "sig": "621bb29b8861",
   "checked": "2026-12-05",
-  "changed": "2026-12-04"
+  "changed": "2026-12-05",
+  "live": 784
  },
  "CarMax": {
   "n": 377,
@@ -3970,7 +3976,8 @@
   "n": 92,
   "sig": "205ed240f064",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 92
  },
  "Avant": {
   "n": 9,
@@ -4120,10 +4127,11 @@
   "live": 78
  },
  "Adobe": {
-  "n": 273,
-  "sig": "ff6cb40c7319",
+  "n": 278,
+  "sig": "5db544e031eb",
   "checked": "2026-12-05",
-  "changed": "2026-12-04"
+  "changed": "2026-12-05",
+  "live": 278
  },
  "HP Inc": {
   "n": 888,
@@ -4245,10 +4253,11 @@
   "changed": "2026-10-24"
  },
  "Toyota Motor North America / Toyota Financial": {
-  "n": 123,
-  "sig": "563ff6ffa004",
+  "n": 126,
+  "sig": "50a68c6a654d",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 126
  },
  "Williams Companies": {
   "n": 118,
@@ -4290,10 +4299,11 @@
   "live": 291
  },
  "Nike": {
-  "n": 30,
-  "sig": "75d285ab0304",
+  "n": 599,
+  "sig": "e4fb0e76f2de",
   "checked": "2026-12-05",
-  "changed": "2026-12-04"
+  "changed": "2026-12-05",
+  "live": 599
  },
  "Aristocrat": {
   "n": 201,
@@ -4303,10 +4313,11 @@
   "live": 201
  },
  "MGM Resorts": {
-  "n": 25,
-  "sig": "4fb9dc8e230e",
+  "n": 522,
+  "sig": "83e53bfc0bd8",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 522
  },
  "CF Industries": {
   "n": 55,
@@ -4405,7 +4416,8 @@
   "n": 130,
   "sig": "8bbda92b001d",
   "checked": "2026-12-05",
-  "changed": "2026-12-04"
+  "changed": "2026-12-04",
+  "live": 130
  },
  "Allfunds": {
   "n": 7,
@@ -4594,10 +4606,11 @@
   "changed": "2026-10-24"
  },
  "Cisco": {
-  "n": 1401,
-  "sig": "dbeb66ec77f3",
+  "n": 1418,
+  "sig": "7d9750903637",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 1418
  },
  "KLA": {
   "n": 1215,
@@ -4828,10 +4841,11 @@
   "live": 304
  },
  "DraftKings": {
-  "n": 21,
-  "sig": "ce7efa3ebfc4",
+  "n": 58,
+  "sig": "59c14829759c",
   "checked": "2026-12-05",
-  "changed": "2026-12-04"
+  "changed": "2026-12-05",
+  "live": 58
  },
  "American Homes 4 Rent": {
   "n": 64,
@@ -5494,7 +5508,8 @@
   "n": 158,
   "sig": "283aee2eea00",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 158
  },
  "Rockland Trust (Independent Bank Corp)": {
   "n": 145,
