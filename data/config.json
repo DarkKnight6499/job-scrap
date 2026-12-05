@@ -2595,7 +2595,10 @@
   {
    "name": "BlackRock",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.blackrock.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.blackrock.com/sitemap.xml"
+   },
    "host": "blackrock.wd1.myworkdayjobs.com",
    "tenant": "blackrock",
    "site": "BlackRock_Professional",
@@ -2631,7 +2634,10 @@
   {
    "name": "Capital One",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://www.capitalonecareers.com/jobs_sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://www.capitalonecareers.com/jobs_sitemap.xml"
+   },
    "host": "capitalone.wd12.myworkdayjobs.com",
    "tenant": "capitalone",
    "site": "Capital_One",
@@ -2668,7 +2674,11 @@
   {
    "name": "Accenture",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://www.accenture.com/us-en/jobpostings-sitemap.xml", "title_in_url": false},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://www.accenture.com/us-en/jobpostings-sitemap.xml",
+    "title_in_url": false
+   },
    "host": "accenture.wd103.myworkdayjobs.com",
    "tenant": "accenture",
    "site": "AccentureCareers",
@@ -2698,7 +2708,11 @@
   {
    "name": "Hewlett Packard Enterprise",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.hpe.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.hpe.com",
+    "path": "/us/en/search-results"
+   },
    "host": "hpe.wd5.myworkdayjobs.com",
    "tenant": "hpe",
    "site": "Jobsathpe",
@@ -2735,7 +2749,10 @@
   {
    "name": "Citi",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.citi.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://jobs.citi.com/sitemap.xml"
+   },
    "term_workers": 3,
    "host": "citi.wd5.myworkdayjobs.com",
    "tenant": "citi",
@@ -2812,7 +2829,11 @@
   {
    "name": "RBC",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "jobs.rbc.com", "path": "/ca/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "jobs.rbc.com",
+    "path": "/ca/en/search-results"
+   },
    "term_workers": 1,
    "page_workers": 10,
    "host": "rbc.wd3.myworkdayjobs.com",
@@ -2850,7 +2871,10 @@
   {
    "name": "Barclays",
    "ats": "workday",
-   "mirror": {"ats": "talentbrew", "host": "search.jobs.barclays"},
+   "mirror": {
+    "ats": "talentbrew",
+    "host": "search.jobs.barclays"
+   },
    "host": "barclays.wd3.myworkdayjobs.com",
    "tenant": "barclays",
    "site": "External_Career_Site_Barclays",
@@ -2922,7 +2946,11 @@
   {
    "name": "State Street",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.statestreet.com", "path": "/global/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.statestreet.com",
+    "path": "/global/en/search-results"
+   },
    "term_workers": 4,
    "host": "statestreet.wd1.myworkdayjobs.com",
    "tenant": "statestreet",
@@ -2959,7 +2987,11 @@
   {
    "name": "PNC",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.pnc.com", "path": "/global/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.pnc.com",
+    "path": "/global/en/search-results"
+   },
    "term_workers": 3,
    "host": "pnc.wd5.myworkdayjobs.com",
    "tenant": "pnc",
@@ -3209,7 +3241,11 @@
   {
    "name": "Mastercard",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.mastercard.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.mastercard.com",
+    "path": "/us/en/search-results"
+   },
    "host": "mastercard.wd1.myworkdayjobs.com",
    "tenant": "mastercard",
    "site": "CorporateCareers",
@@ -3280,7 +3316,11 @@
   {
    "name": "Truist",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.truist.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.truist.com",
+    "path": "/us/en/search-results"
+   },
    "host": "truist.wd1.myworkdayjobs.com",
    "tenant": "truist",
    "site": "Careers",
@@ -3316,7 +3356,11 @@
   {
    "name": "US Bancorp",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.usbank.com", "path": "/global/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.usbank.com",
+    "path": "/global/en/search-results"
+   },
    "host": "usbank.wd1.myworkdayjobs.com",
    "tenant": "usbank",
    "site": "US_Bank_Careers",
@@ -3382,7 +3426,11 @@
   {
    "name": "Freddie Mac",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.freddiemac.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.freddiemac.com",
+    "path": "/us/en/search-results"
+   },
    "host": "freddiemac.wd5.myworkdayjobs.com",
    "tenant": "freddiemac",
    "site": "External",
@@ -3459,7 +3507,10 @@
   {
    "name": "Bank of America",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.bankofamerica.com/sitemap_index.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.bankofamerica.com/sitemap_index.xml"
+   },
    "host": "ghr.wd1.myworkdayjobs.com",
    "tenant": "ghr",
    "site": "Lateral-US",
@@ -4022,7 +4073,11 @@
   {
    "name": "BMO Financial Group",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "jobs.bmo.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "jobs.bmo.com",
+    "path": "/us/en/search-results"
+   },
    "term_workers": 4,
    "host": "bmo.wd3.myworkdayjobs.com",
    "tenant": "bmo",
@@ -4094,7 +4149,11 @@
   {
    "name": "Flagstar Bank",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.flagstar.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.flagstar.com",
+    "path": "/us/en/search-results"
+   },
    "host": "flagstar.wd5.myworkdayjobs.com",
    "tenant": "flagstar",
    "site": "flagstar",
@@ -4290,7 +4349,10 @@
   {
    "name": "ING Financial Markets",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.ing.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.ing.com/sitemap.xml"
+   },
    "host": "ing.wd3.myworkdayjobs.com",
    "tenant": "ing",
    "site": "ICSGBLCOR",
@@ -4750,7 +4812,11 @@
   {
    "name": "RGA",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "www.rgarecareers.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "www.rgarecareers.com",
+    "path": "/us/en/search-results"
+   },
    "host": "rgare.wd1.myworkdayjobs.com",
    "tenant": "rgare",
    "site": "Careers",
@@ -5770,7 +5836,11 @@
   {
    "name": "Cigna",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "jobs.thecignagroup.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "jobs.thecignagroup.com",
+    "path": "/us/en/search-results"
+   },
    "host": "cigna.wd5.myworkdayjobs.com",
    "tenant": "cigna",
    "site": "cignacareers",
@@ -6036,7 +6106,10 @@
   {
    "name": "Synchrony",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://www.synchronycareers.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://www.synchronycareers.com/sitemap.xml"
+   },
    "host": "synchronyfinancial.wd5.myworkdayjobs.com",
    "tenant": "synchronyfinancial",
    "site": "careers",
@@ -6286,7 +6359,10 @@
   {
    "name": "Huntington Bancshares",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://huntington-careers.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://huntington-careers.com/sitemap.xml"
+   },
    "host": "huntington.wd12.myworkdayjobs.com",
    "tenant": "huntington",
    "site": "HNBcareers",
@@ -6392,7 +6468,11 @@
   {
    "name": "Abbott",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "www.jobs.abbott", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "www.jobs.abbott",
+    "path": "/us/en/search-results"
+   },
    "term_workers": 3,
    "host": "abbott.wd5.myworkdayjobs.com",
    "tenant": "abbott",
@@ -6798,7 +6878,10 @@
   {
    "name": "Baxter International",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.baxter.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://jobs.baxter.com/sitemap.xml"
+   },
    "host": "baxter.wd1.myworkdayjobs.com",
    "tenant": "baxter",
    "site": "baxter",
@@ -6938,7 +7021,10 @@
   {
    "name": "Cardinal Health",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.cardinalhealth.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://jobs.cardinalhealth.com/sitemap.xml"
+   },
    "host": "cardinalhealth.wd1.myworkdayjobs.com",
    "tenant": "cardinalhealth",
    "site": "EXT",
@@ -6979,7 +7065,10 @@
   {
    "name": "Cinemark",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.cinemark.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.cinemark.com/sitemap.xml"
+   },
    "host": "cinemark.wd1.myworkdayjobs.com",
    "tenant": "cinemark",
    "site": "cinemark",
@@ -7357,7 +7446,11 @@
   {
    "name": "Frost Bank",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.frostbank.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.frostbank.com",
+    "path": "/us/en/search-results"
+   },
    "host": "frostbank.wd5.myworkdayjobs.com",
    "tenant": "frostbank",
    "site": "External",
@@ -7743,7 +7836,10 @@
   {
    "name": "Nationwide",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.nationwide.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.nationwide.com/sitemap.xml"
+   },
    "host": "nationwide.wd1.myworkdayjobs.com",
    "tenant": "nationwide",
    "site": "Nationwide_Career",
@@ -7919,7 +8015,11 @@
   {
    "name": "Regions Bank",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.regions.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.regions.com",
+    "path": "/us/en/search-results"
+   },
    "host": "regions.wd5.myworkdayjobs.com",
    "tenant": "regions",
    "site": "Regions_Careers",
@@ -8286,7 +8386,10 @@
   {
    "name": "USAA",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://www.usaajobs.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://www.usaajobs.com/sitemap.xml"
+   },
    "host": "usaa.wd1.myworkdayjobs.com",
    "tenant": "usaa",
    "site": "USAAJOBSWD",
@@ -9271,7 +9374,10 @@
   {
    "name": "LPL Financial",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://career.lpl.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://career.lpl.com/sitemap.xml"
+   },
    "host": "lplfinancial.wd1.myworkdayjobs.com",
    "tenant": "lplfinancial",
    "site": "External",
@@ -9448,7 +9554,10 @@
   {
    "name": "Parsons",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.parsons.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://jobs.parsons.com/sitemap.xml"
+   },
    "host": "parsons.wd5.myworkdayjobs.com",
    "tenant": "parsons",
    "site": "Search",
@@ -9520,7 +9629,11 @@
   {
    "name": "PwC",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "jobs-us.pwc.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "jobs-us.pwc.com",
+    "path": "/us/en/search-results"
+   },
    "term_workers": 3,
    "host": "pwc.wd3.myworkdayjobs.com",
    "tenant": "pwc",
@@ -9772,7 +9885,11 @@
   {
    "name": "FIS",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.fisglobal.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.fisglobal.com",
+    "path": "/us/en/search-results"
+   },
    "host": "fis.wd5.myworkdayjobs.com",
    "tenant": "fis",
    "site": "SearchJobs",
@@ -9843,7 +9960,10 @@
   {
    "name": "MassMutual",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.massmutual.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.massmutual.com/sitemap.xml"
+   },
    "host": "massmutual.wd1.myworkdayjobs.com",
    "tenant": "massmutual",
    "site": "MMCareers",
@@ -10160,7 +10280,11 @@
   {
    "name": "Pacific Life",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.pacificlife.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.pacificlife.com",
+    "path": "/us/en/search-results"
+   },
    "host": "pacificlife.wd1.myworkdayjobs.com",
    "tenant": "pacificlife",
    "site": "pacificlifecareers",
@@ -10231,7 +10355,11 @@
   {
    "name": "Thermo Fisher Scientific",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "jobs.thermofisher.com", "path": "/global/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "jobs.thermofisher.com",
+    "path": "/global/en/search-results"
+   },
    "host": "thermofisher.wd5.myworkdayjobs.com",
    "tenant": "thermofisher",
    "site": "ThermoFisherCareers",
@@ -10408,7 +10536,10 @@
   {
    "name": "Amgen",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.amgen.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.amgen.com/sitemap.xml"
+   },
    "host": "amgen.wd1.myworkdayjobs.com",
    "tenant": "amgen",
    "site": "Careers",
@@ -10444,7 +10575,10 @@
   {
    "name": "Stryker",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.stryker.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.stryker.com/sitemap.xml"
+   },
    "host": "stryker.wd1.myworkdayjobs.com",
    "tenant": "stryker",
    "site": "StrykerCareers",
@@ -10515,7 +10649,10 @@
   {
    "name": "Carrier",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.carrier.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://jobs.carrier.com/sitemap.xml"
+   },
    "host": "carrier.wd5.myworkdayjobs.com",
    "tenant": "carrier",
    "site": "jobs",
@@ -10621,7 +10758,11 @@
   {
    "name": "OMERS",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.omers.com", "path": "/ca/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.omers.com",
+    "path": "/ca/en/search-results"
+   },
    "host": "omers.wd3.myworkdayjobs.com",
    "tenant": "omers",
    "site": "OMERS_External",
@@ -10692,7 +10833,10 @@
   {
    "name": "McKesson",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.mckesson.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.mckesson.com/sitemap.xml"
+   },
    "host": "mckesson.wd3.myworkdayjobs.com",
    "tenant": "mckesson",
    "site": "External_Careers",
@@ -10798,7 +10942,10 @@
   {
    "name": "Sanofi",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.sanofi.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://jobs.sanofi.com/sitemap.xml"
+   },
    "host": "sanofi.wd3.myworkdayjobs.com",
    "tenant": "sanofi",
    "site": "SanofiCareers",
@@ -10834,7 +10981,11 @@
   {
    "name": "Trane",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.tranetechnologies.com", "path": "/global/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.tranetechnologies.com",
+    "path": "/global/en/search-results"
+   },
    "host": "tranetechnologies.wd12.myworkdayjobs.com",
    "tenant": "tranetechnologies",
    "site": "Trane_Technologies_Careers",
@@ -10870,7 +11021,10 @@
   {
    "name": "Thrivent",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.thrivent.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.thrivent.com/sitemap.xml"
+   },
    "host": "thrivent.wd5.myworkdayjobs.com",
    "tenant": "thrivent",
    "site": "External",
@@ -11046,7 +11200,10 @@
   {
    "name": "Equifax",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.equifax.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.equifax.com/sitemap.xml"
+   },
    "host": "equifax.wd5.myworkdayjobs.com",
    "tenant": "equifax",
    "site": "External",
@@ -11222,7 +11379,11 @@
   {
    "name": "Fiserv",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.fiserv.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.fiserv.com",
+    "path": "/us/en/search-results"
+   },
    "host": "fiserv.wd5.myworkdayjobs.com",
    "tenant": "fiserv",
    "site": "EXT",
@@ -11398,7 +11559,10 @@
   {
    "name": "GE Vernova",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.gevernova.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.gevernova.com/sitemap.xml"
+   },
    "host": "gevernova.wd5.myworkdayjobs.com",
    "tenant": "gevernova",
    "site": "Vernova_ExternalSite",
@@ -11435,7 +11599,10 @@
   {
    "name": "General Motors",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://search-careers.gm.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://search-careers.gm.com/sitemap.xml"
+   },
    "host": "generalmotors.wd5.myworkdayjobs.com",
    "tenant": "generalmotors",
    "site": "Careers_GM",
@@ -11648,7 +11815,10 @@
   {
    "name": "Crowe",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.crowe.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.crowe.com/sitemap.xml"
+   },
    "host": "crowe.wd12.myworkdayjobs.com",
    "tenant": "crowe",
    "site": "External_Careers",
@@ -11684,7 +11854,10 @@
   {
    "name": "Newrez",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.newrez.com/job-sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.newrez.com/job-sitemap.xml"
+   },
    "host": "newrez.wd1.myworkdayjobs.com",
    "tenant": "newrez",
    "site": "NRZ",
@@ -11720,7 +11893,11 @@
   {
    "name": "Merck",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "jobs.msd.com", "path": "/gb/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "jobs.msd.com",
+    "path": "/gb/en/search-results"
+   },
    "host": "msd.wd5.myworkdayjobs.com",
    "tenant": "msd",
    "site": "SearchJobs",
@@ -11756,7 +11933,10 @@
   {
    "name": "Labcorp",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.labcorp.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.labcorp.com/sitemap.xml"
+   },
    "host": "labcorp.wd1.myworkdayjobs.com",
    "tenant": "labcorp",
    "site": "External",
@@ -11792,7 +11972,11 @@
   {
    "name": "GE HealthCare",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.gehealthcare.com", "path": "/global/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.gehealthcare.com",
+    "path": "/global/en/search-results"
+   },
    "host": "gehc.wd5.myworkdayjobs.com",
    "tenant": "gehc",
    "site": "GEHC_ExternalSite",
@@ -11828,7 +12012,11 @@
   {
    "name": "Lowe's",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "talent.lowes.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "talent.lowes.com",
+    "path": "/us/en/search-results"
+   },
    "host": "lowes.wd5.myworkdayjobs.com",
    "tenant": "lowes",
    "site": "LWS_External_CS",
@@ -11936,7 +12124,10 @@
   {
    "name": "Empower",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.empower.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://jobs.empower.com/sitemap.xml"
+   },
    "host": "empower.wd12.myworkdayjobs.com",
    "tenant": "empower",
    "site": "empower",
@@ -12112,7 +12303,10 @@
   {
    "name": "Gartner",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.gartner.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://jobs.gartner.com/sitemap.xml"
+   },
    "host": "gartner.wd5.myworkdayjobs.com",
    "tenant": "gartner",
    "site": "EXT",
@@ -12148,7 +12342,10 @@
   {
    "name": "CarMax",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.carmax.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.carmax.com/sitemap.xml"
+   },
    "host": "carmax.wd1.myworkdayjobs.com",
    "tenant": "carmax",
    "site": "External",
@@ -12254,7 +12451,10 @@
   {
    "name": "Xcel Energy",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.xcelenergy.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://jobs.xcelenergy.com/sitemap.xml"
+   },
    "host": "xcelenergy.wd1.myworkdayjobs.com",
    "tenant": "xcelenergy",
    "site": "External",
@@ -12711,7 +12911,10 @@
   {
    "name": "Target",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://corporate.target.com/sitemapjob.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://corporate.target.com/sitemapjob.xml"
+   },
    "host": "target.wd5.myworkdayjobs.com",
    "tenant": "target",
    "site": "targetcareers",
@@ -12785,7 +12988,11 @@
   {
    "name": "WEX",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.wexinc.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.wexinc.com",
+    "path": "/us/en/search-results"
+   },
    "host": "wexinc.wd5.myworkdayjobs.com",
    "tenant": "wexinc",
    "site": "WEXInc",
@@ -13031,7 +13238,11 @@
   {
    "name": "US Foods",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.usfoods.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.usfoods.com",
+    "path": "/us/en/search-results"
+   },
    "host": "usfoods.wd1.myworkdayjobs.com",
    "tenant": "usfoods",
    "site": "usfoodscareersExternal",
@@ -13382,7 +13593,11 @@
   {
    "name": "Adobe",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.adobe.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.adobe.com",
+    "path": "/us/en/search-results"
+   },
    "host": "adobe.wd5.myworkdayjobs.com",
    "tenant": "adobe",
    "site": "external_experienced",
@@ -13558,7 +13773,10 @@
   {
    "name": "Centene",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.centene.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://jobs.centene.com/sitemap.xml"
+   },
    "host": "centene.wd5.myworkdayjobs.com",
    "tenant": "centene",
    "site": "Centene_External",
@@ -13594,7 +13812,11 @@
   {
    "name": "Procter & Gamble",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "www.pgcareers.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "www.pgcareers.com",
+    "path": "/us/en/search-results"
+   },
    "host": "pg.wd5.myworkdayjobs.com",
    "tenant": "pg",
    "site": "1000",
@@ -13665,7 +13887,10 @@
   {
    "name": "Eversource",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.eversource.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://jobs.eversource.com/sitemap.xml"
+   },
    "host": "eversource.wd1.myworkdayjobs.com",
    "tenant": "eversource",
    "site": "ExternalSite",
@@ -13701,7 +13926,11 @@
   {
    "name": "Cboe",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.cboe.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.cboe.com",
+    "path": "/us/en/search-results"
+   },
    "host": "cboe.wd1.myworkdayjobs.com",
    "tenant": "cboe",
    "site": "External_Career_CBOE",
@@ -13947,7 +14176,11 @@
   {
    "name": "Toyota Motor North America / Toyota Financial",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.toyota.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.toyota.com",
+    "path": "/us/en/search-results"
+   },
    "host": "toyota.wd503.myworkdayjobs.com",
    "tenant": "toyota",
    "site": "TMNA",
@@ -14088,7 +14321,10 @@
   {
    "name": "Nike",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.nike.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.nike.com/sitemap.xml"
+   },
    "host": "nike.wd1.myworkdayjobs.com",
    "tenant": "nike",
    "site": "nke",
@@ -14159,7 +14395,10 @@
   {
    "name": "MGM Resorts",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.mgmresorts.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.mgmresorts.com/sitemap.xml"
+   },
    "host": "mgmresorts.wd5.myworkdayjobs.com",
    "tenant": "mgmresorts",
    "site": "MGMCareers",
@@ -14370,7 +14609,10 @@
   {
    "name": "Jabil",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.jabil.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://jobs.jabil.com/sitemap.xml"
+   },
    "host": "jabil.wd5.myworkdayjobs.com",
    "tenant": "jabil",
    "site": "Jabil_Careers",
@@ -14547,7 +14789,11 @@
   {
    "name": "Raiffeisen Bank International",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.rbi.com", "path": "/global/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.rbi.com",
+    "path": "/global/en/search-results"
+   },
    "host": "rbi.wd3.myworkdayjobs.com",
    "tenant": "rbi",
    "site": "RBI_External_Career_Site",
@@ -14968,7 +15214,11 @@
   {
    "name": "GSK",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "jobs.gsk.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "jobs.gsk.com",
+    "path": "/us/en/search-results"
+   },
    "host": "gsk.wd5.myworkdayjobs.com",
    "tenant": "gsk",
    "site": "GSKCareers",
@@ -15039,7 +15289,11 @@
   {
    "name": "Cisco",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.cisco.com", "path": "/global/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.cisco.com",
+    "path": "/global/en/search-results"
+   },
    "host": "cisco.wd5.myworkdayjobs.com",
    "tenant": "cisco",
    "site": "Cisco_Careers",
@@ -15670,7 +15924,10 @@
   {
    "name": "DaVita",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.davita.com/sitemap_index.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.davita.com/sitemap_index.xml"
+   },
    "host": "davita.wd1.myworkdayjobs.com",
    "tenant": "davita",
    "site": "DKC_External",
@@ -15917,7 +16174,10 @@
   {
    "name": "DraftKings",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.draftkings.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.draftkings.com/sitemap.xml"
+   },
    "host": "draftkings.wd1.myworkdayjobs.com",
    "tenant": "draftkings",
    "site": "DraftKings",
@@ -16093,7 +16353,10 @@
   {
    "name": "Lennar",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.lennar.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.lennar.com/sitemap.xml"
+   },
    "host": "lennar.wd1.myworkdayjobs.com",
    "tenant": "lennar",
    "site": "Lennar_Jobs",
@@ -16488,7 +16751,11 @@
   {
    "name": "Brevan Howard",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.brevanhoward.com", "path": "/gb/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.brevanhoward.com",
+    "path": "/gb/en/search-results"
+   },
    "host": "wd3.myworkdaysite.com",
    "tenant": "brevanhoward",
    "site": "BH_ExternalCareers",
@@ -16670,7 +16937,10 @@
   {
    "name": "TIAA",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.tiaa.org/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.tiaa.org/sitemap.xml"
+   },
    "host": "tiaa.wd1.myworkdayjobs.com",
    "tenant": "tiaa",
    "site": "Search",
@@ -17628,7 +17898,11 @@
   {
    "name": "Commerce Bank",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.commercebank.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.commercebank.com",
+    "path": "/us/en/search-results"
+   },
    "host": "commercebank.wd1.myworkdayjobs.com",
    "tenant": "commercebank",
    "site": "CommerceJobs",
@@ -18031,7 +18305,11 @@
   {
    "name": "SouthState Bank",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.southstatebank.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.southstatebank.com",
+    "path": "/us/en/search-results"
+   },
    "host": "southstatebank.wd5.myworkdayjobs.com",
    "tenant": "southstatebank",
    "site": "External",
@@ -19633,7 +19911,10 @@
   {
    "name": "Beth Israel Lahey Health",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.bilh.org/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://jobs.bilh.org/sitemap.xml"
+   },
    "host": "bilh.wd1.myworkdayjobs.com",
    "tenant": "bilh",
    "site": "External",
@@ -22777,7 +23058,10 @@
   {
    "name": "American Family Insurance",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.amfam.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.amfam.com/sitemap.xml"
+   },
    "host": "amfam.wd1.myworkdayjobs.com",
    "tenant": "amfam",
    "site": "Careers",
@@ -23376,7 +23660,10 @@
   {
    "name": "Greystar",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.greystar.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://jobs.greystar.com/sitemap.xml"
+   },
    "host": "greystar.wd1.myworkdayjobs.com",
    "tenant": "greystar",
    "site": "External",
@@ -24161,7 +24448,11 @@
   {
    "name": "Cornell University",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "jobs.hr.cornell.edu", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "jobs.hr.cornell.edu",
+    "path": "/us/en/search-results"
+   },
    "host": "cornell.wd1.myworkdayjobs.com",
    "tenant": "cornell",
    "site": "CornellCareerPage",
@@ -24178,7 +24469,10 @@
   {
    "name": "Gap Inc",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://www.gapinc.com/googlesitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://www.gapinc.com/googlesitemap.xml"
+   },
    "host": "gapinc.wd1.myworkdayjobs.com",
    "tenant": "gapinc",
    "site": "GAPINC",
@@ -25051,6 +25345,13 @@
     "corporate development",
     "finance manager"
    ]
+  },
+  {
+   "name": "First American Financial (Careers)",
+   "ats": "workday",
+   "host": "firstam.wd1.myworkdayjobs.com",
+   "tenant": "firstam",
+   "site": "firstamericancareers"
   }
  ],
  "keywords": [
