@@ -40,6 +40,8 @@ TOTAL_CAP = 2000            # Workday stops counting here, so a total at the cap
 REFUSED_SHARE, REFUSED_MIN, REFUSED_BOARDS = 0.5, 15, 2  # a board over half refused is dropped; 2 in a row: rest
 RESTS, GOOD_RUN = (600,), 20  # on trial at a flat 10 min; add longer steps here if the log shows refusals returning at once
 RETRY_AFTER_HOURS = (1, 2, 4)  # a refused board comes back this long after each refusal, then waits for the next pass
+FAILURE_KEEP_HOURS = 24     # a board's last failure stays in the snapshot this long, for health.json to show
+CUT_SHORT = "HTTP 429: bot challenge partway through the listing"  # its text keeps "429", so it is retried and counted
 
 
 def stamp(now=None):
@@ -71,17 +73,45 @@ def write_json(path, data):
     os.replace(tmp, path)
 
 
-def read_snapshot():
+def read_snapshot(part="boards"):
     try:
-        return json.loads(gzip.decompress(SNAPSHOT.read_bytes())).get("boards", {})
+        return json.loads(gzip.decompress(SNAPSHOT.read_bytes())).get(part, {})
     except (OSError, ValueError, EOFError):
         return {}
 
 
-def write_snapshot(boards):
+def write_snapshot(boards, failures=None):
+    """failures ({board: {err, at}}) tells health.json why a board has no laptop read; job_scout reads only boards."""
     tmp = Path(str(SNAPSHOT) + ".tmp")
-    tmp.write_bytes(gzip.compress(json.dumps({"generated_at": stamp(), "boards": boards}).encode("utf-8")))
+    body = {"generated_at": stamp(), "boards": boards, "failures": failures or {}}
+    tmp.write_bytes(gzip.compress(json.dumps(body).encode("utf-8")))
     os.replace(tmp, SNAPSHOT)
+
+
+def note_failure(failures, name, err, now=None):
+    """Keeps each board's last failure for FAILURE_KEEP_HOURS; a complete read (err None) clears it."""
+    if err is None:
+        failures.pop(name, None)
+    else:
+        failures[name] = {"err": str(err)[:200], "at": stamp(now)}
+    cut = stamp((now or datetime.now(timezone.utc)) - timedelta(hours=FAILURE_KEEP_HOURS))
+    for n in [n for n, f in failures.items() if not isinstance(f, dict) or f.get("at", "") < cut]:
+        failures.pop(n)
+    return failures
+
+
+def cut_short(reused, err, complete, challenged):
+    """A fresh read that Cloudflare challenged partway: the rest of its pages failed without a request, so the board
+    guard never saw them. It is a refusal for retries and rests, though the rows it did get are real."""
+    return not reused and err is None and complete is False and bool(challenged)
+
+
+def keep_entry(old, jobs, cut, now=None):
+    """The snapshot row to keep after a cut-short read: a complete read still inside KEEP_HOURS stays, since a partial
+    one would stop the run from closing postings on that board; with no such read the partial rows are better than none."""
+    fresh = old and old.get("complete") and old.get("err") is None and old.get("read_at", "") >= stamp(
+        (now or datetime.now(timezone.utc)) - timedelta(hours=KEEP_HOURS))
+    return old if cut and fresh else None
 
 
 def prune(boards, now=None):
@@ -303,6 +333,7 @@ def one_pass(max_boards, push):
     pinned = [c for c in workday if c["name"] in js.WORKDAY_PINNED]
     state = js.load_json(js.HOME / "state.json", {})
     boards = prune(read_snapshot())
+    failures = note_failure(read_snapshot("failures"), "", None)  # "" is no board: this only drops old entries
     pages = read_pages()
     queue_rows = js.load_json(js.HOME / "queue.json", [])
     old = stamp(datetime.now(timezone.utc) - timedelta(days=SENT_DAYS))
@@ -335,6 +366,8 @@ def one_pass(max_boards, push):
                 pages.pop(name, None)
         if guard.dropped:  # a partial read after dropping must never count as the board's listing
             jobs, complete, err = None, None, f"HTTP 429 on {guard.refusals} of {guard.requests} requests, board dropped"
+        cut = cut_short(reused, err, complete, js._CHALLENGED)
+        refused = CUT_SHORT if cut else err  # what the retry queue and the rest count see
         done += 1
         times[name] = stamp()  # tried: a refused pinned board must not be retried back to back
         write_json(TIMES, times)
@@ -343,26 +376,36 @@ def one_pass(max_boards, push):
             new = [j for j in jobs if str(j["id"]) not in seen and js.matches(j, cfg["filters"])]
             listed = {str(j["id"]) for j in jobs}
             details = {i: d for i, d in ((boards.get(name) or {}).get("details") or {}).items() if i in listed}
-            targets = detail_targets(name, new, queue_rows, details, sent)
+            targets = [] if cut else detail_targets(name, new, queue_rows, details, sent)  # the host is challenging
             found = read_details(js, c, targets, guard)
             details.update(found)
             sent.update({f"{name}:{i}": stamp() for i in found})
             write_json(SENT, sent)
-            boards[name] = dict(jobs=jobs, complete=complete, err=None, read_at=stamp(), details=details,
-                                **({"live": js.LIVE_TOTALS[name]} if name in js.LIVE_TOTALS else {}))
+            kept_old = keep_entry(boards.get(name), jobs, cut)
+            if kept_old is None:
+                boards[name] = dict(jobs=jobs, complete=complete, err=None, read_at=stamp(), details=details,
+                                    **({"live": js.LIVE_TOTALS[name]} if name in js.LIVE_TOTALS else {}))
+            if cut or complete:
+                note_failure(failures, name, refused)
             dirty = True
             say(f"OK {name}: {len(jobs)} jobs in {took:.0f}s, {len(new)} new matching"
                 f"{' (unchanged)' if reused else '' if complete else ' (incomplete)'}"
                 f"{f', {len(found)}/{len(targets)} descriptions' if targets else ''} [{done}, {len(queue)} left]")
             for j in new[:8]:
                 say(f"   NEW {name} | {j['title']} | {j.get('location', '')}")
+            if cut:
+                wait_hours = schedule_retry(retries, tries, c, refused, pinned_names)
+                say(f"CUT SHORT {name}: bot challenge after {len(jobs)} rows"
+                    f"{', kept the earlier complete read' if kept_old else ''}"
+                    f"{f', retry in {wait_hours} h' if wait_hours else ''}")
         else:
+            note_failure(failures, name, err)
             wait_hours = schedule_retry(retries, tries, c, err, pinned_names)
             say(f"FAIL {name}: {str(err)[:120]} [{done}, {len(queue)} left]"
                 f"{f', retry in {wait_hours} h' if wait_hours else ''}")
         boards = prune(boards)
         if dirty and (time.time() - published >= PUBLISH_EVERY or not queue):
-            write_snapshot(boards)
+            write_snapshot(boards, failures)
             write_pages(pages)
             if push:
                 try:
@@ -373,12 +416,12 @@ def one_pass(max_boards, push):
                 except subprocess.SubprocessError as e:
                     say(f"publish failed, will retry: {str(getattr(e, 'stderr', e))[:200]}")
             published = time.time()
-        if guard.finish(err, c["name"] in pinned_names):
+        if guard.finish(refused, c["name"] in pinned_names):
             rest, read = guard.rest_seconds(), guard.since
             say(f"{REFUSED_BOARDS} boards in a row refused after {read} read: resting {rest // 60} min")
             if dirty and push:  # nothing read waits out the rest
                 try:
-                    write_snapshot(boards)
+                    write_snapshot(boards, failures)
                     write_pages(pages)
                     publish()
                     dirty = False
@@ -390,7 +433,7 @@ def one_pass(max_boards, push):
                     break
                 time.sleep(10)
     if dirty:
-        write_snapshot(boards)
+        write_snapshot(boards, failures)
         write_pages(pages)
         if push:
             publish()
