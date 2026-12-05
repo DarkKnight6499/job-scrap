@@ -4478,13 +4478,33 @@ _INTERN_EXCLUDE_TERMS = {"intern", "internship", "summer", "co-op"}
 _OFF_CYCLE_SEASON_RE = re.compile(r"\b(?:spring|winter|off[\s-]*cycle)\b", re.I)
 _INTERN_WORD_RE = re.compile(r"\b(?:intern|interns|internship|internships|co[\s-]*ops?|coop|off[\s-]*cycle)\b", re.I)
 _YEAR_RE = re.compile(r"\b20(\d\d)\b|\b(?:spring|winter)\s*'?(\d\d)\b", re.I)
+_MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
+_MONTH = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+# "January- June 2027", "Jan-Jun", "January to June": a term starting December to May is off-cycle, June to August
+# is summer, and September to November is fall, which the off-cycle rules leave out like a "Fall 2026" title.
+_MONTH_RANGE_RE = re.compile(rf"\b({_MONTH})\.?\s*(?:-|–|—|to|through|thru)\s*{_MONTH}\b", re.I)
+_COOP_RE = re.compile(r"\b(?:co[\s-]*ops?|coop)\b", re.I)
+_ON_CYCLE_RE = re.compile(r"\b(?:summer|fall|autumn)\b", re.I)
+# "Risk and Controls Co-op with Drexel University": open only to that school's students.
+_ONE_SCHOOL_RE = re.compile(r"\bwith\s+(?:the\s+)?(?:[A-Z][\w&.'-]*\s+){1,4}(?:University|College)\b")
+
+
+def _off_cycle_months(title):
+    """True when the title gives a month range that starts December to May."""
+    m = _MONTH_RANGE_RE.search(title)
+    return bool(m) and _MONTHS.index(m.group(1)[:3].lower()) in (11, 0, 1, 2, 3, 4)
 
 
 def is_off_cycle_internship(title):
     """True for a spring, winter or off-cycle internship or co-op that is not for a past year: a title that names
-    years must name 2027 or later, so "Spring 2026 Intern" is stale but "Winter 2026/2027 Intern" is not."""
+    years must name 2027 or later, so "Spring 2026 Intern" is stale but "Winter 2026/2027 Intern" is not. A month range
+    starting December to May counts as a season, and so does a co-op that names no summer or fall term, since a co-op
+    runs a semester rather than the summer. A co-op or internship open to one named school's students is left out."""
     t = title or ""
-    if not _OFF_CYCLE_SEASON_RE.search(t) or not _INTERN_WORD_RE.search(t):
+    if not _INTERN_WORD_RE.search(t) or _ONE_SCHOOL_RE.search(t):
+        return False
+    if not (_OFF_CYCLE_SEASON_RE.search(t) or _off_cycle_months(t)
+            or (_COOP_RE.search(t) and not _ON_CYCLE_RE.search(t))):
         return False
     years = [int(a or b) for a, b in _YEAR_RE.findall(t)]
     return not years or max(years) >= 27
@@ -4493,6 +4513,16 @@ def is_off_cycle_internship(title):
 def _area_terms(inc):
     """title_include minus season terms ("spring 2027"), which find roles in searches but say nothing about the area."""
     return [x for x in inc if not _OFF_CYCLE_SEASON_RE.search(x)]
+
+
+# Include terms too broad to show an internship or co-op is in a target area: "Assembly Associate Co-op",
+# "2027 Co-op: Capital Projects" and "Data Analytics & Digital Tools Co-op" hit only these.
+_GENERIC_AREA_TERMS = {"associate", "capital", "analytics"}
+
+
+def _off_cycle_area_terms(inc):
+    """The area terms that let an off-cycle internship or co-op past the intern and co-op excludes."""
+    return [x for x in _area_terms(inc) if x.lower().strip() not in _GENERIC_AREA_TERMS]
 
 
 def company_title_ok(c, title):
@@ -4507,7 +4537,7 @@ def title_filter_reason(job, f):
     not reported: they were never candidates."""
     t = " ".join(job["title"].split())
     inc, exc = f.get("title_include", []), f.get("title_exclude", [])
-    if is_off_cycle_internship(t):
+    if is_off_cycle_internship(t) and contains_any(t, _off_cycle_area_terms(inc)):
         exc = [x for x in exc if x.lower() not in _INTERN_EXCLUDE_TERMS]
     if inc and not contains_any(t, _area_terms(inc)):
         return None
@@ -4646,7 +4676,7 @@ def matches(job, f):
     exc = f.get("title_exclude", [])
     locs = [x.lower() for x in f.get("locations_include", [])]
     loc_exc = f.get("locations_exclude", [])
-    if is_off_cycle_internship(t):
+    if is_off_cycle_internship(t) and contains_any(t, _off_cycle_area_terms(inc)):
         exc = [x for x in exc if x.lower() not in _INTERN_EXCLUDE_TERMS]
     if inc and not contains_any(t, _area_terms(inc)):
         return False
