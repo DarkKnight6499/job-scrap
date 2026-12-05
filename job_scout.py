@@ -4450,6 +4450,13 @@ _EY_NON_US_RE = re.compile(
 )
 _CA_POSTAL_RE = re.compile(r"\b[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]\s?\d[ABCEGHJ-NPRSTV-Z]\d\b")
 _CA_PROVINCE_CODE_RE = re.compile(r",\s*(?:on|bc|qc|ab|ns|nb|mb|sk|nl|pe)\s*(?:,|$)", re.I)
+# Workday multi-site rows show only a count and the first site ("2 Locations (Dryden ON)", "(NLD   North Brabant)").
+_MULTI_SITE_RE = re.compile(r"^\s*\d+\s+locations?\s*\((.*)\)\s*$", re.I)
+_CA_PROVINCE_TAIL_RE = re.compile(r"\s(?:on|bc|qc)(?:\s+can)?\s*$", re.I)
+# Foreign towns that share a name with a US place or word, so only the whole-string form is excluded.
+_BARE_NON_US_TOWN_RE = re.compile(r"^\s*(?:stafford|rugby|roma|caba|florence|valencia|buc|panama - panama)\s*$")
+_TRAILING_NON_US_CC_EXTRA_RE = re.compile(r",\s*(?:lu|cw|ps|cr|gt)\s*$")
+_BNC_COUNT_RE = re.compile(r"^\s*\d+\s+possible locations\s*$", re.I)
 
 
 _WORKDAY_SLUG_RE = re.compile(r"/job/([^/]+)/", re.I)
@@ -4460,6 +4467,8 @@ def effective_location(job):
     """Blank-location rows (Fidelity International, Moderna, EY Germany) hide the site in the Workday link slug
     ("Kronberg-Office", "Warsaw---Poland") or in the title's last parenthetical, so the location filters read those."""
     loc = (job.get("location") or "").strip()
+    if _BNC_COUNT_RE.match(loc) and "emplois.bnc.ca" in (job.get("link") or "") and "united-states" not in job["link"].lower():
+        return "Canada"  # National Bank of Canada hides the sites behind a count
     if loc:
         return job["location"]
     m = _WORKDAY_SLUG_RE.search(job.get("link") or "")
@@ -4580,6 +4589,9 @@ def _us_site(seg):
 
 def _location_ok(job_loc, f):
     """Keep a role when any of its sites is positively US and passes the location filters, or the whole text does."""
+    multi = _MULTI_SITE_RE.match(job_loc or "")
+    if multi:
+        job_loc = " ".join(multi.group(1).split())
     if _location_ok_text(job_loc, f):
         return True
     for seg in _SITE_SPLIT_RE.split(job_loc or ""):
@@ -4609,6 +4621,9 @@ def _location_ok_text(job_loc, f, us_site=False):
     if not us_site and _ATHENS_RE.search(loc_folded):
         return False
     if not us_site and _VANCOUVER_RE.search(loc_folded):
+        return False
+    if not us_site and (_CA_PROVINCE_TAIL_RE.search(loc_folded) or _BARE_NON_US_TOWN_RE.match(loc_folded)
+                        or _TRAILING_NON_US_CC_EXTRA_RE.search(loc_folded)):
         return False
     if _COUNTRY_CODE_SITE_RE.match(loc_folded):
         return False

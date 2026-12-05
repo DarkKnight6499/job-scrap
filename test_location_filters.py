@@ -114,3 +114,21 @@ def test_any_us_site_keeps_the_role_2026_12_01(loc):
 @pytest.mark.parametrize("loc", STILL_EXCLUDED_2026_12_01)
 def test_all_non_us_sites_stay_excluded_2026_12_01(loc):
     assert not kept(loc), loc
+
+
+@pytest.mark.parametrize("loc", ["2 Locations (Dryden ON)", "7 Locations (REMOTETELETRAVAIL ON CAN)", "7 Locations (NLD   Alphen Aan Den Rijn)",
+                                 "2 Locations (SGP SING 8)", "3 Locations (Scotford)", "Dehradun", "Rugby", "Roma", "Munsbach", "Bertrange, LU",
+                                 "Ramallah, PS", "Grecia, Alajuela Province, CR", "Panama - Panama", "Moncton, New Brunswick"])
+def test_non_us_locations_excluded_2026_12_05(loc):
+    assert not kept(loc)
+
+
+@pytest.mark.parametrize("loc", ["2 Locations (Plano TX)", "3 Locations (CHARLOTTE NC)", "4 Locations (Tampa FL)", "6 Locations (Boston)",
+                                 "Work From Home CA", "New Brunswick, NJ", "Florence, SC", "Stafford, TX", "San Francisco, CA", "Jefferson Hills PA, 15025"])
+def test_us_locations_kept_2026_12_05(loc):
+    assert kept(loc)
+
+
+def test_bnc_location_count_is_canadian():
+    job = {"title": "x", "location": "3 possible locations", "link": "https://emplois.bnc.ca/en_CA/careers/JobDetail/7045P-ANALYSTE/36980"}
+    assert not js.matches(job, FILTERS)
