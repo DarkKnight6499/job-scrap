@@ -60,8 +60,8 @@
   "changed": "2026-12-05"
  },
  "Citi": {
-  "n": 624,
-  "sig": "8423f20df4cc",
+  "n": 4151,
+  "sig": "1c3afbee18f4",
   "checked": "2026-12-05",
   "changed": "2026-12-05"
  },
@@ -98,10 +98,11 @@
   "changed": "2026-12-05"
  },
  "PNC": {
-  "n": 1707,
-  "sig": "c97181ca3e12",
+  "n": 1686,
+  "sig": "3323767d8005",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 1686
  },
  "Northern Trust": {
   "n": 628,
@@ -1152,10 +1153,11 @@
   "changed": "2026-10-22"
  },
  "Synchrony": {
-  "n": 2,
-  "sig": "836bd6f2e152",
+  "n": 24,
+  "sig": "8ee7e709e744",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 24
  },
  "Wilmington Trust": {
   "n": 66,
@@ -1511,10 +1513,11 @@
   "changed": "2026-12-04"
  },
  "Frost Bank": {
-  "n": 184,
-  "sig": "8cad3706dbd4",
+  "n": 183,
+  "sig": "b74dab106218",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 183
  },
  "Generate": {
   "n": 11,
@@ -1856,10 +1859,11 @@
   "live": 15
  },
  "USAA": {
-  "n": 33,
-  "sig": "3b79b6b94563",
+  "n": 207,
+  "sig": "37408eb31f97",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 207
  },
  "Visa": {
   "n": 959,
@@ -3217,10 +3221,11 @@
   "live": 1170
  },
  "LPL Financial": {
-  "n": 59,
-  "sig": "4102602baf86",
+  "n": 333,
+  "sig": "c30a465060ad",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 333
  },
  "Booz Allen Hamilton": {
   "n": 2063,
@@ -3310,10 +3315,11 @@
   "live": 1600
  },
  "FIS": {
-  "n": 499,
-  "sig": "c1fbf049d41c",
+  "n": 498,
+  "sig": "9a839b283b96",
   "checked": "2026-12-05",
-  "changed": "2026-12-04"
+  "changed": "2026-12-05",
+  "live": 498
  },
  "Bristol Myers Squibb": {
   "n": 613,
@@ -3323,10 +3329,11 @@
   "live": 613
  },
  "MassMutual": {
-  "n": 20,
-  "sig": "72d91a539b77",
+  "n": 59,
+  "sig": "0be8959cec9e",
   "checked": "2026-12-05",
-  "changed": "2026-12-04"
+  "changed": "2026-12-05",
+  "live": 59
  },
  "DWS Group": {
   "n": 94,
@@ -3397,8 +3404,8 @@
   "live": 68
  },
  "Thermo Fisher Scientific": {
-  "n": 3191,
-  "sig": "a71e6514821c",
+  "n": 3189,
+  "sig": "4b862c012666",
   "checked": "2026-12-05",
   "changed": "2026-12-05"
  },
@@ -3462,10 +3469,11 @@
   "live": 395
  },
  "Carrier": {
-  "n": 64,
-  "sig": "df514514aae3",
+  "n": 894,
+  "sig": "3c0a55fb51c4",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 894
  },
  "CNA Financial": {
   "n": 104,
@@ -3485,7 +3493,8 @@
   "n": 44,
   "sig": "dd124cc5b4d1",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 44
  },
  "3M": {
   "n": 760,
@@ -3501,10 +3510,11 @@
   "live": 351
  },
  "McKesson": {
-  "n": 42,
-  "sig": "d5d8ad88fe85",
+  "n": 691,
+  "sig": "fdcf574b1c36",
   "checked": "2026-12-05",
-  "changed": "2026-12-04"
+  "changed": "2026-12-05",
+  "live": 691
  },
  "Commonwealth Bank of Australia": {
   "n": 192,
@@ -3521,10 +3531,11 @@
   "live": 297
  },
  "Sanofi": {
-  "n": 72,
-  "sig": "c46703ea2eff",
+  "n": 1131,
+  "sig": "bb565c4d70db",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 1142
  },
  "Mars": {
   "n": 864,
@@ -3533,10 +3544,11 @@
   "changed": "2026-10-24"
  },
  "Trane": {
-  "n": 1303,
-  "sig": "a2dfd0116e6e",
+  "n": 1302,
+  "sig": "86f789998d9b",
   "checked": "2026-12-05",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 1302
  },
  "Thrivent": {
   "n": 16,
@@ -4750,8 +4762,8 @@
   "changed": "2026-10-24"
  },
  "DaVita": {
-  "n": 19,
-  "sig": "32df31d284c8",
+  "n": 3303,
+  "sig": "8c7e844ca180",
   "checked": "2026-12-05",
   "changed": "2026-12-05"
  },
@@ -4873,10 +4885,11 @@
   "changed": "2026-10-23"
  },
  "Lennar": {
-  "n": 11,
-  "sig": "c0e39b42a739",
+  "n": 193,
+  "sig": "a80159a12293",
   "checked": "2026-12-05",
-  "changed": "2026-12-04"
+  "changed": "2026-12-05",
+  "live": 193
  },
  "Nexstar Media Group": {
   "n": 640,
@@ -6038,8 +6051,8 @@
   "changed": "2026-12-05"
  },
  "Beth Israel Lahey Health": {
-  "n": 105,
-  "sig": "8a8cd9bc5726",
+  "n": 2591,
+  "sig": "1cb22d6aae23",
   "checked": "2026-12-05",
   "changed": "2026-12-05"
  },
@@ -7816,10 +7829,11 @@
   "changed": "2026-12-04"
  },
  "Greystar": {
-  "n": 2,
-  "sig": "11d3c511e9ef",
+  "n": 1371,
+  "sig": "6cab907622f7",
   "checked": "2026-12-05",
-  "changed": "2026-12-04"
+  "changed": "2026-12-05",
+  "live": 1371
  },
  "Marquette Associates": {
   "n": 3,
