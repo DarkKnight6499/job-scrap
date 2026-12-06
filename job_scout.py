@@ -5828,9 +5828,12 @@ _FINE_ROLE_CATEGORIES = {
 # Quant/Modeling/Pricing stays separate because its exclusions ("valuation control", "controllers") would
 # wrongly drop a "Quantitative Analyst, Valuation Control" title from the model/quant risk chip.
 CHIP_MERGES = {
-    "Credit Risk/Lending": ["Credit Risk", "Banking/Lending/Underwriting"],
-    "Risk/Compliance/Op Risk": ["Operational Risk", "Risk Management (General)", "Compliance/Audit"],
-    "Portfolio/Asset Mgmt/Wealth": ["Portfolio/Asset Management & Research", "Wealth/Trust"],
+    "Treasury/ALM/Capital": ["Treasury/ALM/Liquidity", "Capital Planning"],
+    "Credit & Lending": ["Credit Risk", "Banking/Lending/Underwriting"],
+    "Market, Model & Quant Risk": ["Market Risk", "Model & Quantitative Risk", "Quant/Modeling/Pricing"],
+    "Risk & Compliance": ["Operational Risk", "Risk Management (General)", "Compliance/Audit"],
+    "Markets & Investment Banking": ["Fixed Income/Trading/Markets", "Investment Banking/M&A"],
+    "Asset Mgmt & Private Markets": ["Portfolio/Asset Management & Research", "Wealth/Trust", "Private Markets/Real Estate/Structured Finance"],
     "Other Business Roles": ["Operations/Payments", "Technology/Data", "Product/Program/Strategy",
                              "Sales/Business Development", "Insurance/Actuarial", "Early Careers/Internships"],
 }
@@ -5851,9 +5854,10 @@ ROLE_CATEGORIES = _merge_chips(_FINE_ROLE_CATEGORIES, CHIP_MERGES)
 # Titles containing any of these phrases never join the category, even when a term matches
 # (same word-boundary matching as the terms). Kept to the one case rewording cannot fix.
 ROLE_CATEGORY_EXCLUDE = {
-    "Treasury/ALM/Liquidity": ["sales"],  # "Treasury Management Sales Officer" sells treasury products; it belongs under Sales only
-    "Portfolio/Asset Mgmt/Wealth": ["operations research"],
-    "Quant/Modeling/Pricing": ["valuation controller", "valuation control", "controllers", "valuation advisory"],
+    "Treasury/ALM/Capital": ["sales"],  # "Treasury Management Sales Officer" sells treasury products; it belongs under Sales only
+    "Asset Mgmt & Private Markets": ["operations research"],
+    "Market, Model & Quant Risk": ["valuation controller", "valuation control", "controllers", "valuation advisory"],
+    "Risk & Compliance": ["risk engineer", "cyber", "cybersecurity", "information security"],  # engineering and IT security risk are not finance risk
 }
 
 _EXTRA_SCRIPT = r"""
@@ -5980,7 +5984,7 @@ function copyText(text) {
     var chip = document.createElement('label');
     chip.className = 'chip';
     chip.innerHTML = '<input type="checkbox"> Hide ' + name;
-    if (toggles && resetBtn) toggles.insertBefore(chip, resetBtn);
+    if (toggles) toggles.appendChild(chip);
     else if (bar) bar.appendChild(chip);
     var box = chip.querySelector('input');
     var key = i === 0 ? 'jobScoutHideCompany' : 'jobScoutHideCompany:' + name;  // first company keeps the old key so a saved choice survives
@@ -6335,7 +6339,20 @@ tr.hidden-by-filter {{ display: none; }}
 #unsupported .uns-panel ul {{ margin: 0; padding: 0; list-style: none; }}
 #unsupported .uns-panel li {{ display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-top: 1px solid #eee; }}
 #unsupported .uns-panel li span {{ color: #777; text-align: right; }}
-#expReset {{ order: 99; margin-left: 8px; }}
+#expReset {{ order: 99; }}
+html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
+#filterBar {{ border: 1px solid #e3e3e3; border-radius: 10px; padding: 0.7rem 0.9rem; box-shadow: 0 1px 2px #0000000d; }}
+.fb-actions {{ margin-inline-start: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }}
+.fb-actions #rebuildRow {{ margin-left: 0 !important; order: 0 !important; }}
+#filterCount {{ font-variant-numeric: tabular-nums; color: #555; }}
+#filterBar button, #filterBar select, #filterBar label.chip {{ touch-action: manipulation; }}
+#filterBar :is(button, select, input[type=search]):focus-visible, #filterBar label.chip:has(input:focus-visible), #filterBar a:focus-visible {{ outline: 2px solid #2563eb; outline-offset: 2px; }}
+#filterBar button:active, #filterBar label.chip:active {{ transform: translateY(1px); }}
+@media (hover: hover) and (pointer: fine) {{
+  #filterBar button:hover, #filterBar label.chip:hover {{ border-color: #6aa5e0; background: #f3f8fe; }}
+}}
+.fb-row + .fb-row {{ padding-block-start: 8px; border-block-start: 1px solid #f0f0f0; }}
+#filterBox {{ flex: 1 1 18rem; min-inline-size: 12rem; max-inline-size: 38rem; text-overflow: ellipsis; }}
 </style></head>
 <body>
 <h1>Job Scout Queue - {len(open_q)} open, {len(closed_q)} closed</h1>
@@ -6355,16 +6372,18 @@ tr.hidden-by-filter {{ display: none; }}
 </script>
 <div id="filterBar">
 <div class="fb-row">
-<input type="search" id="filterBox" placeholder="Filter: comma = OR, space = AND; &quot;ey&quot; = whole word; company:ey, title:risk, loc:&quot;new york&quot; = that column only" autocomplete="off">
+<input type="search" id="filterBox" placeholder="Filter: comma = OR, space = AND; &quot;ey&quot; = whole word; company:ey, title:risk, loc:&quot;new york&quot; = that column only…" autocomplete="off" spellcheck="false" name="q" aria-label="Filter roles">
 <button type="button" id="filterSearchBtn">Search</button>
-<span id="filterCount"></span>
+<span id="filterCount" role="status" aria-live="polite"></span>
+<div class="fb-actions">
+{unsupported_html}
+<button type="button" id="expReset">Reset all filters</button>
+</div>
 </div>
 <div class="fb-row" id="fbToggles">
 <span class="lbl">Show</span>
 <label class="chip" id="optOnlyLbl" title="Show only roles that refuse employer sponsorship but do not exclude OPT or STEM OPT"><input type="checkbox" id="optOnlyBtn"> No H1B only</label>
 <label class="chip" id="springLbl" title="Filter Spring 2027 programs and spring, winter or off-cycle internships"><input type="checkbox" id="springBtn"> Spring only</label>
-{unsupported_html}
-<button type="button" id="expReset">Reset all filters</button>
 </div>
 <div class="fb-row">
 <span class="lbl">Experience (years)</span>

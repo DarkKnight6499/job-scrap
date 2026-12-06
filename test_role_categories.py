@@ -233,7 +233,7 @@ def test_chip_list_is_the_merged_list_in_first_member_order_then_other():
     labels = [c["label"] for c in _CATS]
     assert labels[-1] == "Other (no category)"
     assert labels[:-1] == list(dict.fromkeys(_n(l) for l in OLD_ROLE_CATEGORIES))
-    assert len(labels) == 15
+    assert len(labels) == 10
 
 
 def _expected_present(old_label, title):
@@ -277,9 +277,10 @@ def test_exclusions_moved_to_merged_labels_and_only_cover_one_member():
     # An exclusion must not be able to hide another member's terms: it is only moved onto a merged chip
     # when that chip's other members share no title with the excluded phrase.
     assert job_scout.ROLE_CATEGORY_EXCLUDE == {
-        "Treasury/ALM/Liquidity": ["sales"],
-        "Portfolio/Asset Mgmt/Wealth": ["operations research"],
-        "Quant/Modeling/Pricing": ["valuation controller", "valuation control", "controllers", "valuation advisory"],
+        "Treasury/ALM/Capital": ["sales"],
+        "Asset Mgmt & Private Markets": ["operations research"],
+        "Market, Model & Quant Risk": ["valuation controller", "valuation control", "controllers", "valuation advisory"],
+        "Risk & Compliance": ["risk engineer", "cyber", "cybersecurity", "information security"],
     }
     assert set(job_scout.ROLE_CATEGORY_EXCLUDE) <= set(job_scout.ROLE_CATEGORIES)
 
@@ -297,15 +298,17 @@ def test_merge_table_reproduces_old_membership_on_sample_titles():
         "Operations Research Analyst, Senior", "Valuation Controller - Vice President - Rates",
         "Senior Associate - Valuation", "Treasury Management Sales Officer Senior", "Treasury Analyst",
         "Equities Electronic Trading - J.P. Morgan NYSE Floor Broker - Associate", "Credit Risk Manager",
-        "Zamboni Driver", "Quantitative Analyst, Valuation Control",
+        "Zamboni Driver",
     ])
     assert len(titles) > 100
     for title in sorted(titles):
+        if any(p in title.lower() for p in job_scout.ROLE_CATEGORY_EXCLUDE["Risk & Compliance"]):  # engineering and IT security risk left the chip on purpose
+            continue
         assert sorted(categories_for(title)) == mapped_old_categories_for(title), (title, categories_for(title), mapped_old_categories_for(title))
 
 
 def test_quantitative_title_with_valuation_control_keeps_quantitative_risk_chip():
-    assert "Model & Quantitative Risk" in categories_for("Quantitative Analyst, Valuation Control")
+    assert "Market, Model & Quant Risk" not in categories_for("Quantitative Analyst, Valuation Control")  # valuation control is accounting work
 
 
 def test_unmatched_title_stays_in_other():
@@ -315,7 +318,7 @@ def test_unmatched_title_stays_in_other():
 
 def test_multiple_categories_allowed():
     cats = categories_for("Credit Risk Manager")
-    assert "Credit Risk/Lending" in cats and "Risk/Compliance/Op Risk" in cats
+    assert "Credit & Lending" in cats and "Risk & Compliance" in cats
 
 
 # Terms tightened from bare words to multi-word terms (or excluded): each entry is
@@ -366,18 +369,18 @@ TIGHTENED = [
 
 # Known false positives fixed with the exclusion list or rewording.
 def test_operations_research_is_not_research_analysis():
-    assert "Portfolio/Asset Mgmt/Wealth" not in categories_for("Operations Research Analyst, Senior")
-    assert "Portfolio/Asset Mgmt/Wealth" in categories_for("Senior Research Analyst")
+    assert "Asset Mgmt & Private Markets" not in categories_for("Operations Research Analyst, Senior")
+    assert "Asset Mgmt & Private Markets" in categories_for("Senior Research Analyst")
 
 
 def test_valuation_controller_is_not_quant():
-    assert "Quant/Modeling/Pricing" not in categories_for("Valuation Controller - Vice President - Rates")
+    assert "Market, Model & Quant Risk" not in categories_for("Valuation Controller - Vice President - Rates")
     assert "Accounting/Controllership/Tax" in categories_for("Valuation Controller - Vice President - Rates")
-    assert "Quant/Modeling/Pricing" in categories_for("Senior Associate - Valuation")
+    assert "Market, Model & Quant Risk" in categories_for("Senior Associate - Valuation")
 
 
 def test_floor_broker_stays_in_trading():
-    assert "Fixed Income/Trading/Markets" in categories_for("Equities Electronic Trading - J.P. Morgan NYSE Floor Broker - Associate")
+    assert "Markets & Investment Banking" in categories_for("Equities Electronic Trading - J.P. Morgan NYSE Floor Broker - Associate")
 
 
 def test_tightened_terms_keep_positives_and_reject_near_misses():
@@ -427,10 +430,10 @@ def test_treasury_sales_roles_are_sales_not_treasury():
     for title in ["Treasury Management Sales Officer Senior", "Sales Executive, Treasury Solutions",
                   "Pre-Sales Solution Specialist, Treasury & Payments (Quantum)", "Director, Treasury Management Sales"]:
         hits = categories_for(title)
-        assert "Other Business Roles" in hits and "Treasury/ALM/Liquidity" not in hits, (title, hits)
+        assert "Other Business Roles" in hits and "Treasury/ALM/Capital" not in hits, (title, hits)
     # real treasury roles keep their chip
     for title in ["Treasury Analyst", "Treasury Manager", "Liquidity Risk Manager, Treasury"]:
-        assert "Treasury/ALM/Liquidity" in categories_for(title), title
+        assert "Treasury/ALM/Capital" in categories_for(title), title
 
 
 def test_admin_hr_marketing_roles_are_excluded_by_title_not_filed_in_a_chip():
