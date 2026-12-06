@@ -1124,6 +1124,30 @@ def applicantstack(c):
     return jobs, not (pager and int(pager.group(1)) < int(pager.group(2)))
 
 
+def peopleadmin(c):
+    """PeopleAdmin (many universities) Atom feed https://{host}/postings/search.atom: one request holds every open
+    posting with its full text. Needs 'host' (e.g. jobs.rutgers.edu); optional 'location' for entries that carry no
+    city or state. Verified live 2026-12-05 against Rutgers (1005 entries)."""
+    host = c["host"].strip("/")
+    root = ET.fromstring(http(f"https://{host}/postings/search.atom", raw=True, timeout=90,
+                              headers={"Accept": "application/atom+xml, application/xml, */*"}))
+    if root.tag.rsplit("}", 1)[-1] != "feed":
+        raise ValueError("PeopleAdmin search.atom must be an Atom feed")
+    jobs, seen = [], set()
+    for row in root.findall("{*}entry"):
+        link = row.find("{*}link")
+        url = (link.get("href") if link is not None else "") or (row.findtext("{*}id") or "")
+        match = re.search(r"/postings/(\d+)", url)
+        title = strip_html(row.findtext("{*}title") or "")
+        if not match or not title or match.group(1) in seen:
+            continue
+        seen.add(match.group(1))
+        where = ", ".join(x for x in (strip_html(row.findtext("{*}city") or ""), strip_html(row.findtext("{*}state") or "")) if x)
+        jobs.append(dict(id=match.group(1), title=title, location=where or c.get("location", ""), url=url,
+                         posted=(row.findtext("{*}published") or "")[:10], desc=strip_html(row.findtext("{*}content") or "")[:30000]))
+    return jobs, True
+
+
 def _ashby_pay(j):
     """Salary components of Ashby's compensation block (equity/commission/bonus components are ignored)."""
     out = ""
@@ -3733,7 +3757,7 @@ FETCH = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=sm
              balyasny=balyasny, tal=tal, amazon=amazon, bofa_campus=bofa_campus,
              dayforce=dayforce, rippling=rippling, careerpuck=careerpuck, sitecore_search=sitecore_search, bamboohr=bamboohr,
              jazzhr=jazzhr, workable=workable, nas_recruitment=nas_recruitment,
-             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, sitemap=sitemap, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, yc=yc)
+             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, sitemap=sitemap, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, yc=yc, peopleadmin=peopleadmin)
 STALE_ALERT_HOURS = 10  # page shows a red banner when the last scout run is older than this
 FETCH_WORKERS = 12  # fetches are I/O-bound (network wait); parallelizing across companies cuts wall-clock a lot
 
@@ -4287,7 +4311,7 @@ def describe(c, job):
             if len(text) > 200:  # the page also carries short site-level descriptions
                 return text + _jsonld_pay(raw), "", ""
         return _jsonld_description(job["url"]), "", ""
-    if ats in ("workable", "jazzhr", "nas_recruitment", "teamtailor", "comeet", "kula", "breezy", "jobvite", "isolvedhire", "silkroad", "jobaps", "applicantstack"):
+    if ats in ("workable", "jazzhr", "nas_recruitment", "teamtailor", "comeet", "kula", "breezy", "jobvite", "isolvedhire", "silkroad", "jobaps", "applicantstack", "peopleadmin"):
         raw, _, text = _public_job_detail(job["url"])
         posted = _page_date(raw) if ats not in ("nas_recruitment", "comeet") else ""
         return text, posted, "exact" if posted else ""
