@@ -62,10 +62,10 @@
   "live": 1702
  },
  "Citi": {
-  "n": 624,
-  "sig": "8423f20df4cc",
+  "n": 4141,
+  "sig": "407dab3b28f9",
   "checked": "2026-12-06",
-  "changed": "2026-12-05"
+  "changed": "2026-12-06"
  },
  "Wells Fargo": {
   "n": 1406,
@@ -88,8 +88,8 @@
   "changed": "2026-12-06"
  },
  "MUFG": {
-  "n": 681,
-  "sig": "09b3be5f07a7",
+  "n": 540,
+  "sig": "39af5cb4b13f",
   "checked": "2026-12-06",
   "changed": "2026-12-06",
   "live": 681
@@ -98,13 +98,15 @@
   "n": 921,
   "sig": "6f62eaa6f682",
   "checked": "2026-12-06",
-  "changed": "2026-12-06"
+  "changed": "2026-12-06",
+  "live": 921
  },
  "PNC": {
-  "n": 1707,
-  "sig": "c97181ca3e12",
+  "n": 1686,
+  "sig": "3323767d8005",
   "checked": "2026-12-06",
-  "changed": "2026-12-06"
+  "changed": "2026-12-06",
+  "live": 1686
  },
  "Northern Trust": {
   "n": 628,
@@ -1219,10 +1221,11 @@
   "live": 3
  },
  "Huntington Bancshares": {
-  "n": 74,
-  "sig": "947032af38c3",
+  "n": 716,
+  "sig": "e1c7249d5733",
   "checked": "2026-12-06",
-  "changed": "2026-12-05"
+  "changed": "2026-12-06",
+  "live": 716
  },
  "Guardian Life": {
   "n": 104,
@@ -1341,11 +1344,11 @@
   "changed": "2026-10-23"
  },
  "BBVA": {
-  "n": 560,
-  "sig": "efdcf6484ccb",
-  "checked": "2026-12-05",
-  "changed": "2026-12-05",
-  "live": 560
+  "n": 559,
+  "sig": "ad98c0b053e8",
+  "checked": "2026-12-06",
+  "changed": "2026-12-06",
+  "live": 559
  },
  "BIP US": {
   "n": 462,
@@ -1876,10 +1879,11 @@
   "live": 15
  },
  "USAA": {
-  "n": 33,
-  "sig": "3b79b6b94563",
+  "n": 207,
+  "sig": "37408eb31f97",
   "checked": "2026-12-06",
-  "changed": "2026-12-06"
+  "changed": "2026-12-06",
+  "live": 207
  },
  "Visa": {
   "n": 959,
@@ -3237,10 +3241,11 @@
   "live": 1169
  },
  "LPL Financial": {
-  "n": 59,
-  "sig": "4102602baf86",
+  "n": 333,
+  "sig": "c30a465060ad",
   "checked": "2026-12-06",
-  "changed": "2026-12-06"
+  "changed": "2026-12-06",
+  "live": 333
  },
  "Booz Allen Hamilton": {
   "n": 2063,
@@ -3270,10 +3275,11 @@
   "live": 622
  },
  "Parsons": {
-  "n": 52,
-  "sig": "30848e55eb7c",
+  "n": 1826,
+  "sig": "08be8bb1a846",
   "checked": "2026-12-06",
-  "changed": "2026-12-06"
+  "changed": "2026-12-06",
+  "live": 1826
  },
  "GlobalFoundries": {
   "n": 892,
@@ -3330,10 +3336,11 @@
   "live": 1576
  },
  "FIS": {
-  "n": 499,
-  "sig": "c1fbf049d41c",
+  "n": 498,
+  "sig": "9a839b283b96",
   "checked": "2026-12-06",
-  "changed": "2026-12-06"
+  "changed": "2026-12-06",
+  "live": 498
  },
  "Bristol Myers Squibb": {
   "n": 607,
@@ -3343,10 +3350,11 @@
   "live": 607
  },
  "MassMutual": {
-  "n": 20,
-  "sig": "72d91a539b77",
+  "n": 59,
+  "sig": "0be8959cec9e",
   "checked": "2026-12-06",
-  "changed": "2026-12-06"
+  "changed": "2026-12-06",
+  "live": 59
  },
  "DWS Group": {
   "n": 94,
@@ -3459,16 +3467,18 @@
   "live": 119
  },
  "Amgen": {
-  "n": 390,
-  "sig": "f9ebca779f6d",
+  "n": 1687,
+  "sig": "305105134be2",
   "checked": "2026-12-06",
-  "changed": "2026-12-06"
+  "changed": "2026-12-06",
+  "live": 1687
  },
  "Stryker": {
-  "n": 286,
-  "sig": "fba5f7552a99",
+  "n": 1556,
+  "sig": "a931445b1ec4",
   "checked": "2026-12-06",
-  "changed": "2026-12-06"
+  "changed": "2026-12-06",
+  "live": 1556
  },
  "Stanley Black & Decker": {
   "n": 623,
@@ -3484,10 +3494,11 @@
   "live": 395
  },
  "Carrier": {
-  "n": 64,
-  "sig": "df514514aae3",
+  "n": 893,
+  "sig": "517c342b42b5",
   "checked": "2026-12-06",
-  "changed": "2026-12-06"
+  "changed": "2026-12-06",
+  "live": 893
  },
  "CNA Financial": {
   "n": 104,
@@ -3507,7 +3518,8 @@
   "n": 44,
   "sig": "dd124cc5b4d1",
   "checked": "2026-12-06",
-  "changed": "2026-12-05"
+  "changed": "2026-12-05",
+  "live": 44
  },
  "3M": {
   "n": 760,
@@ -3543,10 +3555,11 @@
   "live": 297
  },
  "Sanofi": {
-  "n": 72,
-  "sig": "c46703ea2eff",
+  "n": 60,
+  "sig": "d3e32832ae7f",
   "checked": "2026-12-06",
-  "changed": "2026-12-06"
+  "changed": "2026-12-06",
+  "live": 1137
  },
  "Mars": {
   "n": 864,
@@ -3555,16 +3568,18 @@
   "changed": "2026-10-24"
  },
  "Trane": {
-  "n": 1303,
-  "sig": "a2dfd0116e6e",
+  "n": 1302,
+  "sig": "86f789998d9b",
   "checked": "2026-12-06",
-  "changed": "2026-12-06"
+  "changed": "2026-12-06",
+  "live": 1302
  },
  "Thrivent": {
-  "n": 16,
-  "sig": "14e3c3f5406a",
+  "n": 313,
+  "sig": "d2a2d92d8fa5",
   "checked": "2026-12-06",
-  "changed": "2026-12-06"
+  "changed": "2026-12-06",
+  "live": 313
  },
  "Markel": {
   "n": 121,
@@ -4554,10 +4569,11 @@
   "changed": "2026-10-24"
  },
  "GSK": {
-  "n": 758,
-  "sig": "38d5a15fdaa2",
+  "n": 762,
+  "sig": "af8ef0a3a723",
   "checked": "2026-12-06",
-  "changed": "2026-12-06"
+  "changed": "2026-12-06",
+  "live": 762
  },
  "Health Care Service Corporation": {
   "n": 193,
@@ -7872,10 +7888,11 @@
   "changed": "2026-12-04"
  },
  "Greystar": {
-  "n": 2,
-  "sig": "11d3c511e9ef",
+  "n": 1371,
+  "sig": "6cab907622f7",
   "checked": "2026-12-06",
-  "changed": "2026-12-06"
+  "changed": "2026-12-06",
+  "live": 1371
  },
  "Marquette Associates": {
   "n": 3,
