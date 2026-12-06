@@ -4508,7 +4508,7 @@ _SPRING_2027_RE = re.compile(r"\b(?:spring\s*(?:of\s*|semester\s*|term\s*)?(?:20
 # internships, but only in the target areas: the title still needs a title_include hit other than a season term such
 # as "spring 2027", which stays in title_include as a search term. Summer-only internships stay excluded.
 _INTERN_EXCLUDE_TERMS = {"intern", "internship", "summer", "co-op"}
-_OFF_CYCLE_SEASON_RE = re.compile(r"\b(?:spring|winter|off[\s-]*cycle)\b", re.I)
+_OFF_CYCLE_SEASON_RE = re.compile(r"\b(?:spring|winter|off[\s-]*cycle|year[\s-]*round)\b", re.I)
 _INTERN_WORD_RE = re.compile(r"\b(?:intern|interns|internship|internships|co[\s-]*ops?|coop|off[\s-]*cycle)\b", re.I)
 _YEAR_RE = re.compile(r"\b20(\d\d)\b|\b(?:spring|winter)\s*'?(\d\d)\b", re.I)
 
