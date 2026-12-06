@@ -780,7 +780,6 @@
    "investor services",
    "derivatives operations",
    "derivative operations",
-   "trade operations",
    "securities services operations",
    "securities processing",
    "corporate actions",
@@ -2552,6 +2551,15 @@
      "quantitative",
      "rates",
      "valuation"
+    ]
+   },
+   {
+    "terms": [
+     "trade operations"
+    ],
+    "unless": [
+     "derivative",
+     "derivatives"
     ]
    }
   ]
