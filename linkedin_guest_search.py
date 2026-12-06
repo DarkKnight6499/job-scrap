@@ -35,7 +35,7 @@ INTERN_QUERIES = [
 ]
 # Employers the hosted scout cannot poll (data/unsupported.json); LinkedIn is the only feed for them. Searched by name, cards kept only if the company matches.
 PRIORITY_COMPANIES = [
-    "Citadel", "Citadel Securities", "BNP Paribas", "NatWest", "Rabobank", "Tower Research", "SS&C", "Annaly", "Rithm Capital",
+    "Tesla", "Citadel", "Citadel Securities", "BNP Paribas", "NatWest", "Rabobank", "Tower Research", "SS&C", "Annaly", "Rithm Capital",
     "Elliott Management", "Global Atlantic", "Munich Re", "Talcott", "Jackson Financial", "FactSet", "Mercer", "Guy Carpenter",
     "Euroclear", "Quantifi", "Beacon Platform", "OpenGamma", "Cassini Systems", "Intex Solutions", "Instinet", "Wedbush Securities",
     "TradeStation", "Western Asset Management", "DoubleLine", "GoldenTree Asset Management", "The Baupost Group", "Centerbridge Partners",
