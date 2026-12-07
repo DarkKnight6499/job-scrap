@@ -4522,6 +4522,28 @@ _ON_CYCLE_RE = re.compile(r"\b(?:summer|fall|autumn)\b", re.I)
 _ONE_SCHOOL_RE = re.compile(r"\bwith\s+(?:the\s+)?(?:[A-Z][\w&.'-]*\s+){1,4}(?:University|College)\b")
 
 
+# An internship whose title names one of filters.intern_keep_terms ("Payment Risk Intern", "Internship - Equity
+# Derivatives Quantitative Pricing") passes the intern and internship excludes without a season word. "summer" and
+# "co-op" stay excluded, and a title that names only past years ("2025 Risk Intern") still drops. A title with a season
+# or month range ("Risk Intern - Spring 2026", "June-August 2027") is left to the off-cycle rule above.
+_KEEP_INTERN_LIFTS = {"intern", "internship"}
+
+
+def _lifted_intern_excludes(t, inc, f):
+    """The title_exclude terms that do not apply to this title: all the intern, summer and co-op terms for an
+    off-cycle internship in a target area, just "intern" and "internship" for one that names a keep term, else none.
+    matches() and title_filter_reason() both use this so the two stay in step."""
+    if is_off_cycle_internship(t) and contains_any(t, _off_cycle_area_terms(inc)):
+        return _INTERN_EXCLUDE_TERMS
+    keep = f.get("intern_keep_terms") or []
+    seasonal = _OFF_CYCLE_SEASON_RE.search(t) or _ON_CYCLE_RE.search(t) or _MONTH_RANGE_RE.search(t)
+    if keep and not seasonal and _INTERN_WORD_RE.search(t) and contains_any(t, keep):
+        years = [int(a or b) for a, b in _YEAR_RE.findall(t)]
+        if not years or max(years) >= 26:
+            return _KEEP_INTERN_LIFTS
+    return frozenset()
+
+
 def _off_cycle_months(title):
     """True when the title gives a month range that starts December to May."""
     m = _MONTH_RANGE_RE.search(title)
@@ -4570,8 +4592,8 @@ def title_filter_reason(job, f):
     not reported: they were never candidates."""
     t = " ".join(job["title"].split())
     inc, exc = f.get("title_include", []), f.get("title_exclude", [])
-    if is_off_cycle_internship(t) and contains_any(t, _off_cycle_area_terms(inc)):
-        exc = [x for x in exc if x.lower() not in _INTERN_EXCLUDE_TERMS]
+    lifted = _lifted_intern_excludes(t, inc, f)
+    exc = [x for x in exc if x.lower() not in lifted]
     if inc and not contains_any(t, _area_terms(inc)):
         return None
     term = first_match(t, exc)
@@ -4715,8 +4737,8 @@ def matches(job, f):
     exc = f.get("title_exclude", [])
     locs = [x.lower() for x in f.get("locations_include", [])]
     loc_exc = f.get("locations_exclude", [])
-    if is_off_cycle_internship(t) and contains_any(t, _off_cycle_area_terms(inc)):
-        exc = [x for x in exc if x.lower() not in _INTERN_EXCLUDE_TERMS]
+    lifted = _lifted_intern_excludes(t, inc, f)
+    exc = [x for x in exc if x.lower() not in lifted]
     if inc and not contains_any(t, _area_terms(inc)):
         return False
     if contains_any(t, exc):
