@@ -15,6 +15,7 @@ def kept(loc):
 
 
 EXCLUDED = [
+    "Suva, FJ", "Chihuahua", "Capelle aan den IJssel", "Douglas, IM", "Remote - EMEA", "APAC", "Tiruchirapalli, IN", "Bristol, Bridgewater House; Reading, Apex Plaza", "Palermo", "Tortola, British Virgin Islands", "GARAY 151 PISO 8", "SA Adelaide CBD Area", "Asuncion, PY", "Petah-Tikva", "Uxbridge1", "Bridgetown, Barbados", "St. Peter Port, gg", "2 Locations (Henley on Thames Oxfordshire)", "Santa Cruz de Tenerife", "Ariana, Ariana, Tunisia", "Oulu, FI, 90230", "DE - Raunheim", "Kanpur, IN", "Muenchen, DE", "Cologne, DE", "NB-Saint John-702-15 Market Square", "Luanda, LUA, AO", "SAMSUN, Türkiye", "Pfaffikon", "5 Locations (CAN   AB Remote)", "Wellington - Lambton Quay", "Panama City, PA",
     "PH", "MX", "SG", "Headquarters", "Central Region (City Area)", "One Island East", "Kwun Tong, HK", "Central, HK",
     "Monterrey, NLE, MX", "Citi Center - MX", "Bukit Jalil KL, MY", "Schweiz - Nordschweiz", "Lodz, PL, 93-281",
     "Las Condes, RM, CL", "Port Moresby, PG", "Ramat-Gan, ISR", "ED3 - 20 Brandon Street, Edinburgh",
@@ -30,6 +31,7 @@ EXCLUDED = [
     "Baku", "St Helier, Jersey, Jersey", "1401-GIPL: Incubation Cntr, Hanamkonda, Telangana", "Las Pinas (PHL)", "Lysaker", "Sucursal Holanda", "138_Servicios Centrales RV", "JUAN IGNACIO LUCA DE TENA",
 ]
 US_KEPT = [
+    "Cologne, MN", "Douglas, GA", "Newcastle, WA", "Saint John, IN", "Henley, MO", "New York, NY; EMEA",
     "Perth Amboy, NJ", "Delhi, NY", "Delhi, LA", "Monterey, CA", "Indianapolis, IN", "Cologne, MN",
     "IN", "DE", "CA", "ID", "AR", "Indianapolis, IN",
     "US-NJ-Princeton-100-Headquarters", "Office - USA - CA - Headquarters", "New York, NY", "Ontario, CA",
