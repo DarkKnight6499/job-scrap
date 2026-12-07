@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 UNSUPPORTED = HERE / "data" / "unsupported.json"
 CONFIG = HERE / "data" / "config.json"
 ALIASES = Path(r"D:\Code\Resume\_Reference\Company_Aliases.json")
+MERGED = HERE / "data" / "merged_employers.json"  # acquired, renamed, duplicate or gone employers, with the reason
 DEFAULT_ANSWERS = [r"C:/Users/yazad/AppData/Local/Temp/claude/ff4b1e9acae04064/abfe4774-2719-4d59-93e9-01cb97ad6d4f/scratchpad/gap_urls/g*.json"]
 NEW_REASON = "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly"
 URL_COLUMN = "url"
@@ -30,10 +31,19 @@ def norm(s):
 
 def covered_names():
     names = {norm(c["name"]) for c in json.load(open(CONFIG, encoding="utf-8"))["companies"]}
-    for group in json.load(open(ALIASES, encoding="utf-8")).get("groups", []):
-        if any(norm(n) in names for n in group):
-            names |= {norm(n) for n in group}
-    return names
+    if ALIASES.exists():
+        for group in json.load(open(ALIASES, encoding="utf-8")).get("groups", []):
+            if any(norm(n) in names for n in group):
+                names |= {norm(n) for n in group}
+    return names | merged_names()
+
+
+def merged_names(path=MERGED):
+    """Names recorded in data/merged_employers.json. Each is polled through its parent, listed under its
+    parent's name, or gone, so it never belongs on the 'Not covered' list under its own name."""
+    if not Path(path).exists():
+        return set()
+    return {norm(n) for n in json.load(open(path, encoding="utf-8")).get("employers", {})}
 
 
 def read_answers(patterns):
