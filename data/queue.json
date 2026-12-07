@@ -7529,7 +7529,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-06",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -60030,8 +60030,8 @@
   ],
   "state": "new",
   "first_run": false,
-  "last_seen_live": "2026-12-05",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-07",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -120246,40 +120246,6 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_before_refresh": "2026-10-07"
- },
- {
-  "id": "Truist:/job/Leawood-KS/Investor-Accounting---Reporting-Associate---Grandbridge-Real-Estate_R0120416",
-  "company": "Truist",
-  "role": "Investor Accounting & Reporting Associate - Grandbridge Real Estate",
-  "location": "Leawood, KS; Birmingham, AL; Atlanta, GA; Charlotte, NC",
-  "link": "https://truist.wd1.myworkdayjobs.com/Careers/job/Leawood-KS/Investor-Accounting---Reporting-Associate---Grandbridge-Real-Estate_R0120416",
-  "posted": "2026-10-07",
-  "posted_source": "exact",
-  "posted_reverified": true,
-  "description_status": "ok",
-  "site": "Careers",
-  "source": "job-scout",
-  "first_seen": "2026-10-07",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "No sponsorship language in the description.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
-  "first_run": false,
-  "last_seen_live": "2026-12-01",
-  "miss_count": 2,
-  "closed_on": "2026-12-06",
-  "closed_reason": "removed",
-  "repost_count": 0,
-  "repost_of": null,
-  "reposted_on": null,
-  "lineage_root": "Truist:/job/Leawood-KS/Investor-Accounting---Reporting-Associate---Grandbridge-Real-Estate_R0120416",
-  "lineage_first_seen": "2026-10-07",
-  "ghost_status": "Unclear",
-  "ghost_evidence": ""
  },
  {
   "id": "US Bancorp:/job/Charlotte-NC/Financial-Analyst---Liquidity_2026-0030782-1",
@@ -249156,8 +249122,8 @@
   ],
   "state": "new",
   "first_run": false,
-  "last_seen_live": "2026-12-05",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-07",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -590402,7 +590368,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-06",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -711650,9 +711616,9 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-06",
-  "miss_count": 1,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 2,
+  "closed_on": "2026-12-07",
+  "closed_reason": "removed",
   "repost_count": 0,
   "repost_of": null,
   "reposted_on": null,
@@ -726070,8 +726036,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Neuberger Berman:/job/New-York-NY/Specialist--Account-Data-Management---Governance_R0012599",
@@ -726086,14 +726052,14 @@
   "site": "NBCareers",
   "source": "job-scout",
   "first_seen": "2026-12-04",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "[now or future] ...to work in the country where the role is located without the need for current or future sponsorship. Compensation Details The salary range for th...",
+  "experience": 1,
+  "experience_evidence": "oversight as the function matures over 1\u20133 years. Responsibilities Data Quality & Except",
+  "salary": "$125,000 - $150,000",
+  "salary_evidence": "tails The salary range for this role is $125,000-$150,000. This is the lowest to highest salary w",
   "kw_hits": [],
-  "state": "new",
+  "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2026-12-06",
   "miss_count": 0,
@@ -726107,8 +726073,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "AllianceBernstein:/job/Nashville-Tennessee/Associate-Portfolio-Manager_R0020015",
@@ -726300,8 +726266,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Nasdaq:/job/USA---Chicago---Illinois/Index-Insights-QIS-and-Derivatives-Senior-Specialist_R0027384",
@@ -727044,8 +727010,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "DTCC:215346",
@@ -727388,8 +727354,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Baxter International:/job/Marion-North-Carolina/Associate-III--Quality_JR-214076-2",
@@ -727772,8 +727738,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "HarbourVest Partners:/job/Boston/Senior-Associate--Quantitative-Researcher_R2577-2",
@@ -727811,8 +727777,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Marsh (also covers Mercer):/job/New-York---1166/Oliver-Wyman---Private-Capital-and-Value-Creation---Engagement-Manager_R_312653-1",
@@ -728756,8 +728722,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Deutsche Bank:/job/New-York-1-Columbus-Circle/Latin-America-Credit-Risk-Officer---Assistant-Vice-President_R0448303-1",
@@ -728795,8 +728761,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "LPL Financial:/job/San-Diego/AVP--Corporate-Development_R-055229-1",
@@ -729128,8 +729094,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Axos Bank:/job/HQ---San-Diego-CA/Governance--Risk----Compliance-Intern---Winter-2026-2027_JR5769",
@@ -729165,8 +729131,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Axos Bank:/job/Las-Vegas-NV/Consumer-Credit-Officer_JR5509",
@@ -729202,8 +729168,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Genpact:/job/3409-Genpact-LLC-Georgia-WFH---Virtual-US/Associate-Principal---Finance-Advisory-3_JR10039454",
@@ -729845,8 +729811,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Colliers:/job/Chicago---Downtown---S-Wacker-Dr/New-Grad-Broker_JR18773",
@@ -729882,8 +729848,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Colliers:/job/Atlanta-Georgia-United-States-of-America/New-Grad-Broker_JR18760",
@@ -729919,8 +729885,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Colliers:/job/Boston-Massachusetts-United-States-of-America/New-Grad-Broker_JR18759",
@@ -729956,8 +729922,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Colliers:/job/Philadelphia-Pennsylvania-United-States-of-America/New-Grad-Broker_JR18758",
@@ -729993,8 +729959,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Colliers:/job/Phoenix-Arizona-United-States-of-America/New-Grad-Broker_JR18755",
@@ -730030,8 +729996,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Colliers:/job/Dallas-Texas-United-States-of-America/New-Grad-Broker_JR18753",
@@ -730067,8 +730033,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Colliers:/job/Orlando-Florida-United-States-of-America/New-Grad-Broker_JR18762",
@@ -730104,8 +730070,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Colliers:/job/Miami-Florida-United-States-of-America/New-Grad-Broker_JR18761",
@@ -730141,8 +730107,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Colliers:/job/San-Francisco-California-United-States-of-America/New-Grad-Broker_JR18754",
@@ -730178,8 +730144,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Colliers:/job/Nashville-Tennessee-United-States-of-America/New-Grad-Broker_JR18756",
@@ -730215,8 +730181,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Salesforce:/job/Washington---Seattle/Senior-Success-Guide-Analytics--Government-_JR369136",
@@ -730788,14 +730754,16 @@
   "site": "REC_RTX_Ext_Gateway",
   "source": "job-scout",
   "first_seen": "2026-12-04",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_status": "Blocked",
+  "sponsorship_evidence": "...U.S. Person, or Immigration Status Requirements: U.S. citizenship is required, as only U.S. citizens are authorized to access i...",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "salary": "$57,200 - $108,800",
+  "salary_evidence": "mote. The salary range for this role is 57,200 USD - 108,800 USD. The salary range provided is a good fa",
+  "kw_hits": [
+   "rates"
+  ],
+  "state": "auto_blocked",
   "first_run": true,
   "last_seen_live": "2026-12-06",
   "miss_count": 0,
@@ -730809,8 +730777,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "RTX:/job/US-VA-ARLINGTON-108--1100-Wilson-Blvd--ROSSLYN-HQ/Leadership-Development-Program---Operations--Environment--Health---Safety--EH-S--Track--Starts-June-2027-_01890696",
@@ -730846,8 +730814,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "RTX:/job/US-TX-RICHARDSON-C37--1737-Cityline-Dr--CITYLINE-C37/Level-II-Analyst-Program-Cost-Controls_01886184",
@@ -730883,8 +730851,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "RTX:/job/US-TX-PLANO-465--465-Independence-Pkwy--INDEPENDENCE/Sr-Analyst-Program-Cost-Controls_01884387",
@@ -732143,8 +732111,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "Corient:/job/Dallas-TX/Senior-Analyst--Portfolio-Implementation_JR6588",
@@ -734108,8 +734076,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "TD Bank:/job/Boston-Massachusetts/Private-Client-Portfolio-Advisor-I---Boston--Massachusetts_R_1525298-1",
@@ -734144,8 +734112,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "TD Bank:/job/New-York-New-York/Audit-Manager-II--US----Financial-Crimes---Regulatory-Issue-Validation_R_1525539",
@@ -734180,8 +734148,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "TD Bank:/job/Charlotte-North-Carolina/Audit-Manager-II--US----Financial-Crimes---Regulatory-Issue-Validation_R_1525520-1",
@@ -734216,8 +734184,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "TD Bank:/job/Charlotte-North-Carolina/Senior-Finance-Manager--US-_R_1524818",
@@ -734252,8 +734220,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "TD Bank:/job/New-York-New-York/Financial-Crime-Risk-Training-Manager_R_1522889-1",
@@ -734288,8 +734256,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "TD Bank:/job/Mount-Laurel-New-Jersey/Sr-Group-Risk-Specialist--Committee---Council-Governance_R_1524988-1",
@@ -734324,8 +734292,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "TD Bank:/job/Greenville-South-Carolina/Group-Risk-Specialist--US--Strategic-Resilience-Risk-Oversight_R_1518719-1",
@@ -734360,8 +734328,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "TD Bank:/job/Mount-Laurel-New-Jersey/Technology-Portfolio-Director---US-Tech-Omni---Core-Banking_R_1521580",
@@ -734396,8 +734364,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "TD Bank:/job/Remote-Philadelphia-PA/Risk-Manager-II--US--Unsecured-Lending_R_1510696",
@@ -734432,8 +734400,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "TD Bank:/job/Mount-Laurel-New-Jersey/Commercial-Credit-Underwriter-I_R_1523328",
@@ -734469,8 +734437,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "TD Bank:/job/New-York-New-York/Manager--Product-Control--US-_R_1509472",
@@ -734506,8 +734474,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "London Stock Exchange Group:/job/USA-New-York-28-Liberty-Street/Quantitative-Valuations-Lead_R0123437",
@@ -737885,8 +737853,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-08"
  },
  {
   "id": "LendingClub:/job/Lehi-UT/Sr-Operations-Analytics-Manager_R0007474",
@@ -741509,7 +741477,7 @@
   "link": "https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/Dallas/Credit-Officer-I-II-Technology--Media--Telecom---Gaming_26028463",
   "posted": "2026-08-10",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Lateral-US",
   "source": "job-scout",
@@ -766557,7 +766525,7 @@
   "link": "https://churchdwight.wd1.myworkdayjobs.com/chdcareers/job/USA-Ewing-NJ/IT-Associate-Director--PMO-and-Quality-Assurance_R2026-15702",
   "posted": "2026-09-22",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "chdcareers",
   "source": "job-scout",
@@ -766763,7 +766731,7 @@
   "link": "https://condenast.wd115.myworkdayjobs.com/CondeCareers/job/1-World-Trade-Center-New-York-NY/Associate-Manager--Design-Optimization_R-25022-2",
   "posted": "2026-10-07",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "CondeCareers",
   "source": "job-scout",
@@ -766935,7 +766903,7 @@
   "link": "https://meredith.wd5.myworkdayjobs.com/EXT/job/Arkansas-Remote/Associate-Brand-Director--BHG-Collection-at-Walmart_JR15750",
   "posted": "2026-11-16",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "EXT",
   "source": "job-scout",
