@@ -30,10 +30,6 @@
    "reason": "Careers site returns 403 to scripts; no public ATS board found"
   },
   {
-   "name": "Tower Research",
-   "reason": "Careers site returns 403 to scripts; no public ATS board found"
-  },
-  {
    "name": "SS&C",
    "reason": "No ATS board link found on the careers page and no Workday tenant under common names; check by hand"
   },
@@ -74,22 +70,8 @@
    "reason": "Careers site timed out; no board found"
   },
   {
-   "name": "FactSet",
-   "reason": "careers domain did not resolve; no board found"
-  },
-  {
    "name": "Guy Carpenter",
    "reason": "Phenom careers site, no public job list API found"
-  },
-  {
-   "name": "Veritex Community Bank",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://veritexbank.com/careers"
-  },
-  {
-   "name": "Pacific Premier Bank",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.ppbi.com/careers"
   },
   {
    "name": "Stellar Bank",
@@ -107,11 +89,6 @@
    "url": "https://www.firstfoundationinc.com/careers"
   },
   {
-   "name": "Sandy Spring Bank",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.sandyspringbank.com/careers"
-  },
-  {
    "name": "Bell Bank",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://bell.bank/careers"
@@ -127,14 +104,9 @@
    "url": "https://www.wesbanco.com/about/careers/"
   },
   {
-   "name": "Berkshire Bank",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.berkshirebank.com/About/Who-We-Are/Careers"
-  },
-  {
-   "name": "Brookline Bank",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.brooklinebank.com"
+   "name": "Beacon Financial",
+   "reason": "Custom careers site with no supported ATS (checked 2026-11-20 as Berkshire Bank and Brookline Bank); check the site directly",
+   "url": "https://www.beaconbank.com/about-us/our-company/careers"
   },
   {
    "name": "First BanCorp",
@@ -332,15 +304,6 @@
    "url": "https://trinitycapital.com/careers"
   },
   {
-   "name": "Summit Financial Group",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly"
-  },
-  {
-   "name": "Provident Financial Services",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.provident.bank/careers"
-  },
-  {
    "name": "Timberland Bancorp",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.timberlandbank.com/careers"
@@ -349,20 +312,6 @@
    "name": "Third Federal Savings",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.thirdfederal.com/careers"
-  },
-  {
-   "name": "Two Harbors Investment",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://twoharborsinvestment.com/who-we-are/careers"
-  },
-  {
-   "name": "United Bankshares",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://careers.bankwithunited.com/"
-  },
-  {
-   "name": "United Community Financial",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly"
   },
   {
    "name": "Univest Financial",
@@ -380,10 +329,6 @@
   },
   {
    "name": "Semper Capital Management",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly"
-  },
-  {
-   "name": "United Financial Bancorp",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly"
   },
   {
@@ -482,11 +427,6 @@
    "url": "https://www.sbafla.com/fsb/EmploymentInformation.aspx"
   },
   {
-   "name": "Washington State Investment Board",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.sib.wa.gov/job_searches.asp"
-  },
-  {
    "name": "Ohio Public Employees Retirement System",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://careers.opers.org/"
@@ -555,11 +495,6 @@
    "name": "Wasatch Global Investors",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://wasatchglobal.com/careers/"
-  },
-  {
-   "name": "Western Asset Management",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://careers.franklintempleton.com"
   },
   {
    "name": "Brandes Investment Partners",
@@ -722,11 +657,6 @@
    "url": "https://www.beacon.io/careers"
   },
   {
-   "name": "TriState Capital Bank",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://tristatecapitalbank.com/careers/"
-  },
-  {
    "name": "AgFirst Farm Credit Bank",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.agfirst.com/careers"
@@ -822,11 +752,6 @@
    "url": "https://farmersbankgroup.com/careers"
   },
   {
-   "name": "Fiduciary Trust International",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://careers.franklintempleton.com/"
-  },
-  {
    "name": "Cape Cod 5",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.capecodfive.com/about-us/careers"
@@ -847,11 +772,6 @@
    "url": "https://egan-jones.com/careers"
   },
   {
-   "name": "HarborOne Bank",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.easternbank.com"
-  },
-  {
    "name": "Heritage Bank",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://careers.heritagebanknw.com/jobs"
@@ -867,29 +787,9 @@
    "url": "https://www.cbbank.com"
   },
   {
-   "name": "Comerica Bank",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.comerica.com/careers"
-  },
-  {
-   "name": "Johnson Bank",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.johnsonfinancialgroup.com/careers"
-  },
-  {
-   "name": "HTLF Bank",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.htlf.com/careers"
-  },
-  {
    "name": "Nicolet National Bank",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.nicoletbank.com/careers"
-  },
-  {
-   "name": "Premier Bank",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.bankwithpremier.com/careers/"
   },
   {
    "name": "Safra National Bank of New York",
@@ -910,11 +810,6 @@
    "name": "Trustco Bank",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.trustcobank.com/careers"
-  },
-  {
-   "name": "Univest Bank and Trust Co.",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.univest.net/about-us/careers"
   },
   {
    "name": "Westamerica Bank",
@@ -982,11 +877,6 @@
    "url": "https://www.vsac.org/careers"
   },
   {
-   "name": "Main Street Capital",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://mainstcapital.com/open-positions/"
-  },
-  {
    "name": "Rhode Island Housing",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://osa.rihousing.com/"
@@ -1025,16 +915,6 @@
    "name": "Armed Forces Benefit Association",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://career.afba.com"
-  },
-  {
-   "name": "Aspen Insurance Holdings",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.aspen.co/careers/"
-  },
-  {
-   "name": "Berkshire Life Insurance Company of America",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.guardianlife.com/careers"
   },
   {
    "name": "Colonial Life & Accident Insurance",
@@ -1107,29 +987,9 @@
    "url": "https://www.fcsic.gov/about-us/careers"
   },
   {
-   "name": "Equitable Life Insurance Company of Iowa",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.voya.com"
-  },
-  {
    "name": "Fairfax Financial Holdings US",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.fairfax.ca"
-  },
-  {
-   "name": "Folksamerica Reinsurance",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.siriuspt.com"
-  },
-  {
-   "name": "General American Life Insurance",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.metlife.com"
-  },
-  {
-   "name": "FGL Holdings",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.fglife.com/about/careers/opportunities"
   },
   {
    "name": "Independence Holding Group",
@@ -1162,26 +1022,6 @@
    "url": "https://getnerdio.com"
   },
   {
-   "name": "Ohio National Financial Group",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://constellationinsurance.com/careers"
-  },
-  {
-   "name": "Patriot National",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.sec.gov/edgar/browse/?CIK=0001607598"
-  },
-  {
-   "name": "Platinum Underwriters Holdings",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.renre.com"
-  },
-  {
-   "name": "Scottish Annuity & Life Insurance",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.scottishre.com"
-  },
-  {
    "name": "Providence Mutual Fire Insurance Company",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.providencemutual.com/careers"
@@ -1206,10 +1046,6 @@
    "url": "https://careers.tmamerica.com/"
   },
   {
-   "name": "Stonebridge Life Insurance Company",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly"
-  },
-  {
    "name": "State Mutual Insurance Company",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://statemutualinsurance.com/"
@@ -1218,10 +1054,6 @@
    "name": "Texas Life Insurance Company",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.texaslife.com/careers"
-  },
-  {
-   "name": "Trenwick Group",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly"
   },
   {
    "name": "Tri-Star Life Insurance Company",
@@ -1235,10 +1067,6 @@
    "name": "USLI (United States Liability Insurance Group)",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.usli.com/careers"
-  },
-  {
-   "name": "West Coast Life Insurance",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly"
   },
   {
    "name": "Windstream Insurance Group",
@@ -1290,10 +1118,6 @@
    "name": "King Street Capital Management",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.kingstreet.com/"
-  },
-  {
-   "name": "Universal American Corp",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly"
   },
   {
    "name": "Gresham Investment Management",
@@ -1351,21 +1175,6 @@
    "url": "https://www.hitchwoodcapital.com"
   },
   {
-   "name": "ClearBridge Investments",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://careers.franklintempleton.com/"
-  },
-  {
-   "name": "Brandywine Global",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://careers.franklintempleton.com/"
-  },
-  {
-   "name": "Eaton Vance",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.eatonvance.com"
-  },
-  {
    "name": "Canyon Partners",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.canyonpartners.com/careers/"
@@ -1399,21 +1208,6 @@
    "name": "Segall Bryant & Hamill",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.cisbh.com/careers"
-  },
-  {
-   "name": "PennantPark Investment Advisers",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.pennantpark.com"
-  },
-  {
-   "name": "Prospect Capital",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.prospectcap.com/careers/"
-  },
-  {
-   "name": "Gladstone Capital",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.gladstonecapital.com/"
   },
   {
    "name": "VanEck",
@@ -1476,11 +1270,6 @@
    "url": "https://www.carterbank.com/career"
   },
   {
-   "name": "HarborOne Bancorp",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.harborone.com"
-  },
-  {
    "name": "Endeavor Business Media",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.endeavorb2b.com/careers"
@@ -1534,31 +1323,6 @@
    "name": "Mission Community Bank",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.missioncommunitybank.com"
-  },
-  {
-   "name": "Pacific Premier Bancorp",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.ppbi.com"
-  },
-  {
-   "name": "Premier Financial Bancorp",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.peoplesbancorp.com"
-  },
-  {
-   "name": "Republic Bancorp",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://recruiting.ultipro.com"
-  },
-  {
-   "name": "Sandy Spring Bancorp",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.sandyspringbank.com/careers"
-  },
-  {
-   "name": "White Oak Global Advisors",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://whiteoaksf.com"
   },
   {
    "name": "Solifi",

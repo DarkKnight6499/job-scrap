@@ -1,0 +1,205 @@
+{
+ "note": "Employers merged into, owned by or renamed to another employer. update_unsupported.py treats a name here as covered when its parent is polled, and never re-adds a name marked gone. Each entry says why.",
+ "employers": {
+  "Veritex Community Bank": {
+   "parent": "Huntington Bancshares",
+   "why": "Acquired by Huntington, Oct 2025"
+  },
+  "Pacific Premier Bank": {
+   "parent": "Columbia Bank",
+   "why": "Acquired by Columbia Banking System, Aug 2025"
+  },
+  "Pacific Premier Bancorp": {
+   "parent": "Columbia Bank",
+   "why": "Acquired by Columbia Banking System, Aug 2025"
+  },
+  "HarborOne Bank": {
+   "parent": "Eastern Bank",
+   "why": "Acquired by Eastern Bankshares, Nov 2025"
+  },
+  "HarborOne Bancorp": {
+   "parent": "Eastern Bank",
+   "why": "Acquired by Eastern Bankshares, Nov 2025"
+  },
+  "Comerica Bank": {
+   "parent": "Fifth Third Bank",
+   "why": "Merged into Fifth Third, Feb 2026"
+  },
+  "Sandy Spring Bank": {
+   "parent": "Atlantic Union Bank",
+   "why": "Acquired by Atlantic Union, Apr 2025"
+  },
+  "Sandy Spring Bancorp": {
+   "parent": "Atlantic Union Bank",
+   "why": "Acquired by Atlantic Union, Apr 2025"
+  },
+  "HTLF Bank": {
+   "parent": "UMB Financial",
+   "why": "Acquired by UMB, Jan 2025"
+  },
+  "TriState Capital Bank": {
+   "parent": "Raymond James",
+   "why": "Acquired by Raymond James, 2022"
+  },
+  "Eaton Vance": {
+   "parent": "Morgan Stanley",
+   "why": "Acquired by Morgan Stanley, 2021"
+  },
+  "Western Asset Management": {
+   "parent": "Franklin Templeton",
+   "why": "Franklin Templeton affiliate; hires on careers.franklintempleton.com"
+  },
+  "ClearBridge Investments": {
+   "parent": "Franklin Templeton",
+   "why": "Franklin Templeton affiliate; hires on careers.franklintempleton.com"
+  },
+  "Brandywine Global": {
+   "parent": "Franklin Templeton",
+   "why": "Franklin Templeton affiliate; hires on careers.franklintempleton.com"
+  },
+  "Fiduciary Trust International": {
+   "parent": "Franklin Templeton",
+   "why": "Franklin Templeton affiliate; hires on careers.franklintempleton.com"
+  },
+  "Berkshire Life Insurance Company of America": {
+   "parent": "Guardian Life",
+   "why": "Guardian subsidiary; careers page is Guardian's"
+  },
+  "General American Life Insurance": {
+   "parent": "MetLife",
+   "why": "MetLife company; careers page is MetLife's"
+  },
+  "Equitable Life Insurance Company of Iowa": {
+   "parent": "Voya Investment Management",
+   "why": "Voya company; Voya's one Workday board (godirect)"
+  },
+  "Folksamerica Reinsurance": {
+   "parent": "SiriusPoint",
+   "why": "Became Sirius Group, now SiriusPoint"
+  },
+  "Platinum Underwriters Holdings": {
+   "parent": "RenaissanceRe",
+   "why": "Acquired by RenaissanceRe, 2015"
+  },
+  "Ohio National Financial Group": {
+   "parent": "Constellation Insurance",
+   "why": "Constellation Insurance company; careers page is Constellation's"
+  },
+  "Premier Financial Bancorp": {
+   "parent": "Peoples Bancorp",
+   "why": "Acquired by Peoples Bancorp, 2021"
+  },
+  "Stonebridge Life Insurance Company": {
+   "parent": "Transamerica",
+   "why": "Rebranded into Transamerica, 2014"
+  },
+  "West Coast Life Insurance": {
+   "parent": "Protective Life",
+   "why": "Protective Life company"
+  },
+  "United Financial Bancorp": {
+   "parent": "M&T Bank",
+   "why": "Acquired by People's United 2019, which M&T acquired 2022"
+  },
+  "Summit Financial Group": {
+   "parent": "Burke & Herbert Bank",
+   "why": "Merged into Burke & Herbert, 2024"
+  },
+  "Washington State Investment Board": {
+   "parent": "State of Washington",
+   "why": "Posts on governmentjobs.com/careers/washington/sib, inside the State of Washington board"
+  },
+  "United Community Financial": {
+   "parent": "WesBanco",
+   "why": "Merged into First Defiance (Premier Financial) 2020, which WesBanco acquired Feb 2025"
+  },
+  "Premier Bank": {
+   "parent": "WesBanco",
+   "why": "Premier Financial's bank; acquired by WesBanco, Feb 2025"
+  },
+  "Berkshire Bank": {
+   "parent": "Beacon Financial",
+   "why": "Merged with Brookline Bancorp into Beacon Financial, 2025"
+  },
+  "Brookline Bank": {
+   "parent": "Beacon Financial",
+   "why": "Merged with Berkshire Hills into Beacon Financial, 2025"
+  },
+  "FGL Holdings": {
+   "parent": "F&G Annuities & Life",
+   "why": "Same company, listed twice"
+  },
+  "Univest Bank and Trust Co.": {
+   "parent": "Univest Financial",
+   "why": "Same company, listed twice"
+  },
+  "Main Street Capital": {
+   "parent": "Main Street Capital Corporation",
+   "why": "Same company, listed twice"
+  },
+  "PennantPark Investment Advisers": {
+   "parent": "PennantPark",
+   "why": "Same company, listed twice"
+  },
+  "Gladstone Capital": {
+   "parent": "Gladstone Capital Corporation",
+   "why": "Same company, listed twice"
+  },
+  "Aspen Insurance Holdings": {
+   "parent": "Aspen Insurance",
+   "why": "Same company, listed twice"
+  },
+  "White Oak Global Advisors": {
+   "parent": "White Oak Commercial Finance",
+   "why": "Same firm and careers page (whiteoaksf.com), listed twice"
+  },
+  "Trenwick Group": {
+   "parent": null,
+   "why": "Gone: insolvent since 2003"
+  },
+  "Patriot National": {
+   "parent": null,
+   "why": "Gone: bankrupt 2018"
+  },
+  "Scottish Annuity & Life Insurance": {
+   "parent": null,
+   "why": "Gone: Scottish Re is in liquidation"
+  },
+  "Universal American Corp": {
+   "parent": null,
+   "why": "Gone: acquired by WellCare 2017 (health insurer, off target)"
+  },
+  "Tower Research": {
+   "parent": "Tower Research Capital",
+   "why": "Same firm; polled through its Greenhouse board"
+  },
+  "FactSet": {
+   "parent": "FactSet Research Systems",
+   "why": "Same company; polled through its Workday board"
+  },
+  "Provident Financial Services": {
+   "parent": "Provident Bank",
+   "why": "Same company; careers.provident.bank is polled"
+  },
+  "Two Harbors Investment": {
+   "parent": "Two Harbors Investment Corp.",
+   "why": "Same company; polled through its Dayforce board"
+  },
+  "United Bankshares": {
+   "parent": "United Bank",
+   "why": "Same company; careers.bankwithunited.com is polled"
+  },
+  "Johnson Bank": {
+   "parent": "Johnson Financial Group",
+   "why": "Same company; polled through its Jibe board"
+  },
+  "Prospect Capital": {
+   "parent": "Prospect Capital Corporation",
+   "why": "Same company; polled through its BambooHR board"
+  },
+  "Republic Bancorp": {
+   "parent": "Republic Bank & Trust Company",
+   "why": "Republic Bancorp's bank; polled through its UKG board"
+  }
+ }
+}
