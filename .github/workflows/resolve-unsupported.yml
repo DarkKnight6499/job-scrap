@@ -1,0 +1,40 @@
+name: resolve-unsupported
+
+# On demand: look for job boards hidden behind the custom careers sites in data/unsupported.json
+# (DNS CNAMEs, ATS links the older probes missed, one click from the careers page). Reports only;
+# boards it proves go into config.json through add_board.py and a PR.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve unsupported employers
+        run: |
+          set -o pipefail
+          python -u resolve_hidden_ats.py --workers 8 | tee resolve.log
+          {
+            echo "## Boards that returned jobs"
+            grep -A1 '^FOUND' resolve.log || echo "none"
+            echo "## Need a person to finish"
+            grep '^MANUAL' resolve.log || echo "none"
+            grep '^RESOLVE_DONE' resolve.log
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resolve-report
+          path: |
+            resolve_report.json
+            resolve.log
