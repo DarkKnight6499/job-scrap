@@ -30,10 +30,6 @@
    "reason": "Careers site returns 403 to scripts; no public ATS board found"
   },
   {
-   "name": "Tower Research",
-   "reason": "Careers site returns 403 to scripts; no public ATS board found"
-  },
-  {
    "name": "SS&C",
    "reason": "No ATS board link found on the careers page and no Workday tenant under common names; check by hand"
   },
@@ -72,10 +68,6 @@
   {
    "name": "Jackson Financial",
    "reason": "Careers site timed out; no board found"
-  },
-  {
-   "name": "FactSet",
-   "reason": "careers domain did not resolve; no board found"
   },
   {
    "name": "Guy Carpenter",
@@ -312,11 +304,6 @@
    "url": "https://trinitycapital.com/careers"
   },
   {
-   "name": "Provident Financial Services",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.provident.bank/careers"
-  },
-  {
    "name": "Timberland Bancorp",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.timberlandbank.com/careers"
@@ -325,16 +312,6 @@
    "name": "Third Federal Savings",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.thirdfederal.com/careers"
-  },
-  {
-   "name": "Two Harbors Investment",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://twoharborsinvestment.com/who-we-are/careers"
-  },
-  {
-   "name": "United Bankshares",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://careers.bankwithunited.com/"
   },
   {
    "name": "Univest Financial",
@@ -810,11 +787,6 @@
    "url": "https://www.cbbank.com"
   },
   {
-   "name": "Johnson Bank",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.johnsonfinancialgroup.com/careers"
-  },
-  {
    "name": "Nicolet National Bank",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.nicoletbank.com/careers"
@@ -1238,11 +1210,6 @@
    "url": "https://www.cisbh.com/careers"
   },
   {
-   "name": "Prospect Capital",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.prospectcap.com/careers/"
-  },
-  {
    "name": "VanEck",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.vaneck.com/us/en/careers/"
@@ -1356,11 +1323,6 @@
    "name": "Mission Community Bank",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.missioncommunitybank.com"
-  },
-  {
-   "name": "Republic Bancorp",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://recruiting.ultipro.com"
   },
   {
    "name": "Solifi",
