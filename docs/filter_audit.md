@@ -1,46 +1,44 @@
-# Filter audit (2026-12-04)
+# Filter audit (2026-12-08)
 
-13027 roles hidden by title rules across 1210 companies; 224 look like core fits, 14 new since the last audit.
+14101 roles hidden by title rules across 1356 companies; 225 look like core fits, 12 new since the last audit.
 
 ## New flagged roles (check each rule)
-- Bloomberg: [Senior Quantitative UX Researcher - Experience Research & Strategy Team](https://bloomberg.avature.net/careers/JobDetail/Senior-Quantitative-UX-Researcher-Experience-Research-Strategy-Team/46444) (New York, New York, United States of America) hidden by title_exclude: **ux researcher**
-- Citi: [Quantitative Developer (VP)](https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Quantitative-Analyst---C13---NEW-YORK_26975264) (New York New York United States) hidden by title_exclude: **quantitative developer**
-- DTCC: [Cyber Security Risk Analyst  [2027 EDGE Program]](https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/214488) (Jersey City, NJ, United States) hidden by title_exclude: **cyber**
-- Dropbox: [Finance Transformation Project Manager, FP&A, Record to Report & Internal Audit](https://jobs.dropbox.com/listing/8381092?gh_jid=8381092) (Remote - US: Select locations) hidden by title_exclude: **project manager**
-- Fidelity Investments: [Senior Analyst, Derivatives Trading Operations](https://fmr.wd1.myworkdayjobs.com/FidelityCareers/job/Boston-MA/Senior-Analyst--Liquid-Alts-Trading-Operations_2127668-1) (Boston, MA) hidden by title_exclude: **trading operations**
-- First Financial Bank: [Treasury Management Onboarding Specialist I](https://bankatfirst.wd1.myworkdayjobs.com/FFB/job/OH---Cincinnati---Pictoria-Dr/Treasury-Management-Onboarding-Specialist-I_R9278-1) (2 Locations (OH   Cincinnati   Pictoria Dr)) hidden by title_exclude: **onboarding specialist**
-- Freddie Mac: [Derivatives Operations Associate](https://freddiemac.wd5.myworkdayjobs.com/External/job/McLean-VA/Derivatives-Operations-Associate_JR17828) (McLean, VA) hidden by title_exclude: **derivatives operations**
-- Intuit: [Senior Financial Analyst - Customer Success FP&A](https://jobs.intuit.com/job/san-diego/senior-financial-analyst-customer-success-fp-and-a/27595/102189634112) (Multiple Locations) hidden by title_exclude: **customer success**
-- Jefferies Campus: [2028 Equity Sales & Trading Quantitative Summer Analyst - New York](https://jefferies.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/2060-2028-Equity-Sales-Trading-Quantitative-Summer-Analyst-New-York/en-GB) (New York, Americas) hidden by title_exclude: **equity sales**
-- Midland States Bank: [Loan Documentation and Funding Specialist](https://midlandsb.wd1.myworkdayjobs.com/msbcareers/job/OFallon-MO/Loan-Documentation-and-Funding-Specialist_JR1509) (O'Fallon, MO) hidden by title_exclude: **loan documentation**
-- RBC Campus: [Treasury Services Account Manager (Associate)](https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/BROOKFIELD-PLACE-FKA-3-WORLD-FINANCIAL-CENTER-200-VESEY-STREETNEW-YORK/Treasury-Services-Account-Manager--Associate-_R-0000158028-2) (BROOKFIELD PLACE FKA 3 WORLD FINANCIAL CENTER, 200 VESEY STREET:NEW YORK) hidden by title_exclude: **account manager**
-- RGA (Reinsurance Group of America): [VP & Actuary, Asset Liability Management](https://www.rgarecareers.com/us/en/job/RGORGOUSJ29791EXTERNALENUS/VP-Actuary-Asset-Liability-Management) (Chesterfield, Missouri, United States of America) hidden by title_exclude: **actuary**
-- US Bancorp: [Treasury Onboarding Project Manager](https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Minneapolis-MN/Treasury-Onboarding-Project-Manager_2026-0037332) (8 Locations (Minneapolis MN)) hidden by title_exclude: **project manager**
-- Wells Fargo: [Principal Engineer Fixed Income, Currencies & Commodities (FICC)](https://wf.wd1.myworkdayjobs.com/WellsFargoJobs/job/CHARLOTTE-NC/Principal-Engineer-Fixed-Income--Currencies---Commodities--FICC-_R-566145) (2 Locations (CHARLOTTE NC)) hidden by title_exclude: **principal engineer**
+- Ally Financial: [Technology/Cyber Testing and Monitoring - Senior Risk Analyst](https://ally.wd1.myworkdayjobs.com/Ally/job/Charlotte-NC/R2600885-Technology-Cyber-Testing-and-Monitoring---Senior-Risk-Analyst_R2600929) (2 Locations (Charlotte NC)) hidden by title_exclude: **cyber**
+- Burke & Herbert Bank: [Administrative Assistant to the CLO](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=23ec8a6d-6221-4669-82f8-82a873119838&ccId=19000101_000001&jobId=2331&lang=en_US) ( Charleston, WV, US) hidden by title_exclude: **administrative assistant**
+- Cathay Bank: [Sr. Insider Risk Analyst](https://cathaygbcp.rec.pro.ukg.net/CAT1503CATB/JobBoard/2a99c4a3-52c4-4648-8537-aaad00b3ef01/OpportunityDetail?opportunityId=f1707868-7ccf-472c-b75c-eed19af77b7e) (El Monte, CA, USA) hidden by title_exclude: **insider risk**
+- First Citizens Bank: [Security Risk Analyst III (Remote - FL)](https://jobs.firstcitizens.com/jobs/39957) (Jacksonville, Florida; Tallahassee, Florida) hidden by title_exclude_unless: **security**
+- First Citizens Bank: [Security Risk Analyst III](https://jobs.firstcitizens.com/jobs/39857) (Raleigh, North Carolina) hidden by title_exclude_unless: **security**
+- Millennium Management: [Quant - AI Engineer - ML Signals - EQST](https://mlp.eightfold.ai/careers/job/755960099545) (New York, New York, United States of America) hidden by title_exclude: **ai engineer**
+- RGA: [VP & Actuary, Asset Liability Management](https://rgare.wd1.myworkdayjobs.com/Careers/job/United-States-Chesterfield-MO-RGA-HQ/VP---Actuary--Asset-Liability-Management_J29791) (United States, Chesterfield, MO, RGA HQ) hidden by title_exclude: **actuary**
+- Talan: [Quantitative Developer - Systematic Trading](https://jobs.smartrecruiters.com/talan/744000165314159) (New York, us) hidden by title_exclude: **quantitative developer**
+- Thunes: [Treasury Officer (French-speaker)](https://www.thunes.com/jobs/8018681003?gh_jid=8018681003) (Cote d'Ivoire) hidden by title_exclude: **french-speaker**
+- Voleon: [Senior Recruiter, Quantitative Research](https://jobs.ashbyhq.com/voleon/e84942da-65ff-477d-9336-234be5e30493) (Remote, United States) hidden by title_exclude: **recruiter**
+- Voleon: [Fixed Income Operations Analyst](https://jobs.ashbyhq.com/voleon/eb98b211-9cc8-4785-bc89-2337e531c6a4) (Remote, United States) hidden by title_exclude: **fixed income operations**
+- Wells Fargo: [Quantitative Data & Analytics Principal Engineer](https://wf.wd1.myworkdayjobs.com/WellsFargoJobs/job/CHARLOTTE-NC/Quantitative-Data---Analytics-Principal-Engineer_R-590655-1) (2 Locations (CHARLOTTE NC)) hidden by title_exclude: **principal engineer**
 
 ## Top rules by roles hidden
-- sales associate: 530
-- summer: 424
-- associate banker: 378
-- personal banker: 348
-- client service associate: 342
-- tax: 333
-- intern: 298
-- marketing: 238
-- part time: 213
-- wealth management associate: 189
-- warehouse associate: 177
-- software: 176
-- scientist: 163
-- wealth management client associate: 141
-- counsel: 135
-- financial advisor: 128
+- sales associate: 811
+- summer: 414
+- associate banker: 371
+- personal banker: 352
+- client service associate: 338
+- tax: 329
+- marketing: 248
+- intern: 230
+- part time: 218
+- software: 192
+- wealth management associate: 190
+- scientist: 181
+- warehouse associate: 178
+- counsel: 150
+- wealth management client associate: 139
+- financial advisor: 127
 - inventory associate: 127
-- senior director: 117
-- engineer: 113
-- internship: 107
-- relationship manager: 106
-- service associate: 103
-- transformation: 101
-- client associate: 99
-- business development: 97
+- sales support: 116
+- senior director: 116
+- engineer: 115
+- business development: 106
+- relationship manager: 105
+- sales representative: 104
+- service associate: 104
+- clinical: 102
