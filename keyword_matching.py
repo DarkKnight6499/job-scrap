@@ -16,6 +16,8 @@ import re
 ALIASES = {
     "asset liability management": "alm",
     "asset-liability management": "alm",
+    "asset and liability management": "alm",
+    "asset & liability management": "alm",
     "funds transfer pricing": "ftp",
     "liquidity coverage ratio": "lcr",
     "net stable funding ratio": "nsfr",
