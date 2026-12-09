@@ -1124,6 +1124,34 @@ def applicantstack(c):
     return jobs, not (pager and int(pager.group(1)) < int(pager.group(2)))
 
 
+def paycor(c):
+    """Paycor Recruiting (formerly Newton) career page https://recruitingbypaycor.com/career/CareerHome.action?clientId=
+    {client_id}: one server-rendered table of every open job, each row a JobIntroduction.action link and a location cell.
+    Needs 'client_id' (the 32-hex clientId in the employer's careers iframe). Structure checked in a browser 2026-12-09
+    against Quantinno (6 rows); not yet fetched live by the scout. No dates in the list; describe() reads the detail page.
+    A response with no job links that is not a Paycor page (e.g. a redirect to the employer's site) raises, so the
+    board shows as failing rather than empty."""
+    base = "https://recruitingbypaycor.com/career/"
+    raw = http(f"{base}CareerHome.action?clientId={c['client_id']}", raw=True, timeout=40,
+               headers={"Accept": "text/html, */*", "User-Agent": BROWSER_UA}).decode("utf-8", "ignore")
+    link = re.compile(r'<a\b[^>]*href=["\']([^"\']*JobIntroduction\.action\?[^"\']*?\bid=([A-Za-z0-9]+)[^"\']*)["\'][^>]*>(.*?)</a>',
+                      re.S | re.I)
+    jobs, seen = [], set()
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", raw, re.S | re.I):
+        m = link.search(row)
+        if not m or m.group(2) in seen:
+            continue
+        seen.add(m.group(2))
+        cells = [strip_html(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", row[m.end():], re.S | re.I)]
+        url = html.unescape(m.group(1))
+        url = url if url.startswith("http") else base + url.lstrip("/").removeprefix("career/")
+        jobs.append(dict(id=m.group(2), title=strip_html(m.group(3)), location=next((x for x in cells if x), ""),
+                         url=url, posted=""))
+    if not jobs and "CareerHome.action" not in raw and "JobIntroduction" not in raw:
+        raise ValueError("Paycor CareerHome returned no career page (redirected or wrong clientId)")
+    return jobs, True  # the page lists the whole board in one table
+
+
 def peopleadmin(c):
     """PeopleAdmin (many universities) Atom feed https://{host}/postings/search.atom: one request holds every open
     posting with its full text. Needs 'host' (e.g. jobs.rutgers.edu); optional 'location' for entries that carry no
@@ -3757,7 +3785,7 @@ FETCH = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=sm
              balyasny=balyasny, tal=tal, amazon=amazon, bofa_campus=bofa_campus,
              dayforce=dayforce, rippling=rippling, careerpuck=careerpuck, sitecore_search=sitecore_search, bamboohr=bamboohr,
              jazzhr=jazzhr, workable=workable, nas_recruitment=nas_recruitment,
-             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, sitemap=sitemap, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, yc=yc, peopleadmin=peopleadmin)
+             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, sitemap=sitemap, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin)
 STALE_ALERT_HOURS = 10  # page shows a red banner when the last scout run is older than this
 FETCH_WORKERS = 12  # fetches are I/O-bound (network wait); parallelizing across companies cuts wall-clock a lot
 
@@ -4311,7 +4339,7 @@ def describe(c, job):
             if len(text) > 200:  # the page also carries short site-level descriptions
                 return text + _jsonld_pay(raw), "", ""
         return _jsonld_description(job["url"]), "", ""
-    if ats in ("workable", "jazzhr", "nas_recruitment", "teamtailor", "comeet", "kula", "breezy", "jobvite", "isolvedhire", "silkroad", "jobaps", "applicantstack", "peopleadmin"):
+    if ats in ("workable", "jazzhr", "nas_recruitment", "teamtailor", "comeet", "kula", "breezy", "jobvite", "isolvedhire", "silkroad", "jobaps", "applicantstack", "paycor", "peopleadmin"):
         raw, _, text = _public_job_detail(job["url"])
         posted = _page_date(raw) if ats not in ("nas_recruitment", "comeet") else ""
         return text, posted, "exact" if posted else ""
