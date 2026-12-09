@@ -39,10 +39,12 @@ SCRIPT = r"""<style>
 <script>
 (function() {
   var C = __DATA__;
+  var cols = new WeakMap();  // header scan once per table: per-row thead scans made 13k rows take a minute
   function cellOf(tr, name) {
     var t = tr.closest('table'); if (!t) return null;
-    var h = t.querySelectorAll('thead th');
-    for (var i = 0; i < h.length; i++) if (h[i].textContent.trim().toLowerCase().indexOf(name) === 0) return tr.cells[i] || null;
+    var c = cols.get(t);
+    if (!c) { c = []; Array.prototype.forEach.call(t.querySelectorAll('thead th'), function(th) { c.push(th.textContent.trim().toLowerCase()); }); cols.set(t, c); }
+    for (var i = 0; i < c.length; i++) if (c[i].indexOf(name) === 0) return tr.cells[i] || null;
     return null;
   }
   function textOf(el) {
@@ -98,19 +100,28 @@ SCRIPT = r"""<style>
     box.appendChild(b);
     return box;
   }
-  function sweep() {
-    Array.prototype.forEach.call(document.querySelectorAll('table tbody tr'), function(tr) {
-      if (tr.querySelector('.or-box') || tr.getAttribute('data-spons') === 'Blocked') return;
-      var rc = cellOf(tr, 'role'), cc = cellOf(tr, 'company'), a = rc && rc.querySelector('a');
-      if (!a || !cc) return;  // closed rows have no posting link
-      var company = textOf(cc), role = textOf(a);
-      if (company && role) rc.insertBefore(build(company, role), rc.firstChild);
-    });
+  function decorate(tr) {
+    if (tr.querySelector('.or-box') || tr.getAttribute('data-spons') === 'Blocked') return;
+    var rc = cellOf(tr, 'role'), cc = cellOf(tr, 'company'), a = rc && rc.querySelector('a');
+    if (!a || !cc) return;  // closed rows have no posting link
+    var company = textOf(cc), role = textOf(a);
+    if (company && role) rc.insertBefore(build(company, role), rc.firstChild);
   }
-  var queued = false;
-  function later() { if (!queued) { queued = true; setTimeout(function() { queued = false; sweep(); }, 100); } }
-  new MutationObserver(later).observe(document.body, {subtree: true, childList: true});
-  sweep();
+  // Buttons are added only for rows near the viewport; decorating every row at load froze the page for a minute.
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es) {
+    es.forEach(function(e) { if (e.isIntersecting) { io.unobserve(e.target); decorate(e.target); } });
+  }, {rootMargin: '1000px 0px'}) : null;
+  function watch(tr) { if (io) io.observe(tr); else decorate(tr); }
+  function sweep(root) { Array.prototype.forEach.call(root.querySelectorAll('table tbody tr'), watch); }
+  new MutationObserver(function(ms) {
+    ms.forEach(function(m) {
+      Array.prototype.forEach.call(m.addedNodes, function(n) {
+        if (n.nodeType !== 1) return;
+        if (n.tagName === 'TR') watch(n); else sweep(n);
+      });
+    });
+  }).observe(document.body, {subtree: true, childList: true});
+  sweep(document);
 })();
 </script>"""
 
