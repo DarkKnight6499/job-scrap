@@ -50792,7 +50792,7 @@
   "state": "dismissed",
   "first_run": true,
   "last_seen_live": "2026-12-09",
-  "miss_count": 12,
+  "miss_count": 13,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 1,
@@ -50826,7 +50826,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-09",
-  "miss_count": 12,
+  "miss_count": 13,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -124774,7 +124774,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-09",
-  "miss_count": 5,
+  "miss_count": 6,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 1,
@@ -167412,7 +167412,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-09",
-  "miss_count": 12,
+  "miss_count": 13,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -176181,7 +176181,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-09",
-  "miss_count": 12,
+  "miss_count": 13,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 2,
@@ -206573,7 +206573,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-09",
-  "miss_count": 12,
+  "miss_count": 13,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -457975,7 +457975,7 @@
   "role": "Assistant Treasurer - Corporate Finance & Treasury",
   "location": "Houston Corporate",
   "link": "https://nextdecade.wd501.myworkdayjobs.com/GlobalCareers/job/Houston-Corporate/Corporate-Finance---Assistant-Treasurer-Leader_JR131",
-  "posted": "2026-11-19",
+  "posted": "2026-12-07",
   "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
@@ -458003,15 +458003,15 @@
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
-  "repost_count": 2,
+  "repost_count": 3,
   "repost_of": null,
-  "reposted_on": "2026-11-19",
+  "reposted_on": "2026-12-07",
   "lineage_root": "NextDecade:/job/Houston-Corporate/Corporate-Finance---Assistant-Treasurer-Leader_JR131",
   "lineage_first_seen": "2026-11-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "posted_before_refresh": "2026-11-10"
+  "posted_before_refresh": "2026-11-19"
  },
  {
   "id": "Etsy:/job/Brooklyn-New-York/Senior-Staff-Quantitative-Researcher_JR6100",
@@ -596948,7 +596948,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-09",
-  "miss_count": 5,
+  "miss_count": 6,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -607726,7 +607726,7 @@
   "role": "FinOps Engineer, Cost Analytics & Platform",
   "location": "Pleasanton",
   "link": "https://blackline.wd108.myworkdayjobs.com/BlackLineCareers/job/Pleasanton/FinOps-Engineer--Cost-Analytics---Platform_001579",
-  "posted": "2026-11-10",
+  "posted": "2026-12-08",
   "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
@@ -607749,14 +607749,15 @@
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
-  "repost_count": 0,
+  "repost_count": 1,
   "repost_of": null,
-  "reposted_on": null,
+  "reposted_on": "2026-12-08",
   "lineage_root": "BlackLine:/job/Pleasanton/FinOps-Engineer--Cost-Analytics---Platform_001579",
   "lineage_first_seen": "2026-11-25",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_before_refresh": "2026-11-10"
  },
  {
   "id": "BlackLine:/job/Remote-USA/Pricing-Advisory-Manager_001885",
@@ -656263,7 +656264,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-09",
-  "miss_count": 5,
+  "miss_count": 6,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -698724,8 +698725,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "TIAA:/job/New-York-NY-USA/Quant-Trader--Brooklyn-Direct-Indexing_R260700305-1",
@@ -698762,8 +698763,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "TIAA:/job/Charlotte-NC-USA/Sr-Investment-Accountant---Nuveen-Private-Funds-Finance_R251200430-1",
@@ -698800,8 +698801,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Lord Abbett:2502",
@@ -700334,8 +700335,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Bristol Myers Squibb:/job/Princeton---NJ---US/Associate-Director_R1608358",
@@ -700527,8 +700528,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Highmark Health:/job/Jefferson-Hills-PA-15025-565-Coal-Valley-Road/RN---Emergency-Dept--New-Grad--Jefferson_J290828",
@@ -700564,8 +700565,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Highmark Health:/job/Canonsburg-PA-15317-100-Medical-Blvd/RN---Tele-Med-Surg--New-Grad--Canonsburg_J291099",
@@ -700601,8 +700602,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Highmark Health:/job/Pittsburgh-PA-15224-West-Penn-4800-Friendship-Ave/RN-E9-Inpatient-Post-Surgery--New-Grad---West-Penn-Hospital_J291026",
@@ -700638,8 +700639,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Highmark Health:/job/Jefferson-Hills-PA-15025-565-Coal-Valley-Road/RN---Outpatient-Surgical-Unit--NEW-GRAD--Jefferson_J290842",
@@ -700675,8 +700676,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Highmark Health:/job/Jefferson-Hills-PA-15025-565-Coal-Valley-Road/RN---Outpatient-Medical-Unit--NEW-GRAD--Jefferson_J290841",
@@ -700712,8 +700713,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Highmark Health:/job/Pittsburgh-PA-15224-West-Penn-4800-Friendship-Ave/RN-Bone-Marrow-Transplant-Heme-Onc--New-Grad---West-Penn-Hospital_J291016",
@@ -701629,8 +701630,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Affirm:8221726003",
@@ -702006,8 +702007,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "AES:/job/US-New-York-NY/Associate--Valuation---Investments_R1064519",
@@ -702835,8 +702836,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "KPMG:140419",
@@ -703686,8 +703687,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Berkeley Research Group:/job/Washington-DC/Consultant---Health-Analytics_JR101099",
@@ -703723,8 +703724,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "OFG Bancorp (Oriental Bank):/job/San-Juan-Puerto-Rico/Advisor--Corporate-Credit_R0007765",
@@ -703760,8 +703761,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "ONEOK:/job/Tulsa-OK/Commercial-Business-Analyst-II--Natural-Gas-Liquids_R9275-1",
@@ -704634,8 +704635,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Auto Club Group:/job/IL-Fox-Valley-Car-Care-Plus/Automotive-Leadership-Development-Program_JR18529",
@@ -704707,8 +704708,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Auto Club Group:/job/SC-Fort-Mill-Car-Care-Plus/Automotive-Leadership-Development-Program_JR18479",
@@ -704744,8 +704745,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "State of Oregon:/job/Eugene--Judicial--Lane-County-Circuit-Court/Court-Operations-Associate_REQ-210617",
@@ -705446,8 +705447,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Northern Trust:/job/Scottsdale-AZ/Sr-Portfolio-Advisor_R164971",
@@ -706107,8 +706108,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Fannie Mae:/job/Washington-DC/Financial-Engineer---Anaplan_JR2963",
@@ -706181,8 +706182,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "FHLBank Chicago:/job/Chicago/Lead-Model-Validation-Analyst_R2600572",
@@ -706375,8 +706376,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "FactSet Research Systems:/job/United-States-Boston-One-Beacon-Street/Associate-Analytics-Product-Specialist_R33533",
@@ -706555,12 +706556,16 @@
   "source": "job-scout",
   "first_seen": "2026-12-04",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 8,
+  "experience_evidence": "than current employer Bachelor\u2019s degree At least 8 years of experience in production support, in",
+  "salary": "$124,000 - $186,000",
+  "salary_evidence": "base salary range for this position is $124,000 - $186,000 per year. Individual pay will be based o",
+  "kw_hits": [
+   "python",
+   "sql",
+   "equity"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-09",
@@ -706575,8 +706580,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Shell:/job/Texas---Houston---Woodcreek/Shell-Graduate-Program-2027---United-States_R205157-1",
@@ -707927,8 +707932,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Santander:/job/Madison-Ave-Corp/Vice-President---Front-Office-Quantitative-Analytics--Latin-America-Rates---FX-_Req1593978-1",
@@ -708044,8 +708049,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Wellington Management:/job/London-United-Kingdom/Associate-Director--Investment-Risk_R95107",
@@ -708081,8 +708086,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Wellington Management:/job/London-United-Kingdom/Sr-Portfolio-Accounting-Analyst_R94974-1",
@@ -708313,8 +708318,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Neuberger Berman:/job/New-York-NY/Specialist--Account-Data-Management---Governance_R0012599",
@@ -710019,8 +710024,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "HarbourVest Partners:/job/Boston/Senior-Associate--Quantitative-Researcher_R2577-2",
@@ -712135,8 +712140,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Colliers:/job/Atlanta-Georgia-United-States-of-America/New-Grad-Broker_JR18760",
@@ -713101,8 +713106,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "RTX:/job/US-TX-RICHARDSON-C37--1737-Cityline-Dr--CITYLINE-C37/Level-II-Analyst-Program-Cost-Controls_01886184",
@@ -714398,8 +714403,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "Corient:/job/Dallas-TX/Senior-Analyst--Portfolio-Implementation_JR6588",
@@ -716399,8 +716404,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-08"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "TD Bank:/job/New-York-New-York/Audit-Manager-II--US----Financial-Crimes---Regulatory-Issue-Validation_R_1525539",
@@ -716435,8 +716440,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-08"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "TD Bank:/job/Charlotte-North-Carolina/Audit-Manager-II--US----Financial-Crimes---Regulatory-Issue-Validation_R_1525520-1",
@@ -716471,8 +716476,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-08"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "TD Bank:/job/Charlotte-North-Carolina/Senior-Finance-Manager--US-_R_1524818",
@@ -716579,8 +716584,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-08"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "TD Bank:/job/Greenville-South-Carolina/Group-Risk-Specialist--US--Strategic-Resilience-Risk-Oversight_R_1518719-1",
@@ -716615,8 +716620,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-08"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "TD Bank:/job/Mount-Laurel-New-Jersey/Technology-Portfolio-Director---US-Tech-Omni---Core-Banking_R_1521580",
@@ -716687,8 +716692,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-08"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "TD Bank:/job/Mount-Laurel-New-Jersey/Commercial-Credit-Underwriter-I_R_1523328",
@@ -716761,8 +716766,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-08"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-10"
  },
  {
   "id": "London Stock Exchange Group:/job/USA-New-York-28-Liberty-Street/Quantitative-Valuations-Lead_R0123437",
@@ -720435,7 +720440,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-09",
-  "miss_count": 5,
+  "miss_count": 6,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -720471,7 +720476,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-09",
-  "miss_count": 5,
+  "miss_count": 6,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -771027,7 +771032,7 @@
   "link": "https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY---730-Third-Avenue/Director--Quant-Analyst_R261200019-1",
   "posted": "2026-12-07",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "Search",
   "career_link": "https://careers.tiaa.org/director-quant-analyst/job/787825DB7D9F8F093CEDF0EBE4C3CA39",
@@ -772252,7 +772257,7 @@
   "link": "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Minneapolis-MN/Manager-Treasury-Operations_2026-0037685-1",
   "posted": "2026-12-07",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "US_Bank_Careers",
   "career_link": "https://careers.usbank.com/global/en/job/UBNAGLOBAL20260037685EXTERNALENGLOBAL/Manager-Treasury-Operations",
@@ -773341,7 +773346,7 @@
   "link": "https://cardinalhealth.wd1.myworkdayjobs.com/EXT/job/OH-Ohio-FIELD/Manager--IT-Portfolio-Lead_20192228",
   "posted": "2026-12-07",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "EXT",
   "career_link": "https://jobs.cardinalhealth.com/search/jobdetails/manager-it-portfolio-lead/e4c76fac-6d4d-4bf7-8924-63ee76ea04f1",
@@ -774556,9 +774561,9 @@
   "role": "Portfolio Manager, ProCare (Hybrid)",
   "location": "Portage, MI, US",
   "link": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Portage-Michigan/Portfolio-Manager--ProCare--Hybrid-_R577975",
-  "posted": "2026-12-08",
-  "posted_source": "approx",
-  "posted_reverified": false,
+  "posted": "2026-12-07",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "StrykerCareers",
   "career_link": "https://careers.stryker.com/portfolio-manager-procare-hybrid/job/A9C1FCE27DB39E4796B747106FC3B344",
@@ -778358,17 +778363,19 @@
   "posted": "2026-12-08",
   "posted_source": "approx",
   "posted_reverified": false,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "AVBExternal",
   "source": "job-scout",
   "first_seen": "2026-12-08",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 1,
+  "experience_evidence": "ess Administration, or a related field. 1-2 years of experience in risk management, insur",
+  "salary": "$71,500 - $107,300",
+  "salary_evidence": "o Zip Code: 60606 Total Base Pay Range: $71,500.00 - $107,300.00 Overview: Vivmark Residential exists to",
+  "kw_hits": [
+   "equity"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-09",
@@ -781710,7 +781717,7 @@
   "link": "https://leidos.wd5.myworkdayjobs.com/External/job/Washington-DC/Program-Financial-Analyst_R-00198673",
   "posted": "2026-12-08",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "External",
   "source": "job-scout",
@@ -785237,7 +785244,7 @@
   "link": "https://fifththird.wd5.myworkdayjobs.com/53careers/job/Cincinnati-OH/Financial-Crimes-Quantitative-Specialist_R75797",
   "posted": "2026-12-08",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "53careers",
   "source": "job-scout",
@@ -791613,5 +791620,41 @@
   "lineage_first_seen": "2026-12-09",
   "ghost_status": "Unclear",
   "ghost_evidence": ""
+ },
+ {
+  "id": "TD Bank:/job/New-York-New-York/Director--TDS-Governance---Controls--Reputational-Risk_R_1526740",
+  "company": "TD Bank",
+  "role": "Director, TDS Governance & Controls, Reputational Risk",
+  "location": "New York, New York",
+  "link": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/New-York-New-York/Director--TDS-Governance---Controls--Reputational-Risk_R_1526740",
+  "posted": "2026-12-09",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "TD_Bank_Careers",
+  "source": "job-scout",
+  "first_seen": "2026-12-09",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": false,
+  "last_seen_live": "2026-12-09",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "TD Bank:/job/New-York-New-York/Director--TDS-Governance---Controls--Reputational-Risk_R_1526740",
+  "lineage_first_seen": "2026-12-09",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-10"
  }
 ]
