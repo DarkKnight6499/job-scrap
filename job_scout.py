@@ -7077,16 +7077,13 @@ def _retry_pending_alerts(queue, notify_cfg, counts, dry):
 def _recall_company(c, name, hits, seen, queued_ids, tombstones, pool, queue, keywords, cfg, args, counts):
     """--recall only: queue roles that match the filters now, were fetched before (so are in `seen`) yet never
     reached the queue, e.g. because the filters were narrower then. Silent, tagged origin=recall, capped, and it
-    skips tombstoned ids and anything old enough to be pruned straight away."""
-    cutoff = (date.today() - timedelta(days=PRUNE_AFTER_DAYS)).isoformat()
+    skips tombstoned ids. Old postings still on the board are queued: the prune keeps live entries."""
     todo = []
     for j in hits:
         eid = f"{name}:{j['id']}"
         if j["id"] not in seen or eid in queued_ids or eid in tombstones:
             continue
-        if (j.get("posted") or "")[:10] and j["posted"][:10] < cutoff:
-            continue
-        todo.append(j)
+        todo.append(j)  # hits are on the employer's board today, so an old posting is live; the prune keeps live entries
     room = RECALL_MAX - counts.get("recalled", 0)
     todo = todo[:max(room, 0)]
     if not todo:
