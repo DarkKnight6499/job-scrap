@@ -51,6 +51,9 @@ HARD_BLOCKED = [
     "Must be a U.S. citizen. We do not sponsor visas.",
     "Active secret clearance required. No sponsorship.",
     "This position is subject to ITAR. We cannot sponsor.",
+    "Access is controlled under the International Traffic in Arms Regulations.",
+    "The person hired must either be a \"U.S. person\" or eligible for an export license.",
+    "Applicants must be a U.S. Person as defined by export regulations.",
     "No sponsorship available. Candidates on STEM OPT or CPT are not considered.",
 ]
 UNCLEAR = [

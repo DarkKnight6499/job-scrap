@@ -199,6 +199,10 @@ HARD_BLOCK_PATTERNS += [
     r"(?:not|n't)\s+[^.]{0,80}?\bparticipate\s+in[^.]{0,30}\b(?:opt|cpt)\b",  # PNC 2026-10-17
     r"\bmust\s+be\s+(?:legally\s+)?(?:authori[sz]ed|eligible)\s+to\s+work\s+for\s+any\s+employer\b",  # Maersk 2026-12-02: unrestricted work authorization
 ]
+HARD_BLOCK_PATTERNS += [  # export control: only a U.S. person can hold the role (Relativity Space 2026-12-10)
+    r"\binternational\s+traffic\s+in\s+arms\b",
+    r"\bmust\s+(?:\w+\s+){0,3}be\s+(?:an?\s+)?\W?" + _US + r"\s*persons?\b",
+]
 HARD_BLOCK_RES = [re.compile(p, re.I) for p in HARD_BLOCK_PATTERNS]
 _OPT_WORD_RE = re.compile(r"\b(?:opt|cpt|f-?1)\b", re.I)  # bare "stem" is a degree field, not an OPT mention
 # "won't sign OPT/CPT paperwork" (JPMorgan, Mizuho) is a corner case kept as OPT Only; a bare OPT exclusion list blocks.
