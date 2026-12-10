@@ -1,11 +1,11 @@
 {
-  "_how_to_add": "One entry per company that keeps turning you down. To add one, copy any entry below, change name, aliases, rejections, note and added (YYYY-MM-DD), and keep the commas between entries. name and aliases are matched against the queue's company names, ignoring case, so add an alias for every spelling the queue uses (e.g. DBRS Morningstar). To remove a company, delete its entry. Jobs at these companies get an amber Low odds tag on the queue page, sort to the bottom of their table, can be hidden with the Hide low odds chip, and say low odds in alerts. Nothing is removed from the queue.",
+  "_how_to_add": "One entry per company. To add one, copy any entry below, change name and aliases, and keep the commas between entries. name and aliases are matched against the queue's company names, ignoring case, so add an alias for every spelling the queue uses (e.g. DBRS Morningstar). To remove a company, delete its entry. Jobs at these companies get an amber Low odds tag on the queue page, sort to the bottom of their table, can be hidden with the Hide low odds chip, and say low odds in alerts. Nothing is removed from the queue.",
   "companies": [
-    {"name": "Wells Fargo", "aliases": [], "rejections": 8, "note": "rejected over sponsorship on 8 roles, Aug 2025 to Nov 2026", "added": "2026-12-10"},
-    {"name": "Morningstar", "aliases": ["DBRS Morningstar"], "rejections": 7, "note": "rejected over sponsorship on 7 roles, Sep to Dec 2026", "added": "2026-12-10"},
-    {"name": "Associated Bank", "aliases": ["Associated Banc-Corp"], "rejections": 5, "note": "says the bank sponsors no one", "added": "2026-12-10"},
-    {"name": "Freddie Mac", "aliases": [], "rejections": 4, "note": "policy excludes OPT and H-1B", "added": "2026-12-10"},
-    {"name": "T. Rowe Price", "aliases": [], "rejections": 3, "note": "rejected over sponsorship on 3 roles, Nov 2026", "added": "2026-12-10"},
-    {"name": "Blue Cross NC", "aliases": ["Blue Cross and Blue Shield of North Carolina"], "rejections": 2, "note": "rejected over sponsorship on 2 roles, Nov to Dec 2026", "added": "2026-12-10"}
+    {"name": "Wells Fargo", "aliases": []},
+    {"name": "Morningstar", "aliases": ["DBRS Morningstar"]},
+    {"name": "Associated Bank", "aliases": ["Associated Banc-Corp"]},
+    {"name": "Freddie Mac", "aliases": []},
+    {"name": "T. Rowe Price", "aliases": []},
+    {"name": "Blue Cross NC", "aliases": ["Blue Cross and Blue Shield of North Carolina"]}
   ]
 }

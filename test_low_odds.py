@@ -68,4 +68,4 @@ def test_repo_list_is_valid_and_covers_queue_spellings():
                  "Blue Cross and Blue Shield of North Carolina"):
         assert js.low_odds_entry(name, t), name
     data = json.loads((js.REPO_DIR / "data" / "low_odds.json").read_text(encoding="utf-8"))
-    assert all({"name", "aliases", "rejections", "note", "added"} <= set(c) for c in data["companies"])
+    assert all(set(c) == {"name", "aliases"} for c in data["companies"])

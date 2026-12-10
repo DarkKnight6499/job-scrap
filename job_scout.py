@@ -5601,8 +5601,7 @@ def _fill_dates_from_id(queue, cfg):
 # ------------------------------------------------------------------ low odds
 
 def load_low_odds(path=None):
-    """data/low_odds.json -> {lowercased company name or alias: entry}. Companies listed there have
-    turned Yazad down before (e.g. every application rejected over sponsorship), so their postings are
+    """data/low_odds.json -> {lowercased company name or alias: entry}. Postings at companies listed there are
     flagged as low odds: tagged on the queue page, sorted last, hideable, and marked in alerts. A missing
     or malformed file means no company is flagged - it must never break a scout run or the page."""
     path = path or (HOME / "low_odds.json")
@@ -6529,7 +6528,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
 <span class="lbl">Show</span>
 <label class="chip" id="optOnlyLbl" title="Show only roles that refuse employer sponsorship but do not exclude OPT or STEM OPT"><input type="checkbox" id="optOnlyBtn"> No H1B only</label>
 <label class="chip" id="springLbl" title="Filter Spring 2027 programs and spring, winter or off-cycle internships"><input type="checkbox" id="springBtn"> Spring only</label>
-<label class="chip" id="lowOddsLbl" title="Hide roles at companies listed in data/low_odds.json, which have turned you down before"><input type="checkbox" id="lowOddsBtn"> Hide low odds</label>
+<label class="chip" id="lowOddsLbl" title="Hide roles at companies listed in data/low_odds.json"><input type="checkbox" id="lowOddsBtn"> Hide low odds</label>
 </div>
 <div class="fb-row">
 <span class="lbl">Experience (years)</span>
