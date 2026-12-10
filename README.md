@@ -48,6 +48,24 @@ live client-side search box (comma = OR, space = AND) so different people
 can filter the same shared data down to their own interests - nothing is
 sent anywhere and each browser remembers only its own last search.
 
+## Low-odds companies
+
+`data/low_odds.json` lists companies that keep turning you down (for example,
+every application rejected over sponsorship). Their jobs stay in the queue but
+get an amber **Low odds** tag, sort to the bottom of their table, say
+`| low odds` in alerts, and can be hidden with the **Hide low odds** chip.
+
+To add a company, copy one entry in that file and edit it:
+
+```
+{"name": "Acme Bank", "aliases": ["Acme Financial"], "rejections": 2, "note": "rejected over sponsorship twice", "added": "2026-12-10"}
+```
+
+`name` and `aliases` are matched against the queue's company names ignoring
+case, so add an alias for each spelling the queue uses. Delete an entry to
+remove the tag. The change shows on the next scheduled run, or locally with
+`python job_scout.py --queue --all --html queue.html`.
+
 ## Local use
 
 ```

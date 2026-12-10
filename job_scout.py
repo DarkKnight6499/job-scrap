@@ -5598,13 +5598,46 @@ def _fill_dates_from_id(queue, cfg):
     return filled
 
 
+# ------------------------------------------------------------------ low odds
+
+def load_low_odds(path=None):
+    """data/low_odds.json -> {lowercased company name or alias: entry}. Companies listed there have
+    turned Yazad down before (e.g. every application rejected over sponsorship), so their postings are
+    flagged as low odds: tagged on the queue page, sorted last, hideable, and marked in alerts. A missing
+    or malformed file means no company is flagged - it must never break a scout run or the page."""
+    path = path or (HOME / "low_odds.json")
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    table = {}
+    for c in (data.get("companies") or []) if isinstance(data, dict) else []:
+        if not isinstance(c, dict) or not c.get("name"):
+            continue
+        for n in [c["name"], *(c.get("aliases") or [])]:
+            if isinstance(n, str) and n.strip():
+                table[n.strip().lower()] = c
+    return table
+
+
+def low_odds_entry(company, table):
+    return table.get((company or "").strip().lower()) if table else None
+
+
+def low_odds_title(c):
+    n = c.get("rejections")
+    head = f"Low odds: {n} past rejection{'' if n == 1 else 's'}" if isinstance(n, int) else "Low odds"
+    return head + (f" ({c['note']})" if c.get("note") else "")
+
+
 # --------------------------------------------------------------------- notify
 
 def notify(cfg, entry, dry):
     """Returns True when the alert was delivered (or printed), False when it failed or was skipped."""
     line = (f"{entry['company']}: {entry['role']} ({entry['location'] or 'n/a'}) | "
             f"sponsorship {entry['sponsorship_status']}"
-            + (f" | {', '.join(entry['kw_hits'][:5])}" if entry["kw_hits"] else ""))
+            + (f" | {', '.join(entry['kw_hits'][:5])}" if entry["kw_hits"] else "")
+            + (" | low odds" if low_odds_entry(entry.get("company"), load_low_odds()) else ""))
     kind = cfg.get("type", "stdout")
     if dry or kind == "stdout":
         print(("[dry-run] " if dry else "[alert] ") + line + "\n    " + entry["link"])
@@ -5660,6 +5693,7 @@ def cmd_queue(args):
         cutoff = (date.today() - timedelta(days=args.days)).isoformat()
         # postings with no parseable date are kept, not dropped - "unknown" isn't the same as "old"
         q = [e for e in q if not e.get("posted") or e["posted"] >= cutoff]
+    low_odds = load_low_odds()
     def sort_key(e):
         posted = e.get("posted") or ""
         try:
@@ -5671,7 +5705,8 @@ def cmd_queue(args):
                 ordinal = date.fromisoformat(e.get("first_seen") or "").toordinal()
             except ValueError:
                 ordinal = 0
-        return (-ordinal, -len(e["kw_hits"]), e["company"])
+        # low-odds companies (data/low_odds.json) go after everything else, newest first among themselves
+        return (bool(low_odds_entry(e["company"], low_odds)), -ordinal, -len(e["kw_hits"]), e["company"])
 
     q = sorted(q, key=sort_key)
     if args.json:
@@ -6011,7 +6046,7 @@ function copyText(text) {
       c.el.textContent = c.label + '(' + n + ')';
     });
   }
-  ['filterSearchBtn', 'optOnlyBtn', 'springBtn', 'expMin', 'expMax', 'expIncludeNA', 'expReset', 'dateMin', 'dateMax', 'dateIncludeNA'].forEach(function(id) {
+  ['filterSearchBtn', 'optOnlyBtn', 'springBtn', 'lowOddsBtn', 'expMin', 'expMax', 'expIncludeNA', 'expReset', 'dateMin', 'dateMax', 'dateIncludeNA'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.addEventListener(el.tagName === 'BUTTON' ? 'click' : 'change', function() {
       setTimeout(function() { applyCategory(); applyCompany(); applyLocation(); }, 0);
@@ -6156,7 +6191,7 @@ function copyText(text) {
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
           company: company,
-          role: (roleLink ? roleLink.textContent : textOf(tr, COL_ROLE)).trim(),
+          role: (roleLink ? roleLink.textContent : textOf(tr, COL_ROLE)).replace(/^Low odds/, '').trim(),  // the Low odds tag is page-only
           link: roleLink ? roleLink.href : '',
           location: textOf(tr, COL_LOCATION).trim(),
           jid: tr.getAttribute('data-jid') || '',
@@ -6270,9 +6305,12 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
     "new" postings get their own table up top; every other open state (shortlisted, applied, ...)
     collapses into a <details> section; closed/removed entries (any state) go in one final section so
     a growing history doesn't bury what's actionable today."""
+    low_odds = load_low_odds()
+
     def row_html(e):
         posted = e.get("posted") or ""
         closed = bool(e.get("closed_on"))
+        low = low_odds_entry(e.get("company"), low_odds)
         # No relative label ("today", "seen MM-DD") is baked in here: this is a static page with
         # no server, generated once per scheduled run, so any relative-to-now text written at
         # generation time goes stale the moment the viewer's clock moves past that instant (e.g.
@@ -6293,6 +6331,8 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
         if e.get("sponsorship_status") == "OPT Only":
             _ev = html.escape(e.get("sponsorship_evidence") or "")
             role = f'<span class="optbadge" title="{_ev}">No H1B</span>' + role
+        if low:
+            role = f'<span class="lowodds" title="{html.escape(low_odds_title(low))}">Low odds</span>' + role
         role_cell = (f'<a href="{html.escape(e["link"])}" target="_blank" rel="noopener">{role}</a>'
                      if not closed else role)
         if e.get("career_link") and not closed:  # after the role link: page scripts read the first anchor
@@ -6310,6 +6350,8 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
             opt_data += ' data-spons="Blocked"'  # the dedup page tags these rows now that the column is gone
         if _SPRING_2027_RE.search(e.get("role") or "") or is_off_cycle_internship(e.get("role")):
             opt_data += ' data-spring="1"'
+        if low:
+            opt_data += ' data-lowodds="1"'
         row_class = e["state"] + (" closed" if closed else "")
         if e.get("posted_source") == "approx":
             posted_title = ("approximate - this source gives only a relative age (Posted N Days Ago) or an update date for "
@@ -6416,6 +6458,9 @@ summary {{ cursor: pointer; font-weight: 600; padding: 4px 0; }}
 #optOnlyLbl:has(input:checked) {{ background: #f6e3b4; border-color: #b8801a; }}
 #springLbl {{ color: #1f5f8b; border-color: #5b9bc8; }}
 #springLbl:has(input:checked) {{ background: #cfe4f3; border-color: #2f77ad; }}
+#lowOddsLbl {{ color: #92400e; border-color: #f59e0b; }}
+#lowOddsLbl:has(input:checked) {{ background: #fde9c4; border-color: #d97706; }}
+.lowodds {{ font-size: 0.7rem; color: #3b2600; background: #f59e0b; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }}
 .optbadge {{ font-size: 0.7rem; color: #fff; background: #c0392b; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }}
 #expReset {{ margin-left: auto; color: #555; }}
 .fb-row {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }}
@@ -6484,6 +6529,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
 <span class="lbl">Show</span>
 <label class="chip" id="optOnlyLbl" title="Show only roles that refuse employer sponsorship but do not exclude OPT or STEM OPT"><input type="checkbox" id="optOnlyBtn"> No H1B only</label>
 <label class="chip" id="springLbl" title="Filter Spring 2027 programs and spring, winter or off-cycle internships"><input type="checkbox" id="springBtn"> Spring only</label>
+<label class="chip" id="lowOddsLbl" title="Hide roles at companies listed in data/low_odds.json, which have turned you down before"><input type="checkbox" id="lowOddsBtn"> Hide low odds</label>
 </div>
 <div class="fb-row">
 <span class="lbl">Experience (years)</span>
@@ -6539,6 +6585,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
   var optMode = 'all';
   var springBtn = document.getElementById('springBtn');  // checkbox: show only Spring 2027 rows
   var springMode = 'all';
+  var lowOddsBtn = document.getElementById('lowOddsBtn');  // checkbox: hide rows at low-odds companies
   var rows = Array.prototype.slice.call(document.querySelectorAll('table tbody tr'));
   var forcedOpen = [];
   function setOpt(mode) {{ optMode = mode === 'no' ? 'no' : 'all'; optBtn.checked = optMode === 'no'; }}
@@ -6620,7 +6667,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
         // numeric range filter (they didn't fail the check, they just have nothing to check).
         expMatch = rank === -1 ? expIncludeNA.checked : (rank >= lo && rank <= hi);
       }}
-      var match = textMatch && expMatch && dateOk(tr) && (optMode === 'all' || ((tr.getAttribute('data-opt') === '1') === (optMode === 'no'))) && (springMode === 'all' || ((tr.getAttribute('data-spring') === '1') === (springMode === 'only')));
+      var match = textMatch && expMatch && dateOk(tr) && (optMode === 'all' || ((tr.getAttribute('data-opt') === '1') === (optMode === 'no'))) && (springMode === 'all' || ((tr.getAttribute('data-spring') === '1') === (springMode === 'only'))) && !(lowOddsBtn.checked && tr.getAttribute('data-lowodds') === '1');
       tr.classList.toggle('hidden-by-filter', !match);
       if (match) {{
         shown++;
@@ -6628,7 +6675,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
         if (details && !details.open) {{ details.open = true; forcedOpen.push(details); }}
       }}
     }});
-    countEl.textContent = (raw || expActive || dateActive() || optMode !== 'all' || springMode !== 'all') ? ('showing ' + shown + ' of ' + rows.length) : '';
+    countEl.textContent = (raw || expActive || dateActive() || optMode !== 'all' || springMode !== 'all' || lowOddsBtn.checked) ? ('showing ' + shown + ' of ' + rows.length) : '';
     try {{
       localStorage.setItem('jobScoutFilter', box.value);
       localStorage.setItem('jobScoutExpMin', expMin.value);
@@ -6639,6 +6686,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
       localStorage.setItem('jobScoutDateNA', dateIncludeNA.checked ? '1' : '0');
       localStorage.setItem('jobScoutH1bMode', optMode);
       localStorage.setItem('jobScoutSpring', springMode);
+      localStorage.setItem('jobScoutHideLowOdds', lowOddsBtn.checked ? '1' : '0');
     }} catch (e) {{}}
   }}
 
@@ -6652,6 +6700,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
     dateIncludeNA.checked = true;
     setOpt('all');
     setSpring('all');
+    lowOddsBtn.checked = false;
     apply();
   }});
 
@@ -6672,9 +6721,11 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
     if (sdNA !== null) dateIncludeNA.checked = sdNA === '1';
     setOpt(localStorage.getItem('jobScoutH1bMode'));
     setSpring(localStorage.getItem('jobScoutSpring') || (localStorage.getItem('jobScoutHideSpring') === '1' ? 'hide' : 'all'));
+    lowOddsBtn.checked = localStorage.getItem('jobScoutHideLowOdds') === '1';
   }} catch (e) {{}}
   optBtn.addEventListener('change', function() {{ setOpt(optBtn.checked ? 'no' : 'all'); apply(); }});
   springBtn.addEventListener('change', function() {{ setSpring(springBtn.checked ? 'only' : 'all'); apply(); }});
+  lowOddsBtn.addEventListener('change', apply);
   searchBtn.addEventListener('click', apply);
   box.addEventListener('keydown', function(e) {{ if (e.key === 'Enter') {{ e.preventDefault(); apply(); }} }});
   expMin.addEventListener('change', apply);
