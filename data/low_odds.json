@@ -1,0 +1,11 @@
+{
+  "_how_to_add": "One entry per company. To add one, copy any entry below, change name and aliases, and keep the commas between entries. name and aliases are matched against the queue's company names, ignoring case, so add an alias for every spelling the queue uses (e.g. DBRS Morningstar). To remove a company, delete its entry. Jobs at these companies get an amber Low odds tag on the queue page, sort to the bottom of their table, can be hidden with the Hide low odds chip, and say low odds in alerts. Nothing is removed from the queue.",
+  "companies": [
+    {"name": "Wells Fargo", "aliases": []},
+    {"name": "Morningstar", "aliases": ["DBRS Morningstar"]},
+    {"name": "Associated Bank", "aliases": ["Associated Banc-Corp"]},
+    {"name": "Freddie Mac", "aliases": []},
+    {"name": "T. Rowe Price", "aliases": []},
+    {"name": "Blue Cross NC", "aliases": ["Blue Cross and Blue Shield of North Carolina"]}
+  ]
+}
