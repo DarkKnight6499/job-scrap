@@ -92,6 +92,11 @@ ALERT_CAP_PER_RUN = 30     # per-run ceiling on individual alerts; the rest queu
 ENRICH_RETRY_BUDGET = 40    # per run: failed description fetches and undated entries of DETAIL_DATED_ATS retried at most this many times
 DETAIL_DATED_ATS = frozenset({"workday", "icims", "avature", "kpmg", "adp_rm", "talentsoft", "talentbrew"})  # describe() can supply the posting date
 ENRICH_MAX_ATTEMPTS = 5    # then the entry is left as it is (one try per day)
+# Workday's detail endpoint has the exact startDate, so a row still holding the listing's "Posted N Days Ago"
+# estimate is upgraded from the laptop snapshot (free) or one detail call (this many per run; the runner is mostly
+# refused on Workday since 2026-12-02, so the laptop loop reads these rows too - see workday_local.detail_targets).
+APPROX_UPGRADE_ATS = frozenset({"workday"})
+APPROX_UPGRADE_BUDGET = 40
 RECALL_MAX = 150           # --recall queues at most this many never-queued matching roles per run
 PRUNE_AFTER_DAYS = 60      # queue.json only ever accumulates (matches() re-runs at intake, never
                            # retroactively against what's already queued), so without a cutoff it
@@ -5412,15 +5417,45 @@ def _reverify_recent_posted(queue, cfg):
     return changed
 
 
+def _set_exact_date(e, posted, posted_source):
+    """Replaces an estimated or missing posted date with an exact one. Returns 1 when the row changed, else 0. An
+    exact date already stored is left alone: moving it is the renewal check's job (_apply_refreshed_dates)."""
+    if not posted or posted_source != "exact" or (e.get("posted") and e.get("posted_source") == "exact"):
+        return 0
+    if e.get("posted") and e.get("posted_source") == "approx":
+        e["posted_estimate"] = e["posted"]  # kept so a change in the row can be traced
+    e["posted"], e["posted_source"] = posted, "exact"
+    e.pop("posted_est", None)
+    return 1
+
+
+def _upgrade_approx_date(e, c, local):
+    """Swaps a Workday row's relative-text estimate for the detail endpoint's exact startDate: from the laptop
+    snapshot when it has the row, otherwise one detail call. Returns 1 when the row changed, else 0."""
+    if local:
+        hit = _local_detail(e["id"]) or {}
+        return _set_exact_date(e, hit.get("posted", ""), hit.get("posted_source", ""))
+    site = e.get("site") or c.get("site")
+    if isinstance(site, list):
+        site = site[0]
+    try:
+        posted, source = _workday_refresh_posted(c, e["id"].split(":", 1)[1], site)
+    except Exception:  # noqa: BLE001  refused or closed: try again tomorrow, up to the attempt limit
+        return 0
+    finally:
+        time.sleep(0.3)  # Workday 429s on bursts
+    return _set_exact_date(e, posted, source)
+
+
 def _retry_enrichment(queue, cfg, keywords, dry=False):
     """Retries what failed at intake, a few per run and at most once a day per entry: (1) description fetches
     that errored, which left sponsorship/experience/salary unchecked, and (2) undated entries of the ATSs in
     DETAIL_DATED_ATS (their detail call carries the date), which fall outside the one-shot 1-to-3-day date recheck above. Success reclassifies the entry."""
     by_company = {c["name"]: c for c in cfg["companies"]}
     today = date.today().isoformat()
-    budget, fixed = ENRICH_RETRY_BUDGET, 0
+    budget, approx_budget, fixed = ENRICH_RETRY_BUDGET, APPROX_UPGRADE_BUDGET, 0
     for e in sorted(queue, key=lambda x: x.get("first_seen") or "", reverse=True):  # newest first: those are about to be scored
-        if budget <= 0:
+        if budget <= 0 and approx_budget <= 0:
             break
         local = _local_detail(e["id"]) is not None  # costs no request, so the daily and total limits do not apply
         if e.get("closed_on") or (not local and (e.get("enrich_next", "") > today or e.get("enrich_attempts", 0) >= ENRICH_MAX_ATTEMPTS)):
@@ -5431,7 +5466,19 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
         desc_failed = e.get("description_status") == "failed" or (e.get("state") in ("new", "opt_only")
                                                                   and e.get("sponsorship_evidence") == NO_DESCRIPTION)
         undated = c.get("ats") in DETAIL_DATED_ATS and not e.get("posted")
-        if not (desc_failed or undated):
+        approx = c.get("ats") in APPROX_UPGRADE_ATS and e.get("posted") and e.get("posted_source") == "approx"
+        if not (desc_failed or undated or approx):
+            continue
+        if not (desc_failed or undated):  # only the date needs work: read just the date, not the description
+            if not local and approx_budget <= 0:
+                continue
+            fixed += _upgrade_approx_date(e, c, local)
+            if not local:
+                approx_budget -= 1
+                e["enrich_attempts"] = e.get("enrich_attempts", 0) + 1
+                e["enrich_next"] = (date.today() + timedelta(days=1)).isoformat()
+            continue
+        if budget <= 0:
             continue
         if not local:
             budget -= 1
@@ -5451,6 +5498,8 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
             fixed += 1
         if posted and not e.get("posted"):
             e["posted"], e["posted_source"] = posted, posted_source
+            fixed += 1
+        elif _set_exact_date(e, posted, posted_source):
             fixed += 1
         if desc_failed and text:
             e["sponsorship_status"], e["sponsorship_evidence"] = classify_sponsorship(text, e["role"])
@@ -5646,9 +5695,9 @@ def cmd_queue(args):
 
 def posted_label(e):
     posted = e.get("posted") or ""
-    # "~" flags a date derived from Workday's relative "Posted N Days Ago" text rather than an
-    # exact timestamp (see describe()/_workday_detail_posted's posted_source) - it's not wrong,
-    # but it's a day-count bucket, not a real recorded date, so it shouldn't look as certain as one.
+    # "~" flags an estimated date (posted_source "approx"): Workday's relative "Posted N Days Ago" text
+    # before the detail endpoint's startDate replaces it, or a site that publishes only an update date.
+    # It's not wrong, but it isn't the recorded posting date, so it shouldn't look as certain as one.
     prefix = "~" if e.get("posted_source") == "approx" else ""
     if posted == date.today().isoformat():
         return prefix + "today"
@@ -6263,7 +6312,8 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
             opt_data += ' data-spring="1"'
         row_class = e["state"] + (" closed" if closed else "")
         if e.get("posted_source") == "approx":
-            posted_title = "approximate - derived from Workday's relative posting-age text, not an exact timestamp"
+            posted_title = ("approximate - this source gives only a relative age (Posted N Days Ago) or an update date for "
+                            "this posting, not the date it was posted")
         elif posted and e.get("posted_source") == "exact":
             posted_title = "exact date from the source"
         else:
@@ -6406,7 +6456,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
 </style></head>
 <body>
 <h1>Job Scout Queue - {len(open_q)} open, {len(closed_q)} closed</h1>
-<p class="meta">Data last updated {updated_label} &middot; <span class="approx-marker">~</span> before a Posted date means approximate (day-count bucket, not an exact timestamp) - hover any date for details</p>
+<p class="meta">Data last updated {updated_label} &middot; <span class="approx-marker">~</span> before a Posted date means approximate (the site gives only a relative age or an update date) - hover any date for details</p>
 <div id="stale-banner" hidden style="background:#b00020;color:#fff;padding:10px 14px;border-radius:6px;margin:8px 0;font-weight:600"></div>
 {workday_notice_html}
 <script>
@@ -7198,6 +7248,9 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
         return
     live_ids = {j["id"] for j in jobs}
     listed_posted = {j["id"]: j.get("posted") or "" for j in jobs}
+    # same rule as intake: a listing date with no stated source is exact for every ATS but Workday (relative text)
+    workday_list = bool(c and c.get("ats") == "workday")
+    listed_source = {j["id"]: j.get("posted_source") or ("approx" if workday_list else "exact") for j in jobs if j.get("posted")}
     career = {j["id"]: j["career_url"] for j in jobs if j.get("career_url")}
     today = date.today().isoformat()
     mine = [e for e in queue if e["company"] == name]
@@ -7209,6 +7262,8 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
             continue
         e["last_seen_live"] = today
         e["miss_count"] = 0
+        jid = e["id"].split(":", 1)[1]
+        _set_exact_date(e, listed_posted.get(jid, ""), listed_source.get(jid, ""))  # undated or estimated row, exact listing date
         if e["id"].split(":", 1)[1] in career:
             e["career_link"] = career[e["id"].split(":", 1)[1]]
         if c and c.get("ats") == "workday":

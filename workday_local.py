@@ -249,11 +249,14 @@ class BoardGuard:
 
 
 def detail_targets(name, new_jobs, queue_rows, have, sent):
-    """Postings of one board that need a description: new matches, then queue rows that are failed or shown and recent."""
+    """Postings of one board that need a description: new matches, then queue rows that are failed, or shown and
+    either recent or still dated by the listing's "Posted N Days Ago" estimate (the detail read carries the exact
+    startDate, which the scout then stores in place of the estimate)."""
     out = {str(j["id"]): j for j in new_jobs}
     rows = [e for e in queue_rows if e.get("company") == name and not e.get("closed_on") and e["id"] not in sent
             and (e.get("description_status") == "failed"
-                 or (e.get("state") in ("new", "opt_only") and e.get("first_seen", "") >= BACKFILL_SINCE))]
+                 or (e.get("state") in ("new", "opt_only")
+                     and (e.get("first_seen", "") >= BACKFILL_SINCE or e.get("posted_source") == "approx")))]
     for e in sorted(rows, key=lambda e: e.get("first_seen", ""), reverse=True):
         jid = e["id"].split(":", 1)[1]
         out.setdefault(jid, dict(id=jid, url=e.get("link"), site=e.get("site"), title=e.get("role"), location=e.get("location", "")))
