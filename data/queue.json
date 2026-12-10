@@ -49109,7 +49109,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-10",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -156725,8 +156725,8 @@
   "lineage_first_seen": "2026-10-11",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "Amgen:/job/US---California---Thousand-Oaks/Sr-Associate-IS-Analyst---Process-Development-Labs_R-257058",
@@ -464608,7 +464608,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-10",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -474150,8 +474150,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "S&P Global:/job/New-York-NY/Senior-Analyst---Structured-Finance--Colorado--New-York--and-Toronto_331264-1",
@@ -474190,8 +474190,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_before_refresh": "2026-10-21",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "S&P Global:/job/Denver-CO/Director---Esoteric-ABS--Denver--CO-or-Toronto_331986-1",
@@ -531299,8 +531299,8 @@
   "lineage_first_seen": "2026-11-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "AgCarolina Farm Credit:5091",
@@ -531627,8 +531627,8 @@
   "lineage_first_seen": "2026-11-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "Causeway Capital Management:177",
@@ -531663,8 +531663,8 @@
   "lineage_first_seen": "2026-11-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "Prospect Capital Corporation:169",
@@ -555766,8 +555766,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_before_refresh": "2026-11-27",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "Neuberger Berman:/job/New-York-NY/Investment-Strategist_R0012752-1",
@@ -555886,7 +555886,7 @@
   "id": "Travelers:/job/CT---Hartford/Director--Actuarial---Analytics---Financial-Institutions-Pricing_R-53712",
   "company": "Travelers",
   "role": "Director, Actuarial & Analytics \u2013 Financial Institutions Pricing",
-  "location": "2 Locations (CT   Hartford)",
+  "location": "CT - Hartford; MN - St. Paul",
   "link": "https://travelers.wd5.myworkdayjobs.com/External/job/CT---Hartford/Director--Actuarial---Analytics---Financial-Institutions-Pricing_R-53712",
   "posted": "2026-11-19",
   "posted_source": "approx",
@@ -555896,12 +555896,15 @@
   "source": "job-scout",
   "first_seen": "2026-11-22",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 7,
+  "experience_evidence": "field. Associate Actuarial Credential. 7+ years of quantitative analysis experience. St",
+  "salary": "$136,100 - $224,500",
+  "salary_evidence": "sed cash incentive awards. Salary Range $136,100.00 - $224,500.00 Target Openings 1 What Is the Opportunit",
+  "kw_hits": [
+   "sql",
+   "quantitative"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-10",
@@ -555916,8 +555919,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "FHLBank Atlanta:/job/Atlanta-Georgia/Analytics-Engineer_JR325",
@@ -556121,12 +556124,15 @@
   "source": "job-scout",
   "first_seen": "2026-11-22",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "salary": "$100,000 - $110,000",
+  "salary_evidence": "quality of team outputs. Salary Range: $100,000\u2013$110,000 annually, plus bonus eligibility and a c",
+  "kw_hits": [
+   "treasury",
+   "capital"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-10",
@@ -556141,8 +556147,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "Broadridge:/job/New-York-NY/Vice-President--Corporate-Development_JR1086641",
@@ -556178,8 +556184,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "Broadridge:/job/New-York-NY/Strategic-Pricing-Manager--Hybrid---NYC-or-Brentwood--LI-_JR1086827",
@@ -557079,8 +557085,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_before_refresh": "2026-11-05",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "Oaktree Capital Management:/job/Stamford-Connecticut/Senior-Associate--Investor-Relations---Emerging-Markets-Equities_2026-511",
@@ -557229,8 +557235,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "Blue Owl Capital:/job/New-York-City-NY/Vice-President--Investor-Relations_R-102342-1",
@@ -557267,8 +557273,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_before_refresh": "2026-11-03",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "Houlihan Lokey:/job/Chicago-IL-USA/Vice-President--Transaction-Advisory-Services--Accounting-and-Financial-Reporting---Chicago_R3269",
@@ -557572,8 +557578,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "Allstate:/job/USA---IL-Remote/Data---Analytics-Lead-Consultant_R36445",
@@ -557609,8 +557615,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "Allstate:/job/Chicago-River-Point/Vice-President--Investor-Relations_R35110",
@@ -783642,7 +783648,7 @@
   "link": "https://kla.wd1.myworkdayjobs.com/Search/job/Milpitas-CA/Financial-Analyst_2644187",
   "posted": "2026-12-08",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Search",
   "source": "job-scout",
@@ -792998,7 +793004,7 @@
   "link": "https://visa.wd5.myworkdayjobs.com/Visa/job/US---Ashburn-VA/Senior-Manager--Quantitative-Research_REF091341W",
   "posted": "2026-12-09",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Visa",
   "source": "job-scout",
@@ -818100,7 +818106,7 @@
   "link": "https://ncsecu.wd1.myworkdayjobs.com/SECU/job/Charlotte---Mountain-Island-Lake/Associate-Member-Service-Officer_JR-17094",
   "posted": "2026-12-09",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "SECU",
   "source": "job-scout",
