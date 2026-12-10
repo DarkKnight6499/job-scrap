@@ -5608,43 +5608,6 @@
    ],
    "n": 35
   },
-  "Equifax": {
-   "rows": [
-    [
-     "/job/USA-ID-Boise/Sales-Rotational-Development-Associate_J00178839-1",
-     "Sales Rotational Development Associate ID&F",
-     "USA-ID-Boise",
-     "https://equifax.wd5.myworkdayjobs.com/External/job/USA-ID-Boise/Sales-Rotational-Development-Associate_J00178839-1",
-     "title_exclude_unless",
-     "sales"
-    ],
-    [
-     "/job/USA---Georgia---Alpharetta---30005/Sales-Rotational-Development-Associate_J00178815-1",
-     "Sales Rotational Development Associate",
-     "USA - Georgia - Alpharetta - 30005",
-     "https://equifax.wd5.myworkdayjobs.com/External/job/USA---Georgia---Alpharetta---30005/Sales-Rotational-Development-Associate_J00178815-1",
-     "title_exclude_unless",
-     "sales"
-    ],
-    [
-     "/job/USA---New-York---Remote/Business-Development-Executive---Private-Credit_J00180192",
-     "Business Development Executive - Private Credit",
-     "5 Locations (USA   New York   Remote)",
-     "https://equifax.wd5.myworkdayjobs.com/External/job/USA---New-York---Remote/Business-Development-Executive---Private-Credit_J00180192",
-     "title_exclude",
-     "business development"
-    ],
-    [
-     "/job/USA---Georgia---Atlanta---Midtown-30309/International-Senior-Tax-Associate_J00180038",
-     "International Senior Tax Associate",
-     "USA - Georgia - Atlanta - Midtown 30309",
-     "https://equifax.wd5.myworkdayjobs.com/External/job/USA---Georgia---Atlanta---Midtown-30309/International-Senior-Tax-Associate_J00180038",
-     "title_exclude",
-     "tax"
-    ]
-   ],
-   "n": 4
-  },
   "Fiserv": {
    "rows": [
     [
@@ -97257,6 +97220,35 @@
     ]
    ],
    "n": 58
+  },
+  "Equifax": {
+   "rows": [
+    [
+     "/job/USA-ID-Boise/Sales-Rotational-Development-Associate_J00178839-1",
+     "Sales Rotational Development Associate ID&F",
+     "USA-ID-Boise",
+     "https://equifax.wd5.myworkdayjobs.com/External/job/USA-ID-Boise/Sales-Rotational-Development-Associate_J00178839-1",
+     "title_exclude_unless",
+     "sales"
+    ],
+    [
+     "/job/USA---Georgia---Alpharetta---30005/Sales-Rotational-Development-Associate_J00178815-1",
+     "Sales Rotational Development Associate",
+     "USA - Georgia - Alpharetta - 30005",
+     "https://equifax.wd5.myworkdayjobs.com/External/job/USA---Georgia---Alpharetta---30005/Sales-Rotational-Development-Associate_J00178815-1",
+     "title_exclude_unless",
+     "sales"
+    ],
+    [
+     "/job/USA---New-York---Remote/Business-Development-Executive---Private-Credit_J00180192",
+     "Business Development Executive - Private Credit",
+     "5 Locations (USA   New York   Remote)",
+     "https://equifax.wd5.myworkdayjobs.com/External/job/USA---New-York---Remote/Business-Development-Executive---Private-Credit_J00180192",
+     "title_exclude",
+     "business development"
+    ]
+   ],
+   "n": 3
   }
  }
 }
