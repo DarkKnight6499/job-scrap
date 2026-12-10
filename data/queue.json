@@ -586060,8 +586060,8 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-08",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-10",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -612158,8 +612158,8 @@
   "kw_hits": [],
   "state": "auto_blocked",
   "first_run": false,
-  "last_seen_live": "2026-12-07",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-10",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -690655,8 +690655,8 @@
   "kw_hits": [],
   "state": "new",
   "first_run": false,
-  "last_seen_live": "2026-12-09",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-10",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -717473,8 +717473,8 @@
   "kw_hits": [],
   "state": "new",
   "first_run": false,
-  "last_seen_live": "2026-12-08",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-10",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -780396,7 +780396,7 @@
   "link": "https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/AI-Product-Strategy---Agentic-Solutions--Liquidity-Management---Director_261000907",
   "posted": "2026-12-08",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "2",
   "career_link": "https://jobs.citi.com/job/new-york/ai-product-strategy-and-agentic-solutions-liquidity-management-director/287/104355787104",
@@ -784999,7 +784999,7 @@
   "link": "https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Corporate-Banking-Associate---Global-Capital-Management_261012348",
   "posted": "2026-12-09",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "2",
   "source": "job-scout",
@@ -799582,7 +799582,7 @@
   "link": "https://citi.wd5.myworkdayjobs.com/2/job/Tampa-Florida-United-States/Securities-and-Derivates-Intermediate-Associate-Analyst-Hybrid_261014695-1",
   "posted": "2026-12-09",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "2",
   "career_link": "https://jobs.citi.com/job/tampa/securities-and-derivates-intermediate-associate-analyst-hybrid/287/104390358656",
@@ -830930,7 +830930,9 @@
   "lineage_root": "AllianceBernstein:/job/New-York-New-York/Associate_R0019799-1",
   "lineage_first_seen": "2026-10-15",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "DBRS Morningstar:/job/Chicago/North-American-CMBS-Credit-Ratings--Analyst---Chicago_REQ-059427-1",
@@ -830964,7 +830966,9 @@
   "lineage_root": "DBRS Morningstar:/job/Chicago/North-American-CMBS-Credit-Ratings--Analyst---Chicago_REQ-059427-1",
   "lineage_first_seen": "2026-12-10",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "Huntington Bancshares:/job/Atlanta-GA/Segment-Risk-Manager---Due-Diligence_R0078455",
@@ -830999,7 +831003,9 @@
   "lineage_root": "Huntington Bancshares:/job/Atlanta-GA/Segment-Risk-Manager---Due-Diligence_R0078455",
   "lineage_first_seen": "2026-12-10",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "Applied Materials:/job/AustinTX/CoE-Senior-Financial-Analyst_R2635008",
@@ -831033,7 +831039,9 @@
   "lineage_root": "Applied Materials:/job/AustinTX/CoE-Senior-Financial-Analyst_R2635008",
   "lineage_first_seen": "2026-12-10",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "Hut8:5506725008",
@@ -831474,7 +831482,9 @@
   "lineage_root": "Dotdash Meredith:/job/New-York-NY---225-Liberty-Street/Associate-Director--Revenue-Strategy_JR15803",
   "lineage_first_seen": "2026-12-10",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-11"
  },
  {
   "id": "AbbVie:3743990017375539",
@@ -831509,5 +831519,41 @@
   "lineage_first_seen": "2026-12-10",
   "ghost_status": "Unclear",
   "ghost_evidence": ""
+ },
+ {
+  "id": "Bank of America:/job/Atlanta/Trust-Senior-Associate--TSA---Private-Bank_26045359",
+  "company": "Bank of America",
+  "role": "Trust Senior Associate (TSA), Private Bank",
+  "location": "Atlanta",
+  "link": "https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/Atlanta/Trust-Senior-Associate--TSA---Private-Bank_26045359",
+  "posted": "2026-12-10",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "Lateral-US",
+  "source": "job-scout",
+  "first_seen": "2026-12-10",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": false,
+  "last_seen_live": "2026-12-10",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "Bank of America:/job/Atlanta/Trust-Senior-Associate--TSA---Private-Bank_26045359",
+  "lineage_first_seen": "2026-12-10",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-11"
  }
 ]
