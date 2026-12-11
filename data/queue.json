@@ -308742,8 +308742,8 @@
   ],
   "state": "new",
   "first_run": false,
-  "last_seen_live": "2026-12-10",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-11",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 5,
@@ -406497,7 +406497,7 @@
   "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -508558,7 +508558,7 @@
   "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -625717,7 +625717,7 @@
   "state": "auto_blocked",
   "first_run": true,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -644888,7 +644888,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -674950,7 +674950,7 @@
   "location": "Denver; Kennett Square",
   "link": "https://chathamfinancial.wd501.myworkdayjobs.com/ChathamFinancial/job/Denver/Accounting-Operations-Associate_R-100311",
   "posted": "2026-12-02",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "ChathamFinancial",
@@ -674982,8 +674982,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12",
+  "posted_estimate": "2026-12-02"
  },
  {
   "id": "Franklin Templeton:FTGFTMUS868362EXTERNALENUS",
@@ -676658,8 +676659,8 @@
   "lineage_first_seen": "2026-12-03",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-04"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "State of Michigan:5541978",
@@ -677411,8 +677412,8 @@
   "lineage_first_seen": "2026-12-03",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-04"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Medtronic:/job/Fridley-Minnesota-United-States-of-America/Senior-Manager--Enterprise-Accounts-Pricing---Contracts---Minneapolis--MN_R82138-1",
@@ -680324,8 +680325,8 @@
   "lineage_first_seen": "2026-12-03",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-04"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Sammons Financial Group:4014",
@@ -715454,8 +715455,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Bank of America:/job/Charlotte/Credit-Support-Associate-II-III--Commercial-Credit_26044525-2",
@@ -715566,8 +715567,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Bank of America:/job/Little-Rock/Commercial-Associate---Middle-Market--Little-Rock-New-Orleans-_26044321",
@@ -715604,8 +715605,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Bank of America:/job/Charlotte/Special-Asset-Group-Credit-Officer-II_26041930",
@@ -715685,8 +715686,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-06",
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12",
   "career_link": "https://careers.bankofamerica.com/en-us/job-detail/26022979/global-operations-accelerated-military-development-program-multiple-locations"
  },
  {
@@ -715728,8 +715729,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-06",
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12",
   "career_link": "https://careers.bankofamerica.com/en-us/job-detail/26036816/credit-underwriter-i-credit-officer-i-technology-media-telecom-gaming-multiple-locations"
  },
  {
@@ -715770,8 +715771,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Bank of America:/job/Charlotte/Credit-Underwriter-I-II-Commercial-Real-Estate-Banking_26043543",
@@ -715811,8 +715812,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Bank of America:/job/Boston/Credit-Officer-Global-Infrastructure-Credit_26042991",
@@ -715852,8 +715853,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Bank of America:/job/Saint-Louis/Credit-Officer-II_26040724-2",
@@ -715932,8 +715933,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Bank of America:/job/New-York/Credit-Officer-I-Global-Infrastructure-Credit_26041426",
@@ -715971,8 +715972,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Bank of America:/job/Los-Angeles/Senior-Credit-Underwriter---Asset-Based-Lending_26031867",
@@ -716181,7 +716182,7 @@
   "location": "3 Locations (Kalamazoo Michigan)",
   "link": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Kalamazoo-Michigan/Senior-Manager--EDT-Data---Analytics-Partner--Commercial--Remote-_R573269",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "StrykerCareers",
@@ -716207,9 +716208,10 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
-  "career_link": "https://careers.stryker.com/senior-manager-edt-data-analytics-partner-commercial-remote/job/88675D62DE2AFB7B248E6E105FF6DFEF"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
+  "career_link": "https://careers.stryker.com/senior-manager-edt-data-analytics-partner-commercial-remote/job/88675D62DE2AFB7B248E6E105FF6DFEF",
+  "posted_estimate": "2026-12-04"
  },
  {
   "id": "Stryker:/job/Kalamazoo-Michigan/Manager--EDT-Data---Analytics-Partner--Corporate-Functions--Remote-_R573271",
@@ -716218,7 +716220,7 @@
   "location": "3 Locations (Kalamazoo Michigan)",
   "link": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Kalamazoo-Michigan/Manager--EDT-Data---Analytics-Partner--Corporate-Functions--Remote-_R573271",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "StrykerCareers",
@@ -716244,9 +716246,10 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
-  "career_link": "https://careers.stryker.com/manager-edt-data-analytics-partner-corporate-functions-remote/job/9EE0AA730CC5ED073F467D7ECB76EF00"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
+  "career_link": "https://careers.stryker.com/manager-edt-data-analytics-partner-corporate-functions-remote/job/9EE0AA730CC5ED073F467D7ECB76EF00",
+  "posted_estimate": "2026-12-04"
  },
  {
   "id": "Stryker:/job/Menlo-Park-California/Senior-Project-Associate_R578961",
@@ -716281,8 +716284,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
   "career_link": "https://careers.stryker.com/senior-project-associate/job/9CC80659F750FFF49EFDB7C55F2CA827"
  },
  {
@@ -716292,7 +716295,7 @@
   "location": "Stamford, CT",
   "link": "https://iqvia.wd1.myworkdayjobs.com/IQVIA/job/Stamford-CT/MedTech-Device-Field-Collection-Associate---Odessa--TX_R1584037",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "IQVIA",
@@ -716318,8 +716321,9 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
+  "posted_estimate": "2026-12-04"
  },
  {
   "id": "IQVIA:/job/Stamford-CT/MedTech-Device-Field-Collection-Associate---Stamford--CT_R1584032",
@@ -716795,7 +716799,9 @@
   "lineage_root": "Accenture:/job/Overland-Park-7300-W-110th-Street-Corp/Epic-Cadence---Prelude-Associate-Manager---6560259_14855048-1",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Citi:/job/New-York-New-York-United-States/Investment-Banking-Sr-Associate---FIG---Insurance_261014280",
@@ -716833,7 +716839,9 @@
   "lineage_root": "Citi:/job/New-York-New-York-United-States/Investment-Banking-Sr-Associate---FIG---Insurance_261014280",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Truist:/job/Atlanta-GA/Business-Risk-Sr-Consultant-Global-Capability-Center--GCC-_R0122527",
@@ -716981,8 +716989,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Moody's:104188999952",
@@ -717279,8 +717287,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Cushman & Wakefield:/job/Ashburn-Virginia-USA/Sr-Financial-Analyst_R344639",
@@ -717473,8 +717481,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "JLL:/job/San-Diego-CA/Senior-Associate--Accounting_REQ552194",
@@ -717509,8 +717517,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "JLL:/job/Clayton-MO/Research-Analyst_REQ550446",
@@ -717547,8 +717555,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Auto Club Group:/job/MI-Admin-Office-Building-AOB/Accounting-Associate_JR18502-1",
@@ -717729,7 +717737,9 @@
   "lineage_root": "Gap Inc:/job/07073-ATH-TC-Corte-Madera/Retail-Stock-Associate--Starts-at-5-AM----T-C-Corte-Madera_R218018",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Capital One:/job/Richmond-VA/Dining-Specialist--Associate---Velocity-Black--Remote-_R246715-1",
@@ -717738,7 +717748,7 @@
   "location": "Richmond, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Richmond-VA/Dining-Specialist--Associate---Velocity-Black--Remote-_R246715-1",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "Capital_One",
@@ -717766,7 +717776,10 @@
   "lineage_root": "Capital One:/job/Richmond-VA/Dining-Specialist--Associate---Velocity-Black--Remote-_R246715-1",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "posted_estimate": "2026-12-04",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "MUFG:/job/New-York-NY/Technology-Corporate-Banking-Associate---Global-Relationship-Management_10077839-WD",
@@ -717906,7 +717919,7 @@
   "location": "New York, New York, United States of America",
   "link": "https://ms.wd5.myworkdayjobs.com/External/job/New-York-New-York-United-States-of-America/Quants-Strats--Institutional-Securities----Job-Level---Associate_PT-JR047395",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "External",
@@ -717944,8 +717957,9 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-05"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12",
+  "posted_estimate": "2026-12-04"
  },
  {
   "id": "Abbott:/job/United-States---California---Sylmar/Finance-Manager_31168158-1",
@@ -717954,7 +717968,7 @@
   "location": "United States - California - Sylmar",
   "link": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-States---California---Sylmar/Finance-Manager_31168158-1",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "abbottcareers",
@@ -717982,7 +717996,10 @@
   "lineage_root": "Abbott:/job/United-States---California---Sylmar/Finance-Manager_31168158-1",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "posted_estimate": "2026-12-04",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Aegon:/job/San-Francisco-California/Director--LIHTC-Investor-Relations---Aegon-AM_R20063313-1",
@@ -717991,7 +718008,7 @@
   "location": "San Francisco, California; Denver, Colorado; Cedar Rapids, Iowa",
   "link": "https://transamerica.wd5.myworkdayjobs.com/AegonAM/job/San-Francisco-California/Director--LIHTC-Investor-Relations---Aegon-AM_R20063313-1",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "AegonAM",
@@ -718020,8 +718037,9 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
+  "posted_estimate": "2026-12-04"
  },
  {
   "id": "BBVA:/job/New-York/Algo-Trading-Quant--Credit-Trading-Analyst_JR00121590",
@@ -718060,8 +718078,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-05"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "PwC:/job/NY-New-York/Risk---Reg-Third-Party-Risk-Management-Senior-Associate_778205WD-1",
@@ -718096,7 +718114,9 @@
   "lineage_root": "PwC:/job/NY-New-York/Risk---Reg-Third-Party-Risk-Management-Senior-Associate_778205WD-1",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "PwC:/job/CA-Los-Angeles/Deals---Deal-Valuation---Experienced-Associate_765915WD",
@@ -718133,7 +718153,9 @@
   "lineage_root": "PwC:/job/CA-Los-Angeles/Deals---Deal-Valuation---Experienced-Associate_765915WD",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Carrier:/job/CAN05-CCS-Charlotte-5900-Northwoods-Business-Parkway-Charlotte-NC-28269-USA/Finance-Manager---Field-Services_30223136",
@@ -718170,7 +718192,9 @@
   "lineage_root": "Carrier:/job/CAN05-CCS-Charlotte-5900-Northwoods-Business-Parkway-Charlotte-NC-28269-USA/Finance-Manager---Field-Services_30223136",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Ontario Teachers' Pension Plan:/job/San-Francisco-USA/Investment-Associate--Teachers--Venture-Growth_7382",
@@ -718208,8 +718232,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-05"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Salesforce:/job/New-York---New-York/Portfolio-Delivery-Leader---Technology--Media-and-Telco--TMT-_JR370559",
@@ -718257,7 +718281,7 @@
   "location": "California - San Francisco",
   "link": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Director--Performance-Analytics---Global-Field-Readiness_JR370552",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "External_Career_Site",
@@ -718286,8 +718310,9 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-05"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12",
+  "posted_estimate": "2026-12-04"
  },
  {
   "id": "RTX:/job/US-MA-WESTFORD-WFD7--7-Technology-Park-Dr--BLDG-7/Finance-Associate-Director_01891765",
@@ -718363,8 +718388,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-05"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "EY:1463626533",
@@ -718673,7 +718698,9 @@
   "lineage_root": "Gap Inc:/job/07774-OUTL-Woodbury-Common/Retail-Stock-Associate--Early-Morning----Woodbury-Common_R217777",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Gap Inc:/job/07150-GFS-South-Hills-Village/Retail-Stock-Associate--Early-Morning----South-Hills-Village_R197714",
@@ -718708,7 +718735,9 @@
   "lineage_root": "Gap Inc:/job/07150-GFS-South-Hills-Village/Retail-Stock-Associate--Early-Morning----South-Hills-Village_R197714",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Gap Inc:/job/00636-GAP-Suburban-Square/Retail-Stock-Associate--Early-Morning----Suburban-Square_R187367",
@@ -718743,7 +718772,9 @@
   "lineage_root": "Gap Inc:/job/00636-GAP-Suburban-Square/Retail-Stock-Associate--Early-Morning----Suburban-Square_R187367",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Invesco:/job/Dallas-Texas/Early-Career-Analyst---Real-Estate--Data-Science-_R-15938-2",
