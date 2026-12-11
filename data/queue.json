@@ -38197,7 +38197,7 @@
   "state": "dismissed",
   "first_run": true,
   "last_seen_live": "2026-12-11",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 3,
@@ -38619,7 +38619,7 @@
   "state": "auto_blocked",
   "first_run": true,
   "last_seen_live": "2026-12-11",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -38687,7 +38687,7 @@
   "state": "dismissed",
   "first_run": true,
   "last_seen_live": "2026-12-11",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 2,
@@ -59582,7 +59582,7 @@
   "state": "dismissed",
   "first_run": false,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 5,
@@ -66948,9 +66948,9 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-10",
-  "miss_count": 1,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 2,
+  "closed_on": "2026-12-11",
+  "closed_reason": "removed",
   "repost_count": 5,
   "repost_of": null,
   "reposted_on": "2026-12-09",
@@ -107541,7 +107541,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-11",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 1,
@@ -114494,7 +114494,7 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-11",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -153634,7 +153634,7 @@
   "role": "ServiceNow Business Analyst",
   "location": "US - Remote (Any location)",
   "link": "https://guidehouse.wd1.myworkdayjobs.com/External/job/US---Remote-Any-location/ServiceNow-Business-Analyst_44800",
-  "posted": "2026-09-30",
+  "posted": "2026-12-10",
   "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
@@ -153656,13 +153656,14 @@
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
-  "repost_count": 0,
+  "repost_count": 1,
   "repost_of": null,
-  "reposted_on": null,
+  "reposted_on": "2026-12-10",
   "lineage_root": "Guidehouse:/job/US---Remote-Any-location/ServiceNow-Business-Analyst_44800",
   "lineage_first_seen": "2026-10-11",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "posted_before_refresh": "2026-09-30"
  },
  {
   "id": "Guidehouse:/job/US---Remote-Any-location/ServiceNow-Business-Analyst_44788",
@@ -153779,7 +153780,7 @@
   "role": "Sr. ServiceNow Business Analyst",
   "location": "US - Remote (Any location)",
   "link": "https://guidehouse.wd1.myworkdayjobs.com/External/job/US---Remote-Any-location/Sr-ServiceNow-Business-Analyst_44789",
-  "posted": "2026-09-23",
+  "posted": "2026-12-10",
   "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
@@ -153801,13 +153802,14 @@
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
-  "repost_count": 0,
+  "repost_count": 1,
   "repost_of": null,
-  "reposted_on": null,
+  "reposted_on": "2026-12-10",
   "lineage_root": "Guidehouse:/job/US---Remote-Any-location/Sr-ServiceNow-Business-Analyst_44789",
   "lineage_first_seen": "2026-10-11",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "posted_before_refresh": "2026-09-23"
  },
  {
   "id": "Guidehouse:/job/US---VA-McLean/Business-Analyst_44102",
@@ -582002,7 +582004,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-11",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -582040,7 +582042,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-11",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -582154,7 +582156,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-11",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -582334,7 +582336,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-11",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -711108,7 +711110,9 @@
   "lineage_root": "Lowe's:/job/Mooresville-NC-SSC-1999/Analyst--Customer-Analytics_JR-02711852",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "WEX:/job/US---Remote/Senior-Risk-Transformation-Lead--AI---Data_R23422",
@@ -711149,7 +711153,9 @@
   "lineage_root": "WEX:/job/US---Remote/Senior-Risk-Transformation-Lead--AI---Data_R23422",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Procter & Gamble:/job/CINCINNATI-GENERAL-OFFICES/NA-Retail-Media-Analytics---Insights-Senior-Manager_R000163834",
@@ -711184,8 +711190,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
   "career_link": "https://www.pgcareers.com/us/en/job/PGBPGNGLOBALR000163834EXTERNALENUS/NA-Retail-Media-Analytics-Insights-Senior-Manager"
  },
  {
@@ -711350,8 +711356,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "American Family Insurance:/job/MN-Falcon-Heights/Senior-Family-Risk-Advisor_R39804",
@@ -711387,8 +711393,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-05"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Amazon:10621317",
@@ -711459,7 +711465,9 @@
   "lineage_root": "Gap Inc:/job/05900-ON-Park-Lane/Beauty-Brand-Associate----Park-Lane_R222857-1",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Publicis Groupe:183936",
@@ -711530,8 +711538,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
   "career_link": "https://www.usaajobs.com/job/tampa/r0122804-it-governance-risk-and-compliance-advisor-senior/1207/104185638656"
  },
  {
@@ -711649,8 +711657,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
   "career_link": "https://www.gapinc.com/en-us/jobs/w49/88/director,-analytics-insights"
  },
  {
@@ -711660,7 +711668,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Senior-Manager-Ecosystem-Risk---Integrity--Well-Managed_R1006980",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "Capital_One",
@@ -711688,7 +711696,10 @@
   "lineage_root": "Capital One:/job/McLean-VA/Senior-Manager-Ecosystem-Risk---Integrity--Well-Managed_R1006980",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "posted_estimate": "2026-12-04",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Accenture:/job/New-York-One-Manhattan-West-Corp/Salesforce-Data-Cloud---AI-Associate-Architect_R00341221-1",
@@ -711804,8 +711815,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-05"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Soros Fund Management:8220028003",
@@ -711888,8 +711899,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-05"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Chubb:39116",
@@ -711960,8 +711971,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-05"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Belvedere Trading:ba297a7e-eb44-4a9f-8f9d-56d9fdf85ac2",
@@ -712186,8 +712197,8 @@
   "lineage_first_seen": "2026-10-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Wintrust Financial Corporation:/job/Rosemont-IL/Advanced-IT-Risk-Analyst_262234-1",
@@ -712222,8 +712233,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "PwC:/job/TX-Dallas/Source-to-pay-Technology-Consultant--Coupa--ZIP--GEP-Implementation--Senior-Associate_778176WD",
@@ -712258,7 +712269,9 @@
   "lineage_root": "PwC:/job/TX-Dallas/Source-to-pay-Technology-Consultant--Coupa--ZIP--GEP-Implementation--Senior-Associate_778176WD",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "PwC:/job/NY-New-York/Digital-Engineering-Consultant--PLM-Implementation---Senior-Associate_778187WD",
@@ -712293,7 +712306,9 @@
   "lineage_root": "PwC:/job/NY-New-York/Digital-Engineering-Consultant--PLM-Implementation---Senior-Associate_778187WD",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Humana:/job/Remote-Nationwide/Senior-Financial-Planning-and-Analysis-Professional_R-435840",
@@ -712331,8 +712346,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-05"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "LendingClub:/job/San-Francisco-CA/Sr-Credit-Strategy-Manager--HELOC_R0007544",
@@ -712375,8 +712390,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-05"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "LendingClub:/job/San-Francisco-CA/Sr-Credit-Strategy-Manager_R0007552",
@@ -713203,7 +713218,7 @@
   "location": "USA - Arizona - Phoenix",
   "link": "https://ecolab.wd1.myworkdayjobs.com/ecolab_external/job/USA---Arizona---Phoenix/Associate-Industrial-Technical-Consultant_R00310887",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "ecolab_external",
@@ -713229,8 +713244,9 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-12",
+  "posted_estimate": "2026-12-04"
  },
  {
   "id": "Baker Hughes:/job/US-TX-HOUSTON-575-N-DAIRY-ASHFORD-RD-ENERGY-CENTER-II-EC2/Finance-Manager---FP-A-Operations_R169528-1",
@@ -713265,8 +713281,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Acrisure:/job/1301-6th-Ave-W---BRADENTON-FL/Underwriting-Support-Specialist_JR114962",
@@ -713301,8 +713317,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "McKesson:/job/USA-TX-Irving/Manager--FP-A-Technology-Finance_JR0158327",
@@ -713456,7 +713472,7 @@
   "location": "Alpharetta, Georgia",
   "link": "https://fiserv.wd5.myworkdayjobs.com/EXT/job/Alpharetta-Georgia/Senior-Financial-Analyst_R-10408227",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "EXT",
@@ -713484,9 +713500,10 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
-  "career_link": "https://careers.fiserv.com/us/en/job/FFFYJUSR10408227EXTERNALENUS/Senior-Financial-Analyst"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
+  "career_link": "https://careers.fiserv.com/us/en/job/FFFYJUSR10408227EXTERNALENUS/Senior-Financial-Analyst",
+  "posted_estimate": "2026-12-04"
  },
  {
   "id": "Fiserv:/job/Milwaukee-Wisconsin/Senior-Financial-Analyst_R-10407845",
@@ -713521,8 +713538,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
   "career_link": "https://careers.fiserv.com/us/en/job/FFFYJUSR10407845EXTERNALENUS/Senior-Financial-Analyst"
  },
  {
@@ -713630,8 +713647,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Merck:/job/USA---Pennsylvania---North-Wales-Upper-Gwynedd/Associate-Director--US-Launch-Excellence_R421842",
@@ -713667,8 +713684,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Merck:/job/USA---Pennsylvania---North-Wales-Upper-Gwynedd/Senior-Specialist--Market-Research---Analytics-ONC_R421178",
@@ -713706,8 +713723,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "GE HealthCare:/job/Remote/SEM-Manager--Global-Markets_R4049825-1",
@@ -713744,8 +713761,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "career_link": "https://careers.gehealthcare.com/global/en/job/GEVGHLGLOBALR4049825EXTERNALENGLOBAL/SEM-Manager-Global-Markets",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Raiffeisen Bank International:/job/Corp---Miami-Corporate-Office/Operations-Leadership-Development-Program--Full-Time-Position--Miami--FL----July-2027-Start-Date_R3767",
@@ -713908,7 +713925,7 @@
   "location": "3 Locations (McLean VA)",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Manager--Finance---Treasury_R1007018-1",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "Capital_One",
@@ -713943,9 +713960,10 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
-  "career_link": "https://www.capitalonecareers.com/job/mclean/manager-finance-treasury/1732/104190637424"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
+  "career_link": "https://www.capitalonecareers.com/job/mclean/manager-finance-treasury/1732/104190637424",
+  "posted_estimate": "2026-12-04"
  },
  {
   "id": "Capital One:/job/Houston-TX/Principal-Associate--Process-Management--PULSE---Client-Certification-Analyst--Hybrid-_R1006987-1",
@@ -713991,7 +714009,7 @@
   "location": "3 Locations (McLean VA)",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Senior-Associate--Product-Management---Commercial-Credit-Underwriting_R1006979-1",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "Capital_One",
@@ -714021,9 +714039,10 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
-  "career_link": "https://www.capitalonecareers.com/job/mclean/senior-associate-product-management-commercial-credit-underwriting/1732/104190636976"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
+  "career_link": "https://www.capitalonecareers.com/job/mclean/senior-associate-product-management-commercial-credit-underwriting/1732/104190636976",
+  "posted_estimate": "2026-12-04"
  },
  {
   "id": "Capital One:/job/Richmond-VA/Principal-Associate---Travel---Expense_R1006962-1",
@@ -714032,7 +714051,7 @@
   "location": "2 Locations (Richmond VA)",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Richmond-VA/Principal-Associate---Travel---Expense_R1006962-1",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "Capital_One",
@@ -714060,9 +714079,10 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
-  "career_link": "https://www.capitalonecareers.com/job/richmond/principal-associate-travel-and-expense/1732/104190636416"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
+  "career_link": "https://www.capitalonecareers.com/job/richmond/principal-associate-travel-and-expense/1732/104190636416",
+  "posted_estimate": "2026-12-04"
  },
  {
   "id": "Capital One:/job/McLean-VA/Senior-Associate--Business-Analyst---Premium-Product-Strategy_R1006995",
@@ -714071,7 +714091,7 @@
   "location": "2 Locations (McLean VA)",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Senior-Associate--Business-Analyst---Premium-Product-Strategy_R1006995",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "Capital_One",
@@ -714103,9 +714123,10 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
-  "career_link": "https://www.capitalonecareers.com/job/mclean/senior-associate-business-analyst-premium-product-strategy/1732/104190636944"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
+  "career_link": "https://www.capitalonecareers.com/job/mclean/senior-associate-business-analyst-premium-product-strategy/1732/104190636944",
+  "posted_estimate": "2026-12-04"
  },
  {
   "id": "RBC:/job/90-WESTERN-PKYBEDFORD/Analyst--Derivatives-Confirmations-CA--12-Month-Contract-_R-0000194175-1",
@@ -714148,8 +714169,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "career_link": "https://jobs.rbc.com/ca/en/job/RBCAA0088R0000194175EXTERNALENCA/Analyst-Derivatives-Confirmations-CA-12-Month-Contract",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "RBC:/job/90-WESTERN-PKYBEDFORD/Associate-Director--Solution-Architect_R-0000194062-1",
@@ -714189,8 +714210,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "career_link": "https://jobs.rbc.com/ca/en/job/RBCAA0088R0000194062EXTERNALENCA/Associate-Director-Solution-Architect",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Greystar:/job/City-Office-Charleston-Charleston-SC/Compensation-FP-A-Senior-Analyst_R1126_0206884-1",
@@ -714370,8 +714391,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
   "career_link": "https://www.accenture.com/us-en/careers/jobdetails?id=14854460_en"
  },
  {
@@ -715036,7 +715057,9 @@
   "lineage_root": "Gap Inc:/job/07613-OUTL-Dolphin-Mall/Retail-Stock-Associate---Dolphin-Mall_R218498",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Gap Inc:/job/07196-ON-McCandless-Crossing/Retail-Stock-Associate--Early-Morning----McCandless-Crossing_R158321",
@@ -715071,7 +715094,9 @@
   "lineage_root": "Gap Inc:/job/07196-ON-McCandless-Crossing/Retail-Stock-Associate--Early-Morning----McCandless-Crossing_R158321",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Publicis Groupe:192616",
@@ -715114,7 +715139,7 @@
   "location": "London, England; New York, New York; Boston, Massachusetts",
   "link": "https://statestreet.wd1.myworkdayjobs.com/Global/job/London-England/Product-Management---Private-Credit--Loan-Product-Strategy--Charles-River-Development--AVP_R-799361-1",
   "posted": "2026-11-30",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "Global",
@@ -715146,8 +715171,9 @@
   "ghost_evidence": "",
   "origin": "recall",
   "career_link": "https://careers.statestreet.com/global/en/job/STSTGLOBALR799361EXTERNALENGLOBAL/Product-Management-Private-Credit-Loan-Product-Strategy-Charles-River-Development-AVP",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12",
+  "posted_estimate": "2026-11-30"
  },
  {
   "id": "US Bancorp:/job/Saint-Paul-MN/Document-Review-Associate_2026-0037274-1",
@@ -715260,8 +715286,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Bank of America:/job/Charlotte/Financial-Crimes-Product-Owner-Business-Analyst_26039262-2",
@@ -715338,8 +715364,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Bank of America:/job/Jersey-City/Director--Quantitative-Finance-Manager_26044488",
@@ -715389,8 +715415,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Bank of America:/job/Jacksonville/Portfolio-Manager-III_26044252",
@@ -773930,9 +773956,9 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-10",
-  "miss_count": 1,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 2,
+  "closed_on": "2026-12-11",
+  "closed_reason": "removed",
   "repost_count": 0,
   "repost_of": null,
   "reposted_on": null,
@@ -822244,7 +822270,7 @@
   "link": "https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite/job/Minato/NEA-Portfolio-EHS-Manager---Onshore-Services_R5060165",
   "posted": "2026-12-08",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Vernova_ExternalSite",
   "source": "job-scout",
@@ -823064,7 +823090,7 @@
   "link": "https://rsm.wd1.myworkdayjobs.com/RSMCareers/job/Chicago/Sr-Associate--CPM--Adaptive-from-Workday-_JR122661-1",
   "posted": "2026-12-09",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "RSMCareers",
   "source": "job-scout",
@@ -827700,7 +827726,7 @@
   "link": "https://flagstar.wd5.myworkdayjobs.com/flagstar/job/Work-From-Home-United-States/Deposit-Portfolio--Sr-Manager---Forecasting_22213",
   "posted": "2026-12-10",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "flagstar",
   "source": "job-scout",
@@ -830651,7 +830677,7 @@
   "link": "https://rbc.wd3.myworkdayjobs.com/RBCGLOBAL1/job/Minneapolis-Minnesota-United-States-of-America/Operations-Associate-III---Cost-Basis_R-0000193909-2",
   "posted": "2026-12-10",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "RBCGLOBAL1",
   "career_link": "https://jobs.rbc.com/ca/en/job/RBCAA0088R0000193909EXTERNALENCA/Operations-Associate-III-Cost-Basis",
