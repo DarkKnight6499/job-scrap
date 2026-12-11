@@ -151547,7 +151547,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 2,
@@ -151584,7 +151584,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 3,
@@ -190255,7 +190255,7 @@
   "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -225153,8 +225153,8 @@
   ],
   "state": "new",
   "first_run": false,
-  "last_seen_live": "2026-12-10",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-11",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -349776,7 +349776,7 @@
   "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 2,
@@ -427466,7 +427466,7 @@
   "role": "Associate Experience Product Owner",
   "location": "Charlotte, NC; Detroit, MI",
   "link": "https://ally.wd1.myworkdayjobs.com/Ally/job/Charlotte-NC/Associate-Experience-Product-Owner_R2601135",
-  "posted": "2026-11-10",
+  "posted": "2026-12-07",
   "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
@@ -427488,13 +427488,14 @@
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
-  "repost_count": 1,
+  "repost_count": 2,
   "repost_of": null,
-  "reposted_on": "2026-12-08",
+  "reposted_on": "2026-12-07",
   "lineage_root": "Ally Financial:/job/Charlotte-NC/Associate-Experience-Product-Owner_R2601135",
   "lineage_first_seen": "2026-11-10",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "posted_before_refresh": "2026-11-10"
  },
  {
   "id": "NorthwesternMutual:/job/Remote-Wisconsin/Life-Underwriting-Manager_JR-46364",
@@ -488630,7 +488631,7 @@
   "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 2,
@@ -497891,7 +497892,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -552223,7 +552224,7 @@
   "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -552556,8 +552557,8 @@
   ],
   "state": "opt_only",
   "first_run": true,
-  "last_seen_live": "2026-12-10",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-11",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 1,
@@ -560008,7 +560009,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -699417,8 +699418,8 @@
   "kw_hits": [],
   "state": "opt_only",
   "first_run": false,
-  "last_seen_live": "2026-12-10",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-11",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -700853,7 +700854,7 @@
   "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -702726,7 +702727,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -707229,8 +707230,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Ecolab:/job/USA---Minnesota---Saint-Paul/IT-Principal-Business-Process-Analyst--Engineering-to-Order--ETO--Product-Portfolio_R00309548",
@@ -707265,8 +707266,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Ecolab:/job/USA---Illinois---Naperville/Senior-Economist_R00306056",
@@ -707350,7 +707351,7 @@
   "location": "Dallas, TX - Headquarters",
   "link": "https://copart.wd12.myworkdayjobs.com/copart/job/Dallas-TX---Headquarters/Senior-Financial-Analyst_JR112368",
   "posted": "2026-11-23",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "copart",
@@ -707378,7 +707379,10 @@
   "lineage_root": "Copart:/job/Dallas-TX---Headquarters/Senior-Financial-Analyst_JR112368",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "posted_estimate": "2026-11-23",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Copart:/job/Dallas-TX---Headquarters/Associate-Product-Manager_JR112795",
@@ -707387,7 +707391,7 @@
   "location": "Dallas, TX - Headquarters",
   "link": "https://copart.wd12.myworkdayjobs.com/copart/job/Dallas-TX---Headquarters/Associate-Product-Manager_JR112795",
   "posted": "2026-11-12",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "copart",
@@ -707415,8 +707419,9 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
+  "posted_estimate": "2026-11-12"
  },
  {
   "id": "Copart:/job/San-Francisco-CA/Associate-Product-Manager_JR112367",
@@ -707561,8 +707566,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Baker Hughes:/job/US-TX-HOUSTON-575-N-DAIRY-ASHFORD-RD-ENERGY-CENTER-II-EC2/Treasury-Markets-Staff-Director_R171703",
@@ -707603,8 +707608,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Baker Hughes:/job/US-TX-HOUSTON-575-N-DAIRY-ASHFORD-RD-ENERGY-CENTER-II-EC2/Power-Market-Pricing-Evaluation---Analysis-Manager_R166467",
@@ -707711,8 +707716,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Asurion:/job/US-Headquarters/Manager--Global-Strategic-Finance_ASU0021477",
@@ -707862,8 +707867,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Acrisure:/job/100-Ottawa-Ave-Sw----GRAND-RAPIDS-MI/Financial-Analyst---FP-A---Enterprise-Reporting_JR113690",
@@ -708010,8 +708015,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Acrisure:/job/100-Ottawa-Ave-Sw----GRAND-RAPIDS-MI/Associate-I---Surplus-Lines_JR114736",
@@ -708046,8 +708051,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Acrisure:/job/100-Ottawa-Ave-Sw----GRAND-RAPIDS-MI/Associate-I-Entity-Management_JR114732",
@@ -708082,8 +708087,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Acrisure:/job/100-Ottawa-Ave-Sw----GRAND-RAPIDS-MI/Associate-I---Carrier-Credentialing_JR114553",
@@ -708118,8 +708123,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Acrisure:/job/100-Ottawa-Ave-Sw----GRAND-RAPIDS-MI/Associate-I-Carrier-Credentialing_JR114551",
@@ -708154,8 +708159,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Acrisure:/job/1-Liberty-Plaza---NEW-YORK-NY/Senior-Risk-Manager_JR114584",
@@ -708270,8 +708275,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Progyny:/job/New-York-New-York/Operations---Enablement-Associate_JR101159",
@@ -708347,8 +708352,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Progyny:/job/New-York-New-York/Analyst--Medical-Economics---Analytics_JR101161",
@@ -708466,8 +708471,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "TD Bank:/job/New-York-New-York/Audit-Manager-I--US----Model-Risk-Audit_R_1525811",
@@ -708519,8 +708524,8 @@
   "lineage_first_seen": "2026-10-02",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-05"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "TD Bank:/job/Lexington-Massachusetts/Banking-Associate---Lexington--MA_R_1525498",
@@ -708557,8 +708562,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "TD Bank:/job/Mount-Laurel-New-Jersey/Product-Controller--US---Line-of-Business-Controller_R_1525170",
@@ -709035,8 +709040,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-07"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "SitusAMC:/job/New-York-NY/Associate--Transaction-Manager-JD-required_JR03367",
@@ -709073,8 +709078,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Baxter International:/job/Cleveland-Mississippi/Associate-II--Quality_JR-214356-1",
@@ -709109,8 +709114,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
   "career_link": "https://jobs.baxter.com/en/job/cleveland/associate-ii-quality/152/104183472880"
  },
  {
@@ -709183,8 +709188,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
   "career_link": "https://jobs-us.pwc.com/us/en/job/PUVPUIUS778335WDEXTERNALENUS/Senior-Manager-Business-Application-Consulting-SAP-Human-Capital-PricewaterhouseCoopers-Advisory-Services-LLC-Austin-TX"
  },
  {
@@ -709220,8 +709225,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06",
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12",
   "career_link": "https://jobs-us.pwc.com/us/en/job/PUVPUIUS778203WDEXTERNALENUS/Digital-Assets-Crypto-Blockchain-Senior-Associate"
  },
  {
@@ -709231,7 +709236,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Audit-Manager--Risk-Management--Hybrid-_R1006941-1",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "Capital_One",
@@ -709261,7 +709266,10 @@
   "lineage_root": "Capital One:/job/McLean-VA/Audit-Manager--Risk-Management--Hybrid-_R1006941-1",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "posted_estimate": "2026-12-04",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Accenture:/job/Arlington-1201-Wilson-Corp/Technology-Healthcare-Delivery-Lead-Associate-Manager---Payer_R00365960",
@@ -709305,7 +709313,7 @@
   "location": "New York City, NY, USA",
   "link": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/New-York-One-Manhattan-West-Corp/Adobe-Real-Time-CDP-Consultant-Associate-Manager_R00362972",
   "posted": "2026-10-08",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "AccentureCareers",
@@ -709331,7 +709339,10 @@
   "lineage_root": "Accenture:/job/New-York-One-Manhattan-West-Corp/Adobe-Real-Time-CDP-Consultant-Associate-Manager_R00362972",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "posted_estimate": "2026-10-08",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Accenture:/job/NY---New-York/MES-MOM-Associate-Manager_R00361699",
@@ -709366,7 +709377,9 @@
   "lineage_root": "Accenture:/job/NY---New-York/MES-MOM-Associate-Manager_R00361699",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Accenture:/job/Chicago-Accenture-Tower-Corp/IT-Internal-Auditor-Manager_R00365624",
@@ -709705,8 +709718,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-06"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Lennar:/job/Miami-FL-Job-Posting-Location/Director-of-Financial-Reporting_R26_0000004051",
@@ -709742,7 +709755,9 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Deloitte:377383",
@@ -709995,7 +710010,9 @@
   "lineage_root": "Gap Inc:/job/04252-OUTL-St-Louis-Premium/Retail-Stock-Associate--Early-Morning----St-Louis-Premium_R224615",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Gap Inc:/job/02408-ATH-Woodbury-Lakes/Retail-Stock-Associate--Early-Morning----Woodbury-Lakes_R224607",
@@ -710030,7 +710047,9 @@
   "lineage_root": "Gap Inc:/job/02408-ATH-Woodbury-Lakes/Retail-Stock-Associate--Early-Morning----Woodbury-Lakes_R224607",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Gap Inc:/job/07779-OUTL-Ontario-Mills/Seasonal-Retail-Stock-Associate---Ontario-Mills_R224574-1",
@@ -710065,7 +710084,9 @@
   "lineage_root": "Gap Inc:/job/07779-OUTL-Ontario-Mills/Seasonal-Retail-Stock-Associate---Ontario-Mills_R224574-1",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Gap Inc:/job/06069-ON-Huntington---WV/Beauty-Brand-Associate---Huntington---WV_R198100",
@@ -710100,7 +710121,9 @@
   "lineage_root": "Gap Inc:/job/06069-ON-Huntington---WV/Beauty-Brand-Associate---Huntington---WV_R198100",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Gap Inc:/job/07772-OUTL-Howell-Kensington/Retail-Stock-Associate--Early-Morning----Howell--Kensington-_R224428-1",
@@ -710135,7 +710158,9 @@
   "lineage_root": "Gap Inc:/job/07772-OUTL-Howell-Kensington/Retail-Stock-Associate--Early-Morning----Howell--Kensington-_R224428-1",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Gap Inc:/job/01305-GAP-Lenox-Square/Seasonal-Retail-Stock-Associate---Lenox-Square_R224425",
@@ -710170,7 +710195,9 @@
   "lineage_root": "Gap Inc:/job/01305-GAP-Lenox-Square/Seasonal-Retail-Stock-Associate---Lenox-Square_R224425",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Publicis Groupe:189398",
@@ -710279,7 +710306,9 @@
   "lineage_root": "US Bancorp:/job/Minneapolis-MN/Credit-Portfolio-Manager---Insurance-Premium-Finance_2026-0037472",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "JPMorgan Chase:210811294",
@@ -710575,7 +710604,9 @@
   "lineage_root": "Gap Inc:/job/07599-ATH-Town-Center-Plaza/Retail-Stock-Associate---Town-Center-Plaza_R219367",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Accenture:/job/New-York-One-Manhattan-West-Corp/AI-Architect---FDE-Associate-Director_R00353640",
@@ -710610,7 +710641,9 @@
   "lineage_root": "Accenture:/job/New-York-One-Manhattan-West-Corp/AI-Architect---FDE-Associate-Director_R00353640",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Accenture:/job/Boston-888-Boylston-Corp/Retirement-Management-Consulting-Associate-Director_R00352965",
@@ -710738,7 +710771,9 @@
   "lineage_root": "PNC:/job/NY---New-York-10022/CIO-Portfolio-Management-Director--IC-_R242362-1",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "JPMorgan Chase:210810021",
@@ -710856,7 +710891,7 @@
   "location": "Salt Lake City, UT",
   "link": "https://pipersandler.wd501.myworkdayjobs.com/Piper_Sandler_Careers/job/Salt-Lake-City-UT/Public-Finance-Investment-Banking-Associate---Special-District-Group_R-100817",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "Piper_Sandler_Careers",
@@ -710884,8 +710919,9 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-05"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12",
+  "posted_estimate": "2026-12-04"
  },
  {
   "id": "Turner & Townsend:744000165311629",
@@ -711031,7 +711067,9 @@
   "lineage_root": "Lowe's:/job/Mooresville-NC-SSC-1999/Sr-Analyst---Pricing-Business-Partner_JR-02723800",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Lowe's:/job/Mooresville-NC-SSC-1999/Analyst--Customer-Analytics_JR-02711852",
@@ -777591,7 +777629,7 @@
   "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -782161,22 +782199,27 @@
   "id": "PayPal:/job/San-Jose-California-United-States-of-America/Sr-Credit-Strategy-Manager_R0139479-1",
   "company": "PayPal",
   "role": "Sr. Credit Strategy Manager",
-  "location": "3 Locations (San Jose California United States of America)",
+  "location": "San Jose, California, United States of America; Chicago, Illinois, United States of America; New York City, New York, United States of America",
   "link": "https://paypal.wd1.myworkdayjobs.com/jobs/job/San-Jose-California-United-States-of-America/Sr-Credit-Strategy-Manager_R0139479-1",
   "posted": "2026-12-08",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "jobs",
   "source": "job-scout",
   "first_seen": "2026-12-09",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 8,
+  "experience_evidence": "a science team. Minimum Qualifications: 8+ years relevant experience and a Bachelor\u2019s de",
+  "salary": "$178,500 - $291,500",
+  "salary_evidence": "[2 ranges listed, widest shown] ion | Pay Range: San Jose, California: ($196,500.00 - $291,500.00 Annually) Additional Location(s) | Pay Range: Chicago, Illinois: ($178,500.00 - $265,100.00 Annually) New York City, New York: ($196,500.00 - $291,500.00 Annually) Additional compensation for th",
+  "kw_hits": [
+   "python",
+   "sql",
+   "credit risk",
+   "equity"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-11",
@@ -782481,7 +782524,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -823710,7 +823753,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-11",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 5,
@@ -826870,7 +826913,7 @@
   "link": "https://ameriprise.wd5.myworkdayjobs.com/Ameriprise/job/Minneapolis-Minnesota/Senior-Financial-Analyst_R26_4057",
   "posted": "2026-12-10",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "Ameriprise",
   "source": "job-scout",
