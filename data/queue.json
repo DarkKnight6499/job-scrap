@@ -57360,7 +57360,7 @@
   "state": "dismissed",
   "first_run": false,
   "last_seen_live": "2026-12-10",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 1,
@@ -157684,7 +157684,7 @@
   "kw_hits": [],
   "state": "dismissed",
   "first_run": false,
-  "last_seen_live": "2026-12-10",
+  "last_seen_live": "2026-12-11",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -297849,7 +297849,7 @@
   "kw_hits": [],
   "state": "opt_only",
   "first_run": true,
-  "last_seen_live": "2026-12-10",
+  "last_seen_live": "2026-12-11",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -585701,7 +585701,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-10",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -637149,7 +637149,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-10",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -646803,7 +646803,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-10",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -686550,8 +686550,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "US Bancorp:/job/Minneapolis-MN/Financial-Planning-Consultant_2026-0037252",
@@ -686589,8 +686589,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "US Bancorp:/job/Charlotte-NC/Senior-Front-End-Capital-Markets-Engineer_2026-0036725",
@@ -686630,8 +686630,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "US Bancorp:/job/Charlotte-NC/Senior-Capital-Markets-Engineer_2026-0036731",
@@ -686671,8 +686671,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "US Bancorp:/job/Newport-Beach-CA/Commercial-Real-Estate--CRE----Senior-Underwriter_2026-0033978",
@@ -686713,8 +686713,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "US Bancorp:/job/Los-Angeles-CA/SBA-Credit-Analyst_2026-0026874-1",
@@ -686753,8 +686753,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "US Bancorp:/job/Newport-Beach-CA/Commercial-Real-Estate--CRE----Senior-Underwriter_2026-0034521",
@@ -686795,8 +686795,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "BMO Financial Group:/job/Virtual-NC-USA/VP-Portfolio-Manager--Commercial-Banking-Dealer-Finance_R260032992",
@@ -686835,8 +686835,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "BMO Financial Group:/job/Chicago-IL-USA/Analyst--CB-TPS_R260025077",
@@ -686845,7 +686845,7 @@
   "location": "Chicago, IL 60603, United States of America",
   "link": "https://bmo.wd3.myworkdayjobs.com/External/job/Chicago-IL-USA/Analyst--CB-TPS_R260025077",
   "posted": "2026-12-02",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "External",
@@ -686878,8 +686878,9 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12",
+  "posted_estimate": "2026-12-02"
  },
  {
   "id": "BMO Financial Group:/job/Chicago-IL-USA/Senior-Credit-Officer--Director---Financial-Institutions_R260026850",
@@ -686927,8 +686928,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Mastercard:/job/Purchase-New-York/Vice-President--Financial-Planning---Analysis_R-295140",
@@ -686964,8 +686965,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Cigna:/job/New-York-NY/Business-Analytics-Advisor--Hybrid_26014848",
@@ -687004,8 +687005,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Abbott:/job/United-States---Illinois---Chicago/Manager-Financial-Planning-and-Analysis_31167458-1",
@@ -687043,8 +687044,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Abbott:/job/United-States---Illinois---Lake-Forest/Clinic-Network---Customer-Operations-Gross-Margin-Improvement-Manager_31168805-1",
@@ -687082,8 +687083,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Abbott:/job/United-States--Des-Plaines--DP01/Finance-Manager--R-D_31167914",
@@ -687122,8 +687123,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Abbott:/job/United-States---Wisconsin---Madison/Sr-Manager--Financial-Planning---Analysis_31168048",
@@ -687163,8 +687164,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Frost Bank:/job/San-Antonio-TX---One-Frost/Central-Credit-Underwriter-II---Commercial_R261849",
@@ -687204,8 +687205,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Regions Bank:/job/Birmingham-AL---Regions-Center/Enterprise-Compliance-and-Operational-Risk-Analyst---Card-Fraud_R107802",
@@ -687244,8 +687245,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Regions Bank:/job/Hoover-AL---Riverchase-Operations-Center-Birmingham-AL/Bank-Operations-Funds-Transfer-Specialist--Location--Birmingham--AL-_R107962",
@@ -687281,8 +687282,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Regions Bank:/job/Charlotte-NC---Charlotte-Uptown-Branch/Corporate-Banking-Leveraged-Finance-Senior-Credit-Officer_R107213-1",
@@ -687323,8 +687324,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Thermo Fisher Scientific:/job/Remote-Massachusetts-USA/Research-Associate-III_R-01376222",
@@ -687360,8 +687361,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Thermo Fisher Scientific:/job/Pittsburgh-Pennsylvania-USA/Sr-Director--IT-Portfolio---Service-Delivery_R-01377422",
@@ -687399,8 +687400,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Thermo Fisher Scientific:/job/Remote-California-USA/Research-Associate-III--COA---Patient-Centered-Research-_R-01377034",
@@ -687438,8 +687439,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Thermo Fisher Scientific:/job/Remote-North-Carolina-USA/Operations-Finance-Analyst-I_R-01376629",
@@ -687592,8 +687593,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Thermo Fisher Scientific:/job/Pittsburgh-Pennsylvania-USA/Sr-Financial-Analyst_R-01374816",
@@ -687630,8 +687631,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Trane:/job/Davidson-North-Carolina/Corp-Strat---Analytics-SrMgr_JR-19193",
@@ -687744,8 +687745,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Lowe's:/job/Mooresville-NC-SSC-1999/Associate-Inventory-Planner_JR-02712022",
@@ -687783,8 +687784,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Lowe's:/job/Mooresville-NC-SSC-1999/Sr-Financial-Analyst---Reporting---Insights_JR-02710810",
@@ -687825,8 +687826,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Lowe's:/job/Mooresville-NC-SSC-1999/Associate-Merchant-Appliances_JR-02678376",
@@ -687864,8 +687865,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Lowe's:/job/Mooresville-NC-SSC-1999/Merchandise-Assortment-Planning-Portfolio-Manager_JR-02721755",
@@ -687903,8 +687904,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Lowe's:/job/Lowes-Charlotte-Technology-Hub-3505/Lead-Product-Manager--Omnichannel-Personalization_JR-02677184",
@@ -687943,8 +687944,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "WEX:/job/US---Remote/Data-Analyst--Product-Analytics_R23385",
@@ -687985,8 +687986,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Adobe:/job/San-Jose/Lead-Financial-Analyst_R171870",
@@ -688025,8 +688026,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "GSK:/job/USA---Pennsylvania---Philadelphia/Commercial-Insights---Analytics-Lead--Hepatology-Immunology_451374",
@@ -688065,8 +688066,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "GSK:/job/USA---Montana---Hamilton/Quality-Science-Graduate-Program--Hamilton--US--2027_447979",
@@ -688103,8 +688104,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "GSK:/job/UK--London--New-Oxford-Street/Manager---Associate-Director---Global-Regulatory-Strategy--Respiratory--Immunology---Inflammation-_449644-1",
@@ -688141,8 +688142,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Cisco:/job/San-Jose-California-US/Pricing---Strategy-Analyst_2029641-1",
@@ -688302,8 +688303,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "SouthState Bank:/job/Charleston-Broad/Commercial-Portfolio-Manager-Team-Lead_R-06759",
@@ -688341,8 +688342,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "SouthState Bank:/job/Charlotte-110-East/Treasury-Management-Support-Supervisor_R-06732",
@@ -688380,8 +688381,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12"
  },
  {
   "id": "Citi:/job/Seef--Bahrain/Technology---Application-Development--Full-Time-Analyst--Bahrain---Seef-2027_261005223",
@@ -688428,7 +688429,7 @@
   "location": "New York, NY, US",
   "link": "https://ing.wd3.myworkdayjobs.com/ICSGBLCOR/job/New-York/Contractor--Model-Risk-Management_REQ-10125677",
   "posted": "2026-12-03",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "ICSGBLCOR",
@@ -688458,8 +688459,9 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-11"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-12",
+  "posted_estimate": "2026-12-03"
  },
  {
   "id": "ING Financial Markets:/job/New-York/Vice-President--Treasury-Trader--Liquidity-Management-and-Money-Markets_REQ-10125612",
@@ -690560,7 +690562,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-10",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -690598,7 +690600,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-10",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -757661,7 +757663,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-10",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -824966,7 +824968,7 @@
   "link": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Austin-12365-Riata-Trace-Pkwy-ACN-OPS/Provider-Enrollment-Associate_R00377429",
   "posted": "2026-12-09",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "AccentureCareers",
   "career_link": "https://www.accenture.com/us-en/careers/jobdetails?id=R00377429_en",
@@ -827832,7 +827834,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-10",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -828162,7 +828164,7 @@
   "link": "https://usaa.wd1.myworkdayjobs.com/USAAJOBSWD/job/San-Antonio-Home-Office-I/AVP--Business-Risk-and-Controls---Property---Casualty-Insurance--P-C-_R0122601",
   "posted": "2026-12-10",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "USAAJOBSWD",
   "source": "job-scout",
@@ -828312,7 +828314,7 @@
   "link": "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Charlotte-NC/Compliance-Risk-Manager---Corporate-Functions_2026-0036370-1",
   "posted": "2026-12-10",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "US_Bank_Careers",
   "source": "job-scout",
@@ -828351,7 +828353,7 @@
   "link": "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Charlotte-NC/Credit-Analyst-5_2026-0037966",
   "posted": "2026-12-10",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "US_Bank_Careers",
   "source": "job-scout",
@@ -828682,7 +828684,7 @@
   "link": "https://usaa.wd1.myworkdayjobs.com/USAAJOBSWD/job/San-Antonio-Home-Office-IIIII/Credit-Risk-Analytics-Manager-Lead---Emerging-Risk_R0122920",
   "posted": "2026-12-10",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "USAAJOBSWD",
   "source": "job-scout",
@@ -828877,7 +828879,7 @@
   "link": "https://xcelenergy.wd1.myworkdayjobs.com/External/job/Roseville-MN-55113/Associate-IT-Portfolio-Analyst_JR117948-2",
   "posted": "2026-12-10",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "External",
   "career_link": "https://jobs.xcelenergy.com/associate-it-portfolio-analyst/job/4BF95899BD8D4DDB34FE966C108FC896",
@@ -828950,7 +828952,7 @@
   "link": "https://finra.wd1.myworkdayjobs.com/FINRA/job/Washington-DC-Job-Posting/Principal-Investigator--Market-and-Regulatory-Reporting_R-010481-1",
   "posted": "2026-12-10",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "FINRA",
   "source": "job-scout",
@@ -828984,9 +828986,9 @@
   "role": "Business Analyst, Strategic Insights",
   "location": "Denver, Colorado, United States of America",
   "link": "https://davita.wd1.myworkdayjobs.com/DKC_External/job/09507---Colorado-Remote/Business-Analyst--Strategic-Insights_R0466049",
-  "posted": "2026-11-29",
-  "posted_source": "approx",
-  "posted_reverified": false,
+  "posted": "2026-12-10",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "DKC_External",
   "career_link": "https://careers.davita.com/job/R0466049/Business-Analyst-Strategic-Insights",
@@ -829651,7 +829653,7 @@
   "link": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Morristown-1-Speedwell-Ave-Corp/Third-Party-Risk-Management--TPRM--Lead---Senior-Manager_R00378269",
   "posted": "2026-12-09",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "AccentureCareers",
   "source": "job-scout",
@@ -831263,7 +831265,7 @@
   "link": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Belvaux-Naos-1/Senior-Business-Analyst_R00380941",
   "posted": "2026-12-10",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "AccentureCareers",
   "source": "job-scout",
