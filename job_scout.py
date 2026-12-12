@@ -4608,8 +4608,8 @@ def _area_terms(inc):
 
 
 # Include terms too broad to show an internship or co-op is in a target area: "Assembly Associate Co-op",
-# "2027 Co-op: Capital Projects" and "Data Analytics & Digital Tools Co-op" hit only these.
-_GENERIC_AREA_TERMS = {"associate", "capital", "analytics"}
+# "2027 Co-op: Capital Projects", "Data Analytics & Digital Tools Co-op" and "Spring 2027 Analyst Intern" hit only these.
+_GENERIC_AREA_TERMS = {"associate", "capital", "analytics", "analyst"}
 
 
 def _off_cycle_area_terms(inc):
