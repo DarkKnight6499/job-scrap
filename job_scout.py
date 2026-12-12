@@ -6354,8 +6354,6 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
             role = f'<span class="optbadge" title="{_ev}">No H1B</span>' + role
         if low:
             role = f'<span class="lowodds" title="{html.escape(low_odds_title(low))}">Low odds</span>' + role
-        if _from_handshake(e):
-            role = '<span class="hsbadge" title="from Handshake public job pages">Handshake</span>' + role
         role_cell = (f'<a href="{html.escape(e["link"])}" target="_blank" rel="noopener">{role}</a>'
                      if not closed else role)
         if e.get("career_link") and not closed:  # after the role link: page scripts read the first anchor
@@ -6485,7 +6483,6 @@ summary {{ cursor: pointer; font-weight: 600; padding: 4px 0; }}
 #springLbl:has(input:checked) {{ background: #cfe4f3; border-color: #2f77ad; }}
 #lowOddsLbl {{ color: #92400e; border-color: #f59e0b; }}
 #lowOddsLbl:has(input:checked) {{ background: #fde9c4; border-color: #d97706; }}
-.hsbadge {{ font-size: 0.7rem; color: #fff; background: #6d28d9; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; white-space: nowrap; }}
 .lowodds {{ font-size: 0.7rem; color: #3b2600; background: #f59e0b; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }}
 .optbadge {{ font-size: 0.7rem; color: #fff; background: #c0392b; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }}
 #expReset {{ margin-left: auto; color: #555; }}
