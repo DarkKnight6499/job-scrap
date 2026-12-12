@@ -6384,9 +6384,12 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
             role_cell += (f' <a class="career" href="{html.escape(e["career_link"])}" target="_blank" rel="noopener"'
                           f' title="the same posting on the employer\'s own career site">career site</a>')
         if _from_handshake(e) and not closed:
-            if e.get("original_url"):
+            if e.get("handshake_link"):  # the title already opens the employer's posting
+                role_cell += (f' <a class="career" href="{html.escape(e["handshake_link"])}" target="_blank" rel="noopener"'
+                              f' title="the same job on Handshake">Handshake</a>')
+            elif e.get("original_url"):
                 role_cell += (f' <a class="career" href="{html.escape(e["original_url"])}" target="_blank" rel="noopener"'
-                              f' title="the posting link named in the job description">original posting</a>')
+                              f' title="the careers link named in the job description">careers page</a>')
             elif e.get("employer_url"):
                 role_cell += (f' <a class="career" href="{html.escape(e["employer_url"])}" target="_blank" rel="noopener"'
                               f' title="the employer\'s website as listed on Handshake">company site</a>')
@@ -7096,6 +7099,18 @@ def _from_handshake(e):
     return e.get("source") == HANDSHAKE_SOURCE
 
 
+# a link that names one job; a board's home page or a benefits page does not qualify
+JOB_PAGE_RE = re.compile(r"(?i)(/job/|/jobs/[\w-]*\d|/careers?/\d|[?&](rid|jobid|job_id|gh_jid|jid|reqid)=\w|/[0-9a-f]{8}-[0-9a-f]{4}-)")
+
+
+def _point_at_original(e):
+    """Makes the employer's own posting the row's link when the description named it; the Handshake page is kept."""
+    url = e.get("original_url") or ""
+    if JOB_PAGE_RE.search(url) and e.get("link") != url:
+        e.setdefault("handshake_link", e.get("link", ""))
+        e["link"] = url
+
+
 def _handshake_links(r):
     return {k: r[k] for k in ("closes", "employer_url", "original_url") if r.get(k)}
 
@@ -7145,6 +7160,8 @@ def _merge_handshake(queue, cfg, counts):
     for e in queue:
         if _from_handshake(e) and e["id"] in by_id:
             e.update(_handshake_links(by_id[e["id"]]))
+            if e.get("state") in HANDSHAKE_OPEN:
+                _point_at_original(e)
     open_count = len(queue)
     queue[:] = [e for e in queue if not (_from_handshake(e) and e.get("state") in HANDSHAKE_OPEN
                                          and (e.get("closes") or today) < today)]
@@ -7181,6 +7198,7 @@ def _merge_handshake(queue, cfg, counts):
             last_seen_live=None, miss_count=0, closed_on=None, closed_reason=None, repost_count=0, repost_of=None,
             reposted_on=None, lineage_root=eid, lineage_first_seen=today, ghost_status="Unclear", ghost_evidence="",
             **_handshake_links(r)))
+        _point_at_original(queue[-1])
         ids.add(eid)
         held.add(full)
         added += 1

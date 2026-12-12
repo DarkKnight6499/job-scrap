@@ -389,3 +389,19 @@ def test_platform_of_uses_the_company_ats_then_the_link_host():
     assert job_scout.platform_of({"company": "Beta"}, ats) == "Other / custom"
     assert job_scout.platform_of({"company": "Gone", "link": "https://jobs.lever.co/x"}, ats) == "Lever / Ashby"
     assert job_scout.platform_of({"company": "Acme", "source": job_scout.HANDSHAKE_SOURCE}, ats) == "Handshake"
+
+
+def test_only_a_link_naming_one_job_becomes_the_row_link():
+    hs = "https://app.joinhandshake.com/public/jobs/1"
+    for url in ("https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/Phoenix/Analyst_26026502",
+                "https://phg.tbe.taleo.net/ats/requisition.jsp?org=ALLETE&cws=43&rid=6094",
+                "https://jobs.ashbyhq.com/cheiron/7b17db14-aeb6-4dbe-a731-990e5a6c7fda"):
+        e = dict(link=hs, original_url=url)
+        job_scout._point_at_original(e)
+        job_scout._point_at_original(e)
+        assert e["link"] == url and e["handshake_link"] == hs
+    for url in ("https://rb.wd5.myworkdayjobs.com/FRS", "https://jobs.jobvite.com/carfax/p/benefits",
+                "http://employees-virginiahousing.icims.com/"):
+        e = dict(link=hs, original_url=url)
+        job_scout._point_at_original(e)
+        assert e["link"] == hs and "handshake_link" not in e

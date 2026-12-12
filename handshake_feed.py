@@ -123,7 +123,8 @@ def links(posting):
     org = posting.get("hiringOrganization")
     site = str(org.get("sameAs") or "").strip() if isinstance(org, dict) else ""
     found = (m.group(0).rstrip(".,;:)") for m in ORIGINAL_RE.finditer(html.unescape(str(posting.get("description") or ""))))
-    original = next((u for u in found if "joinhandshake" not in u), "")
+    urls = [u for u in found if "joinhandshake" not in u]
+    original = next((u for u in urls if job_scout.JOB_PAGE_RE.search(u)), urls[0] if urls else "")
     return dict(employer_url=site if site.lower().startswith("http") else "", original_url=original)
 
 
