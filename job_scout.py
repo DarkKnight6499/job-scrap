@@ -6067,7 +6067,7 @@ function copyText(text) {
       c.el.textContent = c.label + '(' + n + ')';
     });
   }
-  ['filterSearchBtn', 'optOnlyBtn', 'springBtn', 'lowOddsBtn', 'expMin', 'expMax', 'expIncludeNA', 'expReset', 'dateMin', 'dateMax', 'dateIncludeNA'].forEach(function(id) {
+  ['filterSearchBtn', 'optOnlyBtn', 'springBtn', 'lowOddsBtn', 'hsSelect', 'expMin', 'expMax', 'expIncludeNA', 'expReset', 'dateMin', 'dateMax', 'dateIncludeNA'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.addEventListener(el.tagName === 'BUTTON' ? 'click' : 'change', function() {
       setTimeout(function() { applyCategory(); applyCompany(); applyLocation(); }, 0);
@@ -6354,6 +6354,8 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
             role = f'<span class="optbadge" title="{_ev}">No H1B</span>' + role
         if low:
             role = f'<span class="lowodds" title="{html.escape(low_odds_title(low))}">Low odds</span>' + role
+        if _from_handshake(e):
+            role = '<span class="hsbadge" title="from Handshake public job pages">Handshake</span>' + role
         role_cell = (f'<a href="{html.escape(e["link"])}" target="_blank" rel="noopener">{role}</a>'
                      if not closed else role)
         if e.get("career_link") and not closed:  # after the role link: page scripts read the first anchor
@@ -6373,6 +6375,8 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
             opt_data += ' data-spring="1"'
         if low:
             opt_data += ' data-lowodds="1"'
+        if _from_handshake(e):
+            opt_data += ' data-hs="1"'
         row_class = e["state"] + (" closed" if closed else "")
         if e.get("posted_source") == "approx":
             posted_title = ("approximate - this source gives only a relative age (Posted N Days Ago) or an update date for "
@@ -6481,6 +6485,7 @@ summary {{ cursor: pointer; font-weight: 600; padding: 4px 0; }}
 #springLbl:has(input:checked) {{ background: #cfe4f3; border-color: #2f77ad; }}
 #lowOddsLbl {{ color: #92400e; border-color: #f59e0b; }}
 #lowOddsLbl:has(input:checked) {{ background: #fde9c4; border-color: #d97706; }}
+.hsbadge {{ font-size: 0.7rem; color: #fff; background: #6d28d9; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; white-space: nowrap; }}
 .lowodds {{ font-size: 0.7rem; color: #3b2600; background: #f59e0b; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }}
 .optbadge {{ font-size: 0.7rem; color: #fff; background: #c0392b; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }}
 #expReset {{ margin-left: auto; color: #555; }}
@@ -6551,6 +6556,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
 <label class="chip" id="optOnlyLbl" title="Show only roles that refuse employer sponsorship but do not exclude OPT or STEM OPT"><input type="checkbox" id="optOnlyBtn"> No H1B only</label>
 <label class="chip" id="springLbl" title="Filter Spring 2027 programs and spring, winter or off-cycle internships"><input type="checkbox" id="springBtn"> Spring only</label>
 <label class="chip" id="lowOddsLbl" title="Hide roles at companies listed in data/low_odds.json"><input type="checkbox" id="lowOddsBtn"> Hide low odds</label>
+<label class="chip" title="Leads from Handshake's public job pages">Handshake <select id="hsSelect"><option value="all">show</option><option value="only">only</option><option value="hide">hide</option></select></label>
 </div>
 <div class="fb-row">
 <span class="lbl">Experience (years)</span>
@@ -6607,6 +6613,8 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
   var springBtn = document.getElementById('springBtn');  // checkbox: show only Spring 2027 rows
   var springMode = 'all';
   var lowOddsBtn = document.getElementById('lowOddsBtn');  // checkbox: hide rows at low-odds companies
+  var hsSelect = document.getElementById('hsSelect');  // all rows, Handshake only, or no Handshake
+  function hsOk(tr) {{ return hsSelect.value === 'all' || ((tr.getAttribute('data-hs') === '1') === (hsSelect.value === 'only')); }}
   var rows = Array.prototype.slice.call(document.querySelectorAll('table tbody tr'));
   var forcedOpen = [];
   function setOpt(mode) {{ optMode = mode === 'no' ? 'no' : 'all'; optBtn.checked = optMode === 'no'; }}
@@ -6688,7 +6696,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
         // numeric range filter (they didn't fail the check, they just have nothing to check).
         expMatch = rank === -1 ? expIncludeNA.checked : (rank >= lo && rank <= hi);
       }}
-      var match = textMatch && expMatch && dateOk(tr) && (optMode === 'all' || ((tr.getAttribute('data-opt') === '1') === (optMode === 'no'))) && (springMode === 'all' || ((tr.getAttribute('data-spring') === '1') === (springMode === 'only'))) && !(lowOddsBtn.checked && tr.getAttribute('data-lowodds') === '1');
+      var match = textMatch && expMatch && dateOk(tr) && (optMode === 'all' || ((tr.getAttribute('data-opt') === '1') === (optMode === 'no'))) && (springMode === 'all' || ((tr.getAttribute('data-spring') === '1') === (springMode === 'only'))) && !(lowOddsBtn.checked && tr.getAttribute('data-lowodds') === '1') && hsOk(tr);
       tr.classList.toggle('hidden-by-filter', !match);
       if (match) {{
         shown++;
@@ -6696,7 +6704,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
         if (details && !details.open) {{ details.open = true; forcedOpen.push(details); }}
       }}
     }});
-    countEl.textContent = (raw || expActive || dateActive() || optMode !== 'all' || springMode !== 'all' || lowOddsBtn.checked) ? ('showing ' + shown + ' of ' + rows.length) : '';
+    countEl.textContent = (raw || expActive || dateActive() || optMode !== 'all' || springMode !== 'all' || lowOddsBtn.checked || hsSelect.value !== 'all') ? ('showing ' + shown + ' of ' + rows.length) : '';
     try {{
       localStorage.setItem('jobScoutFilter', box.value);
       localStorage.setItem('jobScoutExpMin', expMin.value);
@@ -6708,6 +6716,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
       localStorage.setItem('jobScoutH1bMode', optMode);
       localStorage.setItem('jobScoutSpring', springMode);
       localStorage.setItem('jobScoutHideLowOdds', lowOddsBtn.checked ? '1' : '0');
+      localStorage.setItem('jobScoutHandshake', hsSelect.value);
     }} catch (e) {{}}
   }}
 
@@ -6722,6 +6731,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
     setOpt('all');
     setSpring('all');
     lowOddsBtn.checked = false;
+    hsSelect.value = 'all';
     apply();
   }});
 
@@ -6743,10 +6753,12 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
     setOpt(localStorage.getItem('jobScoutH1bMode'));
     setSpring(localStorage.getItem('jobScoutSpring') || (localStorage.getItem('jobScoutHideSpring') === '1' ? 'hide' : 'all'));
     lowOddsBtn.checked = localStorage.getItem('jobScoutHideLowOdds') === '1';
+    hsSelect.value = localStorage.getItem('jobScoutHandshake') || 'all';
   }} catch (e) {{}}
   optBtn.addEventListener('change', function() {{ setOpt(optBtn.checked ? 'no' : 'all'); apply(); }});
   springBtn.addEventListener('change', function() {{ setSpring(springBtn.checked ? 'only' : 'all'); apply(); }});
   lowOddsBtn.addEventListener('change', apply);
+  hsSelect.addEventListener('change', apply);
   searchBtn.addEventListener('click', apply);
   box.addEventListener('keydown', function(e) {{ if (e.key === 'Enter') {{ e.preventDefault(); apply(); }} }});
   expMin.addEventListener('change', apply);
