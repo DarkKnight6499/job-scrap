@@ -2790,7 +2790,8 @@
      "derivative",
      "derivatives"
     ]
-   }
+   },
+   {"terms": ["operations associate"], "unless": ["treasury", "cash", "liquidity", "collateral", "margin", "margins", "trade", "trades", "trading", "securities", "derivatives", "fx", "commodities", "energy markets", "investment", "investments", "investor", "portfolio", "capital markets", "fund", "funds", "wealth", "finance", "financial", "risk", "credit"]}
   ]
  },
  "companies": [
