@@ -6359,6 +6359,13 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
         if e.get("career_link") and not closed:  # after the role link: page scripts read the first anchor
             role_cell += (f' <a class="career" href="{html.escape(e["career_link"])}" target="_blank" rel="noopener"'
                           f' title="the same posting on the employer\'s own career site">career site</a>')
+        if _from_handshake(e) and not closed:
+            if e.get("original_url"):
+                role_cell += (f' <a class="career" href="{html.escape(e["original_url"])}" target="_blank" rel="noopener"'
+                              f' title="the posting link named in the job description">original posting</a>')
+            elif e.get("employer_url"):
+                role_cell += (f' <a class="career" href="{html.escape(e["employer_url"])}" target="_blank" rel="noopener"'
+                              f' title="the employer\'s website as listed on Handshake">company site</a>')
         row_title = ""
         if closed:
             row_title = (f' title="closed {html.escape(e["closed_on"])} ({html.escape(e.get("closed_reason") or "")}); '
@@ -7051,6 +7058,10 @@ def _from_handshake(e):
     return e.get("source") == HANDSHAKE_SOURCE
 
 
+def _handshake_links(r):
+    return {k: r[k] for k in ("closes", "employer_url", "original_url") if r.get(k)}
+
+
 def _employer_key(name):
     """The whole employer name without legal suffixes, so "Acme, LLC" and "Acme" are one employer."""
     from lca_sponsors import SUFFIX
@@ -7090,18 +7101,28 @@ def _merge_handshake(queue, cfg, counts):
     counts["handshake_dropped"] = len(queue) - len(keep)
     queue[:] = keep
 
+    leads = load_json(HOME / "handshake_jobs.json", []) + load_json(HOME / "handshake_laptop_jobs.json", [])
+    today = date.today().isoformat()
+    by_id = {f"handshake:{r['id']}": r for r in leads}
+    for e in queue:
+        if _from_handshake(e) and e["id"] in by_id:
+            e.update(_handshake_links(by_id[e["id"]]))
+    open_count = len(queue)
+    queue[:] = [e for e in queue if not (_from_handshake(e) and e.get("state") in HANDSHAKE_OPEN
+                                         and (e.get("closes") or today) < today)]
+    counts["handshake_expired"] = open_count - len(queue)
+
     ids = {e["id"] for e in queue}
     held = {(*key(e.get("company"), e.get("role")), identity_lib.normalize(e.get("location")))
             for e in queue if _from_handshake(e)}
-    today = date.today().isoformat()
     cutoff = (date.today() - timedelta(days=PRUNE_AFTER_DAYS)).isoformat()
     added = 0
-    for r in load_json(HOME / "handshake_jobs.json", []) + load_json(HOME / "handshake_laptop_jobs.json", []):
+    for r in leads:
         eid = f"handshake:{r['id']}"
         k = key(r["company"], r["title"])
         full = (*k, identity_lib.normalize(r.get("location")))
         c = configured.get(_employer_key(r["company"]))
-        if eid in ids or k in board or full in held:
+        if eid in ids or k in board or full in held or (r.get("closes") or today) < today:
             continue
         if (r.get("posted") or r.get("first_seen") or today)[:10] < cutoff:
             continue  # already past the prune age: adding it would only prune it again
@@ -7120,14 +7141,15 @@ def _merge_handshake(queue, cfg, counts):
             kw_hits=r.get("kw_hits", []),
             state={"Blocked": "auto_blocked", "OPT Only": "opt_only"}.get(spons, "new"), first_run=False,
             last_seen_live=None, miss_count=0, closed_on=None, closed_reason=None, repost_count=0, repost_of=None,
-            reposted_on=None, lineage_root=eid, lineage_first_seen=today, ghost_status="Unclear", ghost_evidence=""))
+            reposted_on=None, lineage_root=eid, lineage_first_seen=today, ghost_status="Unclear", ghost_evidence="",
+            **_handshake_links(r)))
         ids.add(eid)
         held.add(full)
         added += 1
     counts["handshake_added"] = added
-    if added or counts["handshake_dropped"] or counts["handshake_filtered"]:
+    if added or counts["handshake_dropped"] or counts["handshake_filtered"] or counts["handshake_expired"]:
         print(f"handshake: {added} leads queued, {counts['handshake_dropped']} dropped as already on a board, "
-              f"{counts['handshake_filtered']} dropped by the filters")
+              f"{counts['handshake_filtered']} dropped by the filters, {counts['handshake_expired']} closed")
 
 
 def _drop_location_filtered(queue, filters, counts):

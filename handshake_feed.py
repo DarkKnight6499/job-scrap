@@ -111,6 +111,22 @@ def _place(posting):
     return ""
 
 
+# an employer's own posting: an ATS host, or a careers/jobs path that names one job
+ORIGINAL_RE = re.compile(r"https?://[^\s\"'<>\\]*?(?:myworkdayjobs|greenhouse\.io|lever\.co|ashbyhq|icims|smartrecruiters|"
+                         r"bamboohr|jobvite|taleo\.net|oraclecloud|successfactors|ultipro|paylocity|workforcenow|dayforcehcm|"
+                         r"workable|rippling|breezy\.hr|recruitee|applytojob|paycomonline|/careers?/[^\s\"'<>]*\d|"
+                         r"/jobs?/[^\s\"'<>]*\d)[^\s\"'<>\\]*", re.I)
+
+
+def links(posting):
+    """The employer's website, and the posting's own page when the description names one."""
+    org = posting.get("hiringOrganization")
+    site = str(org.get("sameAs") or "").strip() if isinstance(org, dict) else ""
+    found = (m.group(0).rstrip(".,;:)") for m in ORIGINAL_RE.finditer(html.unescape(str(posting.get("description") or ""))))
+    original = next((u for u in found if "joinhandshake" not in u), "")
+    return dict(employer_url=site if site.lower().startswith("http") else "", original_url=original)
+
+
 def read_description(row, text, keywords):
     """Sponsorship, experience, salary and keyword fields from the posting's text, which is not stored."""
     row["description_status"] = "ok" if text else "failed"
@@ -154,7 +170,8 @@ def parse_job_page(page, job_id, keywords=()):
     pay = job_scout._jsonld_pay(page)
     row = dict(id=str(job_id), company=employer, title=title, location=place, link=JOB_URL.format(id=job_id),
                posted=posted if re.match(r"\d{4}-\d{2}-\d{2}$", posted) else "", salary=pay or "",
-               employment_type=_clean(posting.get("employmentType")), source="handshake-public")
+               employment_type=_clean(posting.get("employmentType")), source="handshake-public", closes=valid,
+               **links(posting))
     return read_description(row, job_scout.strip_html(str(posting.get("description") or "")), keywords)
 
 
@@ -441,6 +458,27 @@ def sync():
         return {}
 
 
+def refresh(leads, workers):
+    """Re-reads rows saved before closing dates and employer links were kept. A page now gone or expired is closed."""
+    stale = [r for r in leads if "employer_url" not in r]
+    yesterday = (date.today() - timedelta(days=1)).isoformat()
+    with ThreadPoolExecutor(max(1, workers)) as ex:
+        for start in range(0, len(stale), BATCH):
+            batch = stale[start:start + BATCH]
+            pages = list(ex.map(_read_page, [r["id"] for r in batch]))
+            if sum(page is None for page in pages) >= ERROR_STOP:
+                print("refresh stopped: pages are being refused or timing out", file=sys.stderr)
+                return
+            for r, page in zip(batch, pages):
+                if page is None:
+                    continue
+                row = parse_job_page(page, r["id"]) if page else None
+                r.update({k: row[k] for k in ("closes", "employer_url", "original_url")} if row
+                         else dict(closes=yesterday, employer_url="", original_url=""))
+            atomic_json.write(str(LAPTOP_JOBS), leads)
+            print(f"refresh: {start + len(batch)}/{len(stale)} saved rows re-read", flush=True)
+
+
 def run_laptop(a):
     """The catch-up from the laptop. Until the cloud job has saved a run it reads the newest jobs first; once the cloud
     is reading those, it reads upward from the cutoff to meet it."""
@@ -455,6 +493,7 @@ def run_laptop(a):
         state = dict(lo=first, upto=first - 1)
     leads = _load(LAPTOP_JOBS, [])
     cloud, done_batches = sync(), 0
+    refresh(leads, a.workers)
     print(f"laptop catch-up: ids from {state['upto'] + 1}, newest first until the cloud job runs", flush=True)
     while True:
         newest_first = cloud.get("backlog_below") is None

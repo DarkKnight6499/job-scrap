@@ -1,4 +1,5 @@
 """Offline tests for handshake_feed.py: page parsing, the watermark, sponsor matching and one full run (no network)."""
+import collections
 import json
 from datetime import date, timedelta
 
@@ -359,3 +360,24 @@ def test_laptop_reads_the_newest_first_while_the_cloud_has_not_run(tmp_path, mon
     ids = [r["id"] for r in json.loads((tmp_path / "handshake_laptop_jobs.json").read_text())]
     assert ids[:2] == ["6", "5"]
     assert len(ids) == len(set(ids)) and {"6", "5", "4", "3"} <= set(ids)
+
+
+def test_links_prefers_the_posting_url_and_keeps_the_website():
+    got = hf.links({"hiringOrganization": {"sameAs": "https://acme.com"},
+                                "description": '<a href="https://acme.bamboohr.com/careers/21">Apply</a>.'})
+    assert got == {"employer_url": "https://acme.com", "original_url": "https://acme.bamboohr.com/careers/21"}
+    assert hf.links({"description": "see https://acme.com/about"})["original_url"] == ""
+
+
+def test_scout_drops_closed_leads_and_links_queued_ones(tmp_path, monkeypatch):
+    monkeypatch.setattr(job_scout, "HOME", tmp_path)
+    leads = [_lead(1, "Acme", "Financial Analyst", closes="2000-01-01"),
+             _lead(2, "Beta", "Financial Analyst", closes="2099-01-01",
+                   employer_url="https://beta.com")]
+    (tmp_path / "handshake_jobs.json").write_text(json.dumps(leads), encoding="utf-8")
+    old = dict(id="handshake:9", source=job_scout.HANDSHAKE_SOURCE, state="new", company="Gone",
+               role="Financial Analyst", location="New York, NY", link="", closes="2000-01-01")
+    queue, counts = [old], collections.Counter()
+    job_scout._merge_handshake(queue, {"companies": [], "filters": {}}, counts)
+    assert [e["id"] for e in queue] == ["handshake:2"] and counts["handshake_expired"] == 1
+    assert queue[0]["employer_url"] == "https://beta.com"
