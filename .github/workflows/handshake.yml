@@ -1,0 +1,77 @@
+name: handshake
+
+# Reads Handshake's public job pages (handshake_feed.py): the public jobs sitemap, then each job page it has not read
+# before (first a one-time hourly catch-up of jobs posted in the last 30 days, then daily). No sign-in. Rows that pass the scout's title and location filters go to data/handshake_jobs.json, flagged when
+# the employer is an H-1B LCA sponsor on the Not covered list. On main the data files are committed; a manual run on any
+# other branch is a dry run whose log is committed back to that branch.
+on:
+  schedule:
+    # hourly while the one-time catch-up of the last 30 days runs, then the Check step lets only the 11:17 run through
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: "job pages to read this run"
+        default: "6000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: handshake-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check whether this hour's run is needed
+        id: due
+        run: |
+          # once data/handshake_state.json says the catch-up is done, only the daily 11:17 UTC run (or a manual one) reads
+          done=$(python3 -c "import json;print(json.load(open('data/handshake_state.json')).get('backlog_done', False))" 2>/dev/null || echo False)
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$done" != "True" ] || [ "$(date -u +%H)" = "11" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "catch-up done; skipping this hourly run"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.due.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Read new public job pages
+        if: steps.due.outputs.run == 'true'
+        run: |
+          set -o pipefail
+          # on a branch: a dry run over the newest 8,000 public jobs, to measure how many Not covered sponsors post there
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then mode="--workers 3"; else mode="--dry-run --backfill 8000 --max-pages 8000 --workers 3"; fi
+          python -u handshake_feed.py --max-pages "${{ github.event.inputs.max_pages || '6000' }}" $mode 2> handshake_errors.log | tee handshake.log
+          echo "page errors: $(grep -c '^!' handshake_errors.log || true)" | tee -a handshake.log
+          grep -E "^(sitemap|read|sponsors seen|catch-up)" handshake.log >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.due.outputs.run == 'true'
+        with:
+          name: handshake-log
+          path: handshake.log
+
+      - name: Commit
+        if: steps.due.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            git add data/handshake_jobs.json data/handshake_candidates.json data/handshake_state.json
+            msg="Handshake public jobs [skip ci]"
+          else
+            git add -f handshake.log
+            msg="Handshake dry-run log [skip ci]"
+          fi
+          git commit -m "$msg" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
+          exit 1
