@@ -46,6 +46,7 @@ jobs:
 
       - name: Read new public job pages
         if: steps.due.outputs.run == 'true'
+        timeout-minutes: 60  # under the job limit, so the commit step still runs and keeps what was saved
         run: |
           set -o pipefail
           # on a branch: a dry run over the newest 8,000 public jobs, to measure how many Not covered sponsors post there
@@ -61,7 +62,7 @@ jobs:
           path: handshake.log
 
       - name: Commit
-        if: steps.due.outputs.run == 'true'
+        if: always() && steps.due.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"

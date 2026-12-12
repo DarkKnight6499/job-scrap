@@ -305,3 +305,22 @@ def test_description_sets_sponsorship():
     page = JSONLD_PAGE.replace('"employmentType"', '"description":"<p>We will not sponsor visas for this role.</p>","employmentType"')
     r = hf.parse_job_page(page, 8)
     assert r["description_status"] == "ok" and r["sponsorship_status"] == "OPT Only"
+
+
+def test_a_run_that_dies_partway_keeps_the_finished_batches(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(hf, "BATCH", 1)
+    _setup(tmp_path, monkeypatch, {1: JSONLD_PAGE, 2: HEAD_ONLY_PAGE}, state={"watermark": 0, "backlog_done": True})
+    real = hf.parse_job_page
+
+    def dies_on_two(page, job_id, keywords=()):
+        if job_id == 2:
+            raise RuntimeError("boom")
+        return real(page, job_id, keywords)
+    monkeypatch.setattr(hf, "parse_job_page", dies_on_two)
+    try:
+        hf.main([])
+    except RuntimeError:
+        pass
+    assert [r["company"] for r in json.loads((tmp_path / "handshake_jobs.json").read_text())] == ["Arena Investors"]
+    assert _state(tmp_path)["watermark"] == 1
+    assert "new: 1/2 pages tried" in capsys.readouterr().out

@@ -30,6 +30,7 @@ Outputs:
     python handshake_feed.py --parse-file page.html      # parse one saved job page and print the row
 """
 import argparse
+import copy
 import html
 import json
 import re
@@ -288,6 +289,37 @@ def run(a):
     tracked = tracked_keys()
     rows, read, gone, errors = [], 0, 0, 0
     stopped, reached_cutoff = False, False
+    today = date.today().isoformat()
+    cutoff = (date.today() - timedelta(days=KEEP_DAYS)).isoformat()
+    old = json.loads(JOBS_OUT.read_text(encoding="utf-8")) if JOBS_OUT.exists() else []
+
+    def is_lead(r):
+        return r["passes_filters"] and (_key(r["company"]), _key(r["title"])) not in tracked
+
+    def save():
+        """Writes the three files for the pages read so far, so a run that dies partway keeps them."""
+        cursor = below if a.backlog else None  # without the catch-up nothing older is owed
+        done = reached_cutoff or cursor is None or not any(i < cursor for i in all_ids)
+        hits = copy.deepcopy(state.get("sponsors_seen", {}))
+        for r in rows:
+            if r["sponsor"]:
+                h = hits.setdefault(r["sponsor_name"], dict(jobs=0, last_id="", titles=[]))
+                h["jobs"] += 1
+                h["last_id"] = r["id"]
+                h["titles"] = (h["titles"] + [r["title"]])[-5:]
+        leads = [dict(r, first_seen=today) for r in rows if is_lead(r)]
+        if not a.dry_run:
+            have = {r["id"] for r in leads}
+            kept = [r for r in old if r.get("first_seen", "") >= cutoff and r.get("id") not in have] + leads
+            atomic_json.write(str(JOBS_OUT), kept)
+            atomic_json.write(str(CANDIDATES_OUT), sorted({r["company"] for r in kept if not r.get("has_board")}))
+            done_on = state.get("backlog_done_on") or (today if done else None)
+            atomic_json.write(str(STATE), dict(watermark=last_ok, backlog_below=cursor, backlog_done=done,
+                                               backlog_done_on=done_on, read_on=today, sitemap_jobs=len(all_ids),
+                                               pages_read_total=state.get("pages_read_total", 0) + read,
+                                               sponsors_seen=hits))
+        return hits, done, cursor, leads
+
     with ThreadPoolExecutor(max(1, a.workers)) as ex:
         for part, todo in (("new", new), ("backlog", old_ids)):
             for start in range(0, len(todo), BATCH):
@@ -309,30 +341,28 @@ def run(a):
                         if row:
                             batch_rows.append(classify(row, sponsors, boards, filters))
                 rows += batch_rows
+                for r in batch_rows:  # printed as found, not held for the end of the run
+                    if r["sponsor"]:
+                        print(f"  ON HANDSHAKE {r['sponsor_name']} | {r['title']} | {r['location']} | {r['link']}")
+                    if is_lead(r):
+                        print(f"  {'SPONSOR ' if r['sponsor'] else ''}{r['company']} | {r['title']} | "
+                              f"{r['location']} | {r['link']}")
                 # whole batches in order, so every id between the old cursor and this one has been tried
                 if part == "new":
                     last_ok = batch[-1]
-                    continue
-                below = batch[-1]
-                dated = [r["posted"] for r in batch_rows if r["posted"]]
-                if dated and max(dated) < cutoff_day:  # a whole batch posted before the cutoff: the catch-up is done
-                    reached_cutoff = True
+                else:
+                    below = batch[-1]
+                    dated = [r["posted"] for r in batch_rows if r["posted"]]
+                    # a whole batch posted before the cutoff: the catch-up is done
+                    reached_cutoff = bool(dated) and max(dated) < cutoff_day
+                save()
+                print(f"{part}: {start + len(batch)}/{len(todo)} pages tried, {len(rows)} jobs, "
+                      f"{sum(map(is_lead, rows))} leads so far", flush=True)
+                if reached_cutoff:
                     break
             if stopped or reached_cutoff:
                 break
-    if not a.backlog:
-        below = None  # without the catch-up nothing older is owed
-    backlog_done = reached_cutoff or below is None or not any(i < below for i in all_ids)
-    today = date.today().isoformat()
-    hits = state.get("sponsors_seen", {})
-    for r in rows:
-        if r["sponsor"]:
-            h = hits.setdefault(r["sponsor_name"], dict(jobs=0, last_id="", titles=[]))
-            h["jobs"] += 1
-            h["last_id"] = r["id"]
-            h["titles"] = (h["titles"] + [r["title"]])[-5:]
-    leads = [dict(r, first_seen=today) for r in rows if r["passes_filters"]
-             and (_key(r["company"]), _key(r["title"])) not in tracked]
+    hits, backlog_done, below, leads = save()
     sponsor_rows = [r for r in rows if r["sponsor"]]
     print(f"read {read} pages ({gone} removed, {errors} errors), {len(rows)} jobs at {len({r['company'] for r in rows})} employers; "
           f"{len(sponsor_rows)} jobs at {len({r['sponsor_name'] for r in sponsor_rows})} Not covered sponsors; "
@@ -343,22 +373,8 @@ def run(a):
     days = sorted(r["posted"] for r in rows if r["posted"])
     if days:
         print(f"posted dates of the pages read: {days[0]} to {days[-1]} ({len(days)} dated)")
-    for r in sorted(sponsor_rows, key=lambda r: (r["sponsor_name"], r["title"])):
-        print(f"  ON HANDSHAKE {r['sponsor_name']} | {r['title']} | {r['location']} | {r['link']}")
-    for r in sorted(leads, key=lambda r: (not r["sponsor"], r["company"])):
-        print(f"  {'SPONSOR ' if r['sponsor'] else ''}{r['company']} | {r['title']} | {r['location']} | {r['link']}")
     if a.dry_run:
         return 0
-    cutoff = (date.today() - timedelta(days=KEEP_DAYS)).isoformat()
-    old = json.loads(JOBS_OUT.read_text(encoding="utf-8")) if JOBS_OUT.exists() else []
-    have = {r["id"] for r in leads}
-    kept = [r for r in old if r.get("first_seen", "") >= cutoff and r.get("id") not in have] + leads
-    atomic_json.write(str(JOBS_OUT), kept)
-    atomic_json.write(str(CANDIDATES_OUT), sorted({r["company"] for r in kept if not r.get("has_board")}))
-    done_on = state.get("backlog_done_on") or (today if backlog_done else None)
-    atomic_json.write(str(STATE), dict(watermark=last_ok, backlog_below=below, backlog_done=backlog_done,
-                                       backlog_done_on=done_on, read_on=today, sitemap_jobs=len(all_ids),
-                                       pages_read_total=state.get("pages_read_total", 0) + read, sponsors_seen=hits))
     print("wrote", JOBS_OUT.name, CANDIDATES_OUT.name, STATE.name)
     return 0
 
