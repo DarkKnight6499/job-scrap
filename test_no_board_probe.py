@@ -54,3 +54,24 @@ def test_summary_counts_unique_sponsors(tmp_path, capsys):
     nb.main(["summary", str(a), str(b)])
     out = capsys.readouterr().out
     assert out.startswith("sponsors with a board found: 2;")
+
+
+def test_name_verdict_needs_the_firm_name_in_the_postings():
+    body = json.dumps({"jobs": [{"content": "&lt;p&gt;Sands Capital is an active, long-term investor..."}]})
+    assert nb.name_verdict("Sands Capital Management", body) == "likely"
+    assert nb.name_verdict("Sands Capital Management LLC", "Join Sands Capital Management today") == "confirmed"
+    assert nb.name_verdict("Spark Capital Partners", "Spark Advisors helps Medicare clients") == "no"
+    assert nb.name_verdict("Oscar Management", "Oscar Health is hiring") == "no"
+
+
+def test_verify_reads_the_report(tmp_path, capsys):
+    rep = tmp_path / "r.txt"
+    rep.write_text("sponsors with a board found: 2; by ATS: {}\n"
+                   "Wolfe Research | jazzhr | wolferesearch | jobs 5 | verify | slug guess\n"
+                   "Spark Capital Partners | greenhouse | sparkadvisors | jobs 9 | verify | directory (Spark Advisors)\n")
+    replies = {"https://wolferesearch.applytojob.com/apply": "Wolfe Research, LLC is hiring",
+               "https://boards-api.greenhouse.io/v1/boards/sparkadvisors/jobs?content=true": "Spark Advisors"}
+    nb.cmd_verify(type("A", (), {"report": str(rep)}), fetch=lambda u: replies.get(u, ""))
+    out = capsys.readouterr().out.splitlines()
+    assert out[0] == 'verified: {"confirmed": 1, "no": 1}'
+    assert out[1].startswith("CONFIRMED | Wolfe Research") and out[2].startswith("NO        | Spark Capital")

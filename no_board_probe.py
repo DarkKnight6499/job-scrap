@@ -20,7 +20,12 @@ another firm's.
 
     python no_board_probe.py directory [--csv lastround.csv] [--shard 0/1] > directory.log
     python no_board_probe.py slugs [--shard 3/12] > slugs.log
-    python no_board_probe.py summary directory.log slugs.log [handshake.log]
+    python no_board_probe.py summary directory.log slugs.log
+    python no_board_probe.py verify no_board_report.txt > no_board_verified.txt
+
+verify reads each hit's postings with their text and looks for the firm's own name: "confirmed" when the full name
+(legal suffixes dropped) appears, "likely" when its first two words do, "no" otherwise. Only confirmed and likely rows
+are worth adding; a "no" is usually a different firm whose name shares a core word.
 """
 import argparse
 import csv
@@ -167,6 +172,52 @@ def slug_hit(name, fetch=get):
     return None
 
 
+TEXT_API = {  # list calls that carry each posting's text, so the employer's own name can be looked for
+    "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{s}/jobs?content=true",
+    "lever": "https://api.lever.co/v0/postings/{s}?mode=json",
+    "ashby": "https://api.ashbyhq.com/posting-api/job-board/{s}?includeCompensation=true",
+    "smartrecruiters": "https://api.smartrecruiters.com/v1/companies/{s}/postings",
+    "workable": "https://apply.workable.com/api/v1/widget/accounts/{s}?details=true",
+    "rippling": "https://ats.rippling.com/{s}/jobs",
+    "pinpoint": "https://{s}.pinpointhq.com/postings.json",
+    "recruitee": "https://{s}.recruitee.com/api/offers/",
+    "teamtailor": "https://{s}.teamtailor.com/jobs.rss",
+    "jazzhr": "https://{s}.applytojob.com/apply",
+    "careerpuck": "https://api.careerpuck.com/v1/public/job-boards/{s}",
+}
+
+
+def name_phrases(name):
+    """(full name, first two words) in lower case, legal suffixes and parentheses dropped."""
+    low = re.sub(r"\(.*?\)", " ", name.lower().replace("&", " and "))
+    ws = [w for w in re.findall(r"[a-z0-9]+", low) if w not in SUFFIXES] or re.findall(r"[a-z0-9]+", low)
+    return " ".join(ws), " ".join(ws[:2])
+
+
+def name_verdict(name, body):
+    text = " ".join(re.findall(r"[a-z0-9]+", (body or "").lower().replace("&amp;", " and ").replace("&", " and ")))
+    full, short = name_phrases(name)
+    if f" {full} " in f" {text} ":
+        return "confirmed"
+    if len(short.split()) == 2 and f" {short} " in f" {text} ":
+        return "likely"
+    return "no"
+
+
+def cmd_verify(a, fetch=get):
+    rows = [[p.strip() for p in ln.split("|")] for ln in Path(a.report).read_text(encoding="utf-8").splitlines()[1:] if ln.count("|") >= 4]
+    tally = {}
+    out = []
+    for parts in rows:
+        name, ats, slug = parts[0], parts[1], parts[2]
+        v = name_verdict(name, fetch(TEXT_API[ats].format(s=slug))) if ats in TEXT_API else "no"
+        tally[v] = tally.get(v, 0) + 1
+        out.append((v, " | ".join(parts)))
+    print(f"verified: {json.dumps(tally, sort_keys=True)}")
+    for v, ln in sorted(out, key=lambda x: ({"confirmed": 0, "likely": 1}.get(x[0], 2), x[1])):
+        print(f"{v.upper():9} | {ln}")
+
+
 def line(h):
     return f"HIT | {h['name']} | {h['ats']} | {h['slug']} | jobs {h['jobs']} | {h['check']} | {h['via']}"
 
@@ -215,8 +266,10 @@ def main(argv=None):
     s.add_argument("--shard")
     m = sub.add_parser("summary")
     m.add_argument("logs", nargs="+")
+    v = sub.add_parser("verify")
+    v.add_argument("report")
     a = ap.parse_args(argv)
-    return {"directory": cmd_directory, "slugs": cmd_slugs, "summary": cmd_summary}[a.cmd](a) or 0
+    return {"directory": cmd_directory, "slugs": cmd_slugs, "summary": cmd_summary, "verify": cmd_verify}[a.cmd](a) or 0
 
 
 if __name__ == "__main__":
