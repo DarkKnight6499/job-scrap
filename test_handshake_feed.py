@@ -391,17 +391,27 @@ def test_platform_of_uses_the_company_ats_then_the_link_host():
     assert job_scout.platform_of({"company": "Acme", "source": job_scout.HANDSHAKE_SOURCE}, ats) == "Handshake"
 
 
-def test_only_a_link_naming_one_job_becomes_the_row_link():
-    hs = "https://app.joinhandshake.com/public/jobs/1"
+def test_only_a_link_naming_one_job_is_opened_and_the_row_link_stays():
     for url in ("https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/Phoenix/Analyst_26026502",
-                "https://phg.tbe.taleo.net/ats/requisition.jsp?org=ALLETE&cws=43&rid=6094",
+                "https://jobs.smartrecruiters.com/AECOM2/744000151116840", "https://higher.gs.com/roles/183255",
                 "https://jobs.ashbyhq.com/cheiron/7b17db14-aeb6-4dbe-a731-990e5a6c7fda"):
-        e = dict(link=hs, original_url=url)
-        job_scout._point_at_original(e)
-        job_scout._point_at_original(e)
-        assert e["link"] == url and e["handshake_link"] == hs
+        assert job_scout._handshake_links({"original_url": url})["job_url"] == url
     for url in ("https://rb.wd5.myworkdayjobs.com/FRS", "https://jobs.jobvite.com/carfax/p/benefits",
                 "http://employees-virginiahousing.icims.com/"):
-        e = dict(link=hs, original_url=url)
-        job_scout._point_at_original(e)
-        assert e["link"] == hs and "handshake_link" not in e
+        assert "job_url" not in job_scout._handshake_links({"original_url": url})
+
+
+def test_lead_matching_a_board_row_by_loose_title_or_link_is_not_queued(tmp_path, monkeypatch):
+    monkeypatch.setattr(job_scout, "HOME", tmp_path)
+    leads = [_lead(1, "Acme", "Ratings Senior Analyst (NY) 2027"),
+             _lead(2, "Acme", "Credit Officer", original_url="https://acme.com/job/77"),
+             _lead(3, "Acme", "Risk Analyst", location="Boston, MA"),
+             _lead(4, "Acme", "Treasury Analyst", handshake_link="x")]
+    (tmp_path / "handshake_jobs.json").write_text(json.dumps(leads), encoding="utf-8")
+    board = [dict(id="Acme:1", company="Acme", role="Ratings Senior Analyst", location="New York, NY", state="new", link="a"),
+             dict(id="Acme:2", company="Acme", role="Officer, Lending", location="New York, NY", state="new",
+                  link="https://acme.com/job/77"),
+             dict(id="Acme:3", company="Acme", role="Risk Analyst (Hybrid)", location="Austin, TX", state="new", link="c")]
+    queue = list(board)
+    job_scout._merge_handshake(queue, {"companies": [], "filters": {}}, collections.Counter())
+    assert [e["id"] for e in queue if e["id"].startswith("handshake:")] == ["handshake:3", "handshake:4"]
