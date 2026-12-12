@@ -1,0 +1,90 @@
+name: lca-sponsors
+
+# Looks for the public job board of every new employer in data/lca_candidates.json (lca_sponsors.py build output:
+# small finance firms with certified H-1B LCAs for quant, risk, treasury and related titles, NYC metro ranked first).
+# discover_boards.py runs report-only across SHARDS parallel jobs, lca_sponsors.py verify reads each board found so the
+# match can be checked by eye, and the combined reports are committed back to the branch. Boards go into config.json by hand.
+# Start: python lca_sponsors.py build --files <LCA csv.gz/xlsx files, newest first> [--perm <PERM file>] (dol.gov refuses
+# runners, so the files come from the laptop; the Dec 2026 extracts are on branch raw-lca, lca_raw/), commit
+# data/lca_candidates.json to an lca-* branch and push. On main (manual dispatch) the reports are only uploaded.
+on:
+  push:
+    branches: ["lca-*"]
+    paths: ["data/lca_candidates.json", "lca_request.txt"]
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "all, nyc or us"
+        default: "all"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Need the laptop's ranking
+        run: test -f data/lca_candidates.json || { echo "::error::commit data/lca_candidates.json (lca_sponsors.py build) first"; exit 1; }
+
+      - name: Look for job boards
+        run: |
+          set -o pipefail
+          python lca_sponsors.py names --region "${{ github.event.inputs.region || 'all' }}" --shard "${{ matrix.shard }}/12" > names.txt
+          echo "$(wc -l < names.txt) employers in shard ${{ matrix.shard }}"
+          python -u discover_boards.py --retry --from-file names.txt | tee discover.log
+          python -u lca_sponsors.py verify discover.log | tee verify.log
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lca-shard-${{ matrix.shard }}
+          path: |
+            names.txt
+            discover.log
+            verify.log
+
+  combine:
+    needs: probe
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lca-shard-*
+          path: shards
+
+      - name: Combine shard reports
+        run: |
+          cat shards/*/names.txt > lca_names.txt
+          cat shards/*/discover.log > lca_discover.log
+          cat shards/*/verify.log > lca_verify.log
+          echo "employers $(wc -l < lca_names.txt), boards found $(grep -c ' | jobs ' lca_discover.log || true), read $(grep -c '^VERIFY' lca_verify.log || true)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lca-sponsors
+          path: |
+            lca_names.txt
+            lca_discover.log
+            lca_verify.log
+
+      - name: Commit reports to the branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -f lca_names.txt lca_discover.log lca_verify.log
+          git commit -m "LCA sponsor board reports [skip ci]" && git push
