@@ -1,0 +1,69 @@
+name: lca-sponsors
+
+# Ranks small finance employers that file H-1B LCAs for quant, risk and treasury roles (lca_sponsors.py),
+# then looks for each one's public job board (discover_boards.py, report only) and reads each board found
+# so the match can be checked by eye. Boards still go into config.json by hand through a PR.
+# A push to an lca-* branch runs it and commits the reports back to that branch; on main it only uploads them.
+on:
+  push:
+    branches: ["lca-*"]
+    paths: ["lca_sponsors.py", ".github/workflows/lca-sponsors.yml", "lca_request.txt"]
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "nyc, us or all"
+        default: "nyc"
+      limit:
+        description: "how many ranked employers to probe"
+        default: "150"
+      offset:
+        description: "skip this many ranked employers first"
+        default: "0"
+
+permissions:
+  contents: write
+
+jobs:
+  sponsors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install readers
+        run: python -m pip install python-calamine openpyxl
+
+      - name: Rank LCA sponsors
+        run: python -u lca_sponsors.py build
+
+      - name: Look for job boards
+        run: |
+          set -o pipefail
+          REGION="${{ github.event.inputs.region }}"; LIMIT="${{ github.event.inputs.limit }}"; OFFSET="${{ github.event.inputs.offset }}"
+          if [ -f lca_request.txt ]; then . ./lca_request.txt; fi
+          python lca_sponsors.py names --region "${REGION:-nyc}" --limit "${LIMIT:-150}" --offset "${OFFSET:-0}" > lca_names.txt
+          wc -l lca_names.txt
+          python -u discover_boards.py --retry --from-file lca_names.txt | tee lca_discover.log
+          python -u lca_sponsors.py verify lca_discover.log | tee lca_verify.log
+          git checkout -- data/board_discovery_log.json || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lca-sponsors
+          path: |
+            data/lca_candidates.json
+            lca_names.txt
+            lca_discover.log
+            lca_verify.log
+
+      - name: Commit reports to the branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -f data/lca_candidates.json lca_names.txt lca_discover.log lca_verify.log
+          git commit -m "LCA sponsor reports [skip ci]" && git push
