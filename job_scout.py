@@ -6067,7 +6067,7 @@ function copyText(text) {
       c.el.textContent = c.label + '(' + n + ')';
     });
   }
-  ['filterSearchBtn', 'optOnlyBtn', 'springBtn', 'lowOddsBtn', 'hsSelect', 'expMin', 'expMax', 'expIncludeNA', 'expReset', 'dateMin', 'dateMax', 'dateIncludeNA'].forEach(function(id) {
+  ['filterSearchBtn', 'optOnlyBtn', 'springBtn', 'lowOddsBtn', 'expMin', 'expMax', 'expIncludeNA', 'expReset', 'dateMin', 'dateMax', 'dateIncludeNA'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.addEventListener(el.tagName === 'BUTTON' ? 'click' : 'change', function() {
       setTimeout(function() { applyCategory(); applyCompany(); applyLocation(); }, 0);
@@ -6556,7 +6556,6 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
 <label class="chip" id="optOnlyLbl" title="Show only roles that refuse employer sponsorship but do not exclude OPT or STEM OPT"><input type="checkbox" id="optOnlyBtn"> No H1B only</label>
 <label class="chip" id="springLbl" title="Filter Spring 2027 programs and spring, winter or off-cycle internships"><input type="checkbox" id="springBtn"> Spring only</label>
 <label class="chip" id="lowOddsLbl" title="Hide roles at companies listed in data/low_odds.json"><input type="checkbox" id="lowOddsBtn"> Hide low odds</label>
-<label class="chip" title="Leads from Handshake's public job pages">Handshake <select id="hsSelect"><option value="all">show</option><option value="only">only</option><option value="hide">hide</option></select></label>
 </div>
 <div class="fb-row">
 <span class="lbl">Experience (years)</span>
@@ -6613,8 +6612,6 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
   var springBtn = document.getElementById('springBtn');  // checkbox: show only Spring 2027 rows
   var springMode = 'all';
   var lowOddsBtn = document.getElementById('lowOddsBtn');  // checkbox: hide rows at low-odds companies
-  var hsSelect = document.getElementById('hsSelect');  // all rows, Handshake only, or no Handshake
-  function hsOk(tr) {{ return hsSelect.value === 'all' || ((tr.getAttribute('data-hs') === '1') === (hsSelect.value === 'only')); }}
   var rows = Array.prototype.slice.call(document.querySelectorAll('table tbody tr'));
   var forcedOpen = [];
   function setOpt(mode) {{ optMode = mode === 'no' ? 'no' : 'all'; optBtn.checked = optMode === 'no'; }}
@@ -6696,7 +6693,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
         // numeric range filter (they didn't fail the check, they just have nothing to check).
         expMatch = rank === -1 ? expIncludeNA.checked : (rank >= lo && rank <= hi);
       }}
-      var match = textMatch && expMatch && dateOk(tr) && (optMode === 'all' || ((tr.getAttribute('data-opt') === '1') === (optMode === 'no'))) && (springMode === 'all' || ((tr.getAttribute('data-spring') === '1') === (springMode === 'only'))) && !(lowOddsBtn.checked && tr.getAttribute('data-lowodds') === '1') && hsOk(tr);
+      var match = textMatch && expMatch && dateOk(tr) && (optMode === 'all' || ((tr.getAttribute('data-opt') === '1') === (optMode === 'no'))) && (springMode === 'all' || ((tr.getAttribute('data-spring') === '1') === (springMode === 'only'))) && !(lowOddsBtn.checked && tr.getAttribute('data-lowodds') === '1');
       tr.classList.toggle('hidden-by-filter', !match);
       if (match) {{
         shown++;
@@ -6704,7 +6701,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
         if (details && !details.open) {{ details.open = true; forcedOpen.push(details); }}
       }}
     }});
-    countEl.textContent = (raw || expActive || dateActive() || optMode !== 'all' || springMode !== 'all' || lowOddsBtn.checked || hsSelect.value !== 'all') ? ('showing ' + shown + ' of ' + rows.length) : '';
+    countEl.textContent = (raw || expActive || dateActive() || optMode !== 'all' || springMode !== 'all' || lowOddsBtn.checked) ? ('showing ' + shown + ' of ' + rows.length) : '';
     try {{
       localStorage.setItem('jobScoutFilter', box.value);
       localStorage.setItem('jobScoutExpMin', expMin.value);
@@ -6716,7 +6713,6 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
       localStorage.setItem('jobScoutH1bMode', optMode);
       localStorage.setItem('jobScoutSpring', springMode);
       localStorage.setItem('jobScoutHideLowOdds', lowOddsBtn.checked ? '1' : '0');
-      localStorage.setItem('jobScoutHandshake', hsSelect.value);
     }} catch (e) {{}}
   }}
 
@@ -6731,7 +6727,6 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
     setOpt('all');
     setSpring('all');
     lowOddsBtn.checked = false;
-    hsSelect.value = 'all';
     apply();
   }});
 
@@ -6753,12 +6748,10 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
     setOpt(localStorage.getItem('jobScoutH1bMode'));
     setSpring(localStorage.getItem('jobScoutSpring') || (localStorage.getItem('jobScoutHideSpring') === '1' ? 'hide' : 'all'));
     lowOddsBtn.checked = localStorage.getItem('jobScoutHideLowOdds') === '1';
-    hsSelect.value = localStorage.getItem('jobScoutHandshake') || 'all';
   }} catch (e) {{}}
   optBtn.addEventListener('change', function() {{ setOpt(optBtn.checked ? 'no' : 'all'); apply(); }});
   springBtn.addEventListener('change', function() {{ setSpring(springBtn.checked ? 'only' : 'all'); apply(); }});
   lowOddsBtn.addEventListener('change', apply);
-  hsSelect.addEventListener('change', apply);
   searchBtn.addEventListener('click', apply);
   box.addEventListener('keydown', function(e) {{ if (e.key === 'Enter') {{ e.preventDefault(); apply(); }} }});
   expMin.addEventListener('change', apply);
