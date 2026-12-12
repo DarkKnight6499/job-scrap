@@ -46,3 +46,17 @@ def test_dry_run_writes_nothing(tmp_path):
     before = cfg.read_text(encoding="utf-8")
     ok, msg, _ = add_board.add_board(cfg, log, "Epsilon", "adp_rm", {"domain": "epsiloncareers"}, _fetch_ok, "2026-11-23", dry_run=True)
     assert ok and cfg.read_text(encoding="utf-8") == before and not log.exists()
+
+
+def test_refuses_board_with_no_us_job(tmp_path):
+    cfg, log = _setup(tmp_path)
+    ok, msg, _ = add_board.add_board(cfg, log, "Eta", "adp_rm", {"domain": "etacareers"}, _fetch_ok, "2026-12-12", is_us=lambda j: False)
+    assert not ok and "no US jobs" in msg and not log.exists()
+
+
+def test_refuses_board_owned_by_another_employer(tmp_path):
+    cfg, log = _setup(tmp_path)
+    args = (cfg, log, "Gateway Group", "greenhouse", {"slug": "gateway"}, _fetch_ok, "2026-12-12")
+    assert not add_board.add_board(*args, owner=lambda e: "Gateway Aesthetic Institute & Laser Center")[0]
+    assert add_board.add_board(*args, owner=lambda e: "Gateway", dry_run=True)[0]
+    assert add_board.add_board(*args, owner=lambda e: "", dry_run=True)[0]  # no name exposed: not blocked
