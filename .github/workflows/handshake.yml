@@ -11,7 +11,7 @@ on:
     inputs:
       max_pages:
         description: "job pages to read this run"
-        default: "600"
+        default: "6000"
   push:
     branches: ["claude/no-board-*"]
     paths: ["handshake_feed.py", ".github/workflows/handshake.yml"]
@@ -26,7 +26,7 @@ concurrency:
 jobs:
   read:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -37,8 +37,10 @@ jobs:
       - name: Read new public job pages
         run: |
           set -o pipefail
-          if [ "${{ github.ref }}" = "refs/heads/main" ]; then mode=""; else mode="--dry-run"; fi
-          python -u handshake_feed.py --max-pages "${{ github.event.inputs.max_pages || '600' }}" $mode | tee handshake.log
+          # on a branch: a dry run over the newest 8,000 public jobs, to measure how many Not covered sponsors post there
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then mode=""; else mode="--dry-run --backfill 8000 --max-pages 8000 --workers 3"; fi
+          python -u handshake_feed.py --max-pages "${{ github.event.inputs.max_pages || '6000' }}" $mode 2> handshake_errors.log | tee handshake.log
+          echo "page errors: $(grep -c '^!' handshake_errors.log || true)" | tee -a handshake.log
           grep -E "^(sitemap|read|sponsors seen)" handshake.log >> "$GITHUB_STEP_SUMMARY" || true
 
       - uses: actions/upload-artifact@v4

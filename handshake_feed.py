@@ -19,7 +19,7 @@ Outputs:
 - data/handshake_state.json: the watermark, pages read, and every Not covered sponsor seen on Handshake with its job
   count, so how much of the list Handshake reaches can be measured over time.
 
-    python handshake_feed.py [--max-pages 600] [--backfill 1500] [--dry-run]
+    python handshake_feed.py [--max-pages 6000] [--backfill 1500] [--workers 2] [--dry-run]
     python handshake_feed.py --parse-file page.html      # parse one saved job page and print the row
 """
 import argparse
@@ -28,6 +28,7 @@ import json
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
 from pathlib import Path
@@ -48,12 +49,14 @@ CANDIDATES_OUT = DATA / "handshake_candidates.json"
 SITEMAP_INDEX = "https://joinhandshake.com/api/handshake-public-jobs.xml"
 JOB_URL = "https://app.joinhandshake.com/public/jobs/{id}"
 JOB_ID_RE = re.compile(r"app\.joinhandshake\.com/public/jobs/(\d+)\b")
-MAX_PAGES = 600        # job pages per run; about 90 new public jobs a day were listed in Dec 2026, so this is a backlog cap
+MAX_PAGES = 6000       # job pages per run; the sitemap listed 263,248 public jobs on 2026-12-12, so a day brings thousands
 BACKFILL = 1500        # first run: read the newest this many listed jobs
 PAUSE_S = 0.6          # between job pages
 KEEP_DAYS = 45
 SPONSOR_PREFIX = "H-1B LCA sponsor"  # reason text lca_sponsors.py writes for the Not covered sponsors
-ERROR_STOP = 15        # consecutive page errors (refusals, timeouts) that end a run early; the watermark stays put
+WORKERS = 2            # pages read at once; each worker pauses PAUSE_S after its request (about 3 pages a second)
+BATCH = 40             # pages per batch; a batch is the unit the watermark moves by
+ERROR_STOP = 15        # failed pages in one batch (refusals, timeouts) that end a run early; the watermark stays put
 # --- end config ---
 
 TITLE_TAG_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
@@ -194,6 +197,18 @@ def classify(row, sponsors, boards, filters):
     return row
 
 
+def _read_page(jid):
+    """One public job page's HTML, or None when it was refused or timed out. Each worker pauses after its request."""
+    try:
+        return job_scout.http(JOB_URL.format(id=jid), raw=True, timeout=30,
+                              headers={"Accept": "text/html", "User-Agent": job_scout.BROWSER_UA}).decode("utf-8", "ignore")
+    except Exception as e:  # noqa: BLE001
+        print(f"! {jid}: {e}", file=sys.stderr)
+        return None
+    finally:
+        time.sleep(PAUSE_S)
+
+
 def run(a):
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     all_ids, failed_children = sitemap_ids()
@@ -202,27 +217,24 @@ def run(a):
     sponsors, boards = sponsor_keys(), board_keys()
     filters = json.loads(CONFIG.read_text(encoding="utf-8")).get("filters", {})
     tracked = tracked_keys()
-    rows, read, errors, last_ok, streak = [], 0, 0, state.get("watermark"), 0
-    for jid in todo:
-        try:
-            page = job_scout.http(JOB_URL.format(id=jid), raw=True, timeout=30,
-                                  headers={"Accept": "text/html", "User-Agent": job_scout.BROWSER_UA}).decode("utf-8", "ignore")
-            streak = 0
-        except Exception as e:  # noqa: BLE001
-            errors += 1
-            streak += 1
-            print(f"! {jid}: {e}", file=sys.stderr)
-            if streak >= ERROR_STOP:
-                print(f"stopping: {streak} page errors in a row; the watermark stays at the last page read", file=sys.stderr)
+    rows, read, errors, last_ok = [], 0, 0, state.get("watermark")
+    with ThreadPoolExecutor(max(1, a.workers)) as ex:
+        for start in range(0, len(todo), BATCH):
+            batch = todo[start:start + BATCH]
+            pages = list(ex.map(_read_page, batch))
+            failed = [jid for jid, page in zip(batch, pages) if page is None]
+            errors += len(failed)
+            if len(failed) >= ERROR_STOP:
+                print(f"stopping: {len(failed)} of {len(batch)} pages failed in one batch (refused or timed out); "
+                      "the watermark stays before this batch", file=sys.stderr)
                 break
-            time.sleep(PAUSE_S)
-            continue
-        read += 1
-        last_ok = jid  # pages are read oldest first, so everything up to here has been tried
-        row = parse_job_page(page, jid)
-        if row:
-            rows.append(classify(row, sponsors, boards, filters))
-        time.sleep(PAUSE_S)
+            for jid, page in zip(batch, pages):
+                if page is not None:
+                    read += 1
+                    row = parse_job_page(page, jid)
+                    if row:
+                        rows.append(classify(row, sponsors, boards, filters))
+            last_ok = batch[-1]  # read oldest first in whole batches, so every id up to here has been tried
     today = date.today().isoformat()
     hits = state.get("sponsors_seen", {})
     for r in rows:
@@ -238,6 +250,11 @@ def run(a):
           f"{len(sponsor_rows)} jobs at {len({r['sponsor_name'] for r in sponsor_rows})} Not covered sponsors; "
           f"{len(leads)} new rows pass the title and location filters ({sum(r['sponsor'] for r in leads)} at sponsors)")
     print(f"sponsors seen on Handshake so far: {len(hits)} of {len(sponsors)}")
+    days = sorted(r["posted"] for r in rows if r["posted"])
+    if days:
+        print(f"posted dates of the pages read: {days[0]} to {days[-1]} ({len(days)} dated)")
+    for r in sorted(sponsor_rows, key=lambda r: (r["sponsor_name"], r["title"])):
+        print(f"  ON HANDSHAKE {r['sponsor_name']} | {r['title']} | {r['location']} | {r['link']}")
     for r in sorted(leads, key=lambda r: (not r["sponsor"], r["company"])):
         print(f"  {'SPONSOR ' if r['sponsor'] else ''}{r['company']} | {r['title']} | {r['location']} | {r['link']}")
     if a.dry_run:
@@ -258,6 +275,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--max-pages", type=int, default=MAX_PAGES)
     ap.add_argument("--backfill", type=int, default=BACKFILL)
+    ap.add_argument("--workers", type=int, default=WORKERS)
     ap.add_argument("--dry-run", action="store_true", help="read and print, write nothing")
     ap.add_argument("--parse-file", help="parse one saved job page and print the row")
     a = ap.parse_args(argv)

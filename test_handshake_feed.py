@@ -143,12 +143,14 @@ def test_second_run_reads_only_new_ids_and_drops_old_rows(tmp_path, monkeypatch)
     assert json.loads((tmp_path / "handshake_state.json").read_text())["watermark"] == 9
 
 
-def test_error_streak_stops_without_moving_the_watermark_past_unread_pages(tmp_path, monkeypatch):
+def test_failed_batch_stops_without_moving_the_watermark_past_unread_pages(tmp_path, monkeypatch):
     monkeypatch.setattr(hf, "ERROR_STOP", 2)
-    pages = {1: JSONLD_PAGE, 2: None, 3: None, 4: HEAD_ONLY_PAGE}
+    monkeypatch.setattr(hf, "BATCH", 2)
+    pages = {1: JSONLD_PAGE, 2: JSONLD_PAGE, 3: None, 4: None, 5: HEAD_ONLY_PAGE}
     _setup(tmp_path, monkeypatch, pages)
-    hf.main([])
-    assert json.loads((tmp_path / "handshake_state.json").read_text())["watermark"] == 1
+    hf.main(["--workers", "3"])
+    st = json.loads((tmp_path / "handshake_state.json").read_text())
+    assert st["watermark"] == 2 and st["pages_read_total"] == 2
 
 
 def test_dry_run_writes_nothing(tmp_path, monkeypatch):
