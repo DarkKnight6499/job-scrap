@@ -62,10 +62,23 @@ def test_build_ranks_nyc_first_and_marks_tracked(tmp_path, monkeypatch):
     src = tmp_path / "LCA_Disclosure_Data_FY2026_Q4.xlsx"
     wb.save(src)
     monkeypatch.setattr(L, "OUT", tmp_path / "out.json")
-    L.build(type("A", (), {"files": [str(src)], "fy": [], "max_total": 300})())
+    L.build(type("A", (), {"files": [str(src)], "fy": [], "perm": None})())
     emp = json.loads((tmp_path / "out.json").read_text(encoding="utf-8"))["employers"]
     by = {e["name"]: e for e in emp}
     assert set(by) == {"Jane Street Group", "Small Quant", "Acme Risk"}  # the withdrawn case is dropped
     assert emp[-1]["name"] == "Acme Risk" and emp[-1]["region"] == "us"  # NYC metro ranks first
     assert by["Jane Street Group"]["status"] == "tracked" and "rank" not in by["Jane Street Group"]
     assert by["Small Quant"]["status"] == "new" and by["Small Quant"]["rank"] == 1
+
+
+def test_names_shards_cover_every_new_employer(tmp_path, monkeypatch, capsys):
+    emp = [{"name": f"Firm {i}", "status": "new", "region": "nyc" if i < 5 else "us"} for i in range(23)]
+    emp.append({"name": "Tracked", "status": "tracked", "region": "nyc"})
+    out = tmp_path / "c.json"
+    out.write_text(json.dumps({"employers": emp}), encoding="utf-8")
+    monkeypatch.setattr(L, "OUT", out)
+    got = []
+    for i in range(4):
+        L.names(type("A", (), {"region": "all", "limit": 0, "offset": 0, "shard": f"{i}/4"})())
+        got += capsys.readouterr().out.split("\n")
+    assert sorted(x for x in got if x) == sorted(e["name"] for e in emp if e["status"] == "new")
