@@ -7,10 +7,11 @@ import job_scout as js
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
       "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8"}
-REQUIRE = ["treasury", "investment", "investments", "endowment", "portfolio analyst", "portfolio manager", "fixed income",
-           "capital markets", "debt", "liquidity", "quantitative", "quant", "financial risk", "market risk", "credit risk",
-           "investment risk", "enterprise risk", "asset liability", "derivatives", "hedging", "financial analyst",
-           "finance analyst", "financial planning", "fp&a", "risk analyst", "cash management", "valuation"]
+REQUIRE = ["treasury", "treasurer", "investment", "investments", "endowment", "pension", "fixed income", "capital markets",
+           "debt management", "liquidity", "quantitative analyst", "quantitative risk", "quant analyst", "financial risk",
+           "market risk", "credit risk", "investment risk", "enterprise risk", "asset liability", "asset/liability",
+           "derivatives", "hedging", "cash management", "valuation", "risk analyst", "risk management analyst",
+           "fp&a", "financial planning and analysis", "financial planning & analysis"]
 SEARCH = ["investment", "treasury", "financial analyst", "risk", "portfolio", "debt"]
 PAT = {
  "workday": r"https?://([a-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)",
@@ -33,6 +34,7 @@ PAT = {
  "applytojob": r"([a-z0-9-]+\.applytojob\.com)",
  "paylocity": r"(recruiting\.paylocity\.com/Recruiting/Jobs/All/[0-9a-f-]+)",
  "adp": r"(workforcenow\.adp\.com/[^\"' ]*cid=[0-9a-f-]{36})",
+ "pageup": r"https?://([a-z0-9.-]*pageuppeople\.com)",
  "kronos": r"([a-z0-9-]+\.kronos\.net)",
  "interfolio": r"(apply\.interfolio\.com/\d+)",
  "schooljobs": r"(www\.schooljobs\.com/careers/[a-z0-9]+)",
@@ -52,8 +54,13 @@ def get(url, data=None, ctype=None, timeout=15):
         return url, ""
 
 
-def find(text):
+def find(text, final=""):
     out = set()
+    host = urllib.parse.urlparse(final).netloc
+    if host and re.search(r"phenompeople|\"refNum\"|phApp", text):
+        out.add(("phenom?", (host,)))
+    if host and re.match(r"(jobs|careers?|careersearch|employment|hr)\.", host) and not re.search(r"workday|icims|taleo|oracle|peopleadmin", host):
+        out.add(("host", (host,)))
     for ats, p in PAT.items():
         for m in re.finditer(p, text):
             g = m.groups()
@@ -64,13 +71,13 @@ def find(text):
 
 
 def scan(row):
-    name, dom, region, status, extra = row
+    name, dom, region, status, extra = row[:5]
     urls = extra.split() + [f"https://{p}{dom}{s}" for p in ("", "www.") for s in ("/careers", "/jobs", "/employment")] + \
         [f"https://{p}.{dom}" for p in ("careers", "jobs", "hr", "employment")] + [f"https://hr.{dom}/careers", f"https://hr.{dom}/jobs"]
     hits, seen, follow = set(), set(), []
     for u in dict.fromkeys(urls):
         final, html = get(u)
-        hits |= find(final + " " + html)
+        hits |= find(final + " " + html, final if html else "")
         if html:
             seen.add(u)
             for href, txt in LINK.findall(html):
@@ -78,12 +85,39 @@ def scan(row):
                     follow.append(urllib.parse.urljoin(final, href))
     for u in list(dict.fromkeys(follow))[:12]:
         final, html = get(u)
-        hits |= find(final + " " + html)
+        hits |= find(final + " " + html, final if html else "")
     return row, sorted(hits), len(seen)
+
+
+def resolve(name, ats, g):
+    """Turn a hint into config fields by reading the board's own pages."""
+    if ats in ("phenom?", "host"):
+        out = []
+        h = g[0]
+        if ats == "host":
+            _, rss = get(f"https://{h}/services/rss/job/?locale=en_US&startrow=0")
+            if "<item>" in rss:
+                out.append(("successfactors", {"host": h, "locale": "en_US"}))
+            return out
+        for path in ("/us/en/search-results", "/global/en/search-results", "/search-results"):
+            _, page = get(f"https://{h}{path}")
+            ref, pid = re.search(r'"refNum"\s*:\s*"(\w+)"', page), re.search(r'"pageId"\s*:\s*"(page\w*)"', page)
+            if ref and pid:
+                return [("phenom", {"host": h, "ref_num": ref.group(1), "page_id": pid.group(1), "path": path})]
+        return []
+    if ats == "taleo":
+        _, page = get(f"https://{g[0]}/careersection/{g[1]}/jobsearch.ftl")
+        m = re.search(r"portal=(\d+)", page) or re.search(r'"portal"\s*:\s*"?(\d+)', page)
+        return [("taleo", {"host": g[0], "section": g[1], "portal": m.group(1)})] if m else []
+    if ats == "csod":
+        return [("csod", {"corp": g[0]})]
+    return []
 
 
 def entry(name, ats, g):
     base = {"name": name, "title_require": REQUIRE}
+    if isinstance(g, dict):
+        return {**base, "ats": ats, **g, **({"search": SEARCH, "max_per_term": 60} if ats == "successfactors" else {})}
     if ats == "workday":
         return {**base, "ats": "workday", "host": f"{g[0]}.{g[1]}.myworkdayjobs.com", "tenant": g[0], "site": g[2], "search": SEARCH, "max_per_term": 60}
     if ats == "icims":
@@ -117,17 +151,25 @@ def read(e, f):
 
 def main():
     rows = [l.rstrip("\n").split("\t") for l in open(sys.argv[1], encoding="utf-8") if l.strip()]
-    rows = [r + [""] * (5 - len(r)) for r in rows]
+    rows = [r + [""] * (6 - len(r)) for r in rows]
     cfg = json.load(open("data/config.json", encoding="utf-8"))
     f = cfg["filters"]
     with cf.ThreadPoolExecutor(16) as ex:
         scans = list(ex.map(scan, rows))
     for row, hits, nseen in scans:
-        print(f"CAND {row[0]} | {row[2]} | {row[3]} | pages {nseen} | {hits}", flush=True)
+        print(f"CAND {row[0]} | {row[2]} | {row[3]} | pages {nseen} | {[h for h in hits if h[0] != 'host']}", flush=True)
     tasks = []
     for row, hits, _ in scans:
         done = set()
-        for ats, g in hits:
+        expanded = [(d.pop("ats"), d) for d in json.loads(row[5])] if row[5] else []
+        hint = [(a, g) for a, g in hits if a in ("phenom?", "host", "taleo", "csod")]
+        with cf.ThreadPoolExecutor(8) as ex:
+            for got in ex.map(lambda h: resolve(row[0], *h), hint):
+                expanded += got
+        expanded += [(a, g) for a, g in hits if a not in ("phenom?", "host", "taleo", "csod")]
+        for ats, g in expanded:
+            if ats == "icims" and re.match(r"(www|cdn\d*|images|login)\.", g[0]):
+                continue
             e = entry(row[0], ats, g)
             if e and json.dumps(e, sort_keys=True) not in done:
                 done.add(json.dumps(e, sort_keys=True))
