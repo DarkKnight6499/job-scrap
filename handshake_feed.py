@@ -18,7 +18,8 @@ the cutoff (or no listed id is left below the cursor); the state then records ba
 from hourly to daily. Handshake takes closed jobs out of the sitemap, and a page that answers 404 or 410 (closed since
 the sitemap was built) counts as read; a page whose posting says it has expired is skipped.
 Outputs:
-- data/handshake_jobs.json: rows that pass the scout's title and location filters and are not in queue.json. Each row
+- data/handshake_jobs.json: rows that pass the scout's title and location filters and are not in queue.json. The
+  scout (job_scout.py) copies them into queue.json on its next run, so they show on the page. Each row
   says whether the employer is an H-1B LCA sponsor on the Not covered list ("sponsor": true) or already has a board.
   Rows are kept for KEEP_DAYS after they were first read.
 - data/handshake_candidates.json: employers of those rows that have no board, for discover_boards.py --from-file.
@@ -105,7 +106,19 @@ def _place(posting):
     return ""
 
 
-def parse_job_page(page, job_id):
+def read_description(row, text, keywords):
+    """Sponsorship, experience, salary and keyword fields from the posting's text, which is not stored."""
+    row["description_status"] = "ok" if text else "failed"
+    row["sponsorship_status"], row["sponsorship_evidence"] = job_scout.classify_sponsorship(text, row["title"])
+    row["experience"], row["experience_evidence"] = job_scout.classify_experience(row["title"], text)
+    row["salary_range"], row["salary_evidence"] = job_scout.classify_salary(text)
+    if row["salary_range"] == "Unclear" and row["salary"]:
+        row["salary_range"] = row["salary"]
+    row["kw_hits"] = job_scout.keyword_hits(row["title"], text, keywords)
+    return row
+
+
+def parse_job_page(page, job_id, keywords=()):
     """One public job page -> row dict, or None when the page names no title and employer (removed or not a job)."""
     posting = job_scout._jsonld_jobposting(page) or {}
     title = _clean(posting.get("title"))
@@ -134,9 +147,10 @@ def parse_job_page(page, job_id):
         return None  # expired; Handshake keeps some closed jobs in the sitemap for a while
     posted = str(posting.get("datePosted") or "")[:10]
     pay = job_scout._jsonld_pay(page)
-    return dict(id=str(job_id), company=employer, title=title, location=place, link=JOB_URL.format(id=job_id),
-                posted=posted if re.match(r"\d{4}-\d{2}-\d{2}$", posted) else "", salary=pay or "",
-                employment_type=_clean(posting.get("employmentType")), source="handshake-public")
+    row = dict(id=str(job_id), company=employer, title=title, location=place, link=JOB_URL.format(id=job_id),
+               posted=posted if re.match(r"\d{4}-\d{2}-\d{2}$", posted) else "", salary=pay or "",
+               employment_type=_clean(posting.get("employmentType")), source="handshake-public")
+    return read_description(row, job_scout.strip_html(str(posting.get("description") or "")), keywords)
 
 
 def _xml(url):
@@ -268,7 +282,9 @@ def run(a):
           f"{len(new)} new and {len(old_ids)} older pages (catch-up back to {cutoff_day}, {left} listed below "
           f"its cursor)", flush=True)
     sponsors, boards = sponsor_keys(), board_keys()
-    filters = json.loads(CONFIG.read_text(encoding="utf-8")).get("filters", {})
+    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    filters, keywords = cfg.get("filters", {}), cfg.get("keywords", [])
+    job_scout._load_title_terms(cfg)
     tracked = tracked_keys()
     rows, read, gone, errors = [], 0, 0, 0
     stopped, reached_cutoff = False, False
@@ -289,7 +305,7 @@ def run(a):
                     if page is not None:
                         read += 1
                         gone += page == GONE
-                        row = parse_job_page(page, jid) if page else None
+                        row = parse_job_page(page, jid, keywords) if page else None
                         if row:
                             batch_rows.append(classify(row, sponsors, boards, filters))
                 rows += batch_rows

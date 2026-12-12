@@ -242,3 +242,52 @@ def test_no_backlog_first_run_reads_only_the_newest_backfill(tmp_path, monkeypat
     hf.main(["--no-backlog", "--backfill", "3"])
     st = _state(tmp_path)
     assert st["watermark"] == 7 and st["pages_read_total"] == 3 and st["backlog_done"]
+
+
+def _lead(jid, company, title, location="New York, NY", **kw):
+    return dict(id=jid, company=company, title=title, location=location, link=f"https://app.joinhandshake.com/public/jobs/{jid}",
+                posted=date.today().isoformat(), first_seen=date.today().isoformat(), **kw)
+
+
+def _board_row(company, role):
+    return dict(id=f"{company}:{role}", company=company, role=role, location="New York, NY", state="new", source="job-scout")
+
+
+def test_scout_queues_leads_not_already_held(tmp_path, monkeypatch):
+    cfg = {"companies": [{"name": "Lakeview", "ats": "greenhouse", "slug": "lakeview", "aliases": ["Lakeview Bank"]}],
+           "filters": {"title_include": ["risk", "treasury"], "title_exclude": [], "locations_include": ["ny", "nj"]}}
+    leads = [_lead("1", "Lakeview Bank, N.A.", "Treasury Analyst"), _lead("2", "Lakeview", "Risk Analyst"),
+             _lead("3", "Quiet Hill, LLC", "Risk Analyst"), _lead("4", "Quiet Hill", "Risk Analyst"),
+             _lead("5", "Far Co", "Risk Analyst", "London, UK"), _lead("6", "Old Co", "Risk Analyst"),
+             _lead("7", "No Visa Co", "Risk Analyst", sponsorship_status="Blocked")]
+    leads[5]["posted"] = (date.today() - timedelta(days=job_scout.PRUNE_AFTER_DAYS + 1)).isoformat()
+    (tmp_path / "handshake_jobs.json").write_text(json.dumps(leads))
+    monkeypatch.setattr(job_scout, "HOME", tmp_path)
+    queue, counts = [_board_row("Lakeview", "Treasury Analyst")], {}
+    job_scout._merge_handshake(queue, cfg, counts)
+    got = {e["id"]: e for e in queue if e["source"] == job_scout.HANDSHAKE_SOURCE}
+    assert set(got) == {"handshake:2", "handshake:3", "handshake:7"}
+    assert got["handshake:2"]["company"] == "Lakeview" and got["handshake:7"]["state"] == "auto_blocked"
+    job_scout._merge_handshake(queue, cfg, counts)  # a second run adds nothing
+    assert counts["handshake_added"] == 0 and len(queue) == 4
+    queue.append(_board_row("Lakeview", "Risk Analyst"))  # the board now lists it: the untouched lead goes
+    job_scout._merge_handshake(queue, cfg, counts)
+    assert counts["handshake_dropped"] == 1 and "handshake:2" not in {e["id"] for e in queue}
+
+
+def test_board_checks_leave_leads_alone():
+    lead = dict(id="handshake:9", company="Lakeview", role="Risk Analyst", location="", state="new",
+                source=job_scout.HANDSHAKE_SOURCE, posted="", first_seen=date.today().isoformat(), miss_count=0,
+                closed_on=None, last_seen_live=None)
+    queue, counts = [lead], dict(closed=0, reopened=0)
+    job_scout._update_liveness("Lakeview", [{"id": "1"}], True, queue, counts, {"ats": "greenhouse"})
+    assert lead["miss_count"] == 0 and not lead["closed_on"]
+    lead["first_seen"] = (date.today() - timedelta(days=job_scout.PRUNE_AFTER_DAYS + 1)).isoformat()
+    job_scout._prune_stale(queue, counts, unverified={"Lakeview"}, configured={"Lakeview"})
+    assert queue == []
+
+
+def test_description_sets_sponsorship():
+    page = JSONLD_PAGE.replace('"employmentType"', '"description":"<p>We will not sponsor visas for this role.</p>","employmentType"')
+    r = hf.parse_job_page(page, 8)
+    assert r["description_status"] == "ok" and r["sponsorship_status"] == "OPT Only"

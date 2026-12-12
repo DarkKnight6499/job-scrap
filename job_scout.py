@@ -63,7 +63,8 @@ from pathlib import Path
 REPO_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO_DIR))
 
-import atomic_json  # noqa: E402
+import atomic_json
+import identity_lib  # noqa: E402
 import outreach_links  # noqa: E402
 from keyword_matching import contains_any, contains_term, first_match  # noqa: E402
 
@@ -5398,7 +5399,7 @@ def _reverify_recent_posted(queue, cfg):
     hi = (today - timedelta(days=REVERIFY_MIN_AGE_DAYS)).isoformat()
     todo = []
     for e in queue:
-        if e.get("posted_reverified") or e.get("closed_on"):
+        if e.get("posted_reverified") or e.get("closed_on") or _from_handshake(e):
             continue
         first_seen = e.get("first_seen") or ""
         if not (lo <= first_seen <= hi):
@@ -5482,7 +5483,7 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
         if e.get("closed_on") or (not local and (e.get("enrich_next", "") > today or e.get("enrich_attempts", 0) >= ENRICH_MAX_ATTEMPTS)):
             continue
         c = by_company.get(e["company"])
-        if not c:
+        if not c or _from_handshake(e):
             continue
         desc_failed = e.get("description_status") == "failed" or (e.get("state") in ("new", "opt_only")
                                                                   and e.get("sponsorship_evidence") == NO_DESCRIPTION)
@@ -5600,7 +5601,7 @@ def _fill_dates_from_id(queue, cfg):
     for c in cfg["companies"]:
         if not c.get("date_from_id"):
             continue
-        rows = [(e, e["id"].split(":", 1)[1]) for e in queue if e["company"] == c["name"]]
+        rows = [(e, e["id"].split(":", 1)[1]) for e in queue if e["company"] == c["name"] and not _from_handshake(e)]
         anchors = []
         for e, jid in rows:
             if e.get("posted") and not e.get("posted_est"):
@@ -7018,6 +7019,7 @@ def run(args):
         _reverify_recent_posted(queue, cfg)  # a real network pass - skip on --dry-run like everything else
         _retry_enrichment(queue, cfg, keywords)
         _fill_dates_from_id(queue, cfg)
+    _merge_handshake(queue, cfg, counts)  # after the boards, so a board row wins over a lead for the same role
     _classify_ghosts(queue)  # queue-wide, so it must run after every company's entries exist
     if not args.dry_run:
         _prune_stale(queue, counts, unverified, configured={c["name"] for c in cfg["companies"]})
@@ -7036,6 +7038,83 @@ def run(args):
           f"{counts['blocked']} auto-blocked on sponsorship, {counts['queued']} queued, {counts['alerted']} alerts, "
           f"{counts['closed']} closed, {counts['reopened']} reopened, {counts['reposts']} reposts, "
           f"{counts['pruned']} pruned (posted > {PRUNE_AFTER_DAYS}d ago).")
+
+
+HANDSHAKE_SOURCE = "handshake-public"  # leads from handshake_feed.py: no board behind them, so never liveness-checked
+HANDSHAKE_OPEN = ("new", "opt_only", "auto_blocked")  # states nobody has acted on
+
+
+def _from_handshake(e):
+    return e.get("source") == HANDSHAKE_SOURCE
+
+
+def _employer_key(name):
+    """The whole employer name without legal suffixes, so "Acme, LLC" and "Acme" are one employer."""
+    from lca_sponsors import SUFFIX
+    low = re.sub(r"\(.*?\)", " ", str(name or "").lower().replace("&", " and ")).strip()
+    while True:
+        cut = SUFFIX.sub("", low).strip(" ,.")
+        if cut == low:
+            return identity_lib.normalize(low)
+        low = cut
+
+
+def _merge_handshake(queue, cfg, counts):
+    """Adds data/handshake_jobs.json leads that the queue does not already hold (same employer and title), and
+    removes an untouched lead once a board brings in the same role. No alerts."""
+    configured = {}
+    for c in cfg["companies"]:
+        for n in [c["name"], *c.get("aliases", [])]:
+            configured.setdefault(_employer_key(n), c)
+
+    def key(company, role):
+        c = configured.get(_employer_key(company))
+        return (_employer_key(c["name"] if c else company), identity_lib.normalize(role))
+
+    board = {key(e.get("company"), e.get("role")) for e in queue if not _from_handshake(e)}
+    keep = [e for e in queue if not (_from_handshake(e) and e.get("state") in HANDSHAKE_OPEN
+                                     and key(e.get("company"), e.get("role")) in board)]
+    counts["handshake_dropped"] = len(queue) - len(keep)
+    queue[:] = keep
+
+    ids = {e["id"] for e in queue}
+    held = {(*key(e.get("company"), e.get("role")), identity_lib.normalize(e.get("location")))
+            for e in queue if _from_handshake(e)}
+    today = date.today().isoformat()
+    cutoff = (date.today() - timedelta(days=PRUNE_AFTER_DAYS)).isoformat()
+    added = 0
+    for r in load_json(HOME / "handshake_jobs.json", []):
+        eid = f"handshake:{r['id']}"
+        k = key(r["company"], r["title"])
+        full = (*k, identity_lib.normalize(r.get("location")))
+        c = configured.get(_employer_key(r["company"]))
+        if eid in ids or k in board or full in held:
+            continue
+        if (r.get("posted") or r.get("first_seen") or today)[:10] < cutoff:
+            continue  # already past the prune age: adding it would only prune it again
+        job = dict(title=r["title"], location=r.get("location", ""), link=r.get("link", ""))
+        if not matches(job, cfg.get("filters", {})) or (c and not company_title_ok(c, r["title"])):
+            continue
+        spons, evidence = r.get("sponsorship_status"), r.get("sponsorship_evidence", "")
+        if not spons:
+            spons, evidence = classify_sponsorship("", r["title"])
+        queue.append(dict(
+            id=eid, company=c["name"] if c else r["company"], role=r["title"], location=r.get("location", ""),
+            link=r.get("link", ""), posted=r.get("posted", ""), posted_source="exact" if r.get("posted") else "",
+            posted_reverified=False, description_status=r.get("description_status", "failed"), site=None,
+            source=HANDSHAKE_SOURCE, first_seen=today, sponsorship_status=spons, sponsorship_evidence=evidence,
+            experience=r.get("experience", "Unclear"), experience_evidence=r.get("experience_evidence", ""),
+            salary=r.get("salary_range") or "Unclear", salary_evidence=r.get("salary_evidence", ""),
+            kw_hits=r.get("kw_hits", []),
+            state={"Blocked": "auto_blocked", "OPT Only": "opt_only"}.get(spons, "new"), first_run=False,
+            last_seen_live=None, miss_count=0, closed_on=None, closed_reason=None, repost_count=0, repost_of=None,
+            reposted_on=None, lineage_root=eid, lineage_first_seen=today, ghost_status="Unclear", ghost_evidence=""))
+        ids.add(eid)
+        held.add(full)
+        added += 1
+    counts["handshake_added"] = added
+    if added or counts["handshake_dropped"]:
+        print(f"handshake: {added} leads queued, {counts['handshake_dropped']} dropped as already on a board")
 
 
 def _drop_location_filtered(queue, filters, counts):
@@ -7071,7 +7150,7 @@ def _find_repost_source(queue, name, fp, live_ids, eid, claimed):
     on first_seen would wrongly treat that as "too stale to be a repost". This matters most for
     exactly the long-lived/evergreen postings a repost check should be catching."""
     cutoff = (date.today() - timedelta(days=REPOST_WINDOW_DAYS)).isoformat()
-    candidates = [e for e in queue if e["company"] == name and e["id"] != eid
+    candidates = [e for e in queue if e["company"] == name and e["id"] != eid and not _from_handshake(e)
                   and role_fingerprint(e["role"], e["location"]) == fp
                   and e["id"].split(":", 1)[1] not in live_ids
                   and e["id"] not in claimed
@@ -7324,7 +7403,7 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
     listed_source = {j["id"]: j.get("posted_source") or ("approx" if workday_list else "exact") for j in jobs if j.get("posted")}
     career = {j["id"]: j["career_url"] for j in jobs if j.get("career_url")}
     today = date.today().isoformat()
-    mine = [e for e in queue if e["company"] == name]
+    mine = [e for e in queue if e["company"] == name and not _from_handshake(e)]
     open_mine = [e for e in mine if not e.get("closed_on")]
     missing = [e for e in open_mine if e["id"].split(":", 1)[1] not in live_ids]
 
@@ -7421,12 +7500,14 @@ def _prune_stale(queue, counts, unverified=frozenset(), configured=None):
     kept = []
     pruned = 0
     for e in queue:
-        posted = e.get("posted") or ""  # null dates exist in the queue; len(None) would crash the prune
+        lead = _from_handshake(e)
+        # null dates exist in the queue; len(None) would crash the prune
+        posted = e.get("posted") or (e.get("first_seen") if lead else "") or ""
         # an old posting still on the employer's board today is live (employers bump/relist), so keep it
         still_live = e.get("last_seen_live") == date.today().isoformat() and not e.get("closed_on")
         is_stale = (e["state"] in ("new", "opt_only", "auto_blocked") and len(posted) >= 10 and posted[:10] < cutoff
-                    and not still_live and e["company"] not in unverified
-                    and (e.get("closed_on") or (configured is not None and e["company"] not in configured)))
+                    and not still_live and (lead or e["company"] not in unverified)
+                    and (lead or e.get("closed_on") or (configured is not None and e["company"] not in configured)))
         if is_stale:
             pruned += 1
             counts.setdefault("pruned_ids", []).append(e["id"])
