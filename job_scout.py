@@ -43,7 +43,6 @@ import json
 import os
 import random
 import re
-import secrets
 import sys
 import threading
 import time
@@ -66,7 +65,7 @@ sys.path.insert(0, str(REPO_DIR))
 import atomic_json
 import identity_lib  # noqa: E402
 import outreach_links  # noqa: E402
-from keyword_matching import contains_any, contains_term, first_match  # noqa: E402
+from keyword_matching import contains_any, first_match  # noqa: E402
 
 HOME = Path(os.environ.get("JOB_SCOUT_HOME", REPO_DIR / "data"))
 UA = {"User-Agent": "job-scout/1.0", "Accept": "application/json"}
@@ -4803,12 +4802,9 @@ def matches(job, f):
     # "Jersey" (a Channel Island, also a real US state's shorthand) are deliberately left out of
     # locations_exclude for the same reason and aren't worth the collision risk.
     job_loc = effective_location(job)
-    t, loc = " ".join(job["title"].split()), job_loc.lower()  # collapse double spaces so excludes match
-    loc_folded = _fold_accents(loc)
+    t = " ".join(job["title"].split())  # collapse double spaces so excludes match
     inc = f.get("title_include", [])
     exc = f.get("title_exclude", [])
-    locs = [x.lower() for x in f.get("locations_include", [])]
-    loc_exc = f.get("locations_exclude", [])
     lifted = _lifted_intern_excludes(t, inc, f)
     exc = [x for x in exc if x.lower() not in lifted]
     if inc and not contains_any(t, _area_terms(inc)):
@@ -6998,13 +6994,11 @@ def run(args):
     renames = apply_renames(cfg["companies"], state, queue)
     queued_ids = {e["id"] for e in queue}
     jd_texts = {}  # queue id -> description read this run
-    run_id = "scout_" + date.today().isoformat()
     counts = dict(companies=0, errors=0, matched=0, blocked=0, queued=0, alerted=0,
                   closed=0, reopened=0, reposts=0, pruned=0, rotation_skipped=0)
     filters_sig = _filters_signature(filters)
     if not args.dry_run and not args.check and not getattr(args, "recall", False)             and (HOME / "filters_sig.json").exists()             and load_json(HOME / "filters_sig.json", {}).get("sig") != filters_sig:
         args.recall = True  # filters changed since the last clean run: roles seen under the old filters may match now
-        args.auto_recall = True
         print("filters changed since the last clean run: recalling previously seen roles that match now")
 
     if args.from_fetched:
