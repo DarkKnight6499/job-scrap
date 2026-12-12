@@ -254,3 +254,11 @@ def test_workday_job_api_requests_name_a_language_and_others_do_not(monkeypatch)
     js.http("https://a.wd1.myworkdayjobs.com/wday/cxs/a/S/jobs", data={})
     js.http("https://example.com/jobs")
     assert [v for v in seen.values()] == [("en-US", "job-scout/1.0"), (None, "job-scout/1.0")]
+
+
+def test_a_daily_board_read_today_is_left_out_and_a_stale_or_unread_one_is_not():
+    now = datetime(2026, 12, 12, 12, tzinfo=timezone.utc)
+    queue = [{"name": n} for n in ("Accenture", "Walmart", "Target", "Small Co")]
+    read_ok = {"Accenture": "2026-12-12T01:00:00Z", "Walmart": "2026-12-11T01:00:00Z", "Small Co": "2026-12-12T11:00:00Z"}
+    assert [c["name"] for c in wl.drop_read_today(queue, read_ok, now)] == ["Walmart", "Target", "Small Co"]
+    assert not set(wl.DAILY_BOARDS) & {"Citi", "PNC"}

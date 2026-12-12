@@ -26,6 +26,7 @@ data/probe/
 workday_snapshot.json.gz
 *.gz.tmp
 workday_read_times.json
+workday_daily_read.json
 workday_jd_sent.json
 workday_page_cache.json.gz
 workday_page_cache.json.gz.tmp

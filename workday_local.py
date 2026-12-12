@@ -26,6 +26,7 @@ BRANCH, FILE = "workday-local", "workday_snapshot.json.gz"  # gzip: 6 boards are
 SNAPSHOT, TIMES = REPO / FILE, REPO / "workday_read_times.json"
 LOG, STOP, LOCK = REPO / "workday_local.log", REPO / "workday_local.stop", REPO / "workday_local.lock"
 SENT = REPO / "workday_jd_sent.json"  # backfill rows already read, so each is asked for once a week
+DAILY = REPO / "workday_daily_read.json"  # last good read of each daily board
 PAGES = REPO / "workday_page_cache.json.gz"  # last whole listing of each board and its first page
 NO_WINDOW = 0x08000000 if os.name == "nt" else 0  # no console flash from child processes under pythonw
 RATE = 1.0                  # Workday requests a second; 1.5 to 4 drew rising 429s from this IP
@@ -36,6 +37,10 @@ DETAIL_MAX = 60             # description reads per board visit
 BACKFILL_SINCE = "2026-12-01"  # the runner has been refused since then; older rows were cached before
 SENT_DAYS = 7
 FULL_EVERY_HOURS = 24       # an unchanged board is still read whole this often, which is when postings can close
+# The slowest boards (37% of a pass, Dec 2026 log) are read once a day; pinned boards never belong here.
+DAILY_BOARDS = ("Accenture", "Walmart", "Lowe's", "Target", "PwC", "JLL", "RTX", "DaVita", "Thermo Fisher Scientific",
+                "Beth Israel Lahey Health")
+DAILY_EVERY_HOURS = 24
 TOTAL_CAP = 2000            # Workday stops counting here, so a total at the cap cannot show a change
 REFUSED_SHARE, REFUSED_MIN, REFUSED_BOARDS = 0.5, 15, 2  # a board over half refused is dropped; 2 in a row: rest
 RESTS, GOOD_RUN = (600,), 20  # on trial at a flat 10 min; add longer steps here if the log shows refusals returning at once
@@ -149,6 +154,12 @@ def pass_order(ordered, fresh, mirrored, pinned_names, tried=(), seed=None):
             out[start:i] = out[start + cut:i] + out[start:start + cut]
             start = i
     return out
+
+
+def drop_read_today(queue, read_ok, now=None):
+    """Leaves out a daily board that was read successfully in the last DAILY_EVERY_HOURS; a failed one stays due."""
+    cut = stamp((now or datetime.now(timezone.utc)) - timedelta(hours=DAILY_EVERY_HOURS))
+    return [c for c in queue if c["name"] not in DAILY_BOARDS or read_ok.get(c["name"], "") < cut]
 
 
 def first_pages(js, c):
@@ -329,6 +340,7 @@ def one_pass(max_boards, push):
     workday = [c for c in cfg["companies"] if c.get("ats") == "workday"]
     report = js.load_json(js.HEALTH_PATH, {})
     times = read_json(TIMES, {})
+    read_ok = read_json(DAILY, {})
     mirrored = {c["name"] for c in workday if c.get("mirror")}  # their hosted read is the career site, not Workday
     last = {n: t for n, t in (report.get("last_fetch_ok") or {}).items() if n not in mirrored}
     last.update({n: t for n, t in times.items() if t > (last.get(n) or "")})
@@ -345,6 +357,7 @@ def one_pass(max_boards, push):
     retries, tries, pinned_names = {}, {}, {c["name"] for c in pinned}
     recent = stamp(datetime.now(timezone.utc) - timedelta(hours=PINNED_EVERY_HOURS))
     seed = random.randrange(10000)
+    queue = drop_read_today(queue, read_ok)
     queue = pass_order(queue, set(boards), mirrored, pinned_names, {n for n, t in times.items() if t >= recent}, seed)
     say(f"pass start: {len(queue)} Workday boards at {RATE} requests a second, start seed {seed}")
     while not STOP.exists() and (max_boards is None or done < max_boards):
@@ -375,6 +388,9 @@ def one_pass(max_boards, push):
         times[name] = stamp()  # tried: a refused pinned board must not be retried back to back
         write_json(TIMES, times)
         if err is None:
+            if name in DAILY_BOARDS and not cut:
+                read_ok[name] = stamp()
+                write_json(DAILY, read_ok)
             seen = set(state.get(name) or ())
             new = [j for j in jobs if str(j["id"]) not in seen and js.matches(j, cfg["filters"])]
             listed = {str(j["id"]) for j in jobs}
