@@ -7,11 +7,14 @@ employer is a finance firm (NAICS 52, or a fintech or consulting NAICS with a st
 or SOC code matches the target roles. Employers are grouped by name and ranked: NYC metro first, then the rest of the US.
 "Boutique" is approximated by the employer's total LCA count across all titles (big filers are dropped).
 
-    python lca_sponsors.py build [--fy FY2026 FY2025] [--max-total 300]      # downloads, writes data/lca_candidates.json
+    python lca_sponsors.py build --files FY2026_Q4.xlsx FY2025_Q4.xlsx        # newest first; writes data/lca_candidates.json
+    python lca_sponsors.py build [--fy FY2026 FY2025] [--max-total 300]      # same, downloading the files from dol.gov
     python lca_sponsors.py names --region nyc --limit 150 > names.txt         # untracked, ranked employer names for discover_boards.py
     python lca_sponsors.py verify discover.log                                # fetch each discovered board, print titles to check the match
 
-Runs in GitHub Actions (.github/workflows/lca-sponsors.yml); dol.gov is not reachable from every machine.
+Run "build" on the laptop: dol.gov refuses GitHub runners (403). Files: https://www.dol.gov/agencies/eta/foreign-labor/performance
+(LCA Programs, Disclosure Data). Committing data/lca_candidates.json to an lca-* branch starts .github/workflows/lca-sponsors.yml,
+which runs "names", discover_boards.py and "verify" on a runner and commits the reports back to the branch.
 """
 import argparse
 import collections
@@ -133,6 +136,13 @@ def download(fy):
     raise SystemExit(f"no LCA file found for {fy}")
 
 
+def file_label(f, i):
+    """(path, quarter, fiscal year) from a name like LCA_Disclosure_Data_FY2026_Q4.xlsx."""
+    p = Path(f)
+    fy, q = re.search(r"FY\d{4}", p.name), re.search(r"Q\d", p.name)
+    return p, q.group(0) if q else "", fy.group(0) if fy else f"file{i + 1}"
+
+
 def rows(path):
     """Yield dict rows. python-calamine is ~10x faster than openpyxl on these 300 MB files."""
     try:
@@ -166,8 +176,9 @@ def build(a):
     match = collections.defaultdict(list)
     seen = set()
     sources = []
-    for fy in a.fy:
-        path, q = download(fy)
+    picks = [file_label(f, i) for i, f in enumerate(a.files)] if a.files else [(*download(fy), fy) for fy in a.fy]
+    a.fy = [fy for _, _, fy in picks]
+    for path, q, fy in picks:
         n = 0
         for r in rows(path):
             case = r.get("CASE_NUMBER")
@@ -269,6 +280,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("--fy", nargs="+", default=["FY2026", "FY2025"], help="newest first; a case seen twice keeps the newest")
+    b.add_argument("--files", nargs="+", help="local LCA xlsx files, newest first (instead of downloading)")
     b.add_argument("--max-total", type=int, default=MAX_TOTAL_LCAS)
     n = sub.add_parser("names")
     n.add_argument("--region", choices=["nyc", "us", "all"], default="nyc")
