@@ -157,3 +157,19 @@ def test_dry_run_writes_nothing(tmp_path, monkeypatch):
     _setup(tmp_path, monkeypatch, {1: JSONLD_PAGE})
     hf.main(["--dry-run"])
     assert not (tmp_path / "handshake_state.json").exists() and not (tmp_path / "handshake_jobs.json").exists()
+
+
+def test_meta_value_stops_at_its_own_quote():
+    page = ("""<meta property="og:description" content="Children's Home is looking for Coach in Ithaca, NY.">"""
+            """<meta name='description' content='Sunbelt Rentals is looking for Financial Analyst in United States. """
+            """See this and similar jobs on Handshake'><link rel="preconnect" href="https://cdn.example">""")
+    assert hf._meta(page, "og:description") == "Children's Home is looking for Coach in Ithaca, NY."
+    row = hf.parse_job_page(page.replace('property="og:description"', 'property="og:other"').replace("name='description'",
+                                                                                                     "property='og:description'"), 7)
+    assert (row["company"], row["title"], row["location"]) == ("Sunbelt Rentals", "Financial Analyst", "United States")
+
+
+def test_sponsor_match_needs_the_whole_name():
+    sponsors = {hf.core(n): n for n in ("Aristotle Capital Management", "Ballentine Partners")}
+    assert hf.core("Aristotle") in sponsors and hf.match_sponsor("Aristotle", sponsors) is None
+    assert hf.match_sponsor("Ballentine Partners, LLC", sponsors) == "Ballentine Partners"

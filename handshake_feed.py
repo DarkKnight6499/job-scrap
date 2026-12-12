@@ -35,7 +35,7 @@ from pathlib import Path
 
 import atomic_json
 import job_scout
-from lca_sponsors import core, covered
+from lca_sponsors import SUFFIX, core, covered
 
 # --- config ---
 HERE = Path(__file__).resolve().parent
@@ -60,15 +60,19 @@ ERROR_STOP = 15        # failed pages in one batch (refusals, timeouts) that end
 # --- end config ---
 
 TITLE_TAG_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
-LOOKING_RE = re.compile(r"^(?P<employer>.+?) is looking for (?P<title>.+?) in (?P<place>.+?)\.?$", re.S)
+LOOKING_RE = re.compile(r"^(?P<employer>.+?) is looking for (?P<title>.+?) in (?P<place>.+?)\.?"
+                        r"(?: See this and similar jobs on Handshake\.?)?$", re.S)
 
 
 def _meta(page, prop):
-    for pat in (rf'<meta[^>]+(?:property|name)=["\']{re.escape(prop)}["\'][^>]*content=["\'](.*?)["\']',
-                rf'<meta[^>]+content=["\'](.*?)["\'][^>]*(?:property|name)=["\']{re.escape(prop)}["\']'):
+    """One meta tag's content. The value ends at its own closing quote, so an apostrophe inside a double-quoted value
+    (or the other way round) never runs the match on into the next tag."""
+    value = r"""content=(?:"([^"]*)"|'([^']*)')"""
+    name = rf"""(?:property|name)=["']{re.escape(prop)}["']"""
+    for pat in (rf"<meta\s[^>]*?{name}[^>]*?{value}", rf"<meta\s[^>]*?{value}[^>]*?{name}"):
         m = re.search(pat, page, re.S | re.I)
         if m:
-            return " ".join(html.unescape(m.group(1)).split())
+            return " ".join(html.unescape(m.group(1) or m.group(2) or "").split())
     return ""
 
 
@@ -184,9 +188,21 @@ def tracked_keys():
         return set()
 
 
+def _full(name):
+    """The whole name without legal suffixes: "Ballentine Partners, LLC" -> "ballentinepartners"."""
+    low = re.sub(r"\(.*?\)", " ", str(name or "").lower().replace("&", " and ")).strip()
+    while True:
+        cut = SUFFIX.sub("", low).strip(" ,.")
+        if cut == low:
+            return re.sub(r"[^a-z0-9]", "", low)
+        low = cut
+
+
 def match_sponsor(employer, sponsors):
-    """The Not covered sponsor name this employer is, by exact core name (prefix matches are too loose for 2,000 names)."""
-    return sponsors.get(core(employer))
+    """The Not covered sponsor this employer is: same core name and the same whole name without legal suffixes.
+    The core name alone drops words like Capital Management, so CSL Plasma would match CSL Capital Management."""
+    name = sponsors.get(core(employer))
+    return name if name and _full(name) == _full(employer) else None
 
 
 def classify(row, sponsors, boards, filters):
