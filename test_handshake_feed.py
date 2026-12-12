@@ -275,6 +275,20 @@ def test_scout_queues_leads_not_already_held(tmp_path, monkeypatch):
     assert counts["handshake_dropped"] == 1 and "handshake:2" not in {e["id"] for e in queue}
 
 
+def test_new_exclude_term_cleans_queued_leads(tmp_path, monkeypatch):
+    cfg = {"companies": [], "filters": {"title_include": ["associate"], "title_exclude": [], "locations_include": ["ny"]}}
+    (tmp_path / "handshake_jobs.json").write_text(json.dumps([_lead("1", "A Co", "Chiropractic Associate"),
+                                                              _lead("2", "B Co", "Chiropractic Associate"),
+                                                              _lead("3", "C Co", "Risk Associate")]))
+    monkeypatch.setattr(job_scout, "HOME", tmp_path)
+    queue, counts = [], {}
+    job_scout._merge_handshake(queue, cfg, counts)
+    queue[1]["state"] = "applied"  # a row already acted on stays
+    cfg["filters"]["title_exclude"] = ["chiropractic"]
+    job_scout._merge_handshake(queue, cfg, counts)
+    assert [e["id"] for e in queue] == ["handshake:2", "handshake:3"] and counts["handshake_filtered"] == 1
+
+
 def test_board_checks_leave_leads_alone():
     lead = dict(id="handshake:9", company="Lakeview", role="Risk Analyst", location="", state="new",
                 source=job_scout.HANDSHAKE_SOURCE, posted="", first_seen=date.today().isoformat(), miss_count=0,

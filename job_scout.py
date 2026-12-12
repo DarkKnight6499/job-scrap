@@ -7061,7 +7061,7 @@ def _employer_key(name):
 
 def _merge_handshake(queue, cfg, counts):
     """Adds data/handshake_jobs.json leads that the queue does not already hold (same employer and title), and
-    removes an untouched lead once a board brings in the same role. No alerts."""
+    removes an untouched lead once a board brings in the same role or the filters no longer pass it. No alerts."""
     configured = {}
     for c in cfg["companies"]:
         for n in [c["name"], *c.get("aliases", [])]:
@@ -7071,6 +7071,16 @@ def _merge_handshake(queue, cfg, counts):
         c = configured.get(_employer_key(company))
         return (_employer_key(c["name"] if c else company), identity_lib.normalize(role))
 
+    def passes(company, title, location, link):
+        c = configured.get(_employer_key(company))
+        return (matches(dict(title=title, location=location, link=link), cfg.get("filters", {}))
+                and (not c or company_title_ok(c, title)))
+
+    # a newly added exclude term also cleans the leads already queued
+    untouched = len(queue)
+    queue[:] = [e for e in queue if not (_from_handshake(e) and e.get("state") in HANDSHAKE_OPEN
+                                         and not passes(e["company"], e["role"], e.get("location", ""), e.get("link", "")))]
+    counts["handshake_filtered"] = untouched - len(queue)
     board = {key(e.get("company"), e.get("role")) for e in queue if not _from_handshake(e)}
     keep = [e for e in queue if not (_from_handshake(e) and e.get("state") in HANDSHAKE_OPEN
                                      and key(e.get("company"), e.get("role")) in board)]
@@ -7092,8 +7102,7 @@ def _merge_handshake(queue, cfg, counts):
             continue
         if (r.get("posted") or r.get("first_seen") or today)[:10] < cutoff:
             continue  # already past the prune age: adding it would only prune it again
-        job = dict(title=r["title"], location=r.get("location", ""), link=r.get("link", ""))
-        if not matches(job, cfg.get("filters", {})) or (c and not company_title_ok(c, r["title"])):
+        if not passes(r["company"], r["title"], r.get("location", ""), r.get("link", "")):
             continue
         spons, evidence = r.get("sponsorship_status"), r.get("sponsorship_evidence", "")
         if not spons:
@@ -7113,8 +7122,9 @@ def _merge_handshake(queue, cfg, counts):
         held.add(full)
         added += 1
     counts["handshake_added"] = added
-    if added or counts["handshake_dropped"]:
-        print(f"handshake: {added} leads queued, {counts['handshake_dropped']} dropped as already on a board")
+    if added or counts["handshake_dropped"] or counts["handshake_filtered"]:
+        print(f"handshake: {added} leads queued, {counts['handshake_dropped']} dropped as already on a board, "
+              f"{counts['handshake_filtered']} dropped by the filters")
 
 
 def _drop_location_filtered(queue, filters, counts):
