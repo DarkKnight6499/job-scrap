@@ -40463,7 +40463,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-12",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -578078,7 +578078,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-12",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -832908,7 +832908,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-12",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -849515,7 +849515,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "US Bancorp:/job/Boston-MA/Trust-Reporting-Analyst----Collateralized-Loan-Obligation_2026-0025356",
@@ -849556,7 +849558,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "US Bancorp:/job/Chicago-IL/CLO-Trust-Reporting-Analyst_2026-0021708",
@@ -849597,7 +849601,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "US Bancorp:/job/Boston-MA/Trust-Reporting-Analyst---Collateralized-Loan-Obligation_2026-0029751",
@@ -849638,7 +849644,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "US Bancorp:/job/Chicago-IL/Trust-Reporting-Analyst---Collateralized-Loan-Obligation_2026-0033172",
@@ -849679,7 +849687,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "US Bancorp:/job/Houston-TX/CLO-Reporting-Analyst--multiple-levels-_2026-0027086",
@@ -849720,7 +849730,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Chime:8779819002",
@@ -849835,7 +849847,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Freddie Mac:/job/McLean-VA/Multifamily-Asset-Management-Analyst_JR17824",
@@ -849876,7 +849890,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Freddie Mac:/job/McLean-VA/Operational-Resilience-Senior-Analyst_JR17788",
@@ -849914,7 +849930,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "SoFi:8207533003",
@@ -850100,7 +850118,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/Wilmington-DE/Manager--Data-Analyst---Enterprise-AML-Advisory_R1000395-1",
@@ -850109,7 +850129,7 @@
   "location": "Wilmington, Delaware, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Wilmington-DE/Manager--Data-Analyst---Enterprise-AML-Advisory_R1000395-1",
   "posted": "2026-09-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850141,7 +850161,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-09-18",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/Riverwoods-IL/R247170-Principal-Data-Analyst---BIN-IIN-Management--Open-_R999696-1",
@@ -850150,7 +850173,7 @@
   "location": "Riverwoods, Illinois, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Riverwoods-IL/R247170-Principal-Data-Analyst---BIN-IIN-Management--Open-_R999696-1",
   "posted": "2026-10-02",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850182,7 +850205,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-10-02",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/Richmond-VA/Principal-Data-Analyst---Business-Cards---Payments---Field-Strategy_R245111-1",
@@ -850191,7 +850217,7 @@
   "location": "Richmond, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Richmond-VA/Principal-Data-Analyst---Business-Cards---Payments---Field-Strategy_R245111-1",
   "posted": "2026-06-22",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850223,7 +850249,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-06-22",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/Richmond-VA/Manager--Data-Analyst---AML_R1005454-1",
@@ -850232,7 +850261,7 @@
   "location": "Richmond, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Richmond-VA/Manager--Data-Analyst---AML_R1005454-1",
   "posted": "2026-11-09",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850266,7 +850295,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-11-09",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/Plano-TX/Principal-Data-Analyst--Financial-Services-_R1005516",
@@ -850275,7 +850307,7 @@
   "location": "Plano, Texas, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Plano-TX/Principal-Data-Analyst--Financial-Services-_R1005516",
   "posted": "2026-11-09",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850307,7 +850339,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-11-09",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/New-York-NY/Senior-Data-Analyst---Emerging-Payments---AirKey_R1004307-1",
@@ -850316,7 +850351,7 @@
   "location": "New York, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Senior-Data-Analyst---Emerging-Payments---AirKey_R1004307-1",
   "posted": "2026-11-10",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850348,7 +850383,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-11-10",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Sr-Data-Analyst_R1000896-1",
@@ -850357,7 +850395,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Sr-Data-Analyst_R1000896-1",
   "posted": "2026-10-06",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850389,7 +850427,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-10-06",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Sr-Data-Analyst---Retail-Bank_R247428-1",
@@ -850398,7 +850439,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Sr-Data-Analyst---Retail-Bank_R247428-1",
   "posted": "2026-11-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850430,7 +850471,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-11-18",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Senior-Data-Analyst_R1004617-1",
@@ -850439,7 +850483,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Senior-Data-Analyst_R1004617-1",
   "posted": "2026-10-27",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850471,7 +850515,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-10-27",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Senior-Data-Analyst---US-Card_R245027-1",
@@ -850480,7 +850527,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Senior-Data-Analyst---US-Card_R245027-1",
   "posted": "2026-11-17",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850512,7 +850559,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-11-17",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Senior-Data-Analyst---Emerging-Payments---AirKey_R1005307-2",
@@ -850521,7 +850571,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Senior-Data-Analyst---Emerging-Payments---AirKey_R1005307-2",
   "posted": "2026-11-06",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850553,7 +850603,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-11-06",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Senior-Data-Analyst---Commercial-Banking_R1006224-1",
@@ -850562,7 +850615,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Senior-Data-Analyst---Commercial-Banking_R1006224-1",
   "posted": "2026-12-08",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850594,7 +850647,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-12-08",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Senior-Data-Analyst---Card_R1007137-1",
@@ -850603,7 +850659,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Senior-Data-Analyst---Card_R1007137-1",
   "posted": "2026-12-07",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850635,7 +850691,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-12-07",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Senior-Data-Analyst---Card_R1002967-1",
@@ -850644,7 +850703,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Senior-Data-Analyst---Card_R1002967-1",
   "posted": "2026-10-30",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850676,7 +850735,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-10-30",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Principal-Data-Analyst_R999209-1",
@@ -850685,7 +850747,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Principal-Data-Analyst_R999209-1",
   "posted": "2026-08-26",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850717,7 +850779,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-08-26",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Principal-Data-Analyst_R1007038-1",
@@ -850726,7 +850791,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Principal-Data-Analyst_R1007038-1",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850758,7 +850823,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-12-04",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Principal-Data-Analyst_R1004957-1",
@@ -850767,7 +850835,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Principal-Data-Analyst_R1004957-1",
   "posted": "2026-12-10",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850799,7 +850867,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-12-10",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Principal-Data-Analyst_R1004772-2",
@@ -850808,7 +850879,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Principal-Data-Analyst_R1004772-2",
   "posted": "2026-10-30",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850840,7 +850911,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-10-30",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Principal-Data-Analyst_R1003829-1",
@@ -850849,7 +850923,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Principal-Data-Analyst_R1003829-1",
   "posted": "2026-11-09",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850881,7 +850955,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-11-09",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Principal-Data-Analyst---Card_R232943-1",
@@ -850890,7 +850967,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Principal-Data-Analyst---Card_R232943-1",
   "posted": "2026-11-12",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850921,7 +850998,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-11-12",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Principal-Data-Analyst---Card_R1007261-1",
@@ -850930,7 +851010,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Principal-Data-Analyst---Card_R1007261-1",
   "posted": "2026-12-08",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -850961,7 +851041,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-12-08",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Principal-Data-Analyst---Card_R1002969-1",
@@ -850970,7 +851053,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Principal-Data-Analyst---Card_R1002969-1",
   "posted": "2026-10-05",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -851001,7 +851084,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-10-05",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/McLean-VA/Principal-Analyst--Payment-Operations--Hybrid-_R245046-1",
@@ -851010,7 +851096,7 @@
   "location": "McLean, Virginia, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Principal-Analyst--Payment-Operations--Hybrid-_R245046-1",
   "posted": "2026-06-22",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -851041,7 +851127,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-06-22",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/Houston-TX/Senior-Data-Analyst---Global-Payment-Network_R1003241-1",
@@ -851050,7 +851139,7 @@
   "location": "Houston, Texas, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Houston-TX/Senior-Data-Analyst---Global-Payment-Network_R1003241-1",
   "posted": "2026-11-30",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -851082,7 +851171,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-11-30",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Capital One:/job/Bloomington-MN/Triple-Tree---Investment-Banking-Analyst_R1003989-1",
@@ -851091,7 +851183,7 @@
   "location": "Bloomington, Minnesota, United States",
   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Bloomington-MN/Triple-Tree---Investment-Banking-Analyst_R1003989-1",
   "posted": "2026-11-02",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": "Capital_One",
@@ -851121,7 +851213,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "posted_estimate": "2026-11-02",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/Digital-PM-Lead-Analyst--Vice-President_261013061",
@@ -851192,7 +851287,9 @@
   "lineage_root": "Citi:/job/San-Antonio-Texas-United-States/Vice-President-Operations-Support-Lead-Analyst_261015039",
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/New-York-New-York-United-States/Apps-Dev-Tech-Sr-Lead-Analyst---C14---NEW-YORK_261015519",
@@ -851340,7 +851437,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/Apps-Sup-Tech-Lead-Analyst---Vice-President_261014645",
@@ -851524,7 +851623,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Tampa-Florida-United-States/XMLNAME-NET-Senior-Programmer-Analyst_261000717-1",
@@ -851562,7 +851663,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/NC-CHARLOTTE-BALLANTYNE/Branch-Services-Lead-Analyst---Branch-Controls-Officer--VP_261012628",
@@ -851635,7 +851738,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/New-York-New-York-United-States/Financing-and-Clearing-Platform-Lead-Analyst--Prime-Product-Development--Vice-President_26996909",
@@ -853127,7 +853232,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/New-York-New-York-United-States/Corporate-Banking-Sr-Analyst---Real-Estate_261010007",
@@ -853162,7 +853269,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/3800-CITIGROUP-CENTER-DRIVE-BUILDING-A-TAMPA/Oracle-SaaS-Reference-Data-Integration-Analyst---AVP_26993897-1",
@@ -853233,7 +853342,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Atlanta-Georgia-United-States/Program-Management-Lead-Analyst_261008065",
@@ -853268,7 +853379,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/IT-Business-Lead-Analyst_26997613",
@@ -853303,7 +853416,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/Applications-Development-Senior-Programmer-Analyst_261002973",
@@ -853338,7 +853453,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Tampa-Florida-United-States/Applications-Development-Tech-Lead-Analyst_26997590",
@@ -853376,7 +853493,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/Digital-S-W-Eng-Intm-Analyst---Officer_261005333",
@@ -853411,7 +853530,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Tampa-Florida-United-States/Apps-Dev-Tech-Lead-Analyst---VP_261006259",
@@ -853447,7 +853568,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Tampa-Florida-United-States/Applications-Development-Sr-Programmer-Analyst---VP_261006260",
@@ -853485,7 +853608,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/New-York-New-York-United-States/Applications-Support-Sr-Analyst---Assistant-Vice-President_261006350",
@@ -853520,7 +853645,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Jacksonville-Florida-United-States/Gen-AI-Engineering-Analyst---Vice-President_26993981",
@@ -853555,7 +853682,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Jacksonville-Florida-United-States/Gen-AI-Engineering-Analyst---Vice-President_26994014",
@@ -853590,7 +853719,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/Applications-Development-Sr-Programmer-Analyst--Assistant-Vice-President_26998994",
@@ -853625,7 +853756,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/Apps-Dev-Tech-Lead-Analyst---Vice-President_26998963-1",
@@ -853660,7 +853793,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/Apps-Dev-Tech-Lead-Analyst---C13---IRVING_26998960",
@@ -853695,7 +853830,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/Applications-Development-Sr-Programmer-Analyst---Assistant-Vice-President_26998991",
@@ -853730,7 +853867,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/New-York-New-York-United-States/Investment-Banking-Sr-Analyst---Financial-Institutions_26985022",
@@ -853765,7 +853904,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/New-York-New-York-United-States/Investment-Banking-Senior-Analyst---Industrials_261006032",
@@ -853800,7 +853941,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Jersey-City-New-Jersey-United-States/Applications-Development-Technology-Lead-Analyst--Vice-President_261004567",
@@ -853835,7 +853978,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Jacksonville-Florida-United-States/Data-Governance-Foundation-Lead-Analyst-Vice-President_261005282",
@@ -853870,7 +854015,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Tampa-Florida-United-States/Applications-Support-Sr-Analyst----Assistant-Vice-President_26999128",
@@ -853906,7 +854053,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Rutherford-New-Jersey-United-States/Apps-Dev-Tech-Lead-Analyst---Vice-President_26977308-1",
@@ -853945,7 +854094,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/Engineering-Lead-Analyst_261004936",
@@ -853980,7 +854131,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/New-York-New-York-United-States/Applications-Support-Analyst----Assistant-Vice-President_261002520",
@@ -854015,7 +854168,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Tampa-Florida-United-States/VP-Apps-Dev-Tech-Lead-Analyst_261002953",
@@ -854056,7 +854211,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/NC-CHARLOTTE-BALLANTYNE/Product-Mgmt-Senior-Lead-Analyst_26990843",
@@ -854091,7 +854248,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/Applicationss-Support-Intermediate-Analyst_26993044",
@@ -854126,7 +854285,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/Applications-Development-Sr-Programmer-Analyst---Assistant-Vice-President_26998997",
@@ -854161,7 +854322,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Jersey-City-New-Jersey-United-States/Applications-Development-Technology-Lead-Analyst--Vice-President_261001709",
@@ -854196,7 +854359,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Rutherford-New-Jersey-United-States/Data-Center-Service-Delivery-Infrastructure-Technical-Analyst-Assistant-Vice-President_26999129",
@@ -854232,7 +854397,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Jersey-City-New-Jersey-United-States/Applications-Development-Programmer-Analyst---C12_26990563-1",
@@ -854267,7 +854434,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/IT-Quality-Sr-Analyst---C12_26994693",
@@ -854302,7 +854471,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/Applications-Development-Sr-Programmer-Analyst---Asst-Vice-President_26994672",
@@ -854337,7 +854508,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/Applications-Development-Sr-Programmer-Analyst---Asst-Vice-President_26994704",
@@ -854372,7 +854545,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Tampa-Florida-United-States/Applications-Development-Sr-Programmer-Analyst---Asst-Vice-President_26994681",
@@ -854408,7 +854583,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Tampa-Florida-United-States/IT-Quality-Sr-Analyst---Assistant-Vice-President_26994697",
@@ -854447,7 +854624,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Tampa-Florida-United-States/Apps-Dev-Tech-Lead-Analyst---Vice-President_26994669",
@@ -854483,7 +854662,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Irving-Texas-United-States/Apps-Dev-Tech-Lead-Analyst---Vice-President_26994380",
@@ -854518,7 +854699,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/Tampa-Florida-United-States/Apps-Sup-Tech-Lead-Analyst---VP_26994116",
@@ -854557,7 +854740,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-13"
  },
  {
   "id": "Citi:/job/NC-CHARLOTTE-BALLANTYNE/FTP-Lead-Analyst---VP_26953350-1",
@@ -862362,5 +862547,810 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": ""
+ },
+ {
+  "id": "TransUnion:/job/White-Plains-New-York/Consulting-Analyst---Argus-Advisory_19042374",
+  "company": "TransUnion",
+  "role": "Consulting Analyst - Argus Advisory",
+  "location": "White Plains, New York",
+  "link": "https://transunion.wd5.myworkdayjobs.com/TransUnion/job/White-Plains-New-York/Consulting-Analyst---Argus-Advisory_19042374",
+  "posted": "2026-11-17",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "TransUnion",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "TransUnion:/job/White-Plains-New-York/Consulting-Analyst---Argus-Advisory_19042374",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "TransUnion:/job/Chicago-Illinois/Business-Systems-Analyst_19042869",
+  "company": "TransUnion",
+  "role": "Business Systems Analyst",
+  "location": "Chicago, Illinois",
+  "link": "https://transunion.wd5.myworkdayjobs.com/TransUnion/job/Chicago-Illinois/Business-Systems-Analyst_19042869",
+  "posted": "2026-11-16",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "TransUnion",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "TransUnion:/job/Chicago-Illinois/Business-Systems-Analyst_19042869",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "UMB Financial:/job/Kansas-City-MO/Business-Systems-Analyst-II--Electronic-Pymt-Ops-_R-9688",
+  "company": "UMB Financial",
+  "role": "Business Systems Analyst II (Electronic Pymt Ops)",
+  "location": "Kansas City MO",
+  "link": "https://umb.wd1.myworkdayjobs.com/umbExternal/job/Kansas-City-MO/Business-Systems-Analyst-II--Electronic-Pymt-Ops-_R-9688",
+  "posted": "2026-12-10",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "umbExternal",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "UMB Financial:/job/Kansas-City-MO/Business-Systems-Analyst-II--Electronic-Pymt-Ops-_R-9688",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "UMB Financial:/job/CA-REMOTE/Branch-Quality-Control-Analyst--Remote--MUST-be-located-in-Sacramento--CA-_R-9766-1",
+  "company": "UMB Financial",
+  "role": "Branch Quality Control Analyst (Remote- MUST be located in Fresno, CA ONLY)",
+  "location": "CA-REMOTE",
+  "link": "https://umb.wd1.myworkdayjobs.com/umbExternal/job/CA-REMOTE/Branch-Quality-Control-Analyst--Remote--MUST-be-located-in-Sacramento--CA-_R-9766-1",
+  "posted": "2026-12-02",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "umbExternal",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "UMB Financial:/job/CA-REMOTE/Branch-Quality-Control-Analyst--Remote--MUST-be-located-in-Sacramento--CA-_R-9766-1",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "UMB Financial:/job/Kansas-City-MO/Operations-Process-Analyst_R-9802",
+  "company": "UMB Financial",
+  "role": "Operations Process Analyst",
+  "location": "Kansas City MO",
+  "link": "https://umb.wd1.myworkdayjobs.com/umbExternal/job/Kansas-City-MO/Operations-Process-Analyst_R-9802",
+  "posted": "2026-11-24",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "umbExternal",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "UMB Financial:/job/Kansas-City-MO/Operations-Process-Analyst_R-9802",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "Western Union:/job/USA---CO---Denver/Lead-Analyst--Regulatory-Licensing_JR0132675",
+  "company": "Western Union",
+  "role": "Lead Analyst, Regulatory Licensing",
+  "location": "USA - CO - Denver",
+  "link": "https://westernunion.wd5.myworkdayjobs.com/WesternUnionJobs/job/USA---CO---Denver/Lead-Analyst--Regulatory-Licensing_JR0132675",
+  "posted": "2026-12-09",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "WesternUnionJobs",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "Western Union:/job/USA---CO---Denver/Lead-Analyst--Regulatory-Licensing_JR0132675",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "Unum:/job/Portland-Maine-USA/RFP-Analyst_836763-1",
+  "company": "Unum",
+  "role": "RFP Analyst",
+  "location": "2 Locations (Portland Maine USA)",
+  "link": "https://unum.wd1.myworkdayjobs.com/External/job/Portland-Maine-USA/RFP-Analyst_836763-1",
+  "posted": "2026-12-03",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "External",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "Unum:/job/Portland-Maine-USA/RFP-Analyst_836763-1",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "Trimble:/job/US---CO-Westminster/CX-Systems-Analyst--Indirect_R57447-1",
+  "company": "Trimble",
+  "role": "Customer Experience Systems Analyst",
+  "location": "2 Locations (US   CO Westminster)",
+  "link": "https://trimble.wd1.myworkdayjobs.com/TrimbleCareers/job/US---CO-Westminster/CX-Systems-Analyst--Indirect_R57447-1",
+  "posted": "2026-12-02",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "TrimbleCareers",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "Trimble:/job/US---CO-Westminster/CX-Systems-Analyst--Indirect_R57447-1",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "Stout:/job/New-York-NY/Data-Analyst--Transformative-Change---Disputes--Claims---Investigations_r2261-1",
+  "company": "Stout",
+  "role": "Data Analyst, Transformative Change \u2013 Disputes, Claims & Investigations",
+  "location": "",
+  "link": "https://stout.wd5.myworkdayjobs.com/Stout-Careers/job/New-York-NY/Data-Analyst--Transformative-Change---Disputes--Claims---Investigations_r2261-1",
+  "posted": "",
+  "posted_source": "",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "Stout-Careers",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "Stout:/job/New-York-NY/Data-Analyst--Transformative-Change---Disputes--Claims---Investigations_r2261-1",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "Taylor Morrison:/job/FL---Orlando-TMHF-Core-Office-495-N-Keller-Road-Suite-550-Maitland-FL-32751/Lock-Desk-Analyst-I_R0014610",
+  "company": "Taylor Morrison",
+  "role": "Lock Desk Analyst I",
+  "location": "FL - Orlando TMHF Core Office: 495 N Keller Road Suite 550 Maitland, FL 32751",
+  "link": "https://taylormorrison.wd1.myworkdayjobs.com/TaylorMorrisonCareers/job/FL---Orlando-TMHF-Core-Office-495-N-Keller-Road-Suite-550-Maitland-FL-32751/Lock-Desk-Analyst-I_R0014610",
+  "posted": "2026-12-01",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "TaylorMorrisonCareers",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "Taylor Morrison:/job/FL---Orlando-TMHF-Core-Office-495-N-Keller-Road-Suite-550-Maitland-FL-32751/Lock-Desk-Analyst-I_R0014610",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "VyStar Credit Union:/job/Jacksonville-FL---VyStar-Tower/VoM-Insights-Analyst_R0012315",
+  "company": "VyStar Credit Union",
+  "role": "VoM Insights Analyst",
+  "location": "Jacksonville, FL - VyStar Tower",
+  "link": "https://vystarcu.wd1.myworkdayjobs.com/Careers/job/Jacksonville-FL---VyStar-Tower/VoM-Insights-Analyst_R0012315",
+  "posted": "2026-12-01",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "Careers",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "VyStar Credit Union:/job/Jacksonville-FL---VyStar-Tower/VoM-Insights-Analyst_R0012315",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "TruStage:/job/Madison-WI/Data-Steward---Senior-Data-Governance-Analyst----Investments_R-012309",
+  "company": "TruStage",
+  "role": "Data Steward / Senior Data Governance Analyst  - Investments",
+  "location": "Madison, WI",
+  "link": "https://trustage.wd1.myworkdayjobs.com/TruStage/job/Madison-WI/Data-Steward---Senior-Data-Governance-Analyst----Investments_R-012309",
+  "posted": "2026-11-20",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "TruStage",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "TruStage:/job/Madison-WI/Data-Steward---Senior-Data-Governance-Analyst----Investments_R-012309",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "State of Oregon:/job/Portland--DHS--Lombard/Community-Partnership-Coordinator--Program-Analyst-1-_REQ-211049",
+  "company": "State of Oregon",
+  "role": "Community Partnership Coordinator (Program Analyst 1)",
+  "location": "Portland | DHS | Lombard",
+  "link": "https://oregon.wd5.myworkdayjobs.com/SOR_External_Career_Site/job/Portland--DHS--Lombard/Community-Partnership-Coordinator--Program-Analyst-1-_REQ-211049",
+  "posted": "2026-12-11",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "SOR_External_Career_Site",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "State of Oregon:/job/Portland--DHS--Lombard/Community-Partnership-Coordinator--Program-Analyst-1-_REQ-211049",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "State of Oregon:/job/Salem--OHA--Summer-Street/Senior-Budget-Analyst-Lead--Operations-and-Policy-Analyst-4-_REQ-210697",
+  "company": "State of Oregon",
+  "role": "Senior Budget Analyst Lead (Operations and Policy Analyst 4)",
+  "location": "Salem | OHA | Summer Street",
+  "link": "https://oregon.wd5.myworkdayjobs.com/SOR_External_Career_Site/job/Salem--OHA--Summer-Street/Senior-Budget-Analyst-Lead--Operations-and-Policy-Analyst-4-_REQ-210697",
+  "posted": "2026-12-10",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "SOR_External_Career_Site",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "State of Oregon:/job/Salem--OHA--Summer-Street/Senior-Budget-Analyst-Lead--Operations-and-Policy-Analyst-4-_REQ-210697",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "State of Oregon:/job/Wilsonville--ODOC--Coffee-Creek-Correctional-Facility---OISC/Technical-Program-Specialist-3--Operations---Policy-Analyst-3-Job-Rotation-opportunity-for-ODOC-or-OCE-employees--Wilsonville-_REQ-210934-1",
+  "company": "State of Oregon",
+  "role": "Technical Program Specialist 3, Operations & Policy Analyst 3 Job Rotation opportunity for ODOC or OCE employees (Wilsonville)",
+  "location": "Wilsonville | ODOC | Coffee Creek Correctional Facility - OISC",
+  "link": "https://oregon.wd5.myworkdayjobs.com/SOR_External_Career_Site/job/Wilsonville--ODOC--Coffee-Creek-Correctional-Facility---OISC/Technical-Program-Specialist-3--Operations---Policy-Analyst-3-Job-Rotation-opportunity-for-ODOC-or-OCE-employees--Wilsonville-_REQ-210934-1",
+  "posted": "2026-12-10",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "SOR_External_Career_Site",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "State of Oregon:/job/Wilsonville--ODOC--Coffee-Creek-Correctional-Facility---OISC/Technical-Program-Specialist-3--Operations---Policy-Analyst-3-Job-Rotation-opportunity-for-ODOC-or-OCE-employees--Wilsonville-_REQ-210934-1",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "State of Oregon:/job/Salem--DSL/Operations-and-Policy-Analyst-2--OPA-2----Two-Positions--Portland-Harbor-Records-Coordinator---Records-and-Policy-Analyst_REQ-210862",
+  "company": "State of Oregon",
+  "role": "Operations and Policy Analyst 2 (OPA 2) - Two Positions: Portland Harbor Records Coordinator & Records and Policy Analyst",
+  "location": "Salem | DSL",
+  "link": "https://oregon.wd5.myworkdayjobs.com/SOR_External_Career_Site/job/Salem--DSL/Operations-and-Policy-Analyst-2--OPA-2----Two-Positions--Portland-Harbor-Records-Coordinator---Records-and-Policy-Analyst_REQ-210862",
+  "posted": "2026-12-10",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "SOR_External_Career_Site",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "State of Oregon:/job/Salem--DSL/Operations-and-Policy-Analyst-2--OPA-2----Two-Positions--Portland-Harbor-Records-Coordinator---Records-and-Policy-Analyst_REQ-210862",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "State of Oregon:/job/Salem--DHS--Summer-Street/Services-Coordinator--Program-Analyst-2-_REQ-210692",
+  "company": "State of Oregon",
+  "role": "Services Coordinator (Program Analyst 2)",
+  "location": "Salem | DHS | Summer Street",
+  "link": "https://oregon.wd5.myworkdayjobs.com/SOR_External_Career_Site/job/Salem--DHS--Summer-Street/Services-Coordinator--Program-Analyst-2-_REQ-210692",
+  "posted": "2026-12-07",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "SOR_External_Career_Site",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "State of Oregon:/job/Salem--DHS--Summer-Street/Services-Coordinator--Program-Analyst-2-_REQ-210692",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "State of Oregon:/job/Salem--HECC--25th-Street/Student-Financial-Aid-Program-Administrators--Program-Analyst-4-_REQ-210340",
+  "company": "State of Oregon",
+  "role": "Student Financial Aid Program Administrators (Program Analyst 4)",
+  "location": "Salem | HECC | 25th Street",
+  "link": "https://oregon.wd5.myworkdayjobs.com/SOR_External_Career_Site/job/Salem--HECC--25th-Street/Student-Financial-Aid-Program-Administrators--Program-Analyst-4-_REQ-210340",
+  "posted": "2026-12-04",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "SOR_External_Career_Site",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "State of Oregon:/job/Salem--HECC--25th-Street/Student-Financial-Aid-Program-Administrators--Program-Analyst-4-_REQ-210340",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "State of Oregon:/job/Salem--ODOC--Headquarters/Jail-Inspector--Program-Analyst-4--Salem--Job-Share-opportunity_REQ-210441",
+  "company": "State of Oregon",
+  "role": "Jail Inspector, Program Analyst 4 (Salem) Job Share opportunity",
+  "location": "Salem | ODOC | Headquarters",
+  "link": "https://oregon.wd5.myworkdayjobs.com/SOR_External_Career_Site/job/Salem--ODOC--Headquarters/Jail-Inspector--Program-Analyst-4--Salem--Job-Share-opportunity_REQ-210441",
+  "posted": "2026-12-03",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "SOR_External_Career_Site",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "State of Oregon:/job/Salem--ODOC--Headquarters/Jail-Inspector--Program-Analyst-4--Salem--Job-Share-opportunity_REQ-210441",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "State of Oregon:/job/Salem--DELC--Summer-Street/Preschool-Promise-Program-Specialist--Program-Analyst-4--Limited-Duration_REQ-210232",
+  "company": "State of Oregon",
+  "role": "Preschool Promise Program Specialist (Program Analyst 4) Limited Duration",
+  "location": "Salem | DELC | Summer Street",
+  "link": "https://oregon.wd5.myworkdayjobs.com/SOR_External_Career_Site/job/Salem--DELC--Summer-Street/Preschool-Promise-Program-Specialist--Program-Analyst-4--Limited-Duration_REQ-210232",
+  "posted": "2026-11-24",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "SOR_External_Career_Site",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "State of Oregon:/job/Salem--DELC--Summer-Street/Preschool-Promise-Program-Specialist--Program-Analyst-4--Limited-Duration_REQ-210232",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "State of Oregon:/job/Salem--OSP--General-Headquarters/Information-Systems-Specialist-7---Programmer-Analyst_REQ-207424",
+  "company": "State of Oregon",
+  "role": "Information Systems Specialist 7 - Programmer Analyst",
+  "location": "Salem | OSP | General Headquarters",
+  "link": "https://oregon.wd5.myworkdayjobs.com/SOR_External_Career_Site/job/Salem--OSP--General-Headquarters/Information-Systems-Specialist-7---Programmer-Analyst_REQ-207424",
+  "posted": "",
+  "posted_source": "",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "SOR_External_Career_Site",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "State of Oregon:/job/Salem--OSP--General-Headquarters/Information-Systems-Specialist-7---Programmer-Analyst_REQ-207424",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "Westlake Financial Services:/job/US---Houston-TX/Supply-Chain-Analyst_R34062",
+  "company": "Westlake Financial Services",
+  "role": "Inventory Planning Analyst, Pipe & Fittings Manufacturer (Houston, TX)",
+  "location": "US - Houston, TX",
+  "link": "https://westlake.wd1.myworkdayjobs.com/westlake/job/US---Houston-TX/Supply-Chain-Analyst_R34062",
+  "posted": "2026-12-07",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "westlake",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "Westlake Financial Services:/job/US---Houston-TX/Supply-Chain-Analyst_R34062",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
+ },
+ {
+  "id": "Westlake Financial Services:/job/US---Lathrop-CA/Customer-Care-Product-Warranty-Claims-Analyst_R33567",
+  "company": "Westlake Financial Services",
+  "role": "Customer Care Product Warranty Claims Analyst",
+  "location": "US - Lathrop, CA",
+  "link": "https://westlake.wd1.myworkdayjobs.com/westlake/job/US---Lathrop-CA/Customer-Care-Product-Warranty-Claims-Analyst_R33567",
+  "posted": "",
+  "posted_source": "",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "westlake",
+  "source": "job-scout",
+  "first_seen": "2026-12-12",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": true,
+  "last_seen_live": "2026-12-12",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "Westlake Financial Services:/job/US---Lathrop-CA/Customer-Care-Product-Warranty-Claims-Analyst_R33567",
+  "lineage_first_seen": "2026-12-12",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "origin": "recall"
  }
 ]
