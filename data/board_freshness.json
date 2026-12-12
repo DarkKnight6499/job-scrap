@@ -42,14 +42,15 @@
   "changed": "2026-12-11"
  },
  "BlackRock": {
-  "n": 144,
-  "sig": "cfd4c8c3c98e",
+  "n": 257,
+  "sig": "9288f5be2977",
   "checked": "2026-12-12",
-  "changed": "2026-12-12"
+  "changed": "2026-12-12",
+  "live": 257
  },
  "Capital One": {
-  "n": 502,
-  "sig": "e283fb6e3972",
+  "n": 2077,
+  "sig": "60ddfd92093f",
   "checked": "2026-12-12",
   "changed": "2026-12-12"
  },
@@ -73,10 +74,11 @@
   "live": 1441
  },
  "RBC": {
-  "n": 781,
-  "sig": "29cabbf56bbd",
+  "n": 805,
+  "sig": "ea5e213d0072",
   "checked": "2026-12-12",
-  "changed": "2026-12-12"
+  "changed": "2026-12-12",
+  "live": 805
  },
  "Barclays": {
   "n": 18,
@@ -210,7 +212,8 @@
   "n": 60,
   "sig": "ba72e4851639",
   "checked": "2026-12-12",
-  "changed": "2026-12-11"
+  "changed": "2026-12-11",
+  "live": 60
  },
  "SoFi": {
   "n": 60,
@@ -382,10 +385,11 @@
   "changed": "2026-12-10"
  },
  "BMO Financial Group": {
-  "n": 406,
-  "sig": "d534061e9d50",
+  "n": 956,
+  "sig": "ff2bb740ae08",
   "checked": "2026-12-12",
-  "changed": "2026-12-12"
+  "changed": "2026-12-12",
+  "live": 956
  },
  "Morningstar": {
   "n": 1,
@@ -1152,10 +1156,11 @@
   "changed": "2026-10-22"
  },
  "Synchrony": {
-  "n": 2,
-  "sig": "93f6fac9b1c2",
+  "n": 20,
+  "sig": "325a5f443551",
   "checked": "2026-12-12",
-  "changed": "2026-12-12"
+  "changed": "2026-12-12",
+  "live": 20
  },
  "Wilmington Trust": {
   "n": 67,
@@ -1205,10 +1210,11 @@
   "live": 3
  },
  "Huntington Bancshares": {
-  "n": 85,
-  "sig": "da00b1442a9c",
+  "n": 735,
+  "sig": "e008039012f3",
   "checked": "2026-12-12",
-  "changed": "2026-12-12"
+  "changed": "2026-12-12",
+  "live": 735
  },
  "Guardian Life": {
   "n": 96,
@@ -1512,10 +1518,11 @@
   "changed": "2026-12-11"
  },
  "Frost Bank": {
-  "n": 181,
-  "sig": "755ea85610af",
+  "n": 179,
+  "sig": "c310a3841aba",
   "checked": "2026-12-12",
-  "changed": "2026-12-12"
+  "changed": "2026-12-12",
+  "live": 179
  },
  "Generate": {
   "n": 11,
@@ -1857,11 +1864,11 @@
   "live": 17
  },
  "USAA": {
-  "n": 176,
-  "sig": "8a8f29d23210",
+  "n": 175,
+  "sig": "99e5e95a65a6",
   "checked": "2026-12-12",
   "changed": "2026-12-12",
-  "live": 176
+  "live": 175
  },
  "Visa": {
   "n": 987,
@@ -3219,10 +3226,11 @@
   "live": 1177
  },
  "LPL Financial": {
-  "n": 57,
-  "sig": "555362df4548",
+  "n": 333,
+  "sig": "cb006175b59b",
   "checked": "2026-12-12",
-  "changed": "2026-12-12"
+  "changed": "2026-12-12",
+  "live": 333
  },
  "Booz Allen Hamilton": {
   "n": 1995,
@@ -3326,10 +3334,11 @@
   "live": 694
  },
  "MassMutual": {
-  "n": 25,
-  "sig": "818970789d5d",
+  "n": 61,
+  "sig": "d7796fe45571",
   "checked": "2026-12-12",
-  "changed": "2026-12-12"
+  "changed": "2026-12-12",
+  "live": 61
  },
  "DWS Group": {
   "n": 87,
@@ -3401,8 +3410,8 @@
   "live": 68
  },
  "Thermo Fisher Scientific": {
-  "n": 3236,
-  "sig": "bef8b569c3ab",
+  "n": 3230,
+  "sig": "76a0caa21522",
   "checked": "2026-12-12",
   "changed": "2026-12-12"
  },
@@ -3466,10 +3475,11 @@
   "live": 367
  },
  "Carrier": {
-  "n": 75,
-  "sig": "bd809a7e269d",
+  "n": 878,
+  "sig": "04104d3d8934",
   "checked": "2026-12-12",
-  "changed": "2026-12-12"
+  "changed": "2026-12-12",
+  "live": 878
  },
  "CNA Financial": {
   "n": 92,
@@ -4834,10 +4844,11 @@
   "live": 319
  },
  "DraftKings": {
-  "n": 24,
-  "sig": "89a414aa2c51",
+  "n": 55,
+  "sig": "eccd3ae9b44e",
   "checked": "2026-12-12",
-  "changed": "2026-12-12"
+  "changed": "2026-12-12",
+  "live": 55
  },
  "American Homes 4 Rent": {
   "n": 76,
@@ -5500,7 +5511,8 @@
   "n": 157,
   "sig": "f44eb681622d",
   "checked": "2026-12-12",
-  "changed": "2026-12-12"
+  "changed": "2026-12-12",
+  "live": 157
  },
  "Rockland Trust (Independent Bank Corp)": {
   "n": 143,
