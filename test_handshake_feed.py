@@ -338,3 +338,13 @@ def test_laptop_reads_upward_and_stops_where_the_cloud_is(tmp_path, monkeypatch)
     assert st["upto"] == 4 and st["lo"] <= 3  # 5 and 6 are the cloud's
     assert json.loads((tmp_path / "handshake_laptop_jobs.json").read_text())
     assert hf.backlog_to_read([1, 2, 3, 4, 5, 6], 6, 10, hf.laptop_range()) == [i for i in (5, 4, 3, 2, 1) if not st["lo"] <= i <= 4]
+
+
+def test_newer_excludes_clean_recalled_rows_only():
+    f = {"title_include": ["analyst"], "title_exclude": ["apps support"], "locations_include": ["ny"]}
+    row = dict(role="Apps Support Analyst", location="Pune", state="new", origin="recall", first_seen="2026-12-12")
+    queue = [row, dict(row, state="applied"), dict(row, origin=None), dict(row, role="Credit Analyst"),
+             dict(row, first_seen="2026-12-01")]
+    counts = {}
+    job_scout._drop_recall_filtered(queue, f, counts)
+    assert counts["recall_dropped"] == 1 and len(queue) == 4

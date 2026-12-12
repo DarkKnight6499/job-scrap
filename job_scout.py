@@ -7026,6 +7026,7 @@ def run(args):
         _write_tombstones(counts.get("pruned_ids", []), "pruned")
         _drop_location_filtered(queue, cfg.get("filters", {}), counts)
         _drop_company_title_filtered(queue, cfg["companies"], counts)
+        _drop_recall_filtered(queue, cfg.get("filters", {}), counts)
         HOME.mkdir(parents=True, exist_ok=True)
         # queue first: a crash between the writes must never leave a job marked seen without its queue row
         atomic_json.write(str(HOME / "queue.json"), queue)
@@ -7135,6 +7136,19 @@ def _drop_location_filtered(queue, filters, counts):
                 "locations_exclude": filters.get("locations_exclude", [])}
     keep = [e for e in queue if e.get("state") != "new" or matches({"title": e.get("role", "x"), "location": e.get("location", ""), "link": e.get("link", "")}, loc_only)]
     counts["location_dropped"] = len(queue) - len(keep)
+    queue[:] = keep
+
+
+RECALL_CLEAN_SINCE = "2026-12-12"  # older rows were already in front of the reader, so they stay
+
+
+def _drop_recall_filtered(queue, filters, counts):
+    """Removes still-new recalled rows that a newer exclude term rejects. A recall pulls back old roles in bulk, so
+    the excludes added after seeing them must clean them too. Titles only; location has its own pass."""
+    titles = dict(filters, locations_include=[], locations_exclude=[])
+    keep = [e for e in queue if e.get("state") != "new" or e.get("origin") != "recall"
+            or e.get("first_seen", "") < RECALL_CLEAN_SINCE or matches({"title": e.get("role", ""), "location": "", "link": ""}, titles)]
+    counts["recall_dropped"] = len(queue) - len(keep)
     queue[:] = keep
 
 
