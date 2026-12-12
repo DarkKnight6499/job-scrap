@@ -205,6 +205,7 @@
    "analyst"
   ],
   "title_exclude": [
+   "compliance analyst",
    "programmer analyst",
    "system analyst",
    "application analyst",
@@ -2417,6 +2418,7 @@
    "valuation"
   ],
   "title_exclude_unless": [
+   {"terms": ["accounting analyst"], "unless": ["hedge"]},
    {"terms": ["systems analyst"], "unless": ["risk", "quant", "quantitative", "treasury", "liquidity", "alm"]},
    {"terms": ["relationship analyst"], "unless": ["credit"]},
    {"terms": ["implementation analyst"], "unless": ["investment", "risk"]},
