@@ -1,0 +1,63 @@
+name: handshake
+
+# Reads Handshake's public job pages (handshake_feed.py): the public jobs sitemap, then each job page it has not read
+# before. No sign-in. Rows that pass the scout's title and location filters go to data/handshake_jobs.json, flagged when
+# the employer is an H-1B LCA sponsor on the Not covered list. On main the data files are committed; on a claude/no-board-*
+# branch the run is a dry run whose log is committed back to the branch, to check the feed live before merging.
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: "job pages to read this run"
+        default: "600"
+  push:
+    branches: ["claude/no-board-*"]
+    paths: ["handshake_feed.py", ".github/workflows/handshake.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: handshake-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read new public job pages
+        run: |
+          set -o pipefail
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then mode=""; else mode="--dry-run"; fi
+          python -u handshake_feed.py --max-pages "${{ github.event.inputs.max_pages || '600' }}" $mode | tee handshake.log
+          grep -E "^(sitemap|read|sponsors seen)" handshake.log >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: handshake-log
+          path: handshake.log
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            git add data/handshake_jobs.json data/handshake_candidates.json data/handshake_state.json
+            msg="Handshake public jobs [skip ci]"
+          else
+            git add -f handshake.log
+            msg="Handshake dry-run log [skip ci]"
+          fi
+          git commit -m "$msg" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
+          exit 1

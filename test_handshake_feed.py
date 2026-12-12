@@ -1,0 +1,157 @@
+"""Offline tests for handshake_feed.py: page parsing, the watermark, sponsor matching and one full run (no network)."""
+import json
+from datetime import date, timedelta
+
+import handshake_feed as hf
+import job_scout
+
+JSONLD_PAGE = """<html><head><title>Liquidity Risk Analyst | Arena Investors | Handshake</title>
+<meta property="og:title" content="Liquidity Risk Analyst at Arena Investors">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting","title":"Liquidity Risk Analyst",
+"datePosted":"2026-12-10T14:00:00Z","validThrough":"2099-01-31","employmentType":"FULL_TIME",
+"hiringOrganization":{"@type":"Organization","name":"Arena Investors","sameAs":"https://arenaco.com"},
+"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"New York","addressRegion":"NY","addressCountry":"US"}},
+"baseSalary":{"@type":"MonetaryAmount","currency":"USD","value":{"@type":"QuantitativeValue","minValue":110000,"maxValue":130000,"unitText":"YEAR"}}}
+</script></head><body></body></html>"""
+
+HEAD_ONLY_PAGE = """<html><head><title>Treasury Analyst | Lakeview &amp; Co | Handshake</title>
+<meta property="og:title" content="Treasury Analyst at Lakeview &amp; Co">
+<meta property="og:description" content="Lakeview &amp; Co is looking for Treasury Analyst in Jersey City, NJ, United States.">
+</head><body></body></html>"""
+
+TITLE_ONLY_PAGE = """<html><head><title>Analyst | Risk at Scale | Acme Capital | Handshake</title></head></html>"""
+
+OG_ONLY_PAGE = """<html><head><meta content="Market Risk Analyst at Work at Home Bank" property="og:title"></head></html>"""
+
+EXPIRED_PAGE = JSONLD_PAGE.replace("2099-01-31", "2020-01-31")
+
+
+def test_jsonld_page_gives_title_employer_place_date_and_pay():
+    r = hf.parse_job_page(JSONLD_PAGE, 123)
+    assert r["title"] == "Liquidity Risk Analyst" and r["company"] == "Arena Investors"
+    assert r["location"] == "New York, NY"
+    assert r["posted"] == "2026-12-10"
+    assert "110" in r["salary"] and "130" in r["salary"]
+    assert r["link"] == "https://app.joinhandshake.com/public/jobs/123"
+    assert r["source"] == "handshake-public"
+
+
+def test_head_only_page_uses_og_description():
+    r = hf.parse_job_page(HEAD_ONLY_PAGE, 5)
+    assert (r["company"], r["title"], r["location"]) == ("Lakeview & Co", "Treasury Analyst", "Jersey City, NJ, United States")
+    assert r["posted"] == ""
+
+
+def test_title_tag_keeps_pipes_inside_the_job_title():
+    r = hf.parse_job_page(TITLE_ONLY_PAGE, 6)
+    assert r["company"] == "Acme Capital" and r["title"] == "Analyst | Risk at Scale"
+
+
+def test_og_title_splits_on_the_last_at():
+    r = hf.parse_job_page(OG_ONLY_PAGE, 7)  # the employer name follows the last " at "; a title with " at " stays whole
+    assert (r["title"], r["company"]) == ("Market Risk Analyst at Work", "Home Bank")
+
+
+def test_empty_and_expired_pages_give_nothing():
+    assert hf.parse_job_page("<html><head><title>Handshake</title></head></html>", 1) is None
+    assert hf.parse_job_page(EXPIRED_PAGE, 1) is None
+
+
+def test_ids_to_read_backfill_then_watermark():
+    ids = list(range(100, 200, 10))
+    assert hf.ids_to_read(ids, None, 50, 3) == [170, 180, 190]
+    assert hf.ids_to_read(ids, 150, 2, 3) == [160, 170]  # oldest first, capped; the next run carries on from 170
+    assert hf.ids_to_read(ids, 190, 50, 3) == []
+    assert hf.ids_to_read([], None, 50, 3) == []
+
+
+def test_sitemap_index_and_children(monkeypatch):
+    index = b"""<?xml version="1.0"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<sitemap><loc>https://joinhandshake.com/api/handshake-public-jobs/1/</loc></sitemap>
+<sitemap><loc>https://joinhandshake.com/api/handshake-public-jobs/2/</loc></sitemap></sitemapindex>"""
+    child1 = b"""<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://app.joinhandshake.com/public/jobs/10011008</loc></url>
+<url><loc>https://app.joinhandshake.com/public/jobs/10011082</loc></url></urlset>"""
+
+    def fake_http(url, **kw):
+        if url.endswith(".xml"):
+            return index
+        if url.endswith("/1/"):
+            return child1
+        raise OSError("refused")
+    monkeypatch.setattr(job_scout, "http", fake_http)
+    ids, failed = hf.sitemap_ids()
+    assert ids == [10011008, 10011082] and failed == 1
+
+
+def test_sponsor_match_is_exact_on_core_name():
+    sponsors = {hf.core("Arena Investors"): "Arena Investors"}
+    assert hf.match_sponsor("Arena Investors, LP", sponsors) == "Arena Investors"
+    assert hf.match_sponsor("Arena Pharmaceuticals", sponsors) is None
+
+
+def _setup(tmp_path, monkeypatch, pages, state=None):
+    cfg = {"companies": [{"name": "Lakeview", "ats": "greenhouse", "slug": "lakeview"}],
+           "filters": {"title_include": ["risk", "treasury"], "title_exclude": [], "locations_include": ["ny", "nj"]}}
+    uns = {"companies": [{"name": "Arena Investors", "reason": "H-1B LCA sponsor (5 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found"},
+                         {"name": "Old Custom Firm", "reason": "Custom careers site with no supported ATS"}]}
+    (tmp_path / "config.json").write_text(json.dumps(cfg))
+    (tmp_path / "unsupported.json").write_text(json.dumps(uns))
+    (tmp_path / "queue.json").write_text(json.dumps([{"company": "Lakeview & Co", "role": "Treasury Analyst"}]))
+    for name in ("CONFIG", "UNSUPPORTED", "QUEUE"):
+        monkeypatch.setattr(hf, name, tmp_path / {"CONFIG": "config.json", "UNSUPPORTED": "unsupported.json", "QUEUE": "queue.json"}[name])
+    monkeypatch.setattr(hf, "STATE", tmp_path / "handshake_state.json")
+    monkeypatch.setattr(hf, "JOBS_OUT", tmp_path / "handshake_jobs.json")
+    monkeypatch.setattr(hf, "CANDIDATES_OUT", tmp_path / "handshake_candidates.json")
+    monkeypatch.setattr(hf, "PAUSE_S", 0)
+    if state is not None:
+        (tmp_path / "handshake_state.json").write_text(json.dumps(state))
+    monkeypatch.setattr(hf, "sitemap_ids", lambda: (sorted(pages), 0))
+
+    def fake_http(url, **kw):
+        jid = int(url.rsplit("/", 1)[-1])
+        if pages[jid] is None:
+            raise OSError("403")
+        return pages[jid].encode()
+    monkeypatch.setattr(job_scout, "http", fake_http)
+
+
+def test_full_run_writes_leads_candidates_and_state(tmp_path, monkeypatch, capsys):
+    pages = {1: JSONLD_PAGE, 2: HEAD_ONLY_PAGE, 3: "<html></html>", 4: None,
+             5: HEAD_ONLY_PAGE.replace("Lakeview &amp; Co", "Quiet Hill Partners").replace("Treasury Analyst", "Interest Rate Risk Analyst")}
+    _setup(tmp_path, monkeypatch, pages)
+    assert hf.main(["--backfill", "10"]) == 0
+    jobs = json.loads((tmp_path / "handshake_jobs.json").read_text())
+    by_co = {r["company"]: r for r in jobs}
+    assert set(by_co) == {"Arena Investors", "Quiet Hill Partners"}  # Lakeview's role is already queued
+    assert by_co["Arena Investors"]["sponsor"] and by_co["Arena Investors"]["sponsor_name"] == "Arena Investors"
+    assert not by_co["Quiet Hill Partners"]["sponsor"] and by_co["Arena Investors"]["first_seen"] == date.today().isoformat()
+    assert json.loads((tmp_path / "handshake_candidates.json").read_text()) == ["Arena Investors", "Quiet Hill Partners"]
+    st = json.loads((tmp_path / "handshake_state.json").read_text())
+    assert st["watermark"] == 5 and st["pages_read_total"] == 4
+    assert st["sponsors_seen"]["Arena Investors"]["jobs"] == 1
+    assert "SPONSOR Arena Investors" in capsys.readouterr().out
+
+
+def test_second_run_reads_only_new_ids_and_drops_old_rows(tmp_path, monkeypatch):
+    old_row = dict(id="1", company="Gone Co", title="Risk Analyst", first_seen=(date.today() - timedelta(days=90)).isoformat())
+    pages = {1: JSONLD_PAGE, 9: HEAD_ONLY_PAGE.replace("Lakeview &amp; Co", "Fresh Co")}
+    _setup(tmp_path, monkeypatch, pages, state={"watermark": 1, "pages_read_total": 1, "sponsors_seen": {}})
+    (tmp_path / "handshake_jobs.json").write_text(json.dumps([old_row]))
+    hf.main([])
+    jobs = json.loads((tmp_path / "handshake_jobs.json").read_text())
+    assert [r["company"] for r in jobs] == ["Fresh Co"]
+    assert json.loads((tmp_path / "handshake_state.json").read_text())["watermark"] == 9
+
+
+def test_error_streak_stops_without_moving_the_watermark_past_unread_pages(tmp_path, monkeypatch):
+    monkeypatch.setattr(hf, "ERROR_STOP", 2)
+    pages = {1: JSONLD_PAGE, 2: None, 3: None, 4: HEAD_ONLY_PAGE}
+    _setup(tmp_path, monkeypatch, pages)
+    hf.main([])
+    assert json.loads((tmp_path / "handshake_state.json").read_text())["watermark"] == 1
+
+
+def test_dry_run_writes_nothing(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch, {1: JSONLD_PAGE})
+    hf.main(["--dry-run"])
+    assert not (tmp_path / "handshake_state.json").exists() and not (tmp_path / "handshake_jobs.json").exists()
