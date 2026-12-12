@@ -2325,7 +2325,46 @@
    "Lambton Quay",
    "CAN AB",
    "Panama City, PA",
-   "Uxbridge1"
+   "Uxbridge1",
+   "krakw",
+   "subang jaya",
+   "cyberjaya",
+   "torino",
+   "tlv",
+   "ludwigshafen",
+   "perth 50 abernethy",
+   "indore",
+   "ballarat",
+   "ho chiminh",
+   "vitrolles",
+   "malaga",
+   "blagnac",
+   "belvaux",
+   "nanaimo",
+   "glenrothes",
+   "plovdiv",
+   "the hague",
+   "cundinamarca",
+   "montevideo",
+   "ramat gan",
+   "albania",
+   "pisa",
+   "valencia, g, ve",
+   "villanueva ,cortes",
+   "egham",
+   "minato",
+   "yonge st",
+   "beloeil",
+   "saint john, new brunswick",
+   "amstelveen",
+   "isle of man",
+   "vitoria",
+   "belfast - millennium",
+   "kanata",
+   "juarez",
+   "europe (region)",
+   "mechelen",
+   "york; glasgow"
   ],
   "intern_keep_terms": [
    "quant",
@@ -16032,7 +16071,10 @@
   {
    "name": "AvalonBay Communities",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://jobs.vivmarkresidential.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://jobs.vivmarkresidential.com/sitemap.xml"
+   },
    "host": "avalonbay.wd5.myworkdayjobs.com",
    "tenant": "avalonbay",
    "site": "AVBExternal",
@@ -17235,7 +17277,10 @@
   {
    "name": "Taylor Morrison",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.taylormorrison.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.taylormorrison.com/sitemap.xml"
+   },
    "host": "taylormorrison.wd1.myworkdayjobs.com",
    "tenant": "taylormorrison",
    "site": "TaylorMorrisonCareers",
@@ -26649,7 +26694,11 @@
   {
    "name": "Ecolab",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "jobs.ecolab.com", "path": "/global/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "jobs.ecolab.com",
+    "path": "/global/en/search-results"
+   },
    "host": "ecolab.wd1.myworkdayjobs.com",
    "tenant": "ecolab",
    "site": "ecolab_external",
@@ -26830,7 +26879,10 @@
   {
    "name": "Asurion",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.asurion.com/us/en/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.asurion.com/us/en/sitemap.xml"
+   },
    "host": "asurion.wd5.myworkdayjobs.com",
    "tenant": "asurion",
    "site": "asurioncareers_us",
@@ -26867,7 +26919,11 @@
   {
    "name": "Acrisure",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.acrisure.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.acrisure.com",
+    "path": "/us/en/search-results"
+   },
    "host": "acrisure.wd1.myworkdayjobs.com",
    "tenant": "acrisure",
    "site": "acrisure",
@@ -26976,7 +27032,11 @@
   {
    "name": "First American Financial (Careers)",
    "ats": "workday",
-   "mirror": {"ats": "phenom", "host": "careers.firstam.com", "path": "/us/en/search-results"},
+   "mirror": {
+    "ats": "phenom",
+    "host": "careers.firstam.com",
+    "path": "/us/en/search-results"
+   },
    "host": "firstam.wd1.myworkdayjobs.com",
    "tenant": "firstam",
    "site": "firstamericancareers"
@@ -27178,7 +27238,10 @@
   {
    "name": "Church & Dwight",
    "ats": "workday",
-   "mirror": {"ats": "sitemap", "sitemap": "https://careers.churchdwight.com/sitemap.xml"},
+   "mirror": {
+    "ats": "sitemap",
+    "sitemap": "https://careers.churchdwight.com/sitemap.xml"
+   },
    "host": "churchdwight.wd1.myworkdayjobs.com",
    "tenant": "churchdwight",
    "site": "chdcareers",
