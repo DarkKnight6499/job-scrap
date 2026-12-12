@@ -34,6 +34,7 @@ import copy
 import html
 import json
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -55,6 +56,9 @@ QUEUE = DATA / "queue.json"
 STATE = DATA / "handshake_state.json"
 JOBS_OUT = DATA / "handshake_jobs.json"
 CANDIDATES_OUT = DATA / "handshake_candidates.json"
+LAPTOP_JOBS = DATA / "handshake_laptop_jobs.json"    # written only by --laptop, so the two writers never clash
+LAPTOP_STATE = DATA / "handshake_laptop_state.json"
+PUSH_EVERY = 25        # --laptop: batches between pushes (about 1,000 pages)
 SITEMAP_INDEX = "https://joinhandshake.com/api/handshake-public-jobs.xml"
 JOB_URL = "https://app.joinhandshake.com/public/jobs/{id}"
 JOB_ID_RE = re.compile(r"app\.joinhandshake\.com/public/jobs/(\d+)\b")
@@ -187,11 +191,25 @@ def ids_to_read(all_ids, watermark, max_pages, backfill):
     return [i for i in ids if i > watermark][:max_pages]
 
 
-def backlog_to_read(all_ids, below, budget):
-    """The catch-up: listed ids below the backlog cursor, newest first, at most `budget`."""
+def backlog_to_read(all_ids, below, budget, done=None):
+    """The catch-up: listed ids below the backlog cursor, newest first, at most `budget`. `done` is the (low, high)
+    id range the laptop has already read."""
     if below is None or budget <= 0:
         return []
-    return sorted((i for i in all_ids if i < below), reverse=True)[:budget]
+    lo, hi = done or (1, 0)
+    return sorted((i for i in all_ids if i < below and not lo <= i <= hi), reverse=True)[:budget]
+
+
+def _load(path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def laptop_range():
+    st = _load(LAPTOP_STATE, {})
+    return (st["lo"], st["upto"]) if "upto" in st else None
 
 
 def sponsor_keys():
@@ -277,7 +295,7 @@ def run(a):
         new, last_ok = ids_to_read(all_ids, state.get("watermark"), a.max_pages, a.backfill), state.get("watermark")
         below = None if state.get("backlog_done", True) else state.get("backlog_below")
         budget = a.max_pages - len(new) if a.backlog else 0
-    old_ids = backlog_to_read(all_ids, below, budget)
+    old_ids = backlog_to_read(all_ids, below, budget, laptop_range())
     left = sum(1 for i in all_ids if below is not None and i < below)
     print(f"sitemap: {len(all_ids)} public jobs ({failed_children} child sitemaps failed); this run reads "
           f"{len(new)} new and {len(old_ids)} older pages (catch-up back to {cutoff_day}, {left} listed below "
@@ -379,6 +397,97 @@ def run(a):
     return 0
 
 
+def find_start(all_ids, cutoff_day):
+    """A listed id at or just below the first job posted on cutoff_day, by bisection (ids rise with posting date)."""
+    lo, hi = 0, len(all_ids)
+    while hi - lo > BATCH:
+        mid = (lo + hi) // 2
+        dated = []
+        for jid in all_ids[mid:mid + 8]:
+            page = _read_page(jid)
+            row = parse_job_page(page, jid) if page else None
+            if row and row["posted"]:
+                dated.append(row["posted"])
+            if len(dated) == 3:
+                break
+        if dated and sorted(dated)[len(dated) // 2] < cutoff_day:
+            lo = mid
+        else:
+            hi = mid
+    return all_ids[lo]
+
+
+def _git(*args):
+    return subprocess.run(["git", *args], cwd=HERE, capture_output=True, encoding="utf-8", errors="replace")
+
+
+def sync():
+    """Pushes the laptop's two files and returns the cloud job's saved state."""
+    _git("add", str(LAPTOP_JOBS), str(LAPTOP_STATE))
+    if _git("diff", "--cached", "--quiet").returncode:
+        _git("commit", "-q", "-m", "Handshake laptop catch-up [skip ci]")
+    for _ in range(3):
+        _git("fetch", "-q", "origin", "main")
+        if _git("rebase", "-q", "origin/main").returncode:
+            _git("rebase", "--abort")
+        push = _git("push", "-q", "origin", "HEAD:main")
+        if not push.returncode:
+            break
+        print(f"! push: {push.stderr.strip()[:200]}", file=sys.stderr)
+        time.sleep(5)
+    try:
+        return json.loads(_git("show", "origin/main:data/handshake_state.json").stdout)
+    except ValueError:
+        return {}
+
+
+def run_laptop(a):
+    """The other end of the catch-up: reads upward from the cutoff until it meets the cloud job coming down."""
+    all_ids, _ = sitemap_ids()
+    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    filters, keywords = cfg.get("filters", {}), cfg.get("keywords", [])
+    job_scout._load_title_terms(cfg)
+    sponsors, boards, tracked = sponsor_keys(), board_keys(), tracked_keys()
+    state = _load(LAPTOP_STATE, {})
+    if "upto" not in state:
+        first = find_start(all_ids, (date.today() - timedelta(days=a.catchup_days)).isoformat())
+        state = dict(lo=first, upto=first - 1)
+    leads = _load(LAPTOP_JOBS, [])
+    cloud, done_batches = sync(), 0
+    print(f"laptop catch-up: from id {state['upto'] + 1} upward", flush=True)
+    while True:
+        ceiling = cloud.get("backlog_below") or (all_ids[-1] + 1)
+        batch = [i for i in all_ids if state["upto"] < i < ceiling][:BATCH]
+        if cloud.get("backlog_done") or not batch:
+            break
+        with ThreadPoolExecutor(max(1, a.workers)) as ex:
+            pages = list(ex.map(_read_page, batch))
+        if sum(page is None for page in pages) >= ERROR_STOP:
+            print("stopping: pages are being refused or timing out", file=sys.stderr)
+            break
+        for jid, page in zip(batch, pages):
+            row = parse_job_page(page, jid, keywords) if page else None
+            if not row:
+                continue
+            row = classify(row, sponsors, boards, filters)
+            if row["passes_filters"] and (_key(row["company"]), _key(row["title"])) not in tracked:
+                leads.append(dict(row, first_seen=date.today().isoformat()))
+                print(f"  {'SPONSOR ' if row['sponsor'] else ''}{row['company']} | {row['title']} | "
+                      f"{row['location']} | {row['link']}", flush=True)
+        state["upto"] = batch[-1]
+        atomic_json.write(str(LAPTOP_JOBS), leads)
+        atomic_json.write(str(LAPTOP_STATE), state)
+        done_batches += 1
+        left = sum(1 for i in all_ids if state["upto"] < i < ceiling)
+        print(f"{time.strftime('%H:%M')} up to id {state['upto']}: {len(leads)} leads, {left} pages between laptop "
+              "and cloud", flush=True)
+        if done_batches % PUSH_EVERY == 0:
+            cloud = sync()
+    sync()
+    print(f"laptop catch-up finished: {len(leads)} leads", flush=True)
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--max-pages", type=int, default=MAX_PAGES)
@@ -388,12 +497,14 @@ def main(argv=None):
     ap.add_argument("--no-backlog", dest="backlog", action="store_false",
                     help="read only new pages, not the one-time catch-up of older ones")
     ap.add_argument("--dry-run", action="store_true", help="read and print, write nothing")
+    ap.add_argument("--laptop", action="store_true",
+                    help="read the catch-up from its oldest end while the cloud job reads from the newest; pushes")
     ap.add_argument("--parse-file", help="parse one saved job page and print the row")
     a = ap.parse_args(argv)
     if a.parse_file:
         print(json.dumps(parse_job_page(Path(a.parse_file).read_text(encoding="utf-8", errors="ignore"), "0"), indent=1))
         return 0
-    return run(a)
+    return run_laptop(a) if a.laptop else run(a)
 
 
 if __name__ == "__main__":

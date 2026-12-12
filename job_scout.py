@@ -7093,7 +7093,7 @@ def _merge_handshake(queue, cfg, counts):
     today = date.today().isoformat()
     cutoff = (date.today() - timedelta(days=PRUNE_AFTER_DAYS)).isoformat()
     added = 0
-    for r in load_json(HOME / "handshake_jobs.json", []):
+    for r in load_json(HOME / "handshake_jobs.json", []) + load_json(HOME / "handshake_laptop_jobs.json", []):
         eid = f"handshake:{r['id']}"
         k = key(r["company"], r["title"])
         full = (*k, identity_lib.normalize(r.get("location")))

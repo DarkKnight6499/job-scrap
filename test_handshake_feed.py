@@ -100,6 +100,8 @@ def _setup(tmp_path, monkeypatch, pages, state=None):
     for name in ("CONFIG", "UNSUPPORTED", "QUEUE"):
         monkeypatch.setattr(hf, name, tmp_path / {"CONFIG": "config.json", "UNSUPPORTED": "unsupported.json", "QUEUE": "queue.json"}[name])
     monkeypatch.setattr(hf, "STATE", tmp_path / "handshake_state.json")
+    monkeypatch.setattr(hf, "LAPTOP_STATE", tmp_path / "handshake_laptop_state.json")
+    monkeypatch.setattr(hf, "LAPTOP_JOBS", tmp_path / "handshake_laptop_jobs.json")
     monkeypatch.setattr(hf, "JOBS_OUT", tmp_path / "handshake_jobs.json")
     monkeypatch.setattr(hf, "CANDIDATES_OUT", tmp_path / "handshake_candidates.json")
     monkeypatch.setattr(hf, "PAUSE_S", 0)
@@ -324,3 +326,15 @@ def test_a_run_that_dies_partway_keeps_the_finished_batches(tmp_path, monkeypatc
     assert [r["company"] for r in json.loads((tmp_path / "handshake_jobs.json").read_text())] == ["Arena Investors"]
     assert _state(tmp_path)["watermark"] == 1
     assert "new: 1/2 pages tried" in capsys.readouterr().out
+
+
+def test_laptop_reads_upward_and_stops_where_the_cloud_is(tmp_path, monkeypatch):
+    monkeypatch.setattr(hf, "BATCH", 2)
+    pages = {1: _dated(60), 2: _dated(50), 3: _dated(20), 4: _dated(10), 5: _dated(5), 6: _dated(1)}
+    _setup(tmp_path, monkeypatch, pages)
+    monkeypatch.setattr(hf, "sync", lambda: {"backlog_below": 5, "backlog_done": False})
+    hf.main(["--laptop", "--catchup-days", "30"])
+    st = json.loads((tmp_path / "handshake_laptop_state.json").read_text())
+    assert st["upto"] == 4 and st["lo"] <= 3  # 5 and 6 are the cloud's
+    assert json.loads((tmp_path / "handshake_laptop_jobs.json").read_text())
+    assert hf.backlog_to_read([1, 2, 3, 4, 5, 6], 6, 10, hf.laptop_range()) == [i for i in (5, 4, 3, 2, 1) if not st["lo"] <= i <= 4]
