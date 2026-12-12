@@ -348,3 +348,14 @@ def test_newer_excludes_clean_recalled_rows_only():
     counts = {}
     job_scout._drop_recall_filtered(queue, f, counts)
     assert counts["recall_dropped"] == 1 and len(queue) == 4
+
+
+def test_laptop_reads_the_newest_first_while_the_cloud_has_not_run(tmp_path, monkeypatch):
+    monkeypatch.setattr(hf, "BATCH", 2)
+    pages = {1: _dated(60), 2: _dated(50), 3: _dated(20), 4: _dated(10), 5: _dated(5), 6: _dated(1)}
+    _setup(tmp_path, monkeypatch, pages)
+    monkeypatch.setattr(hf, "sync", lambda: {})
+    hf.main(["--laptop", "--catchup-days", "30"])
+    ids = [r["id"] for r in json.loads((tmp_path / "handshake_laptop_jobs.json").read_text())]
+    assert ids[:2] == ["6", "5"]
+    assert len(ids) == len(set(ids)) and {"6", "5", "4", "3"} <= set(ids)

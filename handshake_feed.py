@@ -442,7 +442,8 @@ def sync():
 
 
 def run_laptop(a):
-    """The other end of the catch-up: reads upward from the cutoff until it meets the cloud job coming down."""
+    """The catch-up from the laptop. Until the cloud job has saved a run it reads the newest jobs first; once the cloud
+    is reading those, it reads upward from the cutoff to meet it."""
     all_ids, _ = sitemap_ids()
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     filters, keywords = cfg.get("filters", {}), cfg.get("keywords", [])
@@ -454,10 +455,13 @@ def run_laptop(a):
         state = dict(lo=first, upto=first - 1)
     leads = _load(LAPTOP_JOBS, [])
     cloud, done_batches = sync(), 0
-    print(f"laptop catch-up: from id {state['upto'] + 1} upward", flush=True)
+    print(f"laptop catch-up: ids from {state['upto'] + 1}, newest first until the cloud job runs", flush=True)
     while True:
-        ceiling = cloud.get("backlog_below") or (all_ids[-1] + 1)
-        batch = [i for i in all_ids if state["upto"] < i < ceiling][:BATCH]
+        newest_first = cloud.get("backlog_below") is None
+        # ids from "down" upward are already read here; the cloud owns those from its cursor upward
+        ceiling = min(cloud.get("backlog_below") or (all_ids[-1] + 1), state.get("down", all_ids[-1] + 1))
+        open_ids = [i for i in all_ids if state["upto"] < i < ceiling]
+        batch = open_ids[-BATCH:][::-1] if newest_first else open_ids[:BATCH]
         if cloud.get("backlog_done") or not batch:
             break
         with ThreadPoolExecutor(max(1, a.workers)) as ex:
@@ -474,12 +478,13 @@ def run_laptop(a):
                 leads.append(dict(row, first_seen=date.today().isoformat()))
                 print(f"  {'SPONSOR ' if row['sponsor'] else ''}{row['company']} | {row['title']} | "
                       f"{row['location']} | {row['link']}", flush=True)
-        state["upto"] = batch[-1]
+        state["down" if newest_first else "upto"] = batch[-1]
+        ceiling = min(ceiling, state.get("down", ceiling))
         atomic_json.write(str(LAPTOP_JOBS), leads)
         atomic_json.write(str(LAPTOP_STATE), state)
         done_batches += 1
         left = sum(1 for i in all_ids if state["upto"] < i < ceiling)
-        print(f"{time.strftime('%H:%M')} up to id {state['upto']}: {len(leads)} leads, {left} pages between laptop "
+        print(f"{time.strftime('%H:%M')} up to id {batch[-1]}: {len(leads)} leads, {left} pages between laptop "
               "and cloud", flush=True)
         if done_batches % PUSH_EVERY == 0:
             cloud = sync()
