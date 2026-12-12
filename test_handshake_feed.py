@@ -381,3 +381,11 @@ def test_scout_drops_closed_leads_and_links_queued_ones(tmp_path, monkeypatch):
     job_scout._merge_handshake(queue, {"companies": [], "filters": {}}, counts)
     assert [e["id"] for e in queue] == ["handshake:2"] and counts["handshake_expired"] == 1
     assert queue[0]["employer_url"] == "https://beta.com"
+
+
+def test_platform_of_uses_the_company_ats_then_the_link_host():
+    ats = {"Acme": "workday", "Beta": "phenom"}
+    assert job_scout.platform_of({"company": "Acme"}, ats) == "Workday"
+    assert job_scout.platform_of({"company": "Beta"}, ats) == "Other / custom"
+    assert job_scout.platform_of({"company": "Gone", "link": "https://jobs.lever.co/x"}, ats) == "Lever / Ashby"
+    assert job_scout.platform_of({"company": "Acme", "source": job_scout.HANDSHAKE_SOURCE}, ats) == "Handshake"

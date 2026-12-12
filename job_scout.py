@@ -6067,7 +6067,7 @@ function copyText(text) {
       c.el.textContent = c.label + '(' + n + ')';
     });
   }
-  ['filterSearchBtn', 'optOnlyBtn', 'springBtn', 'lowOddsBtn', 'expMin', 'expMax', 'expIncludeNA', 'expReset', 'dateMin', 'dateMax', 'dateIncludeNA'].forEach(function(id) {
+  ['filterSearchBtn', 'optOnlyBtn', 'springBtn', 'lowOddsBtn', 'expMin', 'expMax', 'expIncludeNA', 'expReset', 'dateMin', 'dateMax', 'dateIncludeNA', 'pfMain'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.addEventListener(el.tagName === 'BUTTON' ? 'click' : 'change', function() {
       setTimeout(function() { applyCategory(); applyCompany(); applyLocation(); }, 0);
@@ -6320,6 +6320,29 @@ WORKDAY_NOTICE = ("Workday coverage is compromised since 2 December 2026: Workda
                   "company's career site.")  # set to "" once Workday reads recover
 
 
+# the Platform filter's entries, as on the dedup page; every other source counts as Other
+PF_ORDER = ["Workday", "Oracle HCM", "Greenhouse", "Lever / Ashby", "Amazon", "iCIMS", "KPMG", "SuccessFactors", "Jibe",
+            "Eightfold", "SmartRecruiters", "Handshake", "Other / custom"]
+PF_BY_ATS = {"workday": "Workday", "oracle": "Oracle HCM", "greenhouse": "Greenhouse", "lever": "Lever / Ashby",
+             "ashby": "Lever / Ashby", "amazon": "Amazon", "icims": "iCIMS", "kpmg": "KPMG",
+             "successfactors": "SuccessFactors", "jibe": "Jibe", "eightfold": "Eightfold",
+             "smartrecruiters": "SmartRecruiters"}
+PF_BY_HOST = (("myworkday", "Workday"), ("oraclecloud", "Oracle HCM"), ("greenhouse", "Greenhouse"), ("icims", "iCIMS"),
+              ("smartrecruiters", "SmartRecruiters"), ("ashbyhq", "Lever / Ashby"), ("lever.co", "Lever / Ashby"),
+              ("successfactors", "SuccessFactors"), ("eightfold", "Eightfold"))
+
+
+def platform_of(e, ats_by_company):
+    """The Platform filter entry for a row: its company's configured ats, else what the link's host says."""
+    if _from_handshake(e):
+        return "Handshake"
+    ats = ats_by_company.get(e.get("company"))
+    if ats:
+        return PF_BY_ATS.get(ats, "Other / custom")
+    link = (e.get("link") or "").lower()
+    return next((name for host, name in PF_BY_HOST if host in link), "Other / custom")
+
+
 def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=None, search_links=False):
     """Static page, no server: q is already sorted newest-posted-first by cmd_queue. Each row is a
     plain <a> to the live posting so double-clicking the file and clicking a link is the whole workflow.
@@ -6327,6 +6350,7 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
     collapses into a <details> section; closed/removed entries (any state) go in one final section so
     a growing history doesn't bury what's actionable today."""
     low_odds = load_low_odds()
+    ats_by_company = {c["name"]: c.get("ats") for c in load_json(HOME / "config.json", {}).get("companies", [])}
 
     def row_html(e):
         posted = e.get("posted") or ""
@@ -6382,6 +6406,7 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
             opt_data += ' data-lowodds="1"'
         if _from_handshake(e):
             opt_data += ' data-hs="1"'
+        opt_data += f' data-pf="{platform_of(e, ats_by_company)}"'
         row_class = e["state"] + (" closed" if closed else "")
         if e.get("posted_source") == "approx":
             posted_title = ("approximate - this source gives only a relative age (Posted N Days Ago) or an update date for "
@@ -6582,6 +6607,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
 <option value="inf" selected>any</option>
 </select>
 <label class="chip" title="Keep roles with no posting date"><input type="checkbox" id="dateIncludeNA" checked> include undated</label>
+<span id="pfMainBox"><span class="lbl sep">Platform</span><select id="pfMain"><option value="">all platforms</option>{''.join(f'<option value="{g}">{g}</option>' for g in PF_ORDER)}</select></span>
 </div>
 </div>
 <h2>New ({len(new_rows)})</h2>
@@ -6616,6 +6642,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
   var springBtn = document.getElementById('springBtn');  // checkbox: show only Spring 2027 rows
   var springMode = 'all';
   var lowOddsBtn = document.getElementById('lowOddsBtn');  // checkbox: hide rows at low-odds companies
+  var pfMain = document.getElementById('pfMain');  // null on the local dedup page, which has its own platform filter
   var rows = Array.prototype.slice.call(document.querySelectorAll('table tbody tr'));
   var forcedOpen = [];
   function setOpt(mode) {{ optMode = mode === 'no' ? 'no' : 'all'; optBtn.checked = optMode === 'no'; }}
@@ -6684,6 +6711,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
                           .filter(function(g) {{ return g.length; }}) : null;
     var expActive = !(lo === 0 && hi === Infinity);
     var shown = 0;
+    var pf = pfMain ? pfMain.value : '', pfCounts = {{}}, pfTotal = 0;
     rows.forEach(function(tr) {{
       var textMatch = true;
       if (groups) {{
@@ -6698,6 +6726,8 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
         expMatch = rank === -1 ? expIncludeNA.checked : (rank >= lo && rank <= hi);
       }}
       var match = textMatch && expMatch && dateOk(tr) && (optMode === 'all' || ((tr.getAttribute('data-opt') === '1') === (optMode === 'no'))) && (springMode === 'all' || ((tr.getAttribute('data-spring') === '1') === (springMode === 'only'))) && !(lowOddsBtn.checked && tr.getAttribute('data-lowodds') === '1');
+      if (match) {{ var g = tr.getAttribute('data-pf'); pfCounts[g] = (pfCounts[g] || 0) + 1; pfTotal++; }}
+      if (pf && tr.getAttribute('data-pf') !== pf) match = false;
       tr.classList.toggle('hidden-by-filter', !match);
       if (match) {{
         shown++;
@@ -6705,7 +6735,10 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
         if (details && !details.open) {{ details.open = true; forcedOpen.push(details); }}
       }}
     }});
-    countEl.textContent = (raw || expActive || dateActive() || optMode !== 'all' || springMode !== 'all' || lowOddsBtn.checked) ? ('showing ' + shown + ' of ' + rows.length) : '';
+    if (pfMain) Array.prototype.forEach.call(pfMain.options, function(o) {{  // counts follow the other filters
+      o.textContent = (o.value || 'all platforms') + ' (' + (o.value ? pfCounts[o.value] || 0 : pfTotal) + ')';
+    }});
+    countEl.textContent = (raw || expActive || dateActive() || optMode !== 'all' || springMode !== 'all' || lowOddsBtn.checked || pf) ? ('showing ' + shown + ' of ' + rows.length) : '';
     try {{
       localStorage.setItem('jobScoutFilter', box.value);
       localStorage.setItem('jobScoutExpMin', expMin.value);
@@ -6717,6 +6750,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
       localStorage.setItem('jobScoutH1bMode', optMode);
       localStorage.setItem('jobScoutSpring', springMode);
       localStorage.setItem('jobScoutHideLowOdds', lowOddsBtn.checked ? '1' : '0');
+      if (pfMain) localStorage.setItem('jobScoutPlatform', pfMain.value);
     }} catch (e) {{}}
   }}
 
@@ -6731,6 +6765,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
     setOpt('all');
     setSpring('all');
     lowOddsBtn.checked = false;
+    if (pfMain) pfMain.value = '';
     apply();
   }});
 
@@ -6752,10 +6787,12 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
     setOpt(localStorage.getItem('jobScoutH1bMode'));
     setSpring(localStorage.getItem('jobScoutSpring') || (localStorage.getItem('jobScoutHideSpring') === '1' ? 'hide' : 'all'));
     lowOddsBtn.checked = localStorage.getItem('jobScoutHideLowOdds') === '1';
+    if (pfMain) pfMain.value = localStorage.getItem('jobScoutPlatform') || '';
   }} catch (e) {{}}
   optBtn.addEventListener('change', function() {{ setOpt(optBtn.checked ? 'no' : 'all'); apply(); }});
   springBtn.addEventListener('change', function() {{ setSpring(springBtn.checked ? 'only' : 'all'); apply(); }});
   lowOddsBtn.addEventListener('change', apply);
+  if (pfMain) pfMain.addEventListener('change', apply);
   searchBtn.addEventListener('click', apply);
   box.addEventListener('keydown', function(e) {{ if (e.key === 'Enter') {{ e.preventDefault(); apply(); }} }});
   expMin.addEventListener('change', apply);
