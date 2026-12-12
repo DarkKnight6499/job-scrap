@@ -415,3 +415,16 @@ def test_lead_matching_a_board_row_by_loose_title_or_link_is_not_queued(tmp_path
     queue = list(board)
     job_scout._merge_handshake(queue, {"companies": [], "filters": {}}, collections.Counter())
     assert [e["id"] for e in queue if e["id"].startswith("handshake:")] == ["handshake:3", "handshake:4"]
+
+
+def test_descriptions_read_once_are_kept(tmp_path, monkeypatch):
+    monkeypatch.setattr(job_scout, "HOME", tmp_path / "data")
+    entry = dict(id="Acme:1", role="Analyst", company="Acme", location="NY", link="u")
+    job_scout.save_jd_text(entry, "short")
+    job_scout.save_jd_text(entry, "Duties. " * 40)
+    saved = tmp_path / "docs" / "jd" / f"{job_scout.jd_key('Acme:1')}.txt"
+    assert saved.read_text(encoding="utf-8").startswith("Analyst\nAcme\nLocation: NY")
+
+    monkeypatch.setattr(hf, "JD_DIR", tmp_path / "hs")
+    hf.save_text({"id": "7"}, '<script type="application/ld+json">{"@type":"JobPosting","description":"<p>Do risk work</p>"}</script>')
+    assert "Do risk work" in (tmp_path / "hs" / "7.txt").read_text(encoding="utf-8")

@@ -4208,6 +4208,23 @@ def _rescue_multi_site(c, jobs, hits, filters):
 _CSOD_DESC = {}
 
 
+def jd_key(entry_id):
+    return hashlib.sha1(entry_id.encode("utf-8")).hexdigest()[:20]
+
+
+def jd_render(entry, text):
+    head = [entry["role"], entry["company"], f"Location: {entry.get('location', '')}", f"Link: {entry.get('link', '')}"]
+    return "\n".join(head) + "\n\n" + text
+
+
+def save_jd_text(entry, text):
+    """Keeps a description the run already read, so jd_cache.py does not ask the employer for it again."""
+    if len(text or "") >= 120:  # shorter is a stub, not a description
+        out = HOME.parent / "docs" / "jd"
+        out.mkdir(parents=True, exist_ok=True)
+        (out / f"{jd_key(entry['id'])}.txt").write_text(jd_render(entry, text), encoding="utf-8")
+
+
 def describe(c, job):
     """Full description text for one job, plus a Workday date refinement. Returns (text, posted,
     posted_source) - posted_source is "exact" for Workday's detail-endpoint startDate and the other
@@ -5515,6 +5532,7 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
         finally:
             if c.get("ats") == "workday" and not local:
                 time.sleep(0.3)  # Workday 429s on bursts
+        save_jd_text(e, text)
         if job["location"] != e["location"]:
             e["location"] = job["location"]  # describe() replaced "N Locations (city)" with every site
             fixed += 1
@@ -6979,6 +6997,7 @@ def run(args):
     queue = load_json(HOME / "queue.json", [])
     renames = apply_renames(cfg["companies"], state, queue)
     queued_ids = {e["id"] for e in queue}
+    jd_texts = {}  # queue id -> description read this run
     run_id = "scout_" + date.today().isoformat()
     counts = dict(companies=0, errors=0, matched=0, blocked=0, queued=0, alerted=0,
                   closed=0, reopened=0, reposts=0, pruned=0, rotation_skipped=0)
@@ -7043,6 +7062,7 @@ def run(args):
                     try:
                         text, posted, posted_source = fut.result()
                         descriptions[j["id"]] = text
+                        jd_texts[f"{name}:{j['id']}"] = text
                         if posted:  # refines/replaces the bulk listing's date with the detail page's exact one
                             j["posted"] = posted
                             j["posted_source"] = posted_source
@@ -7063,6 +7083,10 @@ def run(args):
                 _update_liveness(name, jobs, complete, queue, counts, c)
     finally:
         describe_pool.shutdown()
+        if not args.dry_run:
+            for e in queue:
+                if e["id"] in jd_texts:
+                    save_jd_text(e, jd_texts[e["id"]])
 
     if args.check:
         return

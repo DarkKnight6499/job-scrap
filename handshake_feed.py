@@ -459,6 +459,17 @@ def sync():
         return {}
 
 
+# the scorer reads these instead of fetching each page again; outside git, the repository is public
+JD_DIR = (HERE.parent if HERE.parent.name == "_local" else HERE / "_local") / "handshake_jd"
+
+
+def save_text(row, page):
+    text = job_scout.strip_html(str((job_scout._jsonld_jobposting(page) or {}).get("description") or ""))
+    if text:
+        JD_DIR.mkdir(parents=True, exist_ok=True)
+        (JD_DIR / f"{row['id']}.txt").write_text(text, encoding="utf-8")
+
+
 def refresh(leads, workers):
     """Re-reads rows saved before closing dates and employer links were kept. A page now gone or expired is closed."""
     stale = [r for r in leads if "employer_url" not in r]
@@ -516,6 +527,7 @@ def run_laptop(a):
             row = classify(row, sponsors, boards, filters)
             if row["passes_filters"] and (_key(row["company"]), _key(row["title"])) not in tracked:
                 leads.append(dict(row, first_seen=date.today().isoformat()))
+                save_text(row, page)
                 print(f"  {'SPONSOR ' if row['sponsor'] else ''}{row['company']} | {row['title']} | "
                       f"{row['location']} | {row['link']}", flush=True)
         state["down" if newest_first else "upto"] = batch[-1]

@@ -8,7 +8,6 @@ Files for rows no longer shown are deleted. Time-boxed so a scheduled run never 
 """
 import argparse
 import concurrent.futures as cf
-import hashlib
 import sys
 import time
 from pathlib import Path
@@ -20,8 +19,8 @@ MIN_CHARS = 120  # shorter than this is an empty or stub description, not a JD
 SHOWN_STATES = ("new", "opt_only")
 
 
-def jd_key(entry_id):
-    return hashlib.sha1(entry_id.encode("utf-8")).hexdigest()[:20]
+jd_key = job_scout.jd_key
+render = job_scout.jd_render
 
 
 def _company_cfgs():
@@ -48,11 +47,6 @@ def fetch_text(entry, c, board_cache):
             last = str(e)
         time.sleep(1.5)
     return ""
-
-
-def render(entry, text):
-    head = [entry["role"], entry["company"], f"Location: {entry.get('location', '')}", f"Link: {entry.get('link', '')}"]
-    return "\n".join(head) + "\n\n" + text
 
 
 def shown_rows():
