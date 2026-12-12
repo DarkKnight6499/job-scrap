@@ -1,0 +1,18 @@
+name: lca-gaps
+
+# Reads candidate campus boards for firms job-scrap already tracks (gaps found from H-1B LCA entities), report only.
+on:
+  push:
+    branches: ["lca-gaps"]
+    paths: [".github/workflows/lca-gaps.yml", "lca_gaps_check.py"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -u lca_gaps_check.py | tee gaps.log
