@@ -9,8 +9,14 @@ a JSON-LD JobPosting when the page has one, else <title> "Title | Employer | Han
 job-search) is never called, because using it from a script risks the account under Handshake's terms.
 
 Like cfa_candidates.py, the feed mixes employers, so it is not a polled board (the scout keys every queue entry to one
-config company). Each run reads only job pages it has not read before: ids above the stored watermark, oldest first,
-at most --max-pages, one request at a time with a pause. The first run reads the newest --backfill listed jobs.
+config company). Each run reads only job pages it has not read before, at most --max-pages, a few at a time with a
+pause: first the new ids above the stored watermark (oldest first), then, while the one-time catch-up lasts, the
+backlog of older listed ids below the backlog cursor (newest first), back to jobs posted --catchup-days ago. The
+first run starts both cursors at the top of the list (with --no-backlog it reads only the newest --backfill jobs).
+Handshake's ids rise with the posting date, so the catch-up is finished when a whole batch of pages was posted before
+the cutoff (or no listed id is left below the cursor); the state then records backlog_done and the workflow drops
+from hourly to daily. Handshake takes closed jobs out of the sitemap, and a page that answers 404 or 410 (closed since
+the sitemap was built) counts as read; a page whose posting says it has expired is skipped.
 Outputs:
 - data/handshake_jobs.json: rows that pass the scout's title and location filters and are not in queue.json. Each row
   says whether the employer is an H-1B LCA sponsor on the Not covered list ("sponsor": true) or already has a board.
@@ -19,7 +25,7 @@ Outputs:
 - data/handshake_state.json: the watermark, pages read, and every Not covered sponsor seen on Handshake with its job
   count, so how much of the list Handshake reaches can be measured over time.
 
-    python handshake_feed.py [--max-pages 6000] [--backfill 1500] [--workers 2] [--dry-run]
+    python handshake_feed.py [--max-pages 6000] [--backfill 1500] [--workers 2] [--no-backlog] [--dry-run]
     python handshake_feed.py --parse-file page.html      # parse one saved job page and print the row
 """
 import argparse
@@ -28,6 +34,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
@@ -50,7 +57,8 @@ SITEMAP_INDEX = "https://joinhandshake.com/api/handshake-public-jobs.xml"
 JOB_URL = "https://app.joinhandshake.com/public/jobs/{id}"
 JOB_ID_RE = re.compile(r"app\.joinhandshake\.com/public/jobs/(\d+)\b")
 MAX_PAGES = 6000       # job pages per run; the sitemap listed 263,248 public jobs on 2026-12-12, so a day brings thousands
-BACKFILL = 1500        # first run: read the newest this many listed jobs
+BACKFILL = 1500        # first run with --no-backlog: read the newest this many listed jobs
+CATCHUP_DAYS = 30      # the one-time catch-up reads back to jobs posted this many days ago
 PAUSE_S = 0.6          # between job pages
 KEEP_DAYS = 45
 SPONSOR_PREFIX = "H-1B LCA sponsor"  # reason text lca_sponsors.py writes for the Not covered sponsors
@@ -164,6 +172,13 @@ def ids_to_read(all_ids, watermark, max_pages, backfill):
     return [i for i in ids if i > watermark][:max_pages]
 
 
+def backlog_to_read(all_ids, below, budget):
+    """The catch-up: listed ids below the backlog cursor, newest first, at most `budget`."""
+    if below is None or budget <= 0:
+        return []
+    return sorted((i for i in all_ids if i < below), reverse=True)[:budget]
+
+
 def sponsor_keys():
     """core name -> Not covered display name, for the H-1B LCA sponsors only."""
     rows = json.loads(UNSUPPORTED.read_text(encoding="utf-8")).get("companies", [])
@@ -213,11 +228,20 @@ def classify(row, sponsors, boards, filters):
     return row
 
 
+GONE = ""  # a removed job page: read, nothing on it
+
+
 def _read_page(jid):
-    """One public job page's HTML, or None when it was refused or timed out. Each worker pauses after its request."""
+    """One public job page's HTML, GONE when it answers 404 or 410, or None when it was refused or timed out.
+    Each worker pauses after its request."""
     try:
         return job_scout.http(JOB_URL.format(id=jid), raw=True, timeout=30,
                               headers={"Accept": "text/html", "User-Agent": job_scout.BROWSER_UA}).decode("utf-8", "ignore")
+    except urllib.error.HTTPError as e:
+        if e.code in (404, 410):
+            return GONE
+        print(f"! {jid}: {e}", file=sys.stderr)
+        return None
     except Exception as e:  # noqa: BLE001
         print(f"! {jid}: {e}", file=sys.stderr)
         return None
@@ -228,29 +252,61 @@ def _read_page(jid):
 def run(a):
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     all_ids, failed_children = sitemap_ids()
-    todo = ids_to_read(all_ids, state.get("watermark"), a.max_pages, a.backfill)
-    print(f"sitemap: {len(all_ids)} public jobs ({failed_children} child sitemaps failed), {len(todo)} to read this run", flush=True)
+    first_run = state.get("watermark") is None
+    cutoff_day = (date.today() - timedelta(days=a.catchup_days)).isoformat()
+    if first_run:  # start at the top of the list and walk down: the catch-up, or just the newest --backfill jobs
+        new, last_ok = [], (max(all_ids) if all_ids else None)
+        below = last_ok + 1 if all_ids else None
+        budget = a.max_pages if a.backlog else min(a.backfill, a.max_pages)
+    else:
+        new, last_ok = ids_to_read(all_ids, state.get("watermark"), a.max_pages, a.backfill), state.get("watermark")
+        below = None if state.get("backlog_done", True) else state.get("backlog_below")
+        budget = a.max_pages - len(new) if a.backlog else 0
+    old_ids = backlog_to_read(all_ids, below, budget)
+    left = sum(1 for i in all_ids if below is not None and i < below)
+    print(f"sitemap: {len(all_ids)} public jobs ({failed_children} child sitemaps failed); this run reads "
+          f"{len(new)} new and {len(old_ids)} older pages (catch-up back to {cutoff_day}, {left} listed below "
+          f"its cursor)", flush=True)
     sponsors, boards = sponsor_keys(), board_keys()
     filters = json.loads(CONFIG.read_text(encoding="utf-8")).get("filters", {})
     tracked = tracked_keys()
-    rows, read, errors, last_ok = [], 0, 0, state.get("watermark")
+    rows, read, gone, errors = [], 0, 0, 0
+    stopped, reached_cutoff = False, False
     with ThreadPoolExecutor(max(1, a.workers)) as ex:
-        for start in range(0, len(todo), BATCH):
-            batch = todo[start:start + BATCH]
-            pages = list(ex.map(_read_page, batch))
-            failed = [jid for jid, page in zip(batch, pages) if page is None]
-            errors += len(failed)
-            if len(failed) >= ERROR_STOP:
-                print(f"stopping: {len(failed)} of {len(batch)} pages failed in one batch (refused or timed out); "
-                      "the watermark stays before this batch", file=sys.stderr)
+        for part, todo in (("new", new), ("backlog", old_ids)):
+            for start in range(0, len(todo), BATCH):
+                batch = todo[start:start + BATCH]
+                pages = list(ex.map(_read_page, batch))
+                failed = [jid for jid, page in zip(batch, pages) if page is None]
+                errors += len(failed)
+                if len(failed) >= ERROR_STOP:
+                    print(f"stopping: {len(failed)} of {len(batch)} pages failed in one batch (refused or timed out); "
+                          "the cursors stay before this batch", file=sys.stderr)
+                    stopped = True
+                    break
+                batch_rows = []
+                for jid, page in zip(batch, pages):
+                    if page is not None:
+                        read += 1
+                        gone += page == GONE
+                        row = parse_job_page(page, jid) if page else None
+                        if row:
+                            batch_rows.append(classify(row, sponsors, boards, filters))
+                rows += batch_rows
+                # whole batches in order, so every id between the old cursor and this one has been tried
+                if part == "new":
+                    last_ok = batch[-1]
+                    continue
+                below = batch[-1]
+                dated = [r["posted"] for r in batch_rows if r["posted"]]
+                if dated and max(dated) < cutoff_day:  # a whole batch posted before the cutoff: the catch-up is done
+                    reached_cutoff = True
+                    break
+            if stopped or reached_cutoff:
                 break
-            for jid, page in zip(batch, pages):
-                if page is not None:
-                    read += 1
-                    row = parse_job_page(page, jid)
-                    if row:
-                        rows.append(classify(row, sponsors, boards, filters))
-            last_ok = batch[-1]  # read oldest first in whole batches, so every id up to here has been tried
+    if not a.backlog:
+        below = None  # without the catch-up nothing older is owed
+    backlog_done = reached_cutoff or below is None or not any(i < below for i in all_ids)
     today = date.today().isoformat()
     hits = state.get("sponsors_seen", {})
     for r in rows:
@@ -262,10 +318,12 @@ def run(a):
     leads = [dict(r, first_seen=today) for r in rows if r["passes_filters"]
              and (_key(r["company"]), _key(r["title"])) not in tracked]
     sponsor_rows = [r for r in rows if r["sponsor"]]
-    print(f"read {read} pages ({errors} errors), {len(rows)} jobs at {len({r['company'] for r in rows})} employers; "
+    print(f"read {read} pages ({gone} removed, {errors} errors), {len(rows)} jobs at {len({r['company'] for r in rows})} employers; "
           f"{len(sponsor_rows)} jobs at {len({r['sponsor_name'] for r in sponsor_rows})} Not covered sponsors; "
           f"{len(leads)} new rows pass the title and location filters ({sum(r['sponsor'] for r in leads)} at sponsors)")
     print(f"sponsors seen on Handshake so far: {len(hits)} of {len(sponsors)}")
+    left = 0 if backlog_done else sum(1 for i in all_ids if i < below)
+    print("catch-up: done" if backlog_done else f"catch-up: {left} older pages left")
     days = sorted(r["posted"] for r in rows if r["posted"])
     if days:
         print(f"posted dates of the pages read: {days[0]} to {days[-1]} ({len(days)} dated)")
@@ -281,7 +339,9 @@ def run(a):
     kept = [r for r in old if r.get("first_seen", "") >= cutoff and r.get("id") not in have] + leads
     atomic_json.write(str(JOBS_OUT), kept)
     atomic_json.write(str(CANDIDATES_OUT), sorted({r["company"] for r in kept if not r.get("has_board")}))
-    atomic_json.write(str(STATE), dict(watermark=last_ok, read_on=today, sitemap_jobs=len(all_ids),
+    done_on = state.get("backlog_done_on") or (today if backlog_done else None)
+    atomic_json.write(str(STATE), dict(watermark=last_ok, backlog_below=below, backlog_done=backlog_done,
+                                       backlog_done_on=done_on, read_on=today, sitemap_jobs=len(all_ids),
                                        pages_read_total=state.get("pages_read_total", 0) + read, sponsors_seen=hits))
     print("wrote", JOBS_OUT.name, CANDIDATES_OUT.name, STATE.name)
     return 0
@@ -292,6 +352,9 @@ def main(argv=None):
     ap.add_argument("--max-pages", type=int, default=MAX_PAGES)
     ap.add_argument("--backfill", type=int, default=BACKFILL)
     ap.add_argument("--workers", type=int, default=WORKERS)
+    ap.add_argument("--catchup-days", type=int, default=CATCHUP_DAYS)
+    ap.add_argument("--no-backlog", dest="backlog", action="store_false",
+                    help="read only new pages, not the one-time catch-up of older ones")
     ap.add_argument("--dry-run", action="store_true", help="read and print, write nothing")
     ap.add_argument("--parse-file", help="parse one saved job page and print the row")
     a = ap.parse_args(argv)

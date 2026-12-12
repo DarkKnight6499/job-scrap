@@ -147,7 +147,7 @@ def test_failed_batch_stops_without_moving_the_watermark_past_unread_pages(tmp_p
     monkeypatch.setattr(hf, "ERROR_STOP", 2)
     monkeypatch.setattr(hf, "BATCH", 2)
     pages = {1: JSONLD_PAGE, 2: JSONLD_PAGE, 3: None, 4: None, 5: HEAD_ONLY_PAGE}
-    _setup(tmp_path, monkeypatch, pages)
+    _setup(tmp_path, monkeypatch, pages, state={"watermark": 0, "backlog_done": True})
     hf.main(["--workers", "3"])
     st = json.loads((tmp_path / "handshake_state.json").read_text())
     assert st["watermark"] == 2 and st["pages_read_total"] == 2
@@ -173,3 +173,72 @@ def test_sponsor_match_needs_the_whole_name():
     sponsors = {hf.core(n): n for n in ("Aristotle Capital Management", "Ballentine Partners")}
     assert hf.core("Aristotle") in sponsors and hf.match_sponsor("Aristotle", sponsors) is None
     assert hf.match_sponsor("Ballentine Partners, LLC", sponsors) == "Ballentine Partners"
+
+
+
+def _dated(days_ago):
+    day = (date.today() - timedelta(days=days_ago)).isoformat()
+    return JSONLD_PAGE.replace("2026-12-10T14:00:00Z", day + "T14:00:00Z")
+
+
+def _state(tmp_path):
+    return json.loads((tmp_path / "handshake_state.json").read_text())
+
+
+def test_first_run_catches_up_newest_first_and_stops_at_the_cutoff(tmp_path, monkeypatch):
+    monkeypatch.setattr(hf, "BATCH", 2)
+    pages = {1: _dated(60), 2: _dated(50), 3: _dated(45), 4: _dated(40), 5: _dated(20), 6: _dated(10), 7: _dated(1)}
+    _setup(tmp_path, monkeypatch, pages)
+    reads = []
+    real = job_scout.http
+    monkeypatch.setattr(job_scout, "http", lambda url, **kw: (reads.append(int(url.rsplit("/", 1)[-1])), real(url, **kw))[1])
+    hf.main(["--catchup-days", "30"])
+    st = _state(tmp_path)
+    # 7,6 then 5,4 (5 is inside the window) then 3,2: both older than 30 days, so the catch-up ends there; 1 is never read
+    assert sorted(reads) == [2, 3, 4, 5, 6, 7]
+    assert st["watermark"] == 7 and st["backlog_done"] and st["backlog_done_on"] == date.today().isoformat()
+
+
+def test_catch_up_resumes_below_its_cursor_after_reading_new_pages(tmp_path, monkeypatch):
+    monkeypatch.setattr(hf, "BATCH", 2)
+    pages = {i: _dated(5) for i in range(1, 10)}
+    _setup(tmp_path, monkeypatch, pages, state={"watermark": 7, "backlog_below": 5, "backlog_done": False})
+    hf.main(["--max-pages", "4"])
+    st = _state(tmp_path)
+    assert st["watermark"] == 9 and st["backlog_below"] == 3 and not st["backlog_done"]
+    hf.main(["--max-pages", "4"])
+    st = _state(tmp_path)
+    assert st["backlog_done"] and st["pages_read_total"] == 6  # 8, 9, 4, 3, then 2, 1
+
+
+def test_catch_up_keeps_its_cursor_when_a_batch_fails(tmp_path, monkeypatch):
+    monkeypatch.setattr(hf, "BATCH", 2)
+    monkeypatch.setattr(hf, "ERROR_STOP", 2)
+    pages = {1: _dated(5), 2: None, 3: None, 4: _dated(5), 5: _dated(5)}
+    _setup(tmp_path, monkeypatch, pages)
+    hf.main([])
+    st = _state(tmp_path)
+    assert st["watermark"] == 5 and st["backlog_below"] == 4 and not st["backlog_done"]
+
+
+def test_removed_page_counts_as_read_not_as_an_error(tmp_path, monkeypatch, capsys):
+    import urllib.error
+    pages = {1: _dated(5), 2: _dated(5)}
+    _setup(tmp_path, monkeypatch, pages, state={"watermark": 0, "backlog_done": True})
+    real = job_scout.http
+
+    def gone(url, **kw):
+        if url.endswith("/2"):
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+        return real(url, **kw)
+    monkeypatch.setattr(job_scout, "http", gone)
+    hf.main([])
+    assert "(1 removed, 0 errors)" in capsys.readouterr().out and _state(tmp_path)["watermark"] == 2
+
+
+def test_no_backlog_first_run_reads_only_the_newest_backfill(tmp_path, monkeypatch):
+    pages = {i: _dated(5) for i in range(1, 8)}
+    _setup(tmp_path, monkeypatch, pages)
+    hf.main(["--no-backlog", "--backfill", "3"])
+    st = _state(tmp_path)
+    assert st["watermark"] == 7 and st["pages_read_total"] == 3 and st["backlog_done"]
