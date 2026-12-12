@@ -6926,6 +6926,7 @@ def run(args):
     keywords = cfg.get("keywords", [])
     state = load_json(HOME / "state.json", {})
     queue = load_json(HOME / "queue.json", [])
+    renames = apply_renames(cfg["companies"], state, queue)
     queued_ids = {e["id"] for e in queue}
     run_id = "scout_" + date.today().isoformat()
     counts = dict(companies=0, errors=0, matched=0, blocked=0, queued=0, alerted=0,
@@ -6950,7 +6951,7 @@ def run(args):
     describe_pool = ThreadPoolExecutor(max_workers=8)
     filtered_fresh = {}  # company -> (rows, total) of roles a title exclude rule hid this run
     floods = []  # (company, n) for companies held back by the flood guard
-    tombstones = _load_tombstones() if getattr(args, "recall", False) else set()
+    tombstones = {_renamed_id(i, renames) for i in _load_tombstones()} if getattr(args, "recall", False) else set()
     unverified = {c["name"] for c in cfg["companies"]}  # companies not cleanly and completely fetched this run: never prune their entries
     try:
         for c in cfg["companies"]:
@@ -7489,6 +7490,29 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
 
 def _filters_signature(filters):
     return hashlib.sha1(json.dumps(filters, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+def apply_renames(companies, state, queue):
+    """Move seen ids and queue rows to a company's new name ("formerly" in config), so a rename never re-alerts."""
+    renames = {c["formerly"]: c["name"] for c in companies if c.get("formerly")}
+    for old, new in renames.items():
+        if old in state:
+            state[new] = sorted(set(state.pop(old)) | set(state.get(new, [])))
+    for row in queue:
+        new = renames.get(row.get("company"))
+        if not new:
+            continue
+        old_prefix = row["company"] + ":"
+        for key in ("id", "lineage_root"):
+            if str(row.get(key, "")).startswith(old_prefix):
+                row[key] = f"{new}:{row[key][len(old_prefix):]}"
+        row["company"] = new
+    return renames
+
+
+def _renamed_id(i, renames):
+    name, sep, rest = i.partition(":")
+    return f"{renames.get(name, name)}{sep}{rest}"
 
 
 def _load_tombstones():
