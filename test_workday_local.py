@@ -262,3 +262,18 @@ def test_a_daily_board_read_today_is_left_out_and_a_stale_or_unread_one_is_not()
     read_ok = {"Accenture": "2026-12-12T01:00:00Z", "Walmart": "2026-12-11T01:00:00Z", "Small Co": "2026-12-12T11:00:00Z"}
     assert [c["name"] for c in wl.drop_read_today(queue, read_ok, now)] == ["Walmart", "Target", "Small Co"]
     assert not set(wl.DAILY_BOARDS) & {"Citi", "PNC"}
+
+
+def test_a_mirrored_board_waits_at_the_back_only_while_its_workday_read_is_recent():
+    now = datetime(2026, 12, 12, 12, tzinfo=timezone.utc)
+    read_ok = {"Fresh": "2026-12-12T01:00:00Z", "Stale": "2026-12-10T01:00:00Z"}
+    assert wl.recently_checked({"Fresh", "Stale", "Never"}, read_ok, now) == {"Fresh"}
+
+
+def test_a_career_site_that_misses_matching_postings_is_reported(monkeypatch):
+    monkeypatch.setattr(js, "matches", lambda j, f: j["title"] == "Treasury Analyst")
+    wd = [{"id": str(i), "title": "Treasury Analyst"} for i in range(5)] + [{"id": "9", "title": "Driver"}]
+    fill = {"Bad": {"jobs": wd}, "Good": {"jobs": wd}}
+    mirrored = {"Bad": {"jobs": wd[:1]}, "Good": {"jobs": wd[:4]}}
+    got = js.mirror_gaps(fill, mirrored, {})
+    assert len(got) == 1 and "Bad" in got[0] and "4 of 5" in got[0]

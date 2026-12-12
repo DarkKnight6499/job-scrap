@@ -26,7 +26,7 @@ BRANCH, FILE = "workday-local", "workday_snapshot.json.gz"  # gzip: 6 boards are
 SNAPSHOT, TIMES = REPO / FILE, REPO / "workday_read_times.json"
 LOG, STOP, LOCK = REPO / "workday_local.log", REPO / "workday_local.stop", REPO / "workday_local.lock"
 SENT = REPO / "workday_jd_sent.json"  # backfill rows already read, so each is asked for once a week
-DAILY = REPO / "workday_daily_read.json"  # last good read of each daily board
+DAILY = REPO / "workday_daily_read.json"  # last good read of each daily or mirrored board
 PAGES = REPO / "workday_page_cache.json.gz"  # last whole listing of each board and its first page
 NO_WINDOW = 0x08000000 if os.name == "nt" else 0  # no console flash from child processes under pythonw
 RATE = 1.0                  # Workday requests a second; 1.5 to 4 drew rising 429s from this IP
@@ -160,6 +160,12 @@ def drop_read_today(queue, read_ok, now=None):
     """Leaves out a daily board that was read successfully in the last DAILY_EVERY_HOURS; a failed one stays due."""
     cut = stamp((now or datetime.now(timezone.utc)) - timedelta(hours=DAILY_EVERY_HOURS))
     return [c for c in queue if c["name"] not in DAILY_BOARDS or read_ok.get(c["name"], "") < cut]
+
+
+def recently_checked(mirrored, read_ok, now=None):
+    """Mirrored boards whose own Workday listing was read lately; only these may wait at the back of a pass."""
+    cut = stamp((now or datetime.now(timezone.utc)) - timedelta(hours=DAILY_EVERY_HOURS))
+    return {n for n in mirrored if read_ok.get(n, "") >= cut}
 
 
 def first_pages(js, c):
@@ -358,7 +364,7 @@ def one_pass(max_boards, push):
     recent = stamp(datetime.now(timezone.utc) - timedelta(hours=PINNED_EVERY_HOURS))
     seed = random.randrange(10000)
     queue = drop_read_today(queue, read_ok)
-    queue = pass_order(queue, set(boards), mirrored, pinned_names, {n for n, t in times.items() if t >= recent}, seed)
+    queue = pass_order(queue, set(boards), recently_checked(mirrored, read_ok), pinned_names, {n for n, t in times.items() if t >= recent}, seed)
     say(f"pass start: {len(queue)} Workday boards at {RATE} requests a second, start seed {seed}")
     while not STOP.exists() and (max_boards is None or done < max_boards):
         ready = any(due_at <= stamp() for due_at, _ in retries.values())
@@ -388,7 +394,7 @@ def one_pass(max_boards, push):
         times[name] = stamp()  # tried: a refused pinned board must not be retried back to back
         write_json(TIMES, times)
         if err is None:
-            if name in DAILY_BOARDS and not cut:
+            if (name in DAILY_BOARDS or name in mirrored) and not cut:
                 read_ok[name] = stamp()
                 write_json(DAILY, read_ok)
             seen = set(state.get(name) or ())

@@ -3615,6 +3615,7 @@ def _talentbrew_mirror(c):
     return [r for r in _pool_map(resolve, wanted, 4) if r]
 
 
+MIRROR_GAP_MIN, MIRROR_GAP_SHARE = 3, 0.2  # below both, a gap is just the career site lagging
 MIRROR_PAGE_CAP = 120  # new job pages a sitemap mirror opens per board per run; the rest wait for later runs
 MIRROR_JOB_URL = re.compile(r"/(?:jobs?|jobdetails|vacanc(?:y|ies))/[^?#]*\d|/jobdetails\?id=[A-Z]*\d|/job-detail/\d", re.I)
 _OTHER_LANGUAGE = re.compile(r"/(?:fr|fr-ca|de|es|pl|zh|zh-cn|ja|pt|pt-br)/", re.I)
@@ -3896,6 +3897,18 @@ def _local_detail(eid):
     return _LOCAL_DETAILS[1].get(eid)
 
 
+def mirror_gaps(fill, mirrored, filters):
+    """Warning lines for career sites that miss matching postings the Workday listing shows."""
+    out = []
+    for n in sorted(set(fill) & set(mirrored)):
+        have = {j["id"] for j in mirrored[n]["jobs"]}
+        want = [j for j in fill[n]["jobs"] or [] if matches(j, filters)]
+        missed = sum(j["id"] not in have for j in want)
+        if missed >= MIRROR_GAP_MIN and missed > MIRROR_GAP_SHARE * len(want):
+            out.append(f"::warning::MIRROR SHORT {n}: career site lacks {missed} of {len(want)} matching Workday postings")
+    return out
+
+
 def merge_local_workday(snapshot_path, shards_dir, marker_path=None, now=None):
     """Fills this run's unread Workday boards from the laptop loop's snapshot (workday_local.py). A board this run read
     itself keeps its own newer result. Each laptop read is used once (marker per board), because reusing one would count
@@ -3919,6 +3932,10 @@ def merge_local_workday(snapshot_path, shards_dir, marker_path=None, now=None):
     mirrored = {n: r for rows in shards.values() for n, r in rows.items() if r.get("mirror")}
     fill = {n: dict(jobs=r["jobs"], complete=r["complete"], err=None, secs=None, **({"live": r["live"]} if "live" in r else {}))
             for n, r in fresh.items() if n not in own}  # secs None: laptop timings must not steer the shard split
+    cfg = load_json(HOME / "config.json", {})
+    if set(fill) & set(mirrored) and cfg.get("filters"):
+        for line in mirror_gaps(fill, mirrored, cfg["filters"]):
+            print(line)
     for n in set(fill) & set(mirrored):  # the Workday listing decides closures; the career site adds its links and newer postings
         site = {j["id"]: j for j in mirrored[n]["jobs"]}
         both = [dict(j, career_url=site[j["id"]]["career_url"]) if j["id"] in site else j for j in fill[n]["jobs"]]
