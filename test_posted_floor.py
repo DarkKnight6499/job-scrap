@@ -17,3 +17,10 @@ def test_listing_marks_the_queued_row():
     queue = [{"company": "Acme", "id": "Acme:/j1", "posted": "", "first_seen": "2026-12-12"}]
     job_scout._update_liveness("Acme", [{"id": "/j1", "posted": "", "posted_floor": True}], True, queue, {}, {"ats": "workday"})
     assert queue[0]["posted_floor_on"] == date.today().isoformat() and queue[0]["posted"] == ""
+
+
+def test_comeet_location_variant_gets_its_own_page():
+    j = {"url_active_page": "https://x.com/careers/B2.670", "url_comeet_hosted_page": "h"}
+    assert job_scout._comeet_url(j, "B2.670-00.609") == "https://x.com/careers/B2.670-00.609"
+    assert job_scout._comeet_url(j, "B2.670") == "https://x.com/careers/B2.670"
+    assert job_scout._comeet_url(dict(j, url_active_page="https://x.com/jobs/analyst"), "B2.670-00.609") == "https://x.com/jobs/analyst"

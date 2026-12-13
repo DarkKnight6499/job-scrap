@@ -778,6 +778,14 @@ def _comeet_embedded(raw):
     return out
 
 
+def _comeet_url(j, jid):
+    """The posting's own page. Some sites give every location variant (uid "B2.670-00.609") the first one's address."""
+    url = j.get("url_active_page") or j["url_comeet_hosted_page"]
+    base = jid.split("-")[0]
+    page = url.split("#")[0].split("?")[0].rstrip("/")  # "#apply" and "?job=<base>" name the first location too
+    return page[:-len(base)] + jid if "-" in jid and page.endswith("/" + base) else url
+
+
 def comeet(c):
     """Discover public widget credentials and read the complete Careers API position list."""
     uid, token = c.get("uid"), c.get("token")
@@ -810,7 +818,7 @@ def comeet(c):
         posted = (j.get("time_updated") or "")[:10]
         desc = " ".join(strip_html(d.get("value") or "") for d in j.get("details") or [])[:30000]
         out.append(dict(id=jid, title=j["name"].strip(), location=location,
-                        url=j.get("url_active_page") or j["url_comeet_hosted_page"], desc=desc,
+                        url=_comeet_url(j, jid), desc=desc,
                         posted=posted, posted_source="approx" if posted else ""))
     return out, True
 
