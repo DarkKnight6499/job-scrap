@@ -8419,8 +8419,10 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
         jid = e["id"].split(":", 1)[1]
         got = listed_posted.get(jid, "")
         if not (workday_list and listed_source.get(jid) == "exact" and e.get("posted_source") != "exact"
-                and not _mirror_date_agrees(got, e.get("posted", "") if e.get("posted_source") == "approx" else "",
-                                            bool(e.get("posted_floor_on")))):  # a Workday row's exact date is a career site's
+                and not (_mirror_date_agrees(got, e.get("posted", "") if e.get("posted_source") == "approx" else "",
+                                             bool(e.get("posted_floor_on")))
+                         and got <= (e.get("first_seen") or got))):  # a Workday row's exact date is a career site's,
+            # and a day after the row was first seen can only be a refresh
             _set_exact_date(e, got, listed_source.get(jid, ""))  # undated or estimated row, exact listing date
         if jid in floored and not e.get("posted"):
             e.setdefault("posted_floor_on", today)  # the first day it was seen as 30+, the tightest bound

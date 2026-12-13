@@ -53,7 +53,7 @@ def test_the_laptop_listing_takes_the_career_sites_date_only_when_it_agrees(tmp_
 
 def _row(i, **k):
     e = dict(id=f"Acme:/job/NY/Analyst_{i}", company="Acme", role="Treasury Analyst", location="NY", state="new",
-             first_seen="2026-12-01", last_seen_live="2026-12-12", miss_count=0, closed_on=None, closed_reason=None,
+             first_seen="2026-12-12", last_seen_live="2026-12-12", miss_count=0, closed_on=None, closed_reason=None,
              repost_count=0, repost_of=None, reposted_on=None, posted="", posted_source="")
     e.update(k)
     return e
@@ -119,3 +119,10 @@ def test_queued_recruiter_rows_take_an_exact_date_later(monkeypatch, tmp_path):
     assert (queue[0]["posted"], queue[0]["posted_source"], queue[0]["posted_estimate"]) == ("2026-12-02", "exact", "2026-12-09")
     assert js._recruiter_posted_source(dict(lead, posted_exact=False)) == "approx"
     assert js._recruiter_posted_source(dict(lead, posted="")) == ""
+
+
+def test_a_career_site_date_after_the_row_was_first_seen_is_a_refresh():
+    queue = [_row("R1", first_seen="2026-12-03"), _row("R2", first_seen="2026-12-08")]
+    jobs = [_wd("R1", posted="2026-12-06", posted_source="exact"), _wd("R2", posted="2026-12-06", posted_source="exact")]
+    js._update_liveness("Acme", jobs, False, queue, dict(closed=0, reopened=0, reposts=0), C)
+    assert [(e["posted"], e["posted_source"]) for e in queue] == [("", ""), ("2026-12-06", "exact")]
