@@ -7209,6 +7209,27 @@ def _from_handshake(e):
     return e.get("source") == HANDSHAKE_SOURCE
 
 
+# Handshake mixes every kind of employer, so an include term that only means something at a finance firm ("analyst",
+# "associate", "analytics") lets in data, retail and clinic roles (2026-12-13: 2,257 of 3,698 queued leads). A lead
+# at an employer with no board in config passes only when its title also has a term from title_include outside this
+# set, or a finance word from HANDSHAKE_FINANCE_TERMS. Employers in config keep the normal filters.
+HANDSHAKE_GENERIC_TERMS = {"analyst", "associate", "analytics", "capital", "equity", "funds", "margin", "macro",
+                           "rates", "funding", "forecasting", "research", "strategy", "operations", "planning", "data",
+                           "business", "development", "program"}
+HANDSHAKE_FINANCE_TERMS = ["financial", "finance", "credit", "investment", "investments", "investor", "banking",
+                           "actuarial", "actuary", "fp&a", "accounting", "budget", "economic", "economics", "lending",
+                           "loan", "mortgage", "fund accounting", "asset management", "wealth", "securities",
+                           "fixed income", "derivative", "derivatives", "hedge", "trading"]
+
+
+def handshake_title_ok(title, filters):
+    """A Handshake lead's title names finance work, not only a generic word like "analyst" (see above)."""
+    if not filters.get("title_include"):
+        return True  # no title filter at all: nothing to tighten
+    specific = [t for t in filters["title_include"] if t.lower() not in HANDSHAKE_GENERIC_TERMS]
+    return contains_any(title, specific) or contains_any(title, HANDSHAKE_FINANCE_TERMS)
+
+
 # a link that names one job; a board's home page or a benefits page does not qualify
 JOB_PAGE_RE = re.compile(r"(?i)(/job/|/jobs/[\w-]*\d|/careers?/\d|[?&](rid|jobid|job_id|gh_jid|jid|reqid)=\w|/[0-9a-f]{8}-[0-9a-f]{4}-|"
                          r"/(postings|roles|requisition|jobdetail)s?/([^?#]*/)?\d|/\d{5,}([/?#]|$))")
@@ -7258,8 +7279,9 @@ def _merge_handshake(queue, cfg, counts):
 
     def passes(company, title, location, link):
         c = configured.get(_employer_key(company))
-        return (matches(dict(title=title, location=location, link=link), cfg.get("filters", {}))
-                and (not c or company_title_ok(c, title)))
+        f = cfg.get("filters", {})
+        return (matches(dict(title=title, location=location, link=link), f)
+                and (company_title_ok(c, title) if c else handshake_title_ok(title, f)))
 
     # a newly added exclude term also cleans the leads already queued
     untouched = len(queue)

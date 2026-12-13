@@ -128,8 +128,11 @@ def test_full_run_writes_leads_candidates_and_state(tmp_path, monkeypatch, capsy
     assert set(by_co) == {"Arena Investors", "Quiet Hill Partners"}  # Lakeview's role is already queued
     assert by_co["Arena Investors"]["sponsor"] and by_co["Arena Investors"]["sponsor_name"] == "Arena Investors"
     assert not by_co["Quiet Hill Partners"]["sponsor"] and by_co["Arena Investors"]["first_seen"] == date.today().isoformat()
-    assert json.loads((tmp_path / "handshake_candidates.json").read_text()) == ["Arena Investors", "Quiet Hill Partners"]
+    assert json.loads((tmp_path / "handshake_candidates.json").read_text()) == [  # sponsors first, with the real domain
+        dict(name="Arena Investors", domain="arenaco.com", sponsor=True, leads=1),
+        dict(name="Quiet Hill Partners", domain="", sponsor=False, leads=1)]
     st = json.loads((tmp_path / "handshake_state.json").read_text())
+    assert st["read_at"].endswith("Z")
     assert st["watermark"] == 5 and st["pages_read_total"] == 4
     assert st["sponsors_seen"]["Arena Investors"]["jobs"] == 1
     assert "SPONSOR Arena Investors" in capsys.readouterr().out
@@ -279,15 +282,15 @@ def test_scout_queues_leads_not_already_held(tmp_path, monkeypatch):
 
 
 def test_new_exclude_term_cleans_queued_leads(tmp_path, monkeypatch):
-    cfg = {"companies": [], "filters": {"title_include": ["associate"], "title_exclude": [], "locations_include": ["ny"]}}
-    (tmp_path / "handshake_jobs.json").write_text(json.dumps([_lead("1", "A Co", "Chiropractic Associate"),
-                                                              _lead("2", "B Co", "Chiropractic Associate"),
+    cfg = {"companies": [], "filters": {"title_include": ["associate", "risk"], "title_exclude": [], "locations_include": ["ny"]}}
+    (tmp_path / "handshake_jobs.json").write_text(json.dumps([_lead("1", "A Co", "Clinic Finance Associate"),
+                                                              _lead("2", "B Co", "Clinic Finance Associate"),
                                                               _lead("3", "C Co", "Risk Associate")]))
     monkeypatch.setattr(job_scout, "HOME", tmp_path)
     queue, counts = [], {}
     job_scout._merge_handshake(queue, cfg, counts)
     queue[1]["state"] = "applied"  # a row already acted on stays
-    cfg["filters"]["title_exclude"] = ["chiropractic"]
+    cfg["filters"]["title_exclude"] = ["clinic"]
     job_scout._merge_handshake(queue, cfg, counts)
     assert [e["id"] for e in queue] == ["handshake:2", "handshake:3"] and counts["handshake_filtered"] == 1
 
@@ -428,3 +431,47 @@ def test_descriptions_read_once_are_kept(tmp_path, monkeypatch):
     monkeypatch.setattr(hf, "JD_DIR", tmp_path / "hs")
     hf.save_text({"id": "7"}, '<script type="application/ld+json">{"@type":"JobPosting","description":"<p>Do risk work</p>"}</script>')
     assert "Do risk work" in (tmp_path / "hs" / "7.txt").read_text(encoding="utf-8")
+
+
+def test_generic_title_at_a_handshake_employer_needs_a_finance_word():
+    f = {"title_include": ["analyst", "associate", "risk", "treasury", "portfolio"], "title_exclude": []}
+    ok = job_scout.handshake_title_ok
+    assert ok("Market Risk Analyst", f) and ok("Treasury Associate", f) and ok("Portfolio Manager", f)
+    assert ok("Financial Analyst", f) and ok("Credit Analyst", f) and ok("FP&A Associate", f) and ok("Fixed Income Associate", f)
+    assert not ok("Data Analyst", f) and not ok("Leasing Associate", f) and not ok("Associate Optometrist", f)
+    assert not ok("Operations Analyst", f) and not ok("Research Associate", f)
+
+
+def test_scout_drops_generic_handshake_titles_but_not_at_configured_employers(tmp_path, monkeypatch):
+    cfg = {"companies": [{"name": "Lakeview", "ats": "greenhouse", "slug": "lakeview"}],
+           "filters": {"title_include": ["analyst", "risk"], "title_exclude": [], "locations_include": ["ny"]}}
+    (tmp_path / "handshake_jobs.json").write_text(json.dumps([
+        _lead("1", "A Co", "Data Analyst"), _lead("2", "B Co", "Credit Analyst"), _lead("3", "Lakeview", "Data Analyst")]))
+    monkeypatch.setattr(job_scout, "HOME", tmp_path)
+    queue, counts = [], {}
+    job_scout._merge_handshake(queue, cfg, counts)
+    assert sorted(e["id"] for e in queue) == ["handshake:2", "handshake:3"]
+
+
+def test_feed_marks_a_generic_title_as_not_passing():
+    f = {"title_include": ["analyst"], "title_exclude": [], "locations_include": ["ny"]}
+    row = dict(company="Some Clinic", title="Data Analyst", location="New York, NY", link="x")
+    assert not hf.classify(dict(row), {}, set(), f)["passes_filters"]
+    assert hf.classify(dict(row, title="Budget Analyst"), {}, set(), f)["passes_filters"]
+
+
+def test_candidates_skip_boards_and_job_sites_and_put_sponsors_first():
+    rows = [dict(company="Big Co", has_board=True, employer_url="https://big.com"),
+            dict(company="Small Co", employer_url="https://www.smallco.com/about"),
+            dict(company="Small Co", employer_url=""),
+            dict(company="Sponsor Co", sponsor=True, employer_url="https://www.linkedin.com/company/sponsor")]
+    assert hf.candidates(rows) == [dict(name="Sponsor Co", domain="", sponsor=True, leads=1),
+                                   dict(name="Small Co", domain="smallco.com", sponsor=False, leads=2)]
+
+
+def test_discover_boards_reads_handshake_candidates(tmp_path):
+    import discover_boards
+    p = tmp_path / "c.json"
+    p.write_text(json.dumps([dict(name="S", domain="s.com", sponsor=True), dict(name="T", domain="", sponsor=False), "Old"]))
+    assert discover_boards.handshake_names(p) == [("S", "s.com"), ("T", ""), ("Old", "")]
+    assert discover_boards.handshake_names(p, sponsors_only=True) == [("S", "s.com")]
