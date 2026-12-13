@@ -22,7 +22,8 @@ Outputs:
   scout (job_scout.py) copies them into queue.json on its next run, so they show on the page. Each row
   says whether the employer is an H-1B LCA sponsor on the Not covered list ("sponsor": true) or already has a board.
   Rows are kept for KEEP_DAYS after they were first read.
-- data/handshake_candidates.json: employers of those rows that have no board, for discover_boards.py --from-file.
+- data/handshake_candidates.json: employers of those rows (and the laptop's) that have no board, with the website
+  Handshake lists for each, for discover_boards.py --from-handshake.
 - data/handshake_state.json: the watermark, pages read, and every Not covered sponsor seen on Handshake with its job
   count, so how much of the list Handshake reaches can be measured over time.
 
@@ -38,6 +39,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
@@ -61,6 +63,7 @@ LAPTOP_STATE = DATA / "handshake_laptop_state.json"
 PUSH_EVERY = 25        # --laptop: batches between pushes (about 1,000 pages)
 SITEMAP_INDEX = "https://joinhandshake.com/api/handshake-public-jobs.xml"
 JOB_URL = "https://app.joinhandshake.com/public/jobs/{id}"
+JOB_HOST_RE = re.compile(r"(joinhandshake|linkedin|indeed|glassdoor|facebook|instagram|twitter|x\.com$|youtube)", re.I)
 JOB_ID_RE = re.compile(r"app\.joinhandshake\.com/public/jobs/(\d+)\b")
 MAX_PAGES = 6000       # job pages per run; the sitemap listed 263,248 public jobs on 2026-12-12, so a day brings thousands
 BACKFILL = 1500        # first run with --no-backlog: read the newest this many listed jobs
@@ -279,6 +282,28 @@ def classify(row, sponsors, boards, filters):
     return row
 
 
+def _domain(url):
+    """The registrable-looking host of an employer website: "https://www.acme.com/about" -> "acme.com"."""
+    host = urllib.parse.urlsplit(str(url or "") if "//" in str(url or "") else "//" + str(url or "")).hostname or ""
+    host = host.lower().removeprefix("www.")
+    return host if "." in host and not JOB_HOST_RE.search(host) else ""
+
+
+def candidates(rows):
+    """Employers of leads with no board, for discover_boards.py --from-handshake: name, the website Handshake lists
+    (so the board search probes the real domain, not a guess from the name), whether the employer is a Not covered
+    H-1B sponsor, and how many leads it has. Sponsors first, then by lead count."""
+    out = {}
+    for r in rows:
+        if r.get("has_board"):
+            continue
+        e = out.setdefault(r["company"], dict(name=r["company"], domain="", sponsor=False, leads=0))
+        e["domain"] = e["domain"] or _domain(r.get("employer_url"))
+        e["sponsor"] = e["sponsor"] or bool(r.get("sponsor"))
+        e["leads"] += 1
+    return sorted(out.values(), key=lambda e: (not e["sponsor"], -e["leads"], e["name"]))
+
+
 GONE = ""  # a removed job page: read, nothing on it
 
 
@@ -348,10 +373,11 @@ def run(a):
             have = {r["id"] for r in leads}
             kept = [r for r in old if r.get("first_seen", "") >= cutoff and r.get("id") not in have] + leads
             atomic_json.write(str(JOBS_OUT), kept)
-            atomic_json.write(str(CANDIDATES_OUT), sorted({r["company"] for r in kept if not r.get("has_board")}))
+            atomic_json.write(str(CANDIDATES_OUT), candidates(kept + _load(LAPTOP_JOBS, [])))
             done_on = state.get("backlog_done_on") or (today if done else None)
             atomic_json.write(str(STATE), dict(watermark=last_ok, backlog_below=cursor, backlog_done=done,
-                                               backlog_done_on=done_on, read_on=today, sitemap_jobs=len(all_ids),
+                                               backlog_done_on=done_on, read_on=today,
+                                               read_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), sitemap_jobs=len(all_ids),
                                                pages_read_total=state.get("pages_read_total", 0) + read,
                                                sponsors_seen=hits))
         return hits, done, cursor, leads

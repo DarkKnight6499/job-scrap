@@ -68,6 +68,11 @@ def norm_req(company, req):
     return req.upper().replace("REQPF", "ReqPF").replace("REQ", "Req")
 
 
+def _raw_ids(value):
+    """A company's raw ids from state.json; a packed hash string (seen_state.HASH_TAG) has none to give."""
+    return value if isinstance(value, (list, dict)) else []  # iterating a packed string would yield characters
+
+
 def build_index(ids):
     """{req: [paths]} over one company's known Workday ids."""
     out = {}
@@ -106,7 +111,7 @@ def check(state, queue, companies=REQ_FORMATS):
     Returns {company: counts}; 'wrong' must be 0, 'ambiguous' and 'unknown' rows simply get no mirror row."""
     out = {}
     for company in companies:
-        ids = state.get(company, [])
+        ids = _raw_ids(state.get(company))
         index = build_index(ids)
         c = dict(ids=len(ids), exact=0, ambiguous=0, unknown=0, wrong=0, bad_format=0, queue_rows=0, queue_exact=0)
         for path in ids:
@@ -152,7 +157,7 @@ def main():
             print(f"{company:22} " + " ".join(f"{k}={v}" for k, v in c.items()))
         return 1 if any(c["wrong"] for c in res.values()) else 0
     req = a.req or req_from_url(a.company, a.url)
-    print(resolve(a.company, req, build_index(state.get(a.company, []))) if req else None)
+    print(resolve(a.company, req, build_index(_raw_ids(state.get(a.company)))) if req else None)
     return 0
 
 

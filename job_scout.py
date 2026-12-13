@@ -65,12 +65,19 @@ sys.path.insert(0, str(REPO_DIR))
 import atomic_json
 import identity_lib  # noqa: E402
 import outreach_links  # noqa: E402
+import seen_state  # noqa: E402
 from keyword_matching import contains_any, first_match  # noqa: E402
 
 HOME = Path(os.environ.get("JOB_SCOUT_HOME", REPO_DIR / "data"))
 UA = {"User-Agent": "job-scout/1.0", "Accept": "application/json"}
 BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 RETRY_429_MAX = 4  # Workday 429s on bursts; a short backoff clears them (40 of 40 recovered in testing)
+GEM_API = "https://api.gem.com/job_board/v0/{slug}/job_posts"
+HIBOB_API = "https://{slug}.careers.hibob.com/api/job-ad"
+USAJOBS_API = "https://data.usajobs.gov/api/search"
+USAJOBS_KEY_ENV = "USAJOBS_API_KEY"  # free key from developer.usajobs.gov; never committed
+USAJOBS_EMAIL_ENV = "USAJOBS_EMAIL"  # the key's registered email, which USAJOBS wants as User-Agent
+USAJOBS_PAGE_SIZE = 500  # the API's maximum ResultsPerPage
 QUEUE_STATES = ("new", "shortlisted", "applied", "dismissed", "opt_only", "auto_blocked")
 
 CLOSE_AFTER_MISSES = 2     # consecutive complete-listing runs an id must be absent before we call it closed
@@ -875,12 +882,25 @@ def _jsonld_jobposting(page):
     return None
 
 
+def _rss_posted(pub, stamps=()):
+    """ISO date of an RSS pubDate in its own time zone; '' when unparseable or equal to the feed's build stamp."""
+    pub = (pub or "").strip()
+    if not pub or pub in stamps:
+        return ""
+    try:
+        return parsedate_to_datetime(pub).date().isoformat()
+    except (TypeError, ValueError, IndexError):
+        return iso_date(pub)
+
+
 def sitemap(c):
     """Generic board for a career site without a supported ATS. Needs 'sitemap' (URL of a sitemap.xml, a sitemap
     index, or an RSS job feed) and optional 'job_pattern' (regex for job page URLs, default SITEMAP_JOB_URL).
-    RSS feeds give title, link and date directly. A urlset is filtered by job_pattern and the newest
+    RSS feeds give title, link and text directly; with 'rss_posted' set, an item's pubDate becomes its posted date
+    unless it equals the channel's build stamp. A urlset is filtered by job_pattern and the newest
     SITEMAP_PAGE_CAP pages are read for a JSON-LD JobPosting. Marks the list incomplete when pages were capped.
-    Verified live 2026-11-20 on careers.bankwithunited.com (RSS feed served at /sitemap.xml)."""
+    Verified live 2026-11-20 on careers.bankwithunited.com (RSS feed served at /sitemap.xml), and 2026-12-12 on a
+    BrightMove JobRSS.do feed (Essent, 14 items, rss_posted on)."""
     import xml.etree.ElementTree as ET
 
     def strip_ns(tag):
@@ -893,12 +913,15 @@ def sitemap(c):
     pattern = re.compile(c.get("job_pattern") or SITEMAP_JOB_URL, re.I)
     jobs, complete = [], True
     if strip_ns(root.tag) == "rss":
+        chan = root.find("channel")
+        stamps = {(chan.findtext(k) or "").strip() for k in ("lastBuildDate", "pubDate")} if chan is not None else set()
         for item in root.iter("item"):
             f = {strip_ns(e.tag): (e.text or "").strip() for e in item}
             link = f.get("link") or f.get("guid", "")
             if link:
                 jobs.append(dict(id=f.get("guid") or link, title=html.unescape(f.get("title", "")), url=link,
-                                 location=f.get("location", ""), desc=strip_html(html.unescape(f.get("description", ""))), posted=""))
+                                 location=f.get("location", ""), desc=strip_html(html.unescape(f.get("description", ""))),
+                                 posted=_rss_posted(f.get("pubDate", ""), stamps) if c.get("rss_posted") else ""))
         return jobs, True
     entries = []  # (lastmod, url)
     if strip_ns(root.tag) == "sitemapindex":
@@ -1184,6 +1207,102 @@ def paycor(c):
     if not jobs and "CareerHome.action" not in raw and "JobIntroduction" not in raw:
         raise ValueError("Paycor CareerHome returned no career page (redirected or wrong clientId)")
     return jobs, True  # the page lists the whole board in one table
+
+
+def _gem_row(slug, j):
+    places = [(j.get("location") or {}).get("name") or ""]
+    places += [((o.get("location") or {}).get("name") or "") for o in j.get("offices") or []]
+    if j.get("location_type") == "remote":
+        places.append("Remote")
+    return dict(id=str(j["id"]), title=(j.get("title") or "").strip(), location=" | ".join(dict.fromkeys(p for p in places if p)),
+                url=j.get("absolute_url") or f"https://jobs.gem.com/{slug}/{j['id']}",
+                posted=iso_date(j.get("first_published_at") or j.get("created_at")),
+                desc=strip_html(j.get("content") or "") or (j.get("content_plain") or "").strip())
+
+
+def gem(c):
+    """Gem job boards (jobs.gem.com/<slug>). The board's public API GET api.gem.com/job_board/v0/<slug>/job_posts
+    returns every posting in one response with full text, locations and first_published_at; job_posts/<id> is the
+    per-posting route describe() uses. Needs slug. Verified live 2026-12-12 against Aeropay (4) and Bilt."""
+    rows = http(GEM_API.format(slug=c["slug"]), timeout=40)
+    jobs, seen = [], set()
+    for j in rows if isinstance(rows, list) else []:
+        if j.get("id") and str(j["id"]) not in seen:
+            seen.add(str(j["id"]))
+            jobs.append(_gem_row(c["slug"], j))
+    return jobs, True  # one uncapped call returns the whole board
+
+
+def _hibob_row(slug, j):
+    places = []
+    for p in j.get("postingLocations") or []:
+        places.append(", ".join(x for x in (p.get("city"), p.get("region"), p.get("country")) if x) or p.get("name") or "")
+    if not any(places):
+        places = [", ".join(x for x in (j.get("site"), j.get("country")) if x)]
+    if (j.get("workspaceTypeId") or "").lower() == "remote" or "remote" in (j.get("site") or "").lower():
+        places.append("Remote")
+    text = " ".join(strip_html(j.get(k) or "") for k in ("description", "responsibilities", "requirements", "benefits")).strip()
+    text += _pay_text(j.get("payTransparencySalaryCurrency"), j.get("payTransparencyMinSalary"),
+                      j.get("payTransparencyMaxSalary"), j.get("payTransparencySalaryPayPeriod") or "")
+    return dict(id=str(j["id"]), title=(j.get("title") or "").strip(), location=" | ".join(dict.fromkeys(p for p in places if p)),
+                url=f"https://{slug}.careers.hibob.com/jobs/{j['id']}", posted=iso_date(j.get("publishedAt")), desc=text)
+
+
+def hibob(c):
+    """HiBob career sites (<slug>.careers.hibob.com). The site's own call GET /api/job-ad with a companyIdentifier
+    header naming the subdomain (routing, not a login) returns every published job ad with full text, site, posting
+    locations and publishedAt. Needs slug. Verified live 2026-12-12 against Fundbox (4 jobs)."""
+    d = http(HIBOB_API.format(slug=c["slug"]), headers={"companyIdentifier": c["slug"]}, timeout=40)
+    jobs, seen = [], set()
+    for j in (d or {}).get("jobAdDetails") or []:
+        if j.get("id") and str(j["id"]) not in seen:
+            seen.add(str(j["id"]))
+            jobs.append(_hibob_row(c["slug"], j))
+    return jobs, True  # the call is not paged
+
+
+def _usajobs_text(desc):
+    det = ((desc.get("UserArea") or {}).get("Details") or {})
+    duties = det.get("MajorDuties")
+    duties = " ".join(duties) if isinstance(duties, list) else (duties or "")
+    reqs = det.get("KeyRequirements")
+    reqs = " ".join(reqs) if isinstance(reqs, list) else (reqs or "")
+    parts = (desc.get("QualificationSummary"), det.get("JobSummary"), duties, reqs, det.get("Requirements"))
+    return strip_html(" ".join(p for p in parts if isinstance(p, str) and p))
+
+
+def usajobs(c):
+    """USAJOBS Search API (data.usajobs.gov/api/search) for federal agencies such as FDIC, OCC, SEC and CFTC. Needs
+    'organization' (Agency Subelement code(s) from the USAJOBS Code List, ';' separated) and optional 'keyword'.
+    The API wants a free key in the Authorization-Key header and the key's email as User-Agent; both come from the
+    USAJOBS_KEY_ENV and USAJOBS_EMAIL_ENV environment variables and the fetch raises without them, so the board stays
+    unread rather than empty. Header and paging rules checked against developer.usajobs.gov 2026-12-12; not run
+    live (no key on this machine)."""
+    key, email = os.environ.get(USAJOBS_KEY_ENV, "").strip(), os.environ.get(USAJOBS_EMAIL_ENV, "").strip()
+    if not key or not email:
+        raise RuntimeError(f"USAJOBS needs {USAJOBS_KEY_ENV} and {USAJOBS_EMAIL_ENV} in the environment")
+    hdr = {"User-Agent": email, "Authorization-Key": key, "Accept": "application/json"}
+    jobs, seen, page, total = [], set(), 1, 0
+    while page <= int(c.get("max_pages", 10)):
+        q = {"Organization": c["organization"], "ResultsPerPage": USAJOBS_PAGE_SIZE, "Page": page}
+        if c.get("keyword"):
+            q["Keyword"] = c["keyword"]
+        res = (http(f"{USAJOBS_API}?{urllib.parse.urlencode(q)}", headers=hdr, timeout=60) or {}).get("SearchResult") or {}
+        rows = res.get("SearchResultItems") or []
+        total = int(res.get("SearchResultCountAll") or 0)
+        for r in rows:
+            d = r.get("MatchedObjectDescriptor") or {}
+            jid = str(r.get("MatchedObjectId") or d.get("PositionID") or "")
+            if not jid or jid in seen:
+                continue
+            seen.add(jid)
+            jobs.append(dict(id=jid, title=(d.get("PositionTitle") or "").strip(), location=d.get("PositionLocationDisplay") or "",
+                             url=d.get("PositionURI") or f"https://www.usajobs.gov/job/{jid}",
+                             posted=iso_date(d.get("PublicationStartDate")), desc=_usajobs_text(d)))
+        if not rows or len(seen) >= total:
+            return jobs, True
+        page += 1
+    return jobs, False  # hit the page cap
 
 
 def peopleadmin(c):
@@ -3854,7 +3973,8 @@ FETCH = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=sm
              balyasny=balyasny, tal=tal, amazon=amazon, bofa_campus=bofa_campus,
              dayforce=dayforce, rippling=rippling, careerpuck=careerpuck, sitecore_search=sitecore_search, bamboohr=bamboohr,
              jazzhr=jazzhr, workable=workable, nas_recruitment=nas_recruitment,
-             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, sitemap=sitemap, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin)
+             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, sitemap=sitemap, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin,
+             gem=gem, hibob=hibob, usajobs=usajobs)
 STALE_ALERT_HOURS = 10  # page shows a red banner when the last scout run is older than this
 FETCH_WORKERS = 12  # fetches are I/O-bound (network wait); parallelizing across companies cuts wall-clock a lot
 
@@ -4312,6 +4432,10 @@ def describe(c, job):
         return text, posted, "exact" if posted else ""
     if ats == "ukg":
         return _ukg_detail(c, job), "", ""
+    if ats == "gem":  # queued rows keep no text; the per-posting route carries it
+        return _gem_row(c["slug"], http(f"{GEM_API.format(slug=c['slug'])}/{job['id']}", timeout=40))["desc"], "", ""
+    if ats == "hibob":  # no per-ad route answers; the list call carries every ad's text
+        return next((r["desc"] for r in hibob(c)[0] if r["id"] == str(job["id"])), ""), "", ""
     if ats == "amazon":  # the list call carries the text; a queued row has none, so look the job up by its id
         q = urllib.parse.urlencode({"base_query": job["id"], "country": c.get("country", "USA"), "result_limit": 10})
         rows = http(f"https://www.amazon.jobs/en/search.json?{q}", headers={"Accept": "application/json"}, timeout=40).get("jobs") or []
@@ -4528,7 +4652,7 @@ def describe(c, job):
     if ats == "bamboohr":
         det = http(f"https://{c['slug']}.bamboohr.com/careers/{job['id']}/detail", headers={"Accept": "application/json"})["result"]["jobOpening"]
         return strip_html(det.get("description") or "")[:30000], str(det.get("datePosted") or "")[:10], "exact" if det.get("datePosted") else ""
-    if ats in ("careerpuck", "sitecore_search"):  # one call lists every posting with its text; pick ours out
+    if ats in ("careerpuck", "sitecore_search", "hibob", "usajobs"):  # one call lists every posting with its text; pick ours out
         rows, _ = FETCH[ats](c)
         hit = next((r for r in rows if str(r["id"]) == str(job["id"])), None)
         return ((hit or {}).get("desc", "") or "")[:30000], "", ""
@@ -5833,7 +5957,7 @@ def cmd_queue(args):
         # public page: never expose applied/shortlisted/dismissed status; opt_only and auto_blocked are properties of the posting, not decisions
         q = [e for e in q if e["state"] in ("new", "opt_only", "auto_blocked")]
         write_queue_html(q, args.html, updated_at, closed_json=args.closed_json, filtered_json=getattr(args, 'filtered_json', None),
-                         search_links=True)
+                         search_links=True, compact=True)
         print(f"wrote {len(q)} entries to {args.html}")
         return
     for e in q:
@@ -6113,22 +6237,9 @@ ROLE_CATEGORY_EXCLUDE = {
 
 _EXTRA_SCRIPT = r"""
 <script>
-function copyText(text) {
-  // Clipboard API rejects when the tab lost focus during the fetch; fall back to execCommand.
-  return navigator.clipboard.writeText(text).catch(function() {
-    var ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(ta);
-    if (!ok) throw new Error('copy blocked, click the page and retry');
-  });
-}
 (function() {
   var CATEGORIES = __CATEGORIES__;
   var COMPANIES = __COMPANY__;
-  var JD_COMPANIES = __JD_COMPANIES__;
   var bar = document.getElementById('filterBar');
   var rows = Array.prototype.slice.call(document.querySelectorAll('table tbody tr'));
   var HIDE = ['hidden-by-filter', 'hidden-by-category', 'hidden-by-company', 'hidden-by-location'];
@@ -6278,6 +6389,42 @@ function copyText(text) {
   applyCategory();
   applyCompany();
   applyLocation();
+})();
+</script>
+"""
+
+# Shared by the full-markup page and the compact page: works on whatever rows are in the DOM.
+_COPY_JD_SCRIPT = r"""
+<script>
+function copyText(text) {
+  // Clipboard API rejects when the tab lost focus during the fetch; fall back to execCommand.
+  return navigator.clipboard.writeText(text).catch(function() {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    if (!ok) throw new Error('copy blocked, click the page and retry');
+  });
+}
+(function() {
+  var JD_COMPANIES = __JD_COMPANIES__;
+  var COL_COMPANY = 'company', COL_ROLE = 'role', COL_LOCATION = 'location';
+  // Cell lookup by header text, never by position: tables differ (the dedup page adds columns).
+  function cellOf(tr, name) {
+    var table = tr.closest('table');
+    if (!table) return null;
+    if (!table._cols) {
+      table._cols = {};
+      Array.prototype.forEach.call(table.querySelectorAll('thead th'), function(th, i) {
+        table._cols[th.textContent.trim().toLowerCase()] = i;
+      });
+    }
+    var i = table._cols[name];
+    return i === undefined ? null : (tr.cells[i] || null);
+  }
+  function textOf(tr, name) { var c = cellOf(tr, name); return c ? c.textContent : ''; }
 
   // Copy JD: window.JD_PROXY_URL_OVERRIDE lets the local dedup page point at its own server.
   var JD_URL = window.JD_PROXY_URL_OVERRIDE || __JD_URL__;
@@ -6377,18 +6524,26 @@ def _jd_company_map():
     return out
 
 
-def _extra_script():
+def _category_chips():
     cats = [dict(key=f"cat{i}", label=label, terms=terms, exclude=ROLE_CATEGORY_EXCLUDE.get(label, []))
             for i, (label, terms) in enumerate(ROLE_CATEGORIES.items())]
     cats.append(dict(key="other", label="Other (no category)", terms=[], exclude=[]))
-    return (_EXTRA_SCRIPT
-            .replace("__CATEGORIES__", json.dumps(cats))
-            .replace("__COMPANY__", json.dumps(HIDE_COMPANIES))
+    return cats
+
+
+def _copy_jd_script():
+    return (_COPY_JD_SCRIPT
             .replace("__JD_COMPANIES__", json.dumps(_jd_company_map(), separators=(",", ":")))
             .replace("__JD_URL__", json.dumps(JD_PROXY_URL)))
 
 
-def _filtered_section(sidecar):
+def _extra_script():
+    return (_EXTRA_SCRIPT
+            .replace("__CATEGORIES__", json.dumps(_category_chips()))
+            .replace("__COMPANY__", json.dumps(HIDE_COMPANIES))) + _copy_jd_script()
+
+
+def _filtered_section(sidecar, rows_as_list=False):
     """Collapsed 'filtered out' section: roles a title exclude rule hides although they pass the include and location
     filters, with the rule that hid each one. Rows ship in a sidecar file fetched on first open (hosted https only)."""
     data = load_json(HOME / "filtered.json", {})
@@ -6401,9 +6556,10 @@ def _filtered_section(sidecar):
         by_term[r[5]] = by_term.get(r[5], 0) + 1
     rows.sort(key=lambda x: (-by_term[x[1][5]], x[1][5], x[0]))
     summary = "".join(f"<span class='rule'>{html.escape(t)} <b>{c}</b></span> " for t, c in sorted(by_term.items(), key=lambda kv: -kv[1])[:60])
-    body = "".join(
+    body = [
         f"<tr><td>{html.escape(n)}</td><td><a href='{html.escape(r[3] or '#')}' target='_blank' rel='noopener'>{html.escape(r[1])}</a></td>"
-        f"<td>{html.escape(r[2] or '')}</td><td>{html.escape(r[4])}: <b>{html.escape(r[5])}</b></td></tr>" for n, r in rows)
+        f"<td>{html.escape(r[2] or '')}</td><td>{html.escape(r[4])}: <b>{html.escape(r[5])}</b></td></tr>" for n, r in rows]
+    body = body if rows_as_list else "".join(body)  # the compact page appends the list in chunks
     head = "<tr><th>Company</th><th>Role</th><th>Location</th><th>Hidden by</th></tr>"
     Path(sidecar).write_text(json.dumps({"head": head, "summary": summary, "rows": body, "total": total}, separators=(",", ":")), encoding="utf-8")
     return (f'<details id="filteredLazy" data-src="{html.escape(Path(sidecar).name)}"><summary>filtered out by title rules ({len(rows)} shown of {total})</summary>'
@@ -6439,14 +6595,457 @@ def platform_of(e, ats_by_company):
     return next((name for host, name in PF_BY_HOST if host in link), "Other / custom")
 
 
-def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=None, search_links=False):
+POSTED_TITLES = {
+    "approx": ("approximate - this source gives only a relative age (Posted N Days Ago) or an update date for "
+               "this posting, not the date it was posted"),
+    "exact": "exact date from the source",
+    "floor": "the source lists this only as Posted 30+ Days Ago",
+    "none": "no posting date available from the source - this is when job-scout first discovered it, not when it was actually posted",
+}
+
+# Compact page row fields: field name -> short JSON key, shared with the page script so both sides use names.
+ROW_KEYS = dict(html="h", state="c", jid="i", jdkey="k", exp="x", posted="p", floor="fl", first_seen="f", posted_source="ps",
+                opt="o", spons="b", spring="s", low_odds="lo", handshake="hs", platform="pf")
+# Markup repeated on every row, sent once and swapped back in by the page script (keeps rows.json small).
+ROW_FRAGMENTS = [ACTIONS_TD, ' target="_blank" rel="noopener"', '<td class="posted" title="'] + \
+                [html.escape(t) + '">' for t in POSTED_TITLES.values()]
+_FRAGMENT_TOKENS = [chr(1 + i) for i in range(len(ROW_FRAGMENTS))]
+_CONTROL_CHARS_RE = re.compile("[\x00-\x08]")
+
+
+_COMPACT_SCRIPT = r"""
+<script type="application/json" id="rowData">__DATA__</script>
+<script>
+(function() {
+  // Rows live in JSON; only rows that pass the filters and sit near the viewport become DOM nodes.
+  var DATA = JSON.parse(document.getElementById('rowData').textContent);
+  var K = DATA.keys, FRAGS = DATA.frags;
+  var CATEGORIES = __CATEGORIES__;
+  var COMPANIES = __COMPANY__;
+  var CHUNK = 150, MARGIN_PX = 1500, SEARCH_DEBOUNCE_MS = 200;
+  var COL_POSTED = 'posted', COL_COMPANY = 'company', COL_ROLE = 'role', COL_LOCATION = 'location';
+  var FRAG_RE = new RegExp('[' + Object.keys(FRAGS).join('') + ']', 'g');
+  function expand(h) { return h.replace(FRAG_RE, function(t) { return FRAGS[t]; }); }
+  var HEADERS = Array.prototype.map.call(document.querySelectorAll('#q thead th'), function(th) { return th.textContent.trim().toLowerCase(); });
+  var ENT = {'&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#x27;': "'", '&#39;': "'"};
+  function decode(s) { return s.replace(/&(?:amp|lt|gt|quot|#x27|#39);/g, function(m) { return ENT[m]; }); }
+
+  var now = new Date(), TODAY = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  function daysAgo(iso) { return Math.round((TODAY - new Date(iso + 'T00:00:00')) / 86400000); }
+  function dateKey(r) { return r[K.posted] || r[K.floor] || r[K.first_seen] || ''; }
+  // Same relative label the full-markup page computes per row, against the viewer's own date.
+  function prep(r) {
+    var p = r[K.posted], n = p ? daysAgo(p) : NaN;
+    r._today = false;
+    if (p && !isNaN(n)) { r._label = (r[K.posted_source] === 'approx' ? '~' : '') + (n <= 0 ? 'today' : n === 1 ? 'yesterday' : n + 'd ago'); r._today = n <= 0; }
+    else if (r[K.floor]) r._label = '30+ days ago';
+    else { var fs = r[K.first_seen]; r._label = fs ? 'seen ' + fs.slice(5) : 'unknown'; }
+    var k = dateKey(r);
+    r._age = k ? daysAgo(k) : null;
+  }
+  // Cell text by header name, as tr.cells[i].textContent would read it; built on first need and kept.
+  function text(r) {
+    if (r._t !== undefined) return;
+    var parts = expand(r[K.html]).split('</td>');
+    r._l = {}; r._t = '';
+    HEADERS.forEach(function(name, i) {
+      var t = name === COL_POSTED ? r._label : decode((parts[i] || '').replace(/<[^>]*>/g, ''));
+      if (name === COL_COMPANY) r._company = t.trim();  // the hide-company chips compare the name as written
+      r._l[name] = t.toLowerCase(); r._t += r._l[name];
+    });
+  }
+  function byDateDesc(a, b) {
+    var ka = dateKey(a), kb = dateKey(b);
+    if (ka === kb) return 0;
+    if (!ka) return 1;
+    if (!kb) return -1;
+    return ka < kb ? 1 : -1;
+  }
+
+  // Lazy list: append CHUNK rows whenever the marker after the table comes within MARGIN_PX of the viewport.
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es) {
+    es.forEach(function(e) { if (e.isIntersecting) pump(e.target._lazy); });
+  }, {rootMargin: MARGIN_PX + 'px 0px'}) : null;
+  function lazyList(tbody, toHtml, post) {
+    var marker = document.createElement('div');
+    marker.className = 'lazy-more';
+    tbody.closest('table').insertAdjacentElement('afterend', marker);
+    var L = {tbody: tbody, items: [], n: 0, marker: marker, toHtml: toHtml, post: post};
+    marker._lazy = L;
+    LISTS.push(L);
+    if (io) io.observe(marker);
+    return L;
+  }
+  // A list's first chunk always renders; after that it grows only while its end is below the top quarter of the window and no later list is on screen, so
+  // jumping past it (Blocked button, End key) does not load it all; its "Show more" button still grows it on demand.
+  function near(L) {
+    if (!io) return true;
+    var rs = L.marker.getClientRects();
+    if (!(rs.length > 0 && rs[0].top < window.innerHeight + MARGIN_PX)) return false;
+    if (L.n === 0) return true;
+    return rs[0].top >= window.innerHeight / 4 && !LISTS.some(function(M) {
+      if (M === L || !(L.marker.compareDocumentPosition(M.marker) & Node.DOCUMENT_POSITION_FOLLOWING)) return false;
+      var t = M.tbody.closest('table').getClientRects();
+      return t.length > 0 && t[0].top < window.innerHeight;
+    });
+  }
+  var LISTS = [], scrollQueued = false;
+  function pumpAll() { scrollQueued = false; LISTS.forEach(function(L) { pump(L); }); }
+  function onScroll() { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(pumpAll); } }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  window.addEventListener('resize', onScroll);
+  document.addEventListener('toggle', onScroll, true);  // a <details> opening reveals its list
+  function pump(L, force) {
+    if (L.n >= L.items.length || !(force || near(L))) return;
+    var end = Math.min(L.n + CHUNK, L.items.length), parts = [];
+    for (var i = L.n; i < end; i++) parts.push(L.toHtml(L.items[i]));
+    L.tbody.insertAdjacentHTML('beforeend', parts.join(''));
+    if (L.post) {
+      var trs = L.tbody.rows;
+      for (var j = trs.length - (end - L.n), k = L.n; j < trs.length; j++, k++) L.post(trs[j], L.items[k]);
+    }
+    L.n = end;
+    status(L);
+    requestAnimationFrame(function() { pump(L); });
+  }
+  function status(L) {
+    L.marker.innerHTML = L.n < L.items.length ? 'Showing ' + L.n + ' of ' + L.items.length + ' rows <button type="button" class="lazy-btn">Show more</button>' : '';
+  }
+  document.addEventListener('click', function(ev) {
+    var b = ev.target.closest ? ev.target.closest('button.lazy-btn') : null;
+    if (b) pump(b.parentElement._lazy, true);
+  });
+  function reset(L, items) { L.tbody.textContent = ''; L.items = items; L.n = 0; status(L); pump(L); }
+
+  // Categories (title words), as on the full-markup page
+  function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  CATEGORIES.forEach(function(c) {
+    c.re = c.terms.length ? new RegExp('\\b(?:' + c.terms.map(function(t) { return escapeRegex(t.toLowerCase()); }).join('|') + ')\\b') : null;
+    c.ex = c.exclude.length ? new RegExp('\\b(?:' + c.exclude.map(function(t) { return escapeRegex(t.toLowerCase()); }).join('|') + ')\\b') : null;
+  });
+  function cats(r) {
+    if (r._cats) return r._cats;
+    text(r);
+    var role = r._l[COL_ROLE] || '', matched = [];
+    CATEGORIES.forEach(function(c) { if (c.re && c.re.test(role) && !(c.ex && c.ex.test(role))) matched.push(c.key); });
+    if (!matched.length) matched.push('other');
+    return (r._cats = matched);
+  }
+  function attr(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  // Same <tr> attributes, in the same order, as the full-markup page writes.
+  function rowHtml(r) {
+    return '<tr class="' + attr(r[K.state]) + '" data-exp="' + r[K.exp] + '" data-jid="' + attr(r[K.jid]) + '" data-jdkey="' + r[K.jdkey] +
+      '" data-posted="' + attr(r[K.posted] || '') + '" data-first-seen="' + attr(r[K.first_seen] || '') + '" data-floor="' + attr(r[K.floor] || '') +
+      '" data-posted-source="' + attr(r[K.posted_source] || '') + '"' + (r[K.opt] ? ' data-opt="1"' : '') + (r[K.spons] ? ' data-spons="Blocked"' : '') +
+      (r[K.spring] ? ' data-spring="1"' : '') + (r[K.low_odds] ? ' data-lowodds="1"' : '') + (r[K.handshake] ? ' data-hs="1"' : '') +
+      ' data-pf="' + attr(r[K.platform]) + '">' + expand(r[K.html]);
+  }
+  function postRow(tr, r) {
+    var cell = tr.querySelector('td.posted');
+    if (cell) cell.textContent = r._label;
+    tr.classList.toggle('today', r._today);
+    tr.dataset.cats = cats(r).join(',');
+  }
+
+  var SECS = [], TOTAL = 0;
+  Object.keys(DATA.sections).forEach(function(name) {
+    var tb = document.querySelector('tbody[data-sec="' + name + '"]');
+    if (!tb) return;
+    var rows = DATA.sections[name];
+    rows.forEach(prep);
+    rows.sort(byDateDesc);  // stable: same-day rows keep the generator's order
+    TOTAL += rows.length;
+    var details = tb.closest('details');
+    var head = details ? details.querySelector('summary') : tb.closest('table').previousElementSibling;
+    var m = head ? head.textContent.match(/^(.*)\((\d+)\)$/) : null;
+    SECS.push({rows: rows, details: details, counter: m ? {el: head, label: m[1]} : null, lazy: lazyList(tb, rowHtml, postRow)});
+  });
+  Object.keys(DATA.static || {}).forEach(function(name) {
+    var tb = document.querySelector('tbody[data-static="' + name + '"]');
+    if (tb) reset(lazyList(tb, expand), DATA.static[name]);
+  });
+
+  var bar = document.getElementById('filterBar');
+  var box = document.getElementById('filterBox');
+  var searchBtn = document.getElementById('filterSearchBtn');
+  var countEl = document.getElementById('filterCount');
+  var expMin = document.getElementById('expMin');
+  var expMax = document.getElementById('expMax');
+  var expIncludeNA = document.getElementById('expIncludeNA');
+  var expReset = document.getElementById('expReset');
+  var dateMin = document.getElementById('dateMin');
+  var dateMax = document.getElementById('dateMax');
+  var dateIncludeNA = document.getElementById('dateIncludeNA');
+  var optBtn = document.getElementById('optOnlyBtn');
+  var springBtn = document.getElementById('springBtn');
+  var lowOddsBtn = document.getElementById('lowOddsBtn');
+  var pfMain = document.getElementById('pfMain');
+  var optMode = 'all', springMode = 'all';
+  function setOpt(mode) { optMode = mode === 'no' ? 'no' : 'all'; optBtn.checked = optMode === 'no'; }
+  function setSpring(mode) { springMode = mode === 'only' ? 'only' : 'all'; springBtn.checked = springMode === 'only'; }
+
+  var wrap = document.createElement('div');
+  wrap.className = 'fb-row';
+  wrap.innerHTML = '<span class="lbl">Categories</span>' + CATEGORIES.map(function(c) {
+    return '<label class="chip"><input type="checkbox" data-cat-key="' + c.key + '"> ' + c.label.replace(/&/g, '&amp;') + '</label>';
+  }).join('');
+  if (bar) bar.appendChild(wrap);
+  var checkboxes = Array.prototype.slice.call(wrap.querySelectorAll('input[type=checkbox]'));
+  var toggles = document.getElementById('fbToggles');
+  var hideBoxes = [], lastChip = null;
+  COMPANIES.forEach(function(name, i) {
+    var chip = document.createElement('label');
+    chip.className = 'chip';
+    chip.innerHTML = '<input type="checkbox"> Hide ' + name;
+    if (toggles) toggles.appendChild(chip); else if (bar) bar.appendChild(chip);
+    var key = i === 0 ? 'jobScoutHideCompany' : 'jobScoutHideCompany:' + name;  // first company keeps the old key so a saved choice survives
+    hideBoxes.push({name: name, key: key, box: chip.querySelector('input')});
+    lastChip = chip;
+  });
+  // NY metro only: NY/NJ/CT area by location text; upstate NY cities excluded.
+  var METRO_RE = /\b(new york|nyc|manhattan|brooklyn|queens|bronx|long island|westchester|white plains|new jersey|nj|jersey city|newark|hoboken|harrison|stamford|greenwich|norwalk|connecticut|ct|ny)\b/;
+  var UPSTATE_RE = /\b(buffalo|albany|rochester|syracuse|ithaca|binghamton|utica)\b/;
+  var metroLabel = document.createElement('label');
+  metroLabel.className = 'chip';
+  metroLabel.title = 'NY, NJ and CT locations only';
+  metroLabel.innerHTML = '<input type="checkbox" id="metroOnlyBox"> NY metro only';
+  if (lastChip) lastChip.insertAdjacentElement('afterend', metroLabel); else if (toggles) toggles.appendChild(metroLabel);
+  var outreachLink = document.createElement('a');
+  outreachLink.className = 'chip';
+  outreachLink.href = 'https://darkknight6499.github.io/job-scrap/outreach.html';
+  outreachLink.target = '_blank';
+  outreachLink.rel = 'noopener';
+  outreachLink.style.textDecoration = 'none';
+  outreachLink.style.color = 'inherit';
+  outreachLink.innerHTML = 'Outreach search links &rarr;';
+  metroLabel.insertAdjacentElement('afterend', outreachLink);
+  var metroBox = metroLabel.querySelector('input');
+  function metroOk(r) {
+    text(r);
+    // Multi-site rows join sites with ';' or '|': one metro site is enough, an upstate site only vetoes its own segment.
+    return (r._l[COL_LOCATION] || '').split(/\s*[;|]\s*/).some(function(part) { return METRO_RE.test(part) && !UPSTATE_RE.test(part); });
+  }
+
+  // Term syntax: plain word = substring anywhere in the row (3 chars or fewer = whole word); "ey" (quotes) = whole word or phrase;
+  // company:ey / title:risk / loc:"new york" = whole word in that column only; a trailing * allows a prefix (title:treas*).
+  var FIELD_ALIAS = {company: COL_COMPANY, title: COL_ROLE, role: COL_ROLE, loc: COL_LOCATION, location: COL_LOCATION};
+  function parseTerms(g) {
+    var out = [], re = /(?:([a-z]+):)?(?:"([^"]*)"|(\S+))/g, m;
+    while ((m = re.exec(g)) !== null) {
+      var field = m[1] && FIELD_ALIAS[m[1]] ? FIELD_ALIAS[m[1]] : null;
+      var body = m[2] !== undefined ? m[2] : m[3];
+      var word = (m[1] && !field ? m[1] + ':' + body : body).trim();
+      var prefix = word.charAt(word.length - 1) === '*';
+      if (prefix) word = word.slice(0, -1);
+      if (!word) continue;
+      var rx = null;
+      if (field || m[2] !== undefined || word.length <= 3) {
+        rx = new RegExp('(^|[^a-z0-9])' + word.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&') + (prefix ? '' : '([^a-z0-9]|$)'));
+      }
+      out.push({word: word, field: field, rx: rx});
+    }
+    return out;
+  }
+  function termOk(r, t) {
+    if (t.field) { var c = r._l[t.field]; return c !== undefined && t.rx.test(c); }
+    if (!t.rx) return r._t.indexOf(t.word) !== -1;
+    return HEADERS.some(function(name) { return t.rx.test(r._l[name]); });
+  }
+  function dateActive() { return dateMin.value !== '0' || (dateMax.value !== 'inf' && !window.__dateIgnoreMax); }
+
+  var forcedOpen = [];
+  function apply() {
+    var raw = box.value.trim().toLowerCase();
+    var lo = parseInt(expMin.value, 10);
+    var hi = expMax.value === 'inf' ? Infinity : parseInt(expMax.value, 10);
+    var expActive = !(lo === 0 && hi === Infinity);
+    var dActive = dateActive();
+    var dlo = parseInt(dateMin.value, 10);
+    var dhi = (dateMax.value === 'inf' || window.__dateIgnoreMax) ? Infinity : parseInt(dateMax.value, 10);
+    var groups = raw ? raw.split(',').map(parseTerms).filter(function(g) { return g.length; }) : null;
+    if (groups && !groups.length) groups = null;
+    var pf = pfMain ? pfMain.value : '', pfCounts = {}, pfTotal = 0, shown = 0;
+    var ticked = checkboxes.filter(function(cb) { return cb.checked; }).map(function(cb) { return cb.dataset.catKey; });
+    var hidden = {}, anyHidden = false;
+    hideBoxes.forEach(function(h) { if (h.box.checked) { hidden[h.name] = true; anyHidden = true; } });
+    var metro = metroBox.checked;
+    forcedOpen.forEach(function(d) { d.removeAttribute('open'); });
+    forcedOpen = [];
+    SECS.forEach(function(sec) {
+      var out = [], any = false;
+      sec.rows.forEach(function(r) {
+        if (groups) {
+          text(r);
+          if (!groups.some(function(terms) { return terms.every(function(t) { return termOk(r, t); }); })) return;
+        }
+        // -1 means no years-of-experience language found: kept or dropped only by "include N/A".
+        if (expActive && (r[K.exp] === -1 ? !expIncludeNA.checked : !(r[K.exp] >= lo && r[K.exp] <= hi))) return;
+        if (dActive && (r._age === null ? !dateIncludeNA.checked : !(r._age >= dlo && r._age <= dhi))) return;
+        if (optMode !== 'all' && (r[K.opt] === 1) !== (optMode === 'no')) return;
+        if (springMode !== 'all' && (r[K.spring] === 1) !== (springMode === 'only')) return;
+        if (lowOddsBtn.checked && r[K.low_odds] === 1) return;
+        pfCounts[r[K.platform]] = (pfCounts[r[K.platform]] || 0) + 1; pfTotal++;  // platform counts follow the other filters
+        if (pf && r[K.platform] !== pf) return;
+        shown++; any = true;
+        if (ticked.length && !cats(r).some(function(k) { return ticked.indexOf(k) !== -1; })) return;
+        if (anyHidden) { text(r); if (hidden[r._company] === true) return; }
+        if (metro && !metroOk(r)) return;
+        out.push(r);
+      });
+      if (any && sec.details && !sec.details.open) { sec.details.open = true; forcedOpen.push(sec.details); }
+      if (sec.counter) sec.counter.el.textContent = sec.counter.label + '(' + out.length + ')';
+      reset(sec.lazy, out);
+    });
+    if (pfMain) Array.prototype.forEach.call(pfMain.options, function(o) {
+      o.textContent = (o.value || 'all platforms') + ' (' + (o.value ? pfCounts[o.value] || 0 : pfTotal) + ')';
+    });
+    countEl.textContent = (raw || expActive || dActive || optMode !== 'all' || springMode !== 'all' || lowOddsBtn.checked || pf) ? ('showing ' + shown + ' of ' + TOTAL) : '';
+    try {
+      localStorage.setItem('jobScoutFilter', box.value);
+      localStorage.setItem('jobScoutExpMin', expMin.value);
+      localStorage.setItem('jobScoutExpMax', expMax.value);
+      localStorage.setItem('jobScoutExpIncludeNA', expIncludeNA.checked ? '1' : '0');
+      localStorage.setItem('jobScoutDateMin', dateMin.value);
+      localStorage.setItem('jobScoutDateMax', dateMax.value);
+      localStorage.setItem('jobScoutDateNA', dateIncludeNA.checked ? '1' : '0');
+      localStorage.setItem('jobScoutH1bMode', optMode);
+      localStorage.setItem('jobScoutSpring', springMode);
+      localStorage.setItem('jobScoutHideLowOdds', lowOddsBtn.checked ? '1' : '0');
+      if (pfMain) localStorage.setItem('jobScoutPlatform', pfMain.value);
+      localStorage.setItem('jobScoutCategoryTicks', JSON.stringify(ticked));
+      hideBoxes.forEach(function(h) { localStorage.setItem(h.key, h.box.checked ? '1' : '0'); });
+      localStorage.setItem('jobScoutMetroOnly', metro ? '1' : '0');
+    } catch (e) {}
+  }
+
+  try {
+    var saved = localStorage.getItem('jobScoutFilter');
+    if (saved) box.value = saved;
+    var savedMin = localStorage.getItem('jobScoutExpMin');
+    var savedMax = localStorage.getItem('jobScoutExpMax');
+    var savedNA = localStorage.getItem('jobScoutExpIncludeNA');
+    if (savedMin !== null) expMin.value = savedMin;
+    if (savedMax !== null) expMax.value = savedMax;
+    if (savedNA !== null) expIncludeNA.checked = savedNA === '1';
+    var sdMin = localStorage.getItem('jobScoutDateMin');
+    var sdMax = localStorage.getItem('jobScoutDateMax');
+    var sdNA = localStorage.getItem('jobScoutDateNA');
+    if (sdMin !== null) dateMin.value = sdMin;
+    if (sdMax !== null) dateMax.value = sdMax;
+    if (sdNA !== null) dateIncludeNA.checked = sdNA === '1';
+    setOpt(localStorage.getItem('jobScoutH1bMode'));
+    setSpring(localStorage.getItem('jobScoutSpring') || (localStorage.getItem('jobScoutHideSpring') === '1' ? 'hide' : 'all'));
+    lowOddsBtn.checked = localStorage.getItem('jobScoutHideLowOdds') === '1';
+    if (pfMain) pfMain.value = localStorage.getItem('jobScoutPlatform') || '';
+    var savedTicks = JSON.parse(localStorage.getItem('jobScoutCategoryTicks') || '[]');
+    checkboxes.forEach(function(cb) { cb.checked = savedTicks.indexOf(cb.dataset.catKey) !== -1; });
+    hideBoxes.forEach(function(h) { h.box.checked = localStorage.getItem(h.key) === '1'; });
+    metroBox.checked = localStorage.getItem('jobScoutMetroOnly') === '1';
+  } catch (e) {}
+
+  var timer = null;
+  function applyNow() { clearTimeout(timer); timer = null; apply(); }
+  expReset.addEventListener('click', function() {
+    box.value = '';
+    expMin.value = '0';
+    expMax.value = 'inf';
+    expIncludeNA.checked = true;
+    dateMin.value = '0';
+    dateMax.value = 'inf';
+    dateIncludeNA.checked = true;
+    setOpt('all');
+    setSpring('all');
+    lowOddsBtn.checked = false;
+    if (pfMain) pfMain.value = '';
+    checkboxes.forEach(function(cb) { cb.checked = false; });
+    hideBoxes.forEach(function(h) { h.box.checked = false; });
+    metroBox.checked = false;
+    applyNow();
+  });
+  optBtn.addEventListener('change', function() { setOpt(optBtn.checked ? 'no' : 'all'); applyNow(); });
+  springBtn.addEventListener('change', function() { setSpring(springBtn.checked ? 'only' : 'all'); applyNow(); });
+  [lowOddsBtn, pfMain, expMin, expMax, expIncludeNA, dateMin, dateMax, dateIncludeNA, metroBox].concat(checkboxes, hideBoxes.map(function(h) { return h.box; }))
+    .forEach(function(el) { if (el) el.addEventListener('change', applyNow); });
+  searchBtn.addEventListener('click', applyNow);
+  box.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); applyNow(); } });
+  // Live search once typing pauses; each pass is a scan of plain strings, not of DOM rows.
+  box.addEventListener('input', function() { clearTimeout(timer); timer = setTimeout(applyNow, SEARCH_DEBOUNCE_MS); });
+  apply();
+  // Warm the per-row text and categories in idle slices so the first search or chip click does not pay for it.
+  var idle = window.requestIdleCallback || function(fn) { return setTimeout(fn, 50); };
+  var warmSec = 0, warmRow = 0;
+  idle(function warm() {
+    var stop = Date.now() + 12;
+    while (warmSec < SECS.length && Date.now() < stop) {
+      var rows = SECS[warmSec].rows;
+      for (var end = Math.min(warmRow + 200, rows.length); warmRow < end; warmRow++) cats(rows[warmRow]);
+      if (warmRow >= rows.length) { warmSec++; warmRow = 0; }
+    }
+    if (warmSec < SECS.length) idle(warm);
+  });
+
+  // Sidecar sections (hosted page only): fetched on first open, appended in chunks like the main tables.
+  function sidecar(id, intro, failMsg) {
+    var d = document.getElementById(id);
+    if (!d) return;
+    var done = false;
+    d.addEventListener('toggle', function() {
+      if (!d.open || done) return;
+      done = true;
+      var slot = d.querySelector('.closed-slot');
+      fetch(d.dataset.src).then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(j) {
+        slot.innerHTML = (intro ? intro(j) : '') + '<table><thead>' + j.head + '</thead><tbody></tbody></table>';
+        var rows = typeof j.rows === 'string' ? [j.rows] : j.rows;
+        reset(lazyList(slot.querySelector('tbody'), function(h) { return h; }), rows);
+      }).catch(function() {
+        done = false;
+        slot.textContent = failMsg;
+      });
+    });
+  }
+  sidecar('closedLazy', null, 'Closed rows load only from the hosted page (closed.json), not from a local file.');
+  sidecar('filteredLazy', function(j) {
+    return '<p style="font-size:0.85rem">Roles that pass the title include and location filters but a title exclude rule hides. Counts by rule: ' + j.summary + '</p>';
+  }, 'Filtered rows load only from the hosted page (filtered.json), not from a local file.');
+})();
+</script>
+<style>
+.lazy-more { min-height: 1px; color: #666; font-size: 0.85rem; padding: 0 0 0.5rem; }
+html { overflow-anchor: none; }  /* anchoring would hold a list's end in view while it grows and load it all */
+</style>
+"""
+
+
+def _compact_script(data):
+    script = (_COMPACT_SCRIPT
+              .replace("__CATEGORIES__", json.dumps(_category_chips()))
+              .replace("__COMPANY__", json.dumps(HIDE_COMPANIES)))
+    payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")  # cannot close the script tag
+    return script.replace("__DATA__", payload, 1) + _copy_jd_script()
+
+
+def _compact_html(row):
+    """Row markup with the repeated fragments swapped for one control character each (invalid in HTML text anyway)."""
+    row = _CONTROL_CHARS_RE.sub("", row)
+    for frag, tok in zip(ROW_FRAGMENTS, _FRAGMENT_TOKENS):
+        row = row.replace(frag, tok)
+    # html.escape leaves no raw quote in text or values, so with no ' present every " is a delimiter; ' needs no JSON escape
+    return row if "'" in row else row.replace('"', "'")
+
+
+def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=None, search_links=False, compact=False):
     """Static page, no server: q is already sorted newest-posted-first by cmd_queue. Each row is a
     plain <a> to the live posting so double-clicking the file and clicking a link is the whole workflow.
     "new" postings get their own table up top; every other open state (shortlisted, applied, ...)
     collapses into a <details> section; closed/removed entries (any state) go in one final section so
-    a growing history doesn't bury what's actionable today."""
+    a growing history doesn't bury what's actionable today.
+    compact=True (the hosted page) ships rows as JSON and renders only the matching rows near the viewport; the
+    default keeps every row in the markup for callers that read the rows from the HTML (the Resume dedup page)."""
     low_odds = load_low_odds()
     ats_by_company = {c["name"]: c.get("ats") for c in load_json(HOME / "config.json", {}).get("companies", [])}
+
+    def is_spring(e):
+        return bool(_SPRING_2027_RE.search(e.get("role") or "") or is_off_cycle_internship(e.get("role")))
 
     def row_html(e):
         posted = e.get("posted") or ""
@@ -6503,7 +7102,7 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
         opt_data = ' data-opt="1"' if e.get("sponsorship_status") == "OPT Only" else ""
         if e.get("sponsorship_status") == "Blocked":
             opt_data += ' data-spons="Blocked"'  # the dedup page tags these rows now that the column is gone
-        if _SPRING_2027_RE.search(e.get("role") or "") or is_off_cycle_internship(e.get("role")):
+        if is_spring(e):
             opt_data += ' data-spring="1"'
         if low:
             opt_data += ' data-lowodds="1"'
@@ -6512,14 +7111,13 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
         opt_data += f' data-pf="{platform_of(e, ats_by_company)}"'
         row_class = e["state"] + (" closed" if closed else "")
         if e.get("posted_source") == "approx":
-            posted_title = ("approximate - this source gives only a relative age (Posted N Days Ago) or an update date for "
-                            "this posting, not the date it was posted")
+            posted_title = POSTED_TITLES["approx"]
         elif posted and e.get("posted_source") == "exact":
-            posted_title = "exact date from the source"
+            posted_title = POSTED_TITLES["exact"]
         elif floor_date(e):
-            posted_title = "the source lists this only as Posted 30+ Days Ago"
+            posted_title = POSTED_TITLES["floor"]
         else:
-            posted_title = "no posting date available from the source - this is when job-scout first discovered it, not when it was actually posted"
+            posted_title = POSTED_TITLES["none"]
         return (
             f'<tr class="{row_class}"{row_title}{exp_data} data-jid="{html.escape(e["id"])}"'
             f' data-jdkey="{hashlib.sha1(e["id"].encode("utf-8")).hexdigest()[:20]}"'
@@ -6552,20 +7150,46 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
     ordered_states = [s for s in _SECONDARY_STATE_ORDER if s in by_state] + \
                       [s for s in by_state if s not in _SECONDARY_STATE_ORDER]
 
+    def tbody(sec, rows, sep=""):
+        # compact: an empty body the page script fills from the row data
+        return f'<tbody data-sec="{html.escape(sec)}"></tbody>' if compact else f'<tbody>{sep}{"".join(row_html(e) for e in rows)}{sep}</tbody>'
+
+    def row_data(e):
+        exp_years = e.get("experience")
+        cells = row_html(e).split(">", 1)[1]  # the <tr> tag is rebuilt in the browser from the fields below
+        r = {ROW_KEYS["html"]: _compact_html(cells), ROW_KEYS["state"]: e["state"], ROW_KEYS["jid"]: e["id"],
+             ROW_KEYS["jdkey"]: hashlib.sha1(e["id"].encode("utf-8")).hexdigest()[:20],
+             ROW_KEYS["exp"]: exp_years if isinstance(exp_years, int) else -1, ROW_KEYS["platform"]: platform_of(e, ats_by_company)}
+        optional = {"posted": e.get("posted") or "", "floor": floor_date(e), "first_seen": e.get("first_seen") or "",
+                    "posted_source": e.get("posted_source") or "",
+                    "opt": int(e.get("sponsorship_status") == "OPT Only"), "spons": int(e.get("sponsorship_status") == "Blocked"),
+                    "spring": int(is_spring(e)), "low_odds": int(bool(low_odds_entry(e.get("company"), low_odds))),
+                    "handshake": int(_from_handshake(e))}
+        r.update({ROW_KEYS[k]: v for k, v in optional.items() if v})  # falsy fields left out to keep the data small
+        return r
+
     sections = "".join(
         f'<details><summary>{html.escape(_STATE_LABELS.get(state, state))} ({len(by_state[state])})</summary>'
-        f'<table><thead>{head}</thead><tbody>{"".join(row_html(e) for e in by_state[state])}</tbody></table>'
+        f'<table><thead>{head}</thead>{tbody(state, by_state[state])}</table>'
         f'</details>'
         for state in ordered_states
     )
     if filtered_json:
-        sections += _filtered_section(filtered_json)
+        sections += _filtered_section(filtered_json, rows_as_list=compact)
+    static_rows = {}  # compact: unfiltered sections (closed rows) rendered in chunks as they scroll into view
     if closed_q and closed_json:
         # Closed rows are a third of the page; ship them in a sidecar file fetched on first open (hosted https only).
         Path(closed_json).write_text(json.dumps({"head": closed_head, "rows": [row_html(e) for e in closed_q]}, separators=(",", ":")), encoding="utf-8")
         sections += (
             f'<details id="closedLazy" data-src="{html.escape(Path(closed_json).name)}"><summary>closed / removed ({len(closed_q)})</summary>'
             f'<div class="closed-slot">Loading closed rows...</div></details>'
+        )
+    elif closed_q and compact:
+        static_rows["closed"] = [_compact_html(row_html(e)) for e in closed_q]
+        sections += (
+            f'<details><summary>closed / removed ({len(closed_q)})</summary>'
+            f'<table><thead>{closed_head}</thead><tbody data-static="closed"></tbody></table>'
+            f'</details>'
         )
     elif closed_q:
         sections += (
@@ -6719,12 +7343,16 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
 <h2>New ({len(new_rows)})</h2>
 <table id="q">
 <thead>{head}</thead>
-<tbody>
-{''.join(row_html(e) for e in new_rows)}
-</tbody>
+{tbody("new", new_rows, sep=chr(10))}
 </table>
 {sections}
-<script>
+"""
+    if compact:
+        data = {"keys": ROW_KEYS, "frags": dict(zip(_FRAGMENT_TOKENS, ROW_FRAGMENTS)), "static": static_rows,
+                "sections": {"new": [row_data(e) for e in new_rows], **{st: [row_data(e) for e in by_state[st]] for st in ordered_states}}}
+        page += _compact_script(data)
+    else:
+        page += f"""<script>
 (function() {{
   // Client-side filter, no server: comma-separated groups are OR'd, terms within a group
   // are AND'd (e.g. "python, sql bloomberg" = python OR (sql AND bloomberg)). Lets one shared
@@ -6997,7 +7625,8 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
   }});
 }})();
 </script>
-<button type="button" id="blockedJump" title="Jump to the Blocked section (citizenship, clearance or STEM OPT excluded)" style="display:none;position:fixed;right:0;top:45%;z-index:50;background:#7b241c;color:#fff;border:0;border-radius:6px 0 0 6px;padding:8px 6px;font-size:0.75rem;font-weight:600;cursor:pointer;writing-mode:vertical-rl;letter-spacing:0.03em">Blocked &#9662;</button>
+"""
+    page += f"""<button type="button" id="blockedJump" title="Jump to the Blocked section (citizenship, clearance or STEM OPT excluded)" style="display:none;position:fixed;right:0;top:45%;z-index:50;background:#7b241c;color:#fff;border:0;border-radius:6px 0 0 6px;padding:8px 6px;font-size:0.75rem;font-weight:600;cursor:pointer;writing-mode:vertical-rl;letter-spacing:0.03em">Blocked &#9662;</button>
 <script>
 (function() {{
   var btn = document.getElementById('blockedJump');
@@ -7009,7 +7638,8 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
   btn.style.display = 'block';
   btn.addEventListener('click', function() {{
     sec.setAttribute('open', '');
-    sec.scrollIntoView({{block: 'start', behavior: 'smooth'}});
+    // instant on the compact page: a smooth scroll passes the New list's end and makes it grow under the jump
+    sec.scrollIntoView({{block: 'start', behavior: document.getElementById('rowData') ? 'auto' : 'smooth'}});
   }});
 }})();
 </script>
@@ -7077,7 +7707,7 @@ def run(args):
     _load_rate_limits(cfg)
     filters = cfg.get("filters", {})
     keywords = cfg.get("keywords", [])
-    state = load_json(HOME / "state.json", {})
+    state = seen_state.migrate(load_json(HOME / "state.json", {}))  # old raw lists become hashes here, no manual step
     queue = load_json(HOME / "queue.json", [])
     renames = apply_renames(cfg["companies"], state, queue)
     queued_ids = {e["id"] for e in queue}
@@ -7132,7 +7762,7 @@ def run(args):
 
             if not args.dry_run:
                 filtered_fresh[name] = _filtered_rows(jobs, hits, filters)
-            seen = set(state.get(name, []))
+            seen = seen_state.SeenIds(state.get(name))
             first_run = name not in state
             fresh = [j for j in (hits if first_run else [j for j in hits if j["id"] not in seen])
                      if f"{name}:{j['id']}" not in queued_ids]
@@ -7482,7 +8112,7 @@ def _process_company(c, name, fresh, descriptions, first_run, jobs, complete, se
                     counts.setdefault("failed_now", set()).add(eid)  # not retried again within this same run
     if not args.dry_run and (jobs or not first_run):
         # a first fetch that returned nothing must not seed state: once the config is fixed, every match would alert
-        state[name] = sorted(seen | {j["id"] for j in jobs})  # union: a capped search must not re-alert on drift
+        state[name] = seen.encode(name, (j["id"] for j in jobs))  # union: a capped search must not re-alert on drift
     elif first_run:
         print(f"[dry-run] {name}: first run, would queue {len(fresh)} current matches silently")
 
@@ -7710,7 +8340,7 @@ def apply_renames(companies, state, queue):
     renames = {c["formerly"]: c["name"] for c in companies if c.get("formerly")}
     for old, new in renames.items():
         if old in state:
-            state[new] = sorted(set(state.pop(old)) | set(state.get(new, [])))
+            state[new] = seen_state.merge(new, state.pop(old), state.get(new))  # set() of a packed value would split it into characters
     for row in queue:
         new = renames.get(row.get("company"))
         if not new:
