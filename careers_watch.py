@@ -6,7 +6,8 @@
 A careers page counts as readable when the reader finds at least one entry titled like a role (analyst, associate,
 manager and so on) on it, or the page says plainly that nothing is open ("no current openings"). A venture firm's
 job board that lists its portfolio companies' roles never counts. Pages that show neither are usually filled in by scripts or
-hand off to a job system, so those employers stay on the Not covered list. Careers pages come from
+hand off to a job system, so those employers stay on the Not covered list. data/careers_watch_skip.json names
+employers to leave alone (a wrong website on file, a portfolio job board), with why. Careers pages come from
 data/not_covered_links.json (careers_links.py).
 """
 import argparse
@@ -21,11 +22,11 @@ import job_scout
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 WORKERS = 8
-# A row reads like a role when its title names one
-ROLE = re.compile(r"\b(analyst|associate|manager|director|specialist|officer|engineer|developer|intern(ship)?|vice president|"
-                  r"vp|accountant|controller|adviser|advisor|coordinator|assistant|representative|lead|head of|trader|"
-                  r"strategist|economist|scientist|consultant|underwriter|auditor|teller|banker|counsel|administrator|"
-                  r"architect|planner|actuary|quant|researcher|treasurer|examiner|clerk|processor|lender)\b", re.I)
+ROLE = job_scout._CP_ROLE
+# Role-like link text that is really a menu entry ("Internship opportunities") or an aggregator's count ("Analyst jobs
+# 694,057 open jobs")
+GENERIC_TITLE = re.compile(r"opportunit|open jobs|\bjobs\b.*\d|^(current )?internships?( program)?$|^(summer )?internship program$|"
+                           r"academy$|^explore\b|^join\b|^our\b", re.I)
 # Venture firms' job boards that list their portfolio companies' roles, not the firm's own
 PORTFOLIO = re.compile(r"getro\.com|consider\.com|powered by (getro|consider)|portfolio compan(y|ies) (jobs|careers)|"
                        r"jobs at (our )?portfolio", re.I)
@@ -52,15 +53,20 @@ def probe_one(name, url, loc, filters):
                        if job_scout._CP_JOB_HREF.search(h) or re.search(r"recruit|talent|hire|apply|ats", h)} - {host, "www." + host})
     return {"name": name, "url": url, "ok": True, "complete": complete, "rows": len(jobs), "linked": len(linked),
             "matching": [j["title"] for j in jobs if job_scout.matches(j, filters)][:8],
-            "roles": len([j for j in jobs if ROLE.search(j["title"])]),
+            "roles": len([j for j in jobs if role_like(j["title"])]),
             "empty_note": bool(job_scout.CAREERS_PAGE_EMPTY.search(text)), "location": loc,
             "portfolio": bool(PORTFOLIO.search(raw) or PORTFOLIO.search(url)), "off_host": off_host[:5],
-            "sample": [j["title"] for j in jobs if ROLE.search(j["title"])][:5]}
+            "sample": [j["title"] for j in jobs if role_like(j["title"])][:5]}
+
+
+def role_like(title):
+    return bool(ROLE.search(title)) and not GENERIC_TITLE.search(title)
 
 
 def readable(row):
     """The page lists at least one role, or says plainly that nothing is open; never a portfolio job board."""
-    return bool(row.get("ok") and not row.get("portfolio") and (row.get("roles", 0) > 0 or row.get("empty_note")))
+    roles = [t for t in row.get("sample", []) if role_like(t)]
+    return bool(row.get("ok") and not row.get("portfolio") and (roles or row.get("empty_note")))
 
 
 def cmd_probe(a):
@@ -97,7 +103,15 @@ def cmd_apply(a):
             if len(parts) == 2:
                 row = json.loads(parts[1])
                 rows[row["name"]] = row
-    keep = {n: r for n, r in rows.items() if readable(r)}
+    skip = json.loads((DATA / "careers_watch_skip.json").read_text(encoding="utf-8")).get("skip", {})
+    keep = {n: r for n, r in rows.items() if readable(r) and n not in skip}
+    # Two employers on one careers page would be one board polled twice: keep the first by name
+    seen_pages = set()
+    for n in sorted(keep):
+        if keep[n]["url"] in seen_pages:
+            del keep[n]
+        else:
+            seen_pages.add(keep[n]["url"])
     cfg_path, uns_path = DATA / "config.json", DATA / "unsupported.json"
     cfg_raw = cfg_path.read_text(encoding="utf-8")
     cfg = json.loads(cfg_raw)

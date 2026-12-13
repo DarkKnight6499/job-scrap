@@ -1045,6 +1045,11 @@ _CP_NAV = re.compile(r"^(home|about( us)?|contact( us)?|careers?|jobs?|job (sear
 _CP_OPENINGS = re.compile(r"open(ings|\s+positions|\s+roles)|current\s+(openings|opportunities|jobs|vacancies)|"
                           r"(view|see|search|browse|explore|find)\s+(all\s+|our\s+)?(jobs|openings|opportunities|positions|roles)|"
                           r"job\s+(openings|opportunities|board|postings)|career\s+opportunities", re.I)
+# A careers page entry counts only when its title names a role; menus, fund names and disclaimers do not
+_CP_ROLE = re.compile(r"\b(analyst|associate|manager|director|specialist|officer|engineer|developer|intern(ship)?|vice president|"
+                      r"vp|accountant|controller|adviser|advisor|coordinator|assistant|representative|lead|head of|trader|"
+                      r"strategist|economist|scientist|consultant|underwriter|auditor|teller|banker|counsel|administrator|"
+                      r"architect|planner|actuary|quant|researcher|treasurer|examiner|clerk|processor|lender)\b", re.I)
 CAREERS_PAGE_EMPTY = re.compile(r"no (current |open )?(openings|opportunities|positions|vacancies)|not currently hiring|"
                                 r"no (jobs|roles) (are )?(currently )?(available|open)|check back|there are currently no", re.I)
 
@@ -1052,14 +1057,15 @@ CAREERS_PAGE_EMPTY = re.compile(r"no (current |open )?(openings|opportunities|po
 def _cp_title(text):
     t = " ".join(strip_html(html.unescape(text)).split()).strip(" -:|>\u00bb\u203a")
     words = t.split()
-    if not (2 <= len(words) <= 14 and 6 <= len(t) <= 120) or _CP_NAV.match(t) or not re.search(r"[A-Za-z]{3}", t):
+    if (not (2 <= len(words) <= 14 and 6 <= len(t) <= 120) or _CP_NAV.match(t) or not re.search(r"[A-Za-z]{3}", t)
+            or not _CP_ROLE.search(t)):
         return ""
     return t
 
 
 def careers_page_rows(page_url, raw):
-    """Job-like entries on one careers page: JobPosting JSON-LD, links whose address reads like a job, and
-    headings (the scout's title filters drop headings that are not roles)."""
+    """Job-like entries on one careers page: JobPosting JSON-LD, plus links whose address reads like a job and
+    headings, both only when their text names a role (analyst, associate, trader and so on)."""
     rows = [_posting_row(p, page_url) for p in _jsonld_all(raw)]
     body = re.sub(r"<(script|style|nav|footer|header)\b.*?</\1>", " ", raw, flags=re.S | re.I)
     for href, text in re.findall(r'<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', body, re.I | re.S):
@@ -1078,8 +1084,8 @@ def careers_page_rows(page_url, raw):
 def careers_page(c):
     """Generic reader for an employer's own careers page with no supported ATS behind it. Needs 'pages' (careers page
     URLs). Reads each page and up to CAREERS_PAGE_HOPS of its 'view openings' links on the same host, and keeps
-    JobPosting JSON-LD, links that look like single jobs, and headings; the title filters then drop anything that is
-    not a matching role. Optional 'location' fills rows that carry none (such pages rarely give one). Marked
+    JobPosting JSON-LD, plus links and headings whose text names a role; the title filters then drop roles that do
+    not match. Optional 'location' fills rows that carry none (such pages rarely give one). Marked
     incomplete when a page fails."""
     jobs, seen, complete = [], set(), True
     for page_url in c["pages"]:
