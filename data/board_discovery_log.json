@@ -3023,9 +3023,9 @@
  },
  "doublelinecapital": {
   "name": "DoubleLine Capital",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "paycom 38cbf00ec5a30dd0f5859fc6251bfd31",
+  "note": "ats_directory.py: stapply directory row 'DOUBLELINE GROUP LP' (core match)"
  },
  "oldrepublicinternational": {
   "name": "Old Republic International",
@@ -4731,9 +4731,9 @@
  },
  "coloradohousingandfinanceauthority": {
   "name": "Colorado Housing and Finance Authority",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "paycom 4c831a360dc97812ed3cd7ae1ac696e1",
+  "note": "ats_directory.py: stapply directory row 'COLORADO HOUSING AND FINANCE AUTHORITY' (name match)"
  },
  "washingtonstatehousingfinancecommission": {
   "name": "Washington State Housing Finance Commission",
@@ -5288,9 +5288,9 @@
  },
  "merchantsbondingcompany": {
   "name": "Merchants Bonding Company",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "paycom ea3bda362a50005576d9d330a1c6c2e1",
+  "note": "ats_directory.py: stapply directory row 'Merchants Bonding Company' (name match)"
  },
  "erieindemnitycompany": {
   "name": "Erie Indemnity Company",
@@ -6888,8 +6888,9 @@
  },
  "leaderbank": {
   "name": "Leader Bank",
-  "date": "2026-11-20",
-  "found": null
+  "date": "2026-12-13",
+  "found": "paycom 2d0660f048d1577553c84da2e7e542e0",
+  "note": "ats_directory.py: stapply directory row 'Leader Bank' (name match)"
  },
  "linkbank": {
   "name": "LINKBANK",
@@ -17643,8 +17644,9 @@
  },
  "sunrisefutures": {
   "name": "Sunrise Futures",
-  "date": "2026-11-22",
-  "found": null
+  "date": "2026-12-13",
+  "found": "trakstar sunrisefutures",
+  "note": "ats_directory.py: stapply directory row 'Sunrise Futures, LLC' (name match)"
  },
  "sescopjmstrategy": {
   "name": "Sesco Pjm Strategy",
@@ -25554,8 +25556,8 @@
  "texasmunicipalretirementsystem": {
   "name": "Texas Municipal Retirement System",
   "date": "2026-12-13",
-  "found": null,
-  "note": "no supported board; https://www.paycomonline.net/v4/ats/web.php/jobs?clientkey=57BD7A3FB6AF155BF42E684FBDEAEB8A ; Paycom, no adapter"
+  "found": "paycom 57bd7a3fb6af155bf42e684fbdeaeb8a",
+  "note": "ats_directory.py: stapply directory row 'TEXAS MUNICIPAL RETIREMENT SYSTEM' (name match)"
  },
  "taiyopacificpartners": {
   "name": "Taiyo Pacific Partners",
@@ -28247,8 +28249,9 @@
  },
  "scrumventures": {
   "name": "Scrum Ventures",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "recruitee scrumventures",
+  "note": "ats_directory.py: stapply directory row 'Scrum Ventures' (name match)"
  },
  "cypressinsurancebrokerage": {
   "name": "Cypress Insurance Brokerage",
@@ -30251,8 +30254,9 @@
  },
  "atlanticusservices": {
   "name": "Atlanticus Services",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "paycom 7ff98bdb027d9f9644b644d93eb039ab",
+  "note": "ats_directory.py: stapply directory row 'ATLANTICUS' (core match)"
  },
  "westbridgecapitalusadvisors": {
   "name": "Westbridge Capital Us Advisors",
@@ -33410,5 +33414,11 @@
   "date": "2026-12-13",
   "found": "taleo_cws phf.tbe.taleo.net",
   "note": "ats_directory.py: stapply directory row 'Caltech' (name match)"
+ },
+ "georgiainstituteoftechnology": {
+  "name": "Georgia Institute of Technology",
+  "date": "2026-12-13",
+  "found": "trakstar georgiatech",
+  "note": "ats_directory.py: stapply directory row 'Georgia Institute of Technology' (name match)"
  }
 }

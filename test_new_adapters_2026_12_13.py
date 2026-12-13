@@ -86,3 +86,13 @@ def test_paycom_sends_the_token_only_to_paycom(monkeypatch):
 def test_paycom_retired_portal_is_empty(monkeypatch):
     monkeypatch.setattr(js, "http", lambda url, **kw: b"<h1>Job board does not exist</h1>")
     assert js.FETCH["paycom"]({"portal": "a" * 32}) == ([], True)
+
+
+def test_hiringthing_job_page_gives_text_and_date(monkeypatch):
+    page = ('<script type="application/ld+json">{"@type": "JobPosting", "title": "Teller", "datePosted": "2026-12-09",'
+            ' "description": "<p>Count cash</p>"}</script>')
+    monkeypatch.setattr(js, "http", lambda url, **kw: page.encode())
+    text, posted, source = js.describe({"ats": "hiringthing", "host": "h.hiringthing.com"},
+                                       {"id": "1", "url": "https://h.hiringthing.com/job/1/teller", "desc": ""})
+    assert posted == "2026-12-09" and source == "exact" and "Count cash" in text
+    assert "hiringthing" in js.DETAIL_DATED_ATS

@@ -98,7 +98,7 @@ ALERT_MAX_ATTEMPTS = 3     # failed alerts are retried on later runs until this 
 ALERT_CAP_PER_RUN = 30     # per-run ceiling on individual alerts; the rest queue silently and roll into one summary
 ENRICH_RETRY_BUDGET = 40    # per run: failed description fetches and undated entries of DETAIL_DATED_ATS retried at most this many times
 DETAIL_DATED_ATS = frozenset({"workday", "icims", "avature", "kpmg", "adp_rm", "talentsoft", "talentbrew",
-                              "pinpoint", "trakstar", "neogov", "rippling"})  # describe() can supply the posting date
+                              "pinpoint", "trakstar", "neogov", "rippling", "hiringthing"})  # describe() can supply the posting date
 ENRICH_MAX_ATTEMPTS = 5    # then the entry is left as it is (one try per day)
 # Workday's detail endpoint has the exact startDate, so a row still holding the listing's "Posted N Days Ago"
 # estimate is upgraded from the laptop snapshot (free) or one detail call (this many per run; the runner is mostly
@@ -4507,7 +4507,7 @@ def describe(c, job):
     if ats == "adp_rm":  # the list call carries the text, but only this endpoint has the posting date
         text, posted = _adp_rm_detail(c, job["id"])
         return job.get("desc") or strip_html(text), posted, "exact" if posted else ""
-    if ats in ("pinpoint", "trakstar", "yc") and job.get("url"):  # the list call has no posting date (YC's is relative text); the page's JSON-LD datePosted is exact
+    if ats in ("pinpoint", "trakstar", "yc", "hiringthing") and job.get("url"):  # the list call has no posting date (YC's is relative text); the page's JSON-LD datePosted is exact
         try:
             raw = http(job["url"], raw=True, timeout=40, headers={"Accept": "text/html, */*", "User-Agent": BROWSER_UA}).decode("utf-8", "ignore")
         except Exception:  # noqa: BLE001  the list text still stands; the date retry reads the page another day
