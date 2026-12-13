@@ -278,8 +278,7 @@ def classify(row, sponsors, boards, filters):
     row["sponsor_name"] = match_sponsor(row["company"], sponsors) or ""
     row["sponsor"] = bool(row["sponsor_name"])
     row["has_board"] = covered(core(row["company"]), boards) if core(row["company"]) else False
-    row["passes_filters"] = (job_scout.matches(dict(title=row["title"], location=row["location"], link=row["link"]), filters)
-                             and (row["has_board"] or job_scout.handshake_title_ok(row["title"], filters)))
+    row["passes_filters"] = job_scout.matches(dict(title=row["title"], location=row["location"], link=row["link"]), filters)
     return row
 
 
@@ -374,7 +373,7 @@ def run(a):
             have = {r["id"] for r in leads}
             kept = [r for r in old if r.get("first_seen", "") >= cutoff and r.get("id") not in have] + leads
             atomic_json.write(str(JOBS_OUT), kept)
-            atomic_json.write(str(CANDIDATES_OUT), candidates(kept + [r for r in _load(LAPTOP_JOBS, []) if r.get("has_board") or job_scout.handshake_title_ok(r.get("title", ""), filters)]))
+            atomic_json.write(str(CANDIDATES_OUT), candidates(kept + _load(LAPTOP_JOBS, [])))
             done_on = state.get("backlog_done_on") or (today if done else None)
             atomic_json.write(str(STATE), dict(watermark=last_ok, backlog_below=cursor, backlog_done=done,
                                                backlog_done_on=done_on, read_on=today,
