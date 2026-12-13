@@ -11,7 +11,7 @@ import unicodedata
 REQUIRED_FIELDS = {
     "greenhouse": ("slug",), "lever": ("slug",), "ashby": ("slug",),
     "jazzhr": ("host",), "workable": ("slug",), "nas_recruitment": ("host",),
-    "teamtailor": ("host",), "comeet": ("host",), "kula": ("slug",), "breezy": ("slug",), "jobvite": ("company",), "isolvedhire": ("host",), "silkroad": ("portal",), "jobaps": ("agency",), "applicantstack": ("host",), "paycor": ("client_id",), "peopleadmin": ("host",), "yc": ("slug",), "gem": ("slug",), "hibob": ("slug",), "usajobs": ("organization",), "neogov": ("agency",), "trakstar": ("slug",), "recruitee": ("slug",), "hiringthing": ("host",), "paycom": ("portal",), "pinpoint": ("slug",), "sitemap": ("sitemap",),
+    "teamtailor": ("host",), "comeet": ("host",), "kula": ("slug",), "breezy": ("slug",), "jobvite": ("company",), "isolvedhire": ("host",), "silkroad": ("portal",), "jobaps": ("agency",), "applicantstack": ("host",), "paycor": ("client_id",), "peopleadmin": ("host",), "yc": ("slug",), "gem": ("slug",), "hibob": ("slug",), "usajobs": ("organization",), "neogov": ("agency",), "trakstar": ("slug",), "recruitee": ("slug",), "hiringthing": ("host",), "paycom": ("portal",), "pageup": ("path",), "zoho_recruit": ("host",), "clearcompany": ("site",), "pinpoint": ("slug",), "sitemap": ("sitemap",),
     "smartrecruiters": ("slug",), "personio": ("slug",),
     "workday": ("host", "tenant", "site"), "oracle": ("host", "site"), "uncareers": ("host",),
     "successfactors": ("host",), "icims": (),
@@ -87,7 +87,7 @@ def endpoints(company):
     }.get(ats, ())
     if ats == "dayforce":
         return {(ats, _path(str(company["namespace"])), _path(str(company["board"])))}
-    if ats in ("adp_rm", "adp_wfn", "ukg", "ukg_ready", "paylocity", "csod", "sitecore_search", "paycor", "usajobs", "paycom"):  # host-less boards keyed by their own id
+    if ats in ("adp_rm", "adp_wfn", "ukg", "ukg_ready", "paylocity", "csod", "sitecore_search", "paycor", "usajobs", "paycom", "pageup", "clearcompany"):  # host-less boards keyed by their own id
         return {(ats, _path(str(company[REQUIRED_FIELDS[ats][0]])))}
     if "host" in REQUIRED_FIELDS[ats]:
         return {(ats, _host(company["host"]), *(_path(str(company[f])) for f in fields))}

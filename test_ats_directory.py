@@ -34,7 +34,7 @@ def test_to_fields_maps_each_ats_to_the_scout_adapter():
         "ats": "csod", "corp": "germanamerican"}
     assert ad.to_fields("ukg", "x", "https://recruiting.ultipro.com/NEP1001NEPC/JobBoard/9b5186b6-746b-4f1c-9a3b-1234567890ab/") == {
         "ats": "ukg", "board": "https://recruiting.ultipro.com/NEP1001NEPC/JobBoard/9b5186b6-746b-4f1c-9a3b-1234567890ab"}
-    assert ad.to_fields("zoho_recruit", "x", "https://x.example") is None
+    assert ad.to_fields("manatal", "x", "https://www.careers-page.com/x") is None
     assert ad.to_fields("paycom", "x", "https://www.paycomonline.net/v4/ats/web.php/portal/38CBF00EC5A30DD0F5859FC6251BFD31/career-page") == {
         "ats": "paycom", "portal": "38cbf00ec5a30dd0f5859fc6251bfd31"}
     assert ad.to_fields("paycom", "x", "https://x.example") is None

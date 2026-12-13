@@ -2644,9 +2644,9 @@
  },
  "mutualofomaha": {
   "name": "Mutual of Omaha",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "pageup 823/cw/en-us",
+  "note": "ats_directory.py: stapply directory row 'Mutual of Omaha' (name match)"
  },
  "thehanoverinsurancegroup": {
   "name": "The Hanover Insurance Group",
@@ -4116,9 +4116,9 @@
  },
  "rapidratings": {
   "name": "RapidRatings",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "rippling rapidratings",
+  "note": "ats_directory.py: guess directory row '' (guess match)"
  },
  "virginiacreditunion": {
   "name": "Virginia Credit Union",
@@ -20897,8 +20897,9 @@
  },
  "setonhalluniversity": {
   "name": "Seton Hall University",
-  "date": "2026-12-05",
-  "found": null
+  "date": "2026-12-13",
+  "found": "pageup 763/cw/en-us",
+  "note": "ats_directory.py: stapply directory row 'Seton Hall University' (name match)"
  },
  "fordhamuniversity": {
   "name": "Fordham University",
@@ -21688,8 +21689,8 @@
  "freightinvestorservices": {
   "name": "Freight Investor Services",
   "date": "2026-12-13",
-  "found": null,
-  "note": "no supported board; https://freightinvestorservices.zohorecruit.eu/jobs/Careers ; Zoho Recruit, no adapter"
+  "found": "zoho_recruit freightinvestorservices.zohorecruit.eu",
+  "note": "ats_directory.py: stapply directory row 'FREIGHT INVESTOR SERVICES' (name match)"
  },
  "lovellminnick": {
   "name": "Lovell Minnick",
@@ -21844,8 +21845,9 @@
  },
  "stellantisfinancialservices": {
   "name": "Stellantis Financial Services",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "clearcompany fifsg",
+  "note": "ats_directory.py: stapply directory row 'Stellantis Financial Services US' (name match)"
  },
  "astiracapitalpartners": {
   "name": "Astira Capital Partners",
@@ -26779,8 +26781,9 @@
  },
  "preqinincblackrock": {
   "name": "Preqin, Inc. (BlackRock)",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "trakstar preqin",
+  "note": "ats_directory.py: guess directory row '' (guess match)"
  },
  "crescentcapitalgroup": {
   "name": "Crescent Capital Group",
@@ -27497,8 +27500,9 @@
  },
  "paycargofinance": {
   "name": "PayCargo Finance",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "clearcompany paycargo",
+  "note": "ats_directory.py: stapply directory row 'PayCargo LLC' (core match)"
  },
  "niobraracapitalpartners": {
   "name": "Niobrara Capital Partners",
@@ -33420,5 +33424,35 @@
   "date": "2026-12-13",
   "found": "trakstar georgiatech",
   "note": "ats_directory.py: stapply directory row 'Georgia Institute of Technology' (name match)"
+ },
+ "stonybrookuniversity": {
+  "name": "Stony Brook University",
+  "date": "2026-12-13",
+  "found": "taleo stonybrooku.taleo.net",
+  "note": "ats_directory.py: stapply directory row 'Stony Brook University' (name match)"
+ },
+ "stanforduniversity": {
+  "name": "Stanford University",
+  "date": "2026-12-13",
+  "found": "pageup 1054/cw/en-us",
+  "note": "ats_directory.py: stapply directory row 'Stanford University' (name match)"
+ },
+ "yeshivauniversity": {
+  "name": "Yeshiva University",
+  "date": "2026-12-13",
+  "found": "pageup 876/cw/en-us",
+  "note": "ats_directory.py: stapply directory row 'Yeshiva University' (name match)"
+ },
+ "lehighuniversity": {
+  "name": "Lehigh University",
+  "date": "2026-12-13",
+  "found": "pageup 865/cw/en-us",
+  "note": "ats_directory.py: stapply directory row 'Lehigh University' (name match)"
+ },
+ "thecollegeofnewjersey": {
+  "name": "The College of New Jersey",
+  "date": "2026-12-13",
+  "found": "taleo tcnj.taleo.net",
+  "note": "ats_directory.py: stapply directory row 'The College of New Jersey' (name match)"
  }
 }

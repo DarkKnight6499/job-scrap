@@ -39,7 +39,11 @@
   {
    "check": "name",
    "ats": "taleo_enterprise",
-   "fields": null,
+   "fields": {
+    "ats": "taleo",
+    "host": "munichre.taleo.net",
+    "section": "ex1"
+   },
    "directory_name": "Munich Re",
    "source": "stapply",
    "url": "https://munichre.taleo.net/careersection/ex1/jobsearch.ftl"
@@ -376,7 +380,10 @@
   {
    "check": "name",
    "ats": "pageup",
-   "fields": null,
+   "fields": {
+    "ats": "pageup",
+    "path": "823/cw/en-us"
+   },
    "directory_name": "Mutual of Omaha",
    "source": "stapply",
    "url": "https://careers.pageuppeople.com/823/cw/en-us"
@@ -505,19 +512,6 @@
    "directory_name": "Columbia",
    "source": "rda",
    "url": ""
-  }
- ],
- "DoubleLine Capital": [
-  {
-   "check": "core",
-   "ats": "paycom",
-   "fields": {
-    "ats": "paycom",
-    "portal": "38cbf00ec5a30dd0f5859fc6251bfd31"
-   },
-   "directory_name": "DOUBLELINE GROUP LP",
-   "source": "stapply",
-   "url": "https://www.paycomonline.net/v4/ats/web.php/portal/38cbf00ec5a30dd0f5859fc6251bfd31/career-page"
   }
  ],
  "NEPC": [
@@ -951,19 +945,6 @@
    "url": "https://firstbankpr.csod.com/ux/ats/careersite/3/home?c=firstbankpr"
   }
  ],
- "Colorado Housing and Finance Authority": [
-  {
-   "check": "name",
-   "ats": "paycom",
-   "fields": {
-    "ats": "paycom",
-    "portal": "4c831a360dc97812ed3cd7ae1ac696e1"
-   },
-   "directory_name": "COLORADO HOUSING AND FINANCE AUTHORITY",
-   "source": "stapply",
-   "url": "https://www.paycomonline.net/v4/ats/web.php/portal/4c831a360dc97812ed3cd7ae1ac696e1/career-page"
-  }
- ],
  "Oxford Finance": [
   {
    "check": "core",
@@ -990,7 +971,10 @@
   {
    "check": "core",
    "ats": "clearcompany",
-   "fields": null,
+   "fields": {
+    "ats": "clearcompany",
+    "site": "oxfordbank"
+   },
    "directory_name": "Oxford Bank",
    "source": "stapply",
    "url": "https://apply.clearcompany.com/oxfordbank"
@@ -1228,19 +1212,6 @@
    "url": "https://financial-independence-group-llc.rippling-ats.com"
   }
  ],
- "Merchants Bonding Company": [
-  {
-   "check": "name",
-   "ats": "paycom",
-   "fields": {
-    "ats": "paycom",
-    "portal": "ea3bda362a50005576d9d330a1c6c2e1"
-   },
-   "directory_name": "Merchants Bonding Company",
-   "source": "stapply",
-   "url": "https://www.paycomonline.net/v4/ats/web.php/portal/ea3bda362a50005576d9d330a1c6c2e1/career-page"
-  }
- ],
  "Nerdio Insurance": [
   {
    "check": "core",
@@ -1463,7 +1434,10 @@
   {
    "check": "core",
    "ats": "zoho_recruit",
-   "fields": null,
+   "fields": {
+    "ats": "zoho_recruit",
+    "host": "internationaldevelopmentgroup.zohorecruit.com"
+   },
    "directory_name": "International Development Group",
    "source": "stapply",
    "url": "https://internationaldevelopmentgroup.zohorecruit.com/jobs/Careers"
@@ -1726,7 +1700,10 @@
   {
    "check": "name",
    "ats": "zoho_recruit",
-   "fields": null,
+   "fields": {
+    "ats": "zoho_recruit",
+    "host": "freightinvestorservices.zohorecruit.eu"
+   },
    "directory_name": "FREIGHT INVESTOR SERVICES",
    "source": "stapply",
    "url": "https://freightinvestorservices.zohorecruit.eu/jobs/Careers"
@@ -1851,7 +1828,10 @@
   {
    "check": "name",
    "ats": "clearcompany",
-   "fields": null,
+   "fields": {
+    "ats": "clearcompany",
+    "site": "fifsg"
+   },
    "directory_name": "Stellantis Financial Services US",
    "source": "stapply",
    "url": "https://apply.clearcompany.com/fifsg"
@@ -2014,7 +1994,10 @@
   {
    "check": "name",
    "ats": "zoho_recruit",
-   "fields": null,
+   "fields": {
+    "ats": "zoho_recruit",
+    "host": "yesnovo.zohorecruit.com"
+   },
    "directory_name": "NOVO",
    "source": "stapply",
    "url": "https://yesnovo.zohorecruit.com/jobs/Careers"
@@ -2177,7 +2160,10 @@
   {
    "check": "core",
    "ats": "zoho_recruit",
-   "fields": null,
+   "fields": {
+    "ats": "zoho_recruit",
+    "host": "nbbi.zohorecruit.eu"
+   },
    "directory_name": "Aegis",
    "source": "stapply",
    "url": "https://nbbi.zohorecruit.eu/jobs/Careers"
@@ -4545,19 +4531,6 @@
    "url": "https://theunlimited.teamtailor.com"
   }
  ],
- "Texas Municipal Retirement System": [
-  {
-   "check": "name",
-   "ats": "paycom",
-   "fields": {
-    "ats": "paycom",
-    "portal": "57bd7a3fb6af155bf42e684fbdeaeb8a"
-   },
-   "directory_name": "TEXAS MUNICIPAL RETIREMENT SYSTEM",
-   "source": "stapply",
-   "url": "https://www.paycomonline.net/v4/ats/web.php/portal/57bd7a3fb6af155bf42e684fbdeaeb8a/career-page"
-  }
- ],
  "Primavera": [
   {
    "check": "name",
@@ -4815,7 +4788,11 @@
   {
    "check": "core",
    "ats": "taleo_enterprise",
-   "fields": null,
+   "fields": {
+    "ats": "taleo",
+    "host": "daimler.taleo.net",
+    "section": "ex"
+   },
    "directory_name": "Mercedes-Benz Group",
    "source": "stapply",
    "url": "https://daimler.taleo.net/careersection/ex/jobsearch.ftl"
@@ -5573,7 +5550,10 @@
   {
    "check": "core",
    "ats": "clearcompany",
-   "fields": null,
+   "fields": {
+    "ats": "clearcompany",
+    "site": "paycargo"
+   },
    "directory_name": "PayCargo LLC",
    "source": "stapply",
    "url": "https://apply.clearcompany.com/paycargo"
@@ -5917,7 +5897,10 @@
   {
    "check": "core",
    "ats": "clearcompany",
-   "fields": null,
+   "fields": {
+    "ats": "clearcompany",
+    "site": "opportunities"
+   },
    "directory_name": "OPPORTUNITY PARTNERS",
    "source": "stapply",
    "url": "https://apply.clearcompany.com/opportunities"
@@ -6457,7 +6440,10 @@
   {
    "check": "core",
    "ats": "zoho_recruit",
-   "fields": null,
+   "fields": {
+    "ats": "zoho_recruit",
+    "host": "investwithapex.zohorecruit.com"
+   },
    "directory_name": "Apex Capital Group",
    "source": "stapply",
    "url": "https://investwithapex.zohorecruit.com/jobs/Careers"
@@ -6646,19 +6632,6 @@
    "directory_name": "",
    "source": "upstreamit",
    "url": ""
-  }
- ],
- "Scrum Ventures": [
-  {
-   "check": "name",
-   "ats": "recruitee",
-   "fields": {
-    "ats": "recruitee",
-    "slug": "scrumventures"
-   },
-   "directory_name": "Scrum Ventures",
-   "source": "stapply",
-   "url": "https://scrumventures.recruitee.com"
   }
  ],
  "Polar Asset Management Partners (US)": [
@@ -6966,19 +6939,6 @@
    "url": ""
   }
  ],
- "Sunrise Futures": [
-  {
-   "check": "name",
-   "ats": "recruiterbox",
-   "fields": {
-    "ats": "trakstar",
-    "slug": "sunrisefutures"
-   },
-   "directory_name": "Sunrise Futures, LLC",
-   "source": "stapply",
-   "url": "https://sunrisefutures.hire.trakstar.com"
-  }
- ],
  "Amplify Management": [
   {
    "check": "core",
@@ -7091,7 +7051,10 @@
   {
    "check": "core",
    "ats": "zoho_recruit",
-   "fields": null,
+   "fields": {
+    "ats": "zoho_recruit",
+    "host": "synergyamerica.zohorecruit.com"
+   },
    "directory_name": "Synergy America, Inc",
    "source": "stapply",
    "url": "https://synergyamerica.zohorecruit.com/jobs/Careers"
@@ -7197,7 +7160,10 @@
   {
    "check": "core",
    "ats": "clearcompany",
-   "fields": null,
+   "fields": {
+    "ats": "clearcompany",
+    "site": "alphacorporation"
+   },
    "directory_name": "Alpha Corporation",
    "source": "stapply",
    "url": "https://apply.clearcompany.com/alphacorporation"
@@ -8230,19 +8196,6 @@
    "url": "https://careers-sentinel.icims.com"
   }
  ],
- "Atlanticus Services": [
-  {
-   "check": "core",
-   "ats": "paycom",
-   "fields": {
-    "ats": "paycom",
-    "portal": "7ff98bdb027d9f9644b644d93eb039ab"
-   },
-   "directory_name": "ATLANTICUS",
-   "source": "stapply",
-   "url": "https://www.paycomonline.net/v4/ats/web.php/portal/7ff98bdb027d9f9644b644d93eb039ab/career-page"
-  }
- ],
  "Westbridge Capital Us Advisors": [
   {
    "check": "core",
@@ -8254,19 +8207,6 @@
    "directory_name": "Westbridge, Inc.",
    "source": "stapply",
    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/ebc0fcf2-7ee2-4007-9014-46ae61654a7d"
-  }
- ],
- "Leader Bank": [
-  {
-   "check": "name",
-   "ats": "paycom",
-   "fields": {
-    "ats": "paycom",
-    "portal": "2d0660f048d1577553c84da2e7e542e0"
-   },
-   "directory_name": "Leader Bank",
-   "source": "stapply",
-   "url": "https://www.paycomonline.net/v4/ats/web.php/portal/2d0660f048d1577553c84da2e7e542e0/career-page"
   }
  ],
  "Concora Credit": [
@@ -9138,7 +9078,10 @@
   {
    "check": "core",
    "ats": "zoho_recruit",
-   "fields": null,
+   "fields": {
+    "ats": "zoho_recruit",
+    "host": "nexus-solutions.zohorecruit.com"
+   },
    "directory_name": "Nexus Group",
    "source": "stapply",
    "url": "https://nexus-solutions.zohorecruit.com/jobs/Careers"
@@ -9223,7 +9166,10 @@
   {
    "check": "name",
    "ats": "pageup",
-   "fields": null,
+   "fields": {
+    "ats": "pageup",
+    "path": "876/cw/en-us"
+   },
    "directory_name": "Yeshiva University",
    "source": "stapply",
    "url": "https://careers.pageuppeople.com/876/cw/en-us"
@@ -9300,7 +9246,10 @@
   {
    "check": "name",
    "ats": "pageup",
-   "fields": null,
+   "fields": {
+    "ats": "pageup",
+    "path": "763/cw/en-us"
+   },
    "directory_name": "Seton Hall University",
    "source": "stapply",
    "url": "https://careers.pageuppeople.com/763/cw/en-us"
@@ -9310,7 +9259,11 @@
   {
    "check": "name",
    "ats": "taleo_enterprise",
-   "fields": null,
+   "fields": {
+    "ats": "taleo",
+    "host": "stonybrooku.taleo.net",
+    "section": "11external"
+   },
    "directory_name": "Stony Brook University",
    "source": "stapply",
    "url": "https://stonybrooku.taleo.net/careersection/11external/jobsearch.ftl"
@@ -9318,7 +9271,11 @@
   {
    "check": "name",
    "ats": "taleo_enterprise",
-   "fields": null,
+   "fields": {
+    "ats": "taleo",
+    "host": "stonybrooku.taleo.net",
+    "section": "elih"
+   },
    "directory_name": "Stony Brook University",
    "source": "stapply",
    "url": "https://stonybrooku.taleo.net/careersection/elih/jobsearch.ftl"
@@ -9341,7 +9298,11 @@
   {
    "check": "name",
    "ats": "taleo_enterprise",
-   "fields": null,
+   "fields": {
+    "ats": "taleo",
+    "host": "tcnj.taleo.net",
+    "section": "00_ex_faculty"
+   },
    "directory_name": "The College of New Jersey",
    "source": "stapply",
    "url": "https://tcnj.taleo.net/careersection/00_ex_faculty/jobsearch.ftl"
@@ -9349,7 +9310,11 @@
   {
    "check": "name",
    "ats": "taleo_enterprise",
-   "fields": null,
+   "fields": {
+    "ats": "taleo",
+    "host": "tcnj.taleo.net",
+    "section": "00_ex_staff"
+   },
    "directory_name": "The College of New Jersey",
    "source": "stapply",
    "url": "https://tcnj.taleo.net/careersection/00_ex_staff/jobsearch.ftl"
@@ -9516,7 +9481,10 @@
   {
    "check": "name",
    "ats": "eightfold",
-   "fields": null,
+   "fields": {
+    "ats": "eightfold",
+    "host": "jhu.eightfold.ai"
+   },
    "directory_name": "Johns Hopkins University",
    "source": "stapply",
    "url": "https://jhu.eightfold.ai/careers"
@@ -9562,7 +9530,10 @@
   {
    "check": "name",
    "ats": "pageup",
-   "fields": null,
+   "fields": {
+    "ats": "pageup",
+    "path": "1054/cw/en-us"
+   },
    "directory_name": "Stanford University",
    "source": "stapply",
    "url": "https://careers.pageuppeople.com/1054/cw/en-us"
@@ -9572,23 +9543,13 @@
   {
    "check": "name",
    "ats": "pageup",
-   "fields": null,
+   "fields": {
+    "ats": "pageup",
+    "path": "865/cw/en-us"
+   },
    "directory_name": "Lehigh University",
    "source": "stapply",
    "url": "https://careers.pageuppeople.com/865/cw/en-us"
-  }
- ],
- "Georgia Institute of Technology": [
-  {
-   "check": "name",
-   "ats": "recruiterbox",
-   "fields": {
-    "ats": "trakstar",
-    "slug": "georgiatech"
-   },
-   "directory_name": "Georgia Institute of Technology",
-   "source": "stapply",
-   "url": "https://georgiatech.recruiterbox.com"
   }
  ],
  "Cleveland Clinic": [

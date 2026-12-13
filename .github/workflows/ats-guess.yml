@@ -1,0 +1,65 @@
+name: ats-guess
+
+# Tries each Not covered employer's own name as a board name on 16 name-based job-board systems (Recruitee,
+# HiringThing, Trakstar, JazzHR, Teamtailor, Pinpoint, Rippling, Jobvite, iSolved Hire, ApplicantPro, iCIMS,
+# Zoho Recruit, ClearCompany, Personio, Gem, CareerPuck) with job_scout's own fetchers, across 20 shards. Only boards
+# that return jobs are logged, each with its page title, because a guessed name can belong to another firm.
+# Report only: hand-check the titles, then "python ats_directory.py apply ats_guess_report.txt --from-report
+# --only-file <checked names>" and open a PR. Start: change data/ats_guess_trigger.txt on a claude/ats-directory* branch.
+on:
+  push:
+    branches: ["claude/ats-directory*"]
+    paths: ["data/ats_guess_trigger.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python ats_directory.py guess --out guess.json
+      - run: timeout 50m python -u ats_directory.py prove --candidates guess.json --guess --max-per 60 --shard ${{ matrix.shard }}/20 | tee prove.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guess-${{ matrix.shard }}
+          path: prove.log
+
+  combine:
+    needs: prove
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: guess-*
+          path: shards
+      - name: Combine
+        run: |
+          cat shards/guess-*/prove.log > ats_guess_prove.log
+          python ats_directory.py report ats_guess_prove.log | tee ats_guess_report.txt
+          head -1 ats_guess_report.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the report to the branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -f ats_guess_prove.log ats_guess_report.txt
+          git commit -m "ATS guess report [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
+          exit 1
