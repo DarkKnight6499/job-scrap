@@ -22443,8 +22443,9 @@
  },
  "sedgwickclaimsmanagementservices": {
   "name": "Sedgwick Claims Management Services",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday sedgwick.wd1.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://sedgwick.com/ (lca_email) directory row '' (name match)"
  },
  "jasperridgepartners": {
   "name": "Jasper Ridge Partners",
@@ -24376,8 +24377,9 @@
  },
  "cardoneventures": {
   "name": "Cardone Ventures",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "ukg https://cardoneventures.rec.pro.ukg.net/CAR1508CVEN/JobBoard/2e50fbf2-8e6e-4c50-b106-e5f325d720b8",
+  "note": "ats_directory.py: website https://cardoneventures.com/ (lca_email) directory row '' (name match)"
  },
  "4sbaypartners": {
   "name": "4S Bay Partners",
@@ -24407,8 +24409,9 @@
  },
  "frontlineinsurancemanagers": {
   "name": "Frontline Insurance Managers",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "adp_wfn 5b8f22a5-62c6-48a6-83a1-05524c5316bc",
+  "note": "ats_directory.py: website https://frontlineinsurance.com/ (lca_email) directory row '' (name match)"
  },
  "globeflexcapital": {
   "name": "GlobeFlex Capital",
@@ -25062,8 +25065,9 @@
  },
  "chsusmanagement": {
   "name": "CHS US Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "successfactors careers.chsinc.com",
+  "note": "ats_directory.py: website https://chsinc.com/ (lca_email) directory row '' (name match)"
  },
  "secfi": {
   "name": "Secfi",
@@ -27051,8 +27055,9 @@
  },
  "newmarketinvestmentmanagement": {
   "name": "Newmarket Investment Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "ukg https://recruiting.ultipro.com/ETH1000ETHYL/JobBoard/e0732649-2ded-43fc-9866-bec7e7dedb3d",
+  "note": "ats_directory.py: website https://newmarket.com/ (lca_email) directory row '' (name match)"
  },
  "alkaoakspartners": {
   "name": "Alka Oaks Partners",
@@ -33472,5 +33477,17 @@
   "date": "2026-12-13",
   "found": "taleo tcnj.taleo.net",
   "note": "ats_directory.py: stapply directory row 'The College of New Jersey' (name match)"
+ },
+ "universityofsoutherncalifornia": {
+  "name": "University of Southern California",
+  "date": "2026-12-13",
+  "found": "workday usc.wd5.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://usc.edu/ (lca_email) directory row '' (name match)"
+ },
+ "coldspringharborlaboratory": {
+  "name": "Cold Spring Harbor Laboratory",
+  "date": "2026-12-13",
+  "found": "workday cshl.wd12.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://cshl.edu/ (lca_email) directory row '' (name match)"
  }
 }
