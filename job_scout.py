@@ -6890,6 +6890,8 @@ def platform_of(e, ats_by_company):
         return "Handshake"
     if e.get("source") == RECRUITER_SOURCE:
         return "Recruiter"
+    if e.get("source") == ADZUNA_SOURCE:
+        return "Adzuna"
     ats = ats_by_company.get(e.get("company"))
     if ats:
         return PF_BY_ATS.get(ats, "Other / custom")
@@ -8113,6 +8115,7 @@ def run(args):
         _fill_dates_from_id(queue, cfg)
     _merge_handshake(queue, cfg, counts)  # after the boards, so a board row wins over a lead for the same role
     _merge_recruiter(queue, cfg, counts)
+    _merge_recruiter(queue, cfg, counts, feed="adzuna_jobs.json", prefix="adzuna", source=ADZUNA_SOURCE)
     _classify_ghosts(queue)  # queue-wide, so it must run after every company's entries exist
     if not args.dry_run:
         _prune_stale(queue, counts, unverified, configured={c["name"] for c in cfg["companies"]})
@@ -8143,11 +8146,12 @@ def _from_handshake(e):
 
 
 RECRUITER_SOURCE = "recruiter-feed"  # leads from recruiter_feeds.py: no board behind them either
+ADZUNA_SOURCE = "adzuna-api"  # leads from adzuna_feed.py (Adzuna's job search API); its terms ask that they say Adzuna
 LOCATION_UNKNOWN = "location unknown"  # a recruiter row with no place is filtered on its title alone
 
 
 def _is_lead(e):
-    return e.get("source") in (HANDSHAKE_SOURCE, RECRUITER_SOURCE)
+    return e.get("source") in (HANDSHAKE_SOURCE, RECRUITER_SOURCE, ADZUNA_SOURCE)
 
 
 def _known_place(location):
@@ -8294,16 +8298,17 @@ def _recruiter_posted_source(r):
     return "exact" if r.get("posted_exact") or r.get("source") == "madisondavis-rss" else "approx"
 
 
-def _merge_recruiter(queue, cfg, counts):
+def _merge_recruiter(queue, cfg, counts, feed="recruiter_jobs.json", prefix="recruiter", source=RECRUITER_SOURCE):
     """Adds data/recruiter_jobs.json leads (recruiter_feeds.py) not already queued by id or link, and removes an
-    untouched one once the filters no longer pass it. The client is unnamed, so there is no employer match. No alerts."""
+    untouched one once the filters no longer pass it. The client is unnamed, so there is no employer match. No alerts.
+    The same merge takes data/adzuna_jobs.json (adzuna_feed.py) with feed/prefix/source set for it."""
     def passes(title, location, link):
         return matches(dict(title=title, location=_known_place(location), link=link), cfg.get("filters", {}))
 
     untouched = len(queue)
-    queue[:] = [e for e in queue if not (e.get("source") == RECRUITER_SOURCE and e.get("state") in HANDSHAKE_OPEN
+    queue[:] = [e for e in queue if not (e.get("source") == source and e.get("state") in HANDSHAKE_OPEN
                                          and not passes(e["role"], e.get("location", ""), e.get("link", "")))]
-    counts["recruiter_filtered"] = untouched - len(queue)
+    counts[f"{prefix}_filtered"] = untouched - len(queue)
     for e in queue:  # experience is a number or None; rows queued on 2026-12-13 carry the text "Unclear"
         if isinstance(e.get("experience"), str):
             e["experience"] = None
@@ -8312,14 +8317,14 @@ def _merge_recruiter(queue, cfg, counts):
     today = date.today().isoformat()
     cutoff = (date.today() - timedelta(days=PRUNE_AFTER_DAYS)).isoformat()
     added = 0
-    leads = load_json(HOME / "recruiter_jobs.json", [])
-    by_id = {f"recruiter:{r['id']}": r for r in leads}
+    leads = load_json(HOME / feed, [])
+    by_id = {f"{prefix}:{r['id']}": r for r in leads}
     for e in queue:  # a queued lead takes the exact date once its feed has one (Oxford Knight pages, Dec 2026)
         r = by_id.get(e["id"])
-        if r and e.get("source") == RECRUITER_SOURCE:
+        if r and e.get("source") == source:
             _set_exact_date(e, r.get("posted", ""), _recruiter_posted_source(r))
     for r in leads:
-        eid = f"recruiter:{r['id']}"
+        eid = f"{prefix}:{r['id']}"
         link = identity_lib.normalize_link(r.get("link"))
         if eid in ids or link in links or (r.get("posted") or r.get("first_seen") or today)[:10] < cutoff:
             continue
@@ -8329,7 +8334,7 @@ def _merge_recruiter(queue, cfg, counts):
         queue.append(dict(
             id=eid, company=r["company"], role=r["title"], location=r.get("location", ""), link=r.get("link", ""),
             posted=r.get("posted", ""), posted_source=_recruiter_posted_source(r), posted_reverified=False,
-            description_status="failed", site=None, source=RECRUITER_SOURCE, first_seen=today,
+            description_status="failed", site=None, source=source, first_seen=today,
             sponsorship_status=spons, sponsorship_evidence=evidence, experience=None, experience_evidence="",
             salary=r.get("salary") or "Unclear", salary_evidence="", kw_hits=[],
             state={"Blocked": "auto_blocked", "OPT Only": "opt_only"}.get(spons, "new"), first_run=False,
@@ -8338,9 +8343,9 @@ def _merge_recruiter(queue, cfg, counts):
         ids.add(eid)
         links.add(link)
         added += 1
-    counts["recruiter_added"] = added
-    if added or counts["recruiter_filtered"]:
-        print(f"recruiters: {added} leads queued, {counts['recruiter_filtered']} dropped by the filters")
+    counts[f"{prefix}_added"] = added
+    if added or counts[f"{prefix}_filtered"]:
+        print(f"{prefix}: {added} leads queued, {counts[f'{prefix}_filtered']} dropped by the filters")
 
 
 def _drop_location_filtered(queue, filters, counts):
