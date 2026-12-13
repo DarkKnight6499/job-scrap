@@ -20,7 +20,7 @@ def get(url):
     return js._career_get(url, None, timeout=30, headers={"Accept": "text/html, */*", "User-Agent": js.BROWSER_UA}).decode("utf-8", "ignore")
 def ld_date(page):
     p = js._jsonld_jobposting(page) or {}
-    return str(p.get("datePosted") or "")
+    return js.iso_date(str(p.get("datePosted") or "")) or ""
 def days(a, b):
     return (date.fromisoformat(a[:10]) - date.fromisoformat(b[:10])).days
 
@@ -113,7 +113,7 @@ def run_sitemap():
         store = js.HOME / "mirror_pages" / (re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") + ".json")
         known = js.load_json(store, {})
         rows = {r["id"].split(":", 1)[1]: r for r in Q if r["company"] == name}
-        ex = [(u, rows[v[1]]) for u, v in known.items() if v and v[1] in rows and not fallback(rows[v[1]])][:6]
+        ex = [(u, rows[v[1]]) for u, v in known.items() if v and v[1] in rows and not fallback(rows[v[1]])][:10]
         fb = [(u, rows[v[1]]) for u, v in known.items() if v and v[1] in rows and fallback(rows[v[1]]) and is_open(rows[v[1]])][:4]
         if not fb:
             continue
@@ -131,11 +131,20 @@ def run_sitemap():
             except Exception:
                 res["fb_fetch_failed"] += 1; continue
             res["fb_ld" if d else "fb_no_ld"] += 1
-        print(f"== {name}: exact-row pages {dict(res)}", flush=True)
+        nfb = sum(1 for v in known.values() if v and v[1] in rows and fallback(rows[v[1]]) and is_open(rows[v[1]]))
+        print(f"== {name}: {nfb} open fallback rows with a stored page; exact-row pages {dict(sorted(res.items()))}", flush=True)
         for k, v in res.items(): tot[k] += v
     print("SITEMAP TOTAL", dict(tot))
 
-for f in (run_recruiters, run_phenom, run_sitemap, run_others):
+def run_adm():
+    section("ADM BrassRing: page JSON-LD datePosted vs stored lastupdated")
+    for e in [r for r in Q if r["company"] == "ADM"][:12]:
+        try:
+            print(f"   {e['id']} stored {e.get('posted')} {e.get('posted_source')} first_seen {e.get('first_seen')} -> page {ld_date(get(e['link']))!r}", flush=True)
+        except Exception as exc:
+            print("   failed", exc)
+
+for f in (run_sitemap, run_adm):
     try:
         f()
     except Exception:
