@@ -1,0 +1,83 @@
+name: find-websites
+
+# Finds websites for Not covered employers that have none on file (FDIC BankFind, SEC adviser list, Wikidata), then
+# looks for a job board on each site with resolve_hidden_ats and proves it with job_scout's own fetcher, across 10
+# shards. Report only: hand-check, then "python ats_directory.py apply website_report.txt --from-report --only-file
+# <checked names>" and open a PR. Start: change data/find_websites_trigger.txt on a claude/websites* branch.
+on:
+  push:
+    branches: ["claude/websites*"]
+    paths: ["data/find_websites_trigger.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -q openpyxl
+      - run: python -u find_websites.py lookup --out website_candidates.json | tee lookup.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: websites
+          path: |
+            website_candidates.json
+            lookup.log
+
+  resolve:
+    needs: lookup
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: websites
+      - run: timeout 50m python -u find_websites.py resolve website_candidates.json --shard ${{ matrix.shard }}/10 | tee resolve.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resolve-${{ matrix.shard }}
+          path: resolve.log
+
+  combine:
+    needs: [lookup, resolve]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: Combine
+        run: |
+          cp art/websites/website_candidates.json art/websites/lookup.log . || true
+          cat art/resolve-*/resolve.log > website_resolve.log || true
+          python ats_directory.py report website_resolve.log | tee website_report.txt
+          { tail -1 lookup.log; head -1 website_report.txt; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the report to the branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -f website_candidates.json lookup.log website_resolve.log website_report.txt
+          git commit -m "Website lookup report [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
+          exit 1
