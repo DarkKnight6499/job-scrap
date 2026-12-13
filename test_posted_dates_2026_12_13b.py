@@ -53,7 +53,7 @@ def test_the_laptop_listing_takes_the_career_sites_date_only_when_it_agrees(tmp_
 
 def _row(i, **k):
     e = dict(id=f"Acme:/job/NY/Analyst_{i}", company="Acme", role="Treasury Analyst", location="NY", state="new",
-             first_seen="2026-12-01", last_seen_live="2026-12-12", miss_count=0, closed_on=None, closed_reason=None,
+             first_seen="2026-12-12", last_seen_live="2026-12-12", miss_count=0, closed_on=None, closed_reason=None,
              repost_count=0, repost_of=None, reposted_on=None, posted="", posted_source="")
     e.update(k)
     return e
@@ -119,3 +119,36 @@ def test_queued_recruiter_rows_take_an_exact_date_later(monkeypatch, tmp_path):
     assert (queue[0]["posted"], queue[0]["posted_source"], queue[0]["posted_estimate"]) == ("2026-12-02", "exact", "2026-12-09")
     assert js._recruiter_posted_source(dict(lead, posted_exact=False)) == "approx"
     assert js._recruiter_posted_source(dict(lead, posted="")) == ""
+
+
+def test_a_career_site_date_after_the_row_was_first_seen_is_a_refresh():
+    queue = [_row("R1", first_seen="2026-12-03"), _row("R2", first_seen="2026-12-08")]
+    jobs = [_wd("R1", posted="2026-12-06", posted_source="exact"), _wd("R2", posted="2026-12-06", posted_source="exact")]
+    js._update_liveness("Acme", jobs, False, queue, dict(closed=0, reopened=0, reposts=0), C)
+    assert [(e["posted"], e["posted_source"]) for e in queue] == [("", ""), ("2026-12-06", "exact")]
+
+
+def test_icims_rows_take_the_jibe_sites_posted_date(monkeypatch):
+    from test_fetchers import fake_http
+    card = ('<div class="iCIMS_JobCardItem"><a href="https://staff-x.icims.com/jobs/%s/analyst/job"><h3>Analyst</h3></a>'
+            '<span>Job Locations</span><span>US-GA-Atlanta</span></div>')
+    page = (card % "101") + (card % "102") + (card % "103") + (card % "104")
+    jibe = {"jobs": [{"data": {"apply_url": f"https://clinical-x.icims.com/jobs/{i}/login", "posted_date": p}}
+                     for i, p in (("101", "2026-12-01T03:38:00+0000"), ("102", "2026-12-09T00:00:00+0000"), ("103", "bad"))]}
+    sitemap = ("<url><loc>https://staff-x.icims.com/jobs/101/analyst/job</loc><lastmod>2026-12-05</lastmod></url>"
+               "<url><loc>https://staff-x.icims.com/jobs/102/analyst/job</loc><lastmod>2026-12-05</lastmod></url>")
+    monkeypatch.setattr(js, "_ICIMS_SITEMAPS", {})
+    pages = iter([page, ""])
+    monkeypatch.setattr(js, "http", fake_http({"jobs/search": lambda d: None, "/api/jobs": jibe, "sitemap.xml": sitemap}))
+    monkeypatch.setattr(js, "http", (lambda h: (lambda url, **k: next(pages).encode() if "jobs/search" in url else h(url, **k)))(js.http))
+    jobs, _ = js.icims(dict(name="X", ats="icims", hosts=["staff-x.icims.com"], jibe_host="careers.x.edu"))
+    got = {j["id"]: (j["posted"], j.get("posted_source")) for j in jobs}
+    assert got == {"101": ("2026-12-01", "exact"), "102": ("", None),  # later than its last edit: a repost
+                   "103": ("", None), "104": ("", None)}
+
+
+def test_an_exact_listed_date_after_first_seen_is_never_taken():
+    queue = [_row("R1", company="Lakeview", id="Lakeview:9", first_seen="2026-12-03")]
+    js._update_liveness("Lakeview", [{"id": "9", "posted": "2026-12-10"}], False, queue,
+                        dict(closed=0, reopened=0, reposts=0), {"ats": "greenhouse"})
+    assert (queue[0]["posted"], queue[0]["posted_source"]) == ("", "")

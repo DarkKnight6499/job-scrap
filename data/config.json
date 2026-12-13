@@ -13787,6 +13787,7 @@
   {
    "name": "RTX",
    "ats": "workday",
+   "mirror": {"ats": "phenom", "host": "careers.rtx.com", "path": "/global/en/search-results"},
    "host": "globalhr.wd5.myworkdayjobs.com",
    "tenant": "globalhr",
    "site": "REC_RTX_Ext_Gateway",
@@ -23044,6 +23045,7 @@
   {
    "name": "Rivian",
    "ats": "icims",
+   "jibe_host": "careers.rivian.com",
    "hosts": [
     "internal-careers-rivian.icims.com"
    ]
@@ -24599,6 +24601,7 @@
   {
    "name": "Emory University",
    "ats": "icims",
+   "jibe_host": "careers.emory.edu",
    "hosts": [
     "staff-emory.icims.com"
    ]
@@ -32809,6 +32812,7 @@
   {
    "name": "Danaher",
    "ats": "workday",
+   "mirror": {"ats": "phenom", "host": "jobs.danaher.com", "path": "/global/en/search-results"},
    "host": "danaher.wd1.myworkdayjobs.com",
    "tenant": "danaher",
    "site": "DanaherJobs",
