@@ -129,7 +129,7 @@ def load_rows(fetch=get):
 
 SLUG_ATS = {"greenhouse", "lever", "ashby", "smartrecruiters", "workable", "bamboohr", "breezy", "rippling", "pinpoint",
             "gem", "personio"}
-NEEDS_ADAPTER = {"paycom", "hiringthing", "zoho_recruit", "clearcompany", "recruiterbox", "careerplug", "recruitee",
+NEEDS_ADAPTER = {"zoho_recruit", "clearcompany", "careerplug",
                  "applitrack", "hireology", "manatal", "catsone", "avature", "phenom", "eightfold", "taleo_enterprise", "pageup"}
 
 
@@ -193,6 +193,21 @@ def to_fields(ats, slug, url):
         return {"ats": "peopleadmin", "host": host or f"{slug}.peopleadmin.com"}
     if ats == "talentbrew" and (host or slug):
         return {"ats": "talentbrew", "host": host or slug}
+    if ats == "paycom":
+        m = re.search(r"/portal/([0-9a-f]{32})\b", url or "", re.I) or re.fullmatch(r"([0-9a-f]{32})", slug or "", re.I)
+        return {"ats": "paycom", "portal": m.group(1).lower()} if m else None
+    if ats == "recruitee":
+        if host.endswith(".recruitee.com"):
+            return {"ats": "recruitee", "slug": host.split(".")[0]}
+        if host:  # careers site on the employer's own domain; the reader takes a dotted slug as the host
+            return {"ats": "recruitee", "slug": host}
+        return {"ats": "recruitee", "slug": slug} if slug and re.fullmatch(r"[a-z0-9-]+", slug) else None
+    if ats == "hiringthing":
+        h = host or (f"{slug}.hiringthing.com" if slug and re.fullmatch(r"[a-z0-9-]+", slug) else "")
+        return {"ats": "hiringthing", "host": h} if h and not h.startswith("www.") else None
+    if ats == "recruiterbox":  # Recruiterbox is Trakstar Hire now; the scout's trakstar reader uses the same client name
+        label = host.split(".")[0] if host.endswith((".recruiterbox.com", ".hire.trakstar.com")) else slug
+        return {"ats": "trakstar", "slug": label} if label and re.fullmatch(r"[a-z0-9-]+", label) else None
     return None
 
 

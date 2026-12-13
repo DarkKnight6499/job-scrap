@@ -98,7 +98,7 @@ ALERT_MAX_ATTEMPTS = 3     # failed alerts are retried on later runs until this 
 ALERT_CAP_PER_RUN = 30     # per-run ceiling on individual alerts; the rest queue silently and roll into one summary
 ENRICH_RETRY_BUDGET = 40    # per run: failed description fetches and undated entries of DETAIL_DATED_ATS retried at most this many times
 DETAIL_DATED_ATS = frozenset({"workday", "icims", "avature", "kpmg", "adp_rm", "talentsoft", "talentbrew",
-                              "pinpoint", "trakstar", "neogov", "rippling"})  # describe() can supply the posting date
+                              "pinpoint", "trakstar", "neogov", "rippling", "hiringthing"})  # describe() can supply the posting date
 ENRICH_MAX_ATTEMPTS = 5    # then the entry is left as it is (one try per day)
 # Workday's detail endpoint has the exact startDate, so a row still holding the listing's "Posted N Days Ago"
 # estimate is upgraded from the laptop snapshot (free) or one detail call (this many per run; the runner is mostly
@@ -1010,6 +1010,98 @@ def trakstar(c):
         offset += len(rows)
         if not rows or offset >= (d.get("meta", {}).get("total") or 0):
             return [j for j in jobs if j["id"]], True
+
+
+def recruitee(c):
+    """Recruitee public feed https://{slug}.recruitee.com/api/offers (no auth, one call, description included). Needs
+    'slug'; a slug with a dot is the employer's own careers domain (careers.acme.com/api/offers). Shape from the
+    MIT-licensed kalil0321/ats-scrapers reader (2026-12-13)."""
+    host = c["slug"] if "." in c["slug"] else f"{c['slug']}.recruitee.com"
+    d = http(f"https://{host}/api/offers")
+    jobs = []
+    for o in d.get("offers", []) if isinstance(d, dict) else []:
+        loc = o.get("location")
+        if not isinstance(loc, str) or not loc.strip():
+            loc = ", ".join(x for x in (o.get("city"), o.get("state_name") or o.get("state_code"), o.get("country")) if x)
+        if o.get("remote") is True and "remote" not in loc.lower():
+            loc = f"{loc} | Remote" if loc else "Remote"
+        jobs.append(dict(id=str(o.get("id") or o.get("slug") or ""), title=(o.get("title") or "").strip(),
+                         url=o.get("careers_url") or f"https://{host}/o/{o.get('slug') or ''}", location=loc,
+                         desc=strip_html(" ".join(x for x in (o.get("description"), o.get("requirements")) if isinstance(x, str))),
+                         posted=str(o.get("published_at") or o.get("created_at") or "")[:10]))
+    return [j for j in jobs if j["id"] and j["title"]], True
+
+
+_HT_CARD = re.compile(r'data-job-id="(\d+)"(.*?)(?=data-job-id="\d+"|</body>|$)', re.S)
+
+
+def hiringthing(c):
+    """HiringThing boards, under its own name ({slug}.hiringthing.com) or a payroll partner's domain (e.g.
+    *.prismhr-hire.com, *.hostedats.com). The board's front page lists every open job as a card with data-job-id,
+    an h2 title, a /job/<id>/... link and a job-location line; the job page carries JSON-LD (datePosted). Needs 'host'.
+    Page shape from the MIT-licensed kalil0321/ats-scrapers reader (2026-12-13)."""
+    host = c["host"]
+    raw = http(f"https://{host}/", headers={"User-Agent": BROWSER_UA, "Accept": "text/html"}, raw=True).decode("utf-8", "replace")
+    if "HiringThing.Components.JobFiltersContainer" not in raw and "job-container" not in raw:
+        raise ValueError(f"{host} is not a HiringThing board")
+    jobs, seen = [], set()
+    for jid, card in _HT_CARD.findall(raw):
+        link = re.search(r'href="(/job/' + jid + r'(?:/[^"?#]*)?)"', card)
+        title = re.search(r"<h2[^>]*>(.*?)</h2>", card, re.S)
+        if not link or not title or jid in seen:
+            continue
+        seen.add(jid)
+        loc = re.search(r'class="[^"]*\bjob-location\b[^"]*"[^>]*>(.*?)</', card, re.S)
+        jobs.append(dict(id=jid, title=strip_html(title.group(1)), url=f"https://{host}{html.unescape(link.group(1))}",
+                         location=strip_html(loc.group(1)) if loc else "", desc="", posted=""))
+    return jobs, True
+
+
+_PAYCOM_CONFIG = re.compile(r"var configsFromHost = (\{.*?\});\s*var Mountable", re.S)
+
+
+def paycom(c):
+    """Paycom career pages https://www.paycomonline.net/v4/ats/web.php/portal/{portal}/career-page. The page embeds
+    an anonymous session token (sessionJWT) and the job service address; the page's own search call
+    POST {service}/api/ats/job-posting-previews/search pages 100 previews at a time with that token in Authorization,
+    an ordinary session handshake like dayforce's. Needs 'portal' (the 32-hex token). A retired portal says "Job board
+    does not exist". Flow from the MIT-licensed kalil0321/ats-scrapers reader (2026-12-13)."""
+    portal = c["portal"]
+    page_url = f"https://www.paycomonline.net/v4/ats/web.php/portal/{portal}/career-page"
+    page = http(page_url, headers={"User-Agent": BROWSER_UA, "Accept": "text/html"}, raw=True).decode("utf-8", "replace")
+    if "Job board does not exist" in page:
+        return [], True
+    m = _PAYCOM_CONFIG.search(page)
+    if not m:
+        raise ValueError(f"Paycom portal {portal}: no session config on the career page")
+    cfg = json.loads(m.group(1))
+    lib = json.loads(cfg.get("libConfig") or "{}")
+    service = (lib.get("atsPortalMantleServiceUrl") or "").rstrip("/")
+    sp = urllib.parse.urlsplit(service)
+    if sp.scheme != "https" or not (sp.hostname or "").endswith(".paycomonline.net"):  # only send the token to Paycom
+        raise ValueError(f"Paycom portal {portal}: unexpected service address")
+    hdr = {"User-Agent": BROWSER_UA, "Authorization": cfg["sessionJWT"], "Locale": lib.get("locale") or "en-US",
+           "Translation-Highlights": str(bool(lib.get("translationHighlights"))).lower(), "Portal-Host-Referrer": page_url}
+    filters = {"distanceFrom": 0, "workEnvironments": [], "positionTypes": [], "educationLevels": [], "categories": [],
+               "travelTypes": [], "shiftTypes": [], "otherFilters": [], "keywordSearchText": "", "location": "", "sortOption": ""}
+    jobs, seen, skip = [], set(), 0
+    while skip < int(c.get("max_jobs", 2000)):
+        d = http(f"{service}/api/ats/job-posting-previews/search", data={"skip": skip, "take": 100, "filtersForQuery": filters}, headers=hdr)
+        rows = d.get("jobPostingPreviews") or []
+        for r in rows:
+            jid = str(r.get("jobId") or "")
+            if not jid or jid in seen:
+                continue
+            seen.add(jid)
+            loc = r.get("locations")
+            loc = " | ".join(str(x) for x in loc) if isinstance(loc, list) else str(loc or "")
+            jobs.append(dict(id=jid, title=(r.get("jobTitle") or "").strip(), location=loc,
+                             url=f"https://www.paycomonline.net/v4/ats/web.php/portal/{portal}/jobs/{jid}",
+                             desc=strip_html(r.get("description") or ""), posted=str(r.get("postedOn") or "")[:10]))
+        skip += len(rows)
+        if not rows or skip >= int(d.get("jobPostingPreviewsCount") or 0):
+            return jobs, True
+    return jobs, False
 
 
 def _rel_to_iso(raw):
@@ -3973,7 +4065,7 @@ FETCH = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=sm
              balyasny=balyasny, tal=tal, amazon=amazon, bofa_campus=bofa_campus,
              dayforce=dayforce, rippling=rippling, careerpuck=careerpuck, sitecore_search=sitecore_search, bamboohr=bamboohr,
              jazzhr=jazzhr, workable=workable, nas_recruitment=nas_recruitment,
-             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, sitemap=sitemap, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin,
+             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, recruitee=recruitee, hiringthing=hiringthing, paycom=paycom, sitemap=sitemap, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin,
              gem=gem, hibob=hibob, usajobs=usajobs)
 STALE_ALERT_HOURS = 10  # page shows a red banner when the last scout run is older than this
 FETCH_WORKERS = 12  # fetches are I/O-bound (network wait); parallelizing across companies cuts wall-clock a lot
@@ -4415,7 +4507,7 @@ def describe(c, job):
     if ats == "adp_rm":  # the list call carries the text, but only this endpoint has the posting date
         text, posted = _adp_rm_detail(c, job["id"])
         return job.get("desc") or strip_html(text), posted, "exact" if posted else ""
-    if ats in ("pinpoint", "trakstar", "yc") and job.get("url"):  # the list call has no posting date (YC's is relative text); the page's JSON-LD datePosted is exact
+    if ats in ("pinpoint", "trakstar", "yc", "hiringthing") and job.get("url"):  # the list call has no posting date (YC's is relative text); the page's JSON-LD datePosted is exact
         try:
             raw = http(job["url"], raw=True, timeout=40, headers={"Accept": "text/html, */*", "User-Agent": BROWSER_UA}).decode("utf-8", "ignore")
         except Exception:  # noqa: BLE001  the list text still stands; the date retry reads the page another day
