@@ -1,0 +1,20 @@
+name: posted-probe
+
+# Temporary, read-only dry run of the page-dated sources; writes nothing back.
+on:
+  push:
+    branches: [claude/posted-dates-probe]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -u live_dryrun.py rippling pinpoint trakstar yc neogov nas_recruitment 2>&1 | tee probe.log
