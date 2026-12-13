@@ -146,8 +146,8 @@
    "why": "Same company, listed twice"
   },
   "Aspen Insurance Holdings": {
-   "parent": "Aspen Insurance",
-   "why": "Same company, listed twice"
+   "parent": "Sompo",
+   "why": "Aspen holding company; Aspen careers now go to Sompo's board"
   },
   "White Oak Global Advisors": {
    "parent": "White Oak Commercial Finance",
@@ -208,6 +208,26 @@
   "Nomura Campus": {
    "parent": "Nomura",
    "why": "Nomura's campus roles post on careers.nomura.com, the board polled as Nomura"
+  },
+  "First Foundation Bank": {
+   "parent": "Sunflower Bank",
+   "why": "Merged into FirstSun Capital; its careers page now sends to Sunflower Bank's board"
+  },
+  "Dairyland Insurance": {
+   "parent": "Sentry Insurance",
+   "why": "Sentry brand; its careers page sends to Sentry's board filtered to Dairyland"
+  },
+  "Manufacturers Bank": {
+   "parent": "SMBC",
+   "why": "Now SMBC MANUBANK; its careers page sends to SMBC's board, which is polled"
+  },
+  "Aspen Insurance": {
+   "parent": "Sompo",
+   "why": "aspen.co careers page now sends to Sompo's board, which is polled"
+  },
+  "Heritage Bank of Commerce": {
+   "parent": "Citizens Business Bank (CVB Financial)",
+   "why": "Its site on file (cbbank.com) is Citizens Business Bank, whose board is polled"
   },
   "SS&C": {
    "parent": "SS&C Technologies",
