@@ -1034,6 +1034,83 @@ def jsonld_page(c):
     return jobs, complete
 
 
+CAREERS_PAGE_HOPS = 3  # "view openings" style links followed from each careers page
+_CP_JOB_HREF = re.compile(r"job|career|position|opening|posting|opportunit|vacanc|role|requisition|apply|\.pdf$", re.I)
+_CP_NAV = re.compile(r"^(home|about( us)?|contact( us)?|careers?|jobs?|job (search|openings|board)|search( jobs)?|apply( now| here| online)?|"
+                     r"learn more|read more|view (all|more|details|job|position|openings)|see (all|more)|more|details|click here|here|"
+                     r"benefits|culture|our (team|people|culture|values|story)|team|people|privacy( policy)?|terms( of use)?|"
+                     r"log ?in|sign ?in|sign up|menu|news|insights|events|blog|faq|back|next|previous|open (positions|roles)|"
+                     r"current (openings|opportunities)|join (us|our team)|working (here|at .*)|life at .*|students?|"
+                     r"internships?|graduates?|experienced (hires|professionals)|accessibility|sitemap|linkedin|twitter|facebook)$", re.I)
+_CP_OPENINGS = re.compile(r"open(ings|\s+positions|\s+roles)|current\s+(openings|opportunities|jobs|vacancies)|"
+                          r"(view|see|search|browse|explore|find)\s+(all\s+|our\s+)?(jobs|openings|opportunities|positions|roles)|"
+                          r"job\s+(openings|opportunities|board|postings)|career\s+opportunities", re.I)
+CAREERS_PAGE_EMPTY = re.compile(r"no (current |open )?(openings|opportunities|positions|vacancies)|not currently hiring|"
+                                r"no (jobs|roles) (are )?(currently )?(available|open)|check back|there are currently no", re.I)
+
+
+def _cp_title(text):
+    t = " ".join(strip_html(html.unescape(text)).split()).strip(" -:|>\u00bb\u203a")
+    words = t.split()
+    if not (2 <= len(words) <= 14 and 6 <= len(t) <= 120) or _CP_NAV.match(t) or not re.search(r"[A-Za-z]{3}", t):
+        return ""
+    return t
+
+
+def careers_page_rows(page_url, raw):
+    """Job-like entries on one careers page: JobPosting JSON-LD, links whose address reads like a job, and
+    headings (the scout's title filters drop headings that are not roles)."""
+    rows = [_posting_row(p, page_url) for p in _jsonld_all(raw)]
+    body = re.sub(r"<(script|style|nav|footer|header)\b.*?</\1>", " ", raw, flags=re.S | re.I)
+    for href, text in re.findall(r'<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', body, re.I | re.S):
+        full = urllib.parse.urljoin(page_url, html.unescape(href.strip()))
+        title = _cp_title(text)
+        if title and full.startswith("http") and full.rstrip("/") != page_url.rstrip("/") and _CP_JOB_HREF.search(full):
+            rows.append(dict(id=full, title=title, url=full, location="", posted=""))
+    for text in re.findall(r"<h[2-5]\b[^>]*>(.*?)</h[2-5]>", body, re.I | re.S):
+        title = _cp_title(text)
+        if title:
+            rows.append(dict(id=f"{page_url}#{re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')}", title=title,
+                             url=page_url, location="", posted=""))
+    return rows
+
+
+def careers_page(c):
+    """Generic reader for an employer's own careers page with no supported ATS behind it. Needs 'pages' (careers page
+    URLs). Reads each page and up to CAREERS_PAGE_HOPS of its 'view openings' links on the same host, and keeps
+    JobPosting JSON-LD, links that look like single jobs, and headings; the title filters then drop anything that is
+    not a matching role. Optional 'location' fills rows that carry none (such pages rarely give one). Marked
+    incomplete when a page fails."""
+    jobs, seen, complete = [], set(), True
+    for page_url in c["pages"]:
+        try:
+            raw = http(page_url, raw=True, timeout=40, headers={"User-Agent": BROWSER_UA, "Accept": "text/html"}).decode("utf-8", "ignore")
+        except Exception:
+            complete = False
+            continue
+        pages = [(page_url, raw)]
+        host = urllib.parse.urlparse(page_url).netloc
+        hops = []
+        for href, text in re.findall(r'<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', raw, re.I | re.S):
+            full = urllib.parse.urljoin(page_url, html.unescape(href.strip()))
+            if (urllib.parse.urlparse(full).netloc == host and full not in hops and full.rstrip("/") != page_url.rstrip("/")
+                    and _CP_OPENINGS.search(strip_html(text))):
+                hops.append(full)
+        for link in hops[:CAREERS_PAGE_HOPS]:
+            try:
+                pages.append((link, http(link, raw=True, timeout=30, headers={"User-Agent": BROWSER_UA, "Accept": "text/html"}).decode("utf-8", "ignore")))
+            except Exception:
+                complete = False
+        for url, body in pages:
+            for row in careers_page_rows(url, body):
+                if row["title"] and row["id"] not in seen:
+                    seen.add(row["id"])
+                    if not row["location"] and c.get("location"):
+                        row["location"] = c["location"]
+                    jobs.append(row)
+    return jobs, complete
+
+
 NEOGOV_PAGE_CAP = 30  # 20 rows per page
 
 
@@ -4342,7 +4419,7 @@ FETCH = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=sm
              balyasny=balyasny, tal=tal, amazon=amazon, bofa_campus=bofa_campus,
              dayforce=dayforce, rippling=rippling, careerpuck=careerpuck, sitecore_search=sitecore_search, bamboohr=bamboohr,
              jazzhr=jazzhr, workable=workable, nas_recruitment=nas_recruitment,
-             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, recruitee=recruitee, hiringthing=hiringthing, paycom=paycom, pageup=pageup, zoho_recruit=zoho_recruit, clearcompany=clearcompany, sitemap=sitemap, jsonld_page=jsonld_page, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin,
+             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, recruitee=recruitee, hiringthing=hiringthing, paycom=paycom, pageup=pageup, zoho_recruit=zoho_recruit, clearcompany=clearcompany, sitemap=sitemap, jsonld_page=jsonld_page, careers_page=careers_page, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin,
              gem=gem, hibob=hibob, usajobs=usajobs)
 STALE_ALERT_HOURS = 10  # page shows a red banner when the last scout run is older than this
 FETCH_WORKERS = 12  # fetches are I/O-bound (network wait); parallelizing across companies cuts wall-clock a lot
