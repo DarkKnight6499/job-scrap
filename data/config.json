@@ -6968,7 +6968,10 @@
     "valuation",
     "loss forecasting"
    ],
-   "max_per_term": 100
+   "max_per_term": 100,
+   "aliases": [
+    "Capstone Partners"
+   ]
   },
   {
    "name": "Guardian Life",
@@ -16928,7 +16931,10 @@
     "valuation",
     "loss forecasting"
    ],
-   "max_per_term": 100
+   "max_per_term": 100,
+   "aliases": [
+    "Regional Finance/ Regional Management Corp."
+   ]
   },
   {
    "name": "World Acceptance",
@@ -31247,6 +31253,87 @@
    "uid": "37.001",
    "token": "7312B261593159323F540B91CC4E627313257",
    "host": "https://www.comeet.com/jobs/sunbit/37.001"
+  },
+  {
+   "name": "Air Methods Corporation",
+   "ats": "icims",
+   "hosts": [
+    "careers-airmethods.icims.com"
+   ]
+  },
+  {
+   "name": "Triumph Group",
+   "ats": "successfactors",
+   "host": "careers.triumphgroup.com"
+  },
+  {
+   "name": "99 Ranch Market",
+   "ats": "adp_wfn",
+   "cid": "0fd7741c-bc9b-41f0-b885-05d0937dc2f6"
+  },
+  {
+   "name": "Xometry, Inc.",
+   "ats": "greenhouse",
+   "slug": "xometry"
+  },
+  {
+   "name": "Orsa Credit Union",
+   "ats": "adp_wfn",
+   "cid": "2b7717fa-bc5e-4a0f-9c76-c0ec9b360a76"
+  },
+  {
+   "name": "OSTTRA",
+   "ats": "dayforce",
+   "namespace": "osttrahcm",
+   "board": "CANDIDATEPORTAL"
+  },
+  {
+   "name": "Equinox",
+   "ats": "smartrecruiters",
+   "slug": "equinox"
+  },
+  {
+   "name": "Machina Labs",
+   "ats": "ashby",
+   "slug": "machina-labs"
+  },
+  {
+   "name": "Fair Haven Community Health Care",
+   "ats": "jazzhr",
+   "host": "fairhavencommunityhealthcare.applytojob.com"
+  },
+  {
+   "name": "Sunmark Credit Union",
+   "ats": "ukg",
+   "board": "https://sunmark.rec.pro.ukg.net/SUN1028SUNU/JobBoard/e3a05a0b-6e50-49e3-84e7-d582465c696b"
+  },
+  {
+   "name": "Centric Brands",
+   "ats": "icims",
+   "hosts": [
+    "careers-centricbrands.icims.com"
+   ]
+  },
+  {
+   "name": "Pure Storage",
+   "ats": "greenhouse",
+   "slug": "purestorage"
+  },
+  {
+   "name": "Enerfab",
+   "ats": "jazzhr",
+   "host": "enerfab.applytojob.com"
+  },
+  {
+   "name": "PLZ Corp",
+   "ats": "ukg",
+   "board": "https://recruiting2.ultipro.com/PLZ1000PLZ/JobBoard/a12f577a-8447-4e92-82b4-7475368b7d64"
+  },
+  {
+   "name": "HH Global",
+   "ats": "dayforce",
+   "namespace": "hhglobal",
+   "board": "CANDIDATEPORTAL"
   }
  ],
  "keywords": [
