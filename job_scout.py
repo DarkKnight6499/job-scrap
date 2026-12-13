@@ -1252,6 +1252,22 @@ def _workday_full_location(info):
     return "; ".join(out)
 
 
+FLOOR_AGE_DAYS = 31  # youngest age Workday's "Posted 30+ Days Ago" can mean
+
+
+def _workday_floor(text):
+    return "+" in (text or "") and bool(_RELATIVE_DAYS_RE.search(text))
+
+
+def floor_date(e):
+    """The latest day an undated row can have been posted, when the board listed it as 30+ days old; "" otherwise.
+    Used to sort and filter the row as old. It is a bound, so it is never shown or stored as the posting date."""
+    seen = e.get("posted_floor_on")
+    if e.get("posted") or not seen:
+        return ""
+    return (date.fromisoformat(seen) - timedelta(days=FLOOR_AGE_DAYS)).isoformat()
+
+
 def _workday_posted(text):
     """Workday's postedOn is relative text ("Posted 5 Days Ago", "Posted Today", "Posted 30+ Days
     Ago") not a real date - approximate it as an ISO date so postings can be sorted/filtered by
@@ -1551,7 +1567,8 @@ def workday(c):
             per_site[site] = per_site.get(site, 0) + 1
             out.append(dict(id=path, title=j["title"], location=_workday_location(j.get("locationsText"), path),
                             url=f"{c.get('url_base') or 'https://' + c['host']}/{site}{path}", site=site,
-                            posted=_workday_posted(j.get("postedOn"))))
+                            posted=_workday_posted(j.get("postedOn")),
+                            posted_floor=_workday_floor(j.get("postedOn"))))
         complete = complete and term_complete
     for site, want in expected.items():  # facet slices must add up to the board: a short count means postings the
         if per_site.get(site, 0) < float(c.get("facet_coverage_min", 0.998)) * want:  # facet does not cover (or a mid-read change), never a complete read
@@ -5741,7 +5758,7 @@ def cmd_queue(args):
             # no posted date: rank by when we first saw it instead of letting every undated
             # posting tie and fall through entirely to the keyword-count tiebreak
             try:
-                ordinal = date.fromisoformat(e.get("first_seen") or "").toordinal()
+                ordinal = date.fromisoformat(floor_date(e) or e.get("first_seen") or "").toordinal()
             except ValueError:
                 ordinal = 0
         # low-odds companies (data/low_odds.json) go after everything else, newest first among themselves
@@ -5777,6 +5794,8 @@ def posted_label(e):
         return prefix + "today"
     if posted:
         return prefix + posted
+    if floor_date(e):
+        return "30+ days ago"
     first_seen = e.get("first_seen") or ""
     return f"seen {first_seen[5:]}" if first_seen else "unknown"  # MM-DD, no real posted date to trust
 
@@ -6438,12 +6457,15 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
                             "this posting, not the date it was posted")
         elif posted and e.get("posted_source") == "exact":
             posted_title = "exact date from the source"
+        elif floor_date(e):
+            posted_title = "the source lists this only as Posted 30+ Days Ago"
         else:
             posted_title = "no posting date available from the source - this is when job-scout first discovered it, not when it was actually posted"
         return (
             f'<tr class="{row_class}"{row_title}{exp_data} data-jid="{html.escape(e["id"])}"'
             f' data-jdkey="{hashlib.sha1(e["id"].encode("utf-8")).hexdigest()[:20]}"'
             f' data-posted="{html.escape(posted)}" data-first-seen="{html.escape(first_seen)}"'
+            f' data-floor="{floor_date(e)}"'
             f' data-posted-source="{html.escape(e.get("posted_source") or "")}"{opt_data}>'
             f'<td class="posted" title="{html.escape(posted_title)}">{html.escape(posted_label(e))}</td>'
             f'<td>{html.escape(e["company"])}</td>'
@@ -6674,7 +6696,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
   function setSpring(mode) {{ springMode = mode === 'only' ? 'only' : 'all'; springBtn.checked = springMode === 'only'; }}
 
   function ageDays(tr) {{
-    var iso = tr.getAttribute('data-posted') || tr.getAttribute('data-first-seen');
+    var iso = tr.getAttribute('data-posted') || tr.getAttribute('data-floor') || tr.getAttribute('data-first-seen');
     if (!iso) return null;
     var now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     return Math.round((t0 - new Date(iso + 'T00:00:00')) / 86400000);
@@ -6851,6 +6873,9 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
       var n = daysAgo(posted);
       label = prefix + (n <= 0 ? 'today' : n === 1 ? 'yesterday' : n + 'd ago');
       tr.classList.toggle('today', n <= 0);
+    }} else if (tr.getAttribute('data-floor')) {{
+      label = '30+ days ago';
+      tr.classList.remove('today');
     }} else {{
       var firstSeen = tr.getAttribute('data-first-seen');
       label = firstSeen ? 'seen ' + firstSeen.slice(5) : 'unknown';
@@ -6865,8 +6890,8 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
   document.querySelectorAll('table tbody').forEach(function(tbody) {{
     var trs = Array.prototype.slice.call(tbody.children);
     trs.sort(function(a, b) {{
-      var ka = a.getAttribute('data-posted') || a.getAttribute('data-first-seen') || '';
-      var kb = b.getAttribute('data-posted') || b.getAttribute('data-first-seen') || '';
+      var ka = a.getAttribute('data-posted') || a.getAttribute('data-floor') || a.getAttribute('data-first-seen') || '';
+      var kb = b.getAttribute('data-posted') || b.getAttribute('data-floor') || b.getAttribute('data-first-seen') || '';
       if (ka === kb) return 0;
       if (!ka) return 1;
       if (!kb) return -1;
@@ -7557,6 +7582,7 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
     workday_list = bool(c and c.get("ats") == "workday")
     listed_source = {j["id"]: j.get("posted_source") or ("approx" if workday_list else "exact") for j in jobs if j.get("posted")}
     career = {j["id"]: j["career_url"] for j in jobs if j.get("career_url")}
+    floored = {j["id"] for j in jobs if j.get("posted_floor")}
     today = date.today().isoformat()
     mine = [e for e in queue if e["company"] == name and not _from_handshake(e)]
     open_mine = [e for e in mine if not e.get("closed_on")]
@@ -7569,6 +7595,8 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
         e["miss_count"] = 0
         jid = e["id"].split(":", 1)[1]
         _set_exact_date(e, listed_posted.get(jid, ""), listed_source.get(jid, ""))  # undated or estimated row, exact listing date
+        if jid in floored and not e.get("posted"):
+            e.setdefault("posted_floor_on", today)  # the first day it was seen as 30+, the tightest bound
         if e["id"].split(":", 1)[1] in career:
             e["career_link"] = career[e["id"].split(":", 1)[1]]
         if c and c.get("ats") == "workday":
