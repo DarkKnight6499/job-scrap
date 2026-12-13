@@ -2519,11 +2519,63 @@
    "valuation"
   ],
   "title_exclude_unless": [
-   {"terms": ["accounting analyst"], "unless": ["hedge"]},
-   {"terms": ["systems analyst"], "unless": ["risk", "quant", "quantitative", "treasury", "liquidity", "alm"]},
-   {"terms": ["relationship analyst"], "unless": ["credit"]},
-   {"terms": ["implementation analyst"], "unless": ["investment", "risk"]},
-   {"terms": ["program analyst"], "unless": ["awm", "private bank", "investment", "finance", "financial", "asset", "wealth", "banking", "risk", "quant", "treasury", "credit"]},
+   {
+    "terms": [
+     "accounting analyst"
+    ],
+    "unless": [
+     "hedge"
+    ]
+   },
+   {
+    "terms": [
+     "systems analyst"
+    ],
+    "unless": [
+     "risk",
+     "quant",
+     "quantitative",
+     "treasury",
+     "liquidity",
+     "alm"
+    ]
+   },
+   {
+    "terms": [
+     "relationship analyst"
+    ],
+    "unless": [
+     "credit"
+    ]
+   },
+   {
+    "terms": [
+     "implementation analyst"
+    ],
+    "unless": [
+     "investment",
+     "risk"
+    ]
+   },
+   {
+    "terms": [
+     "program analyst"
+    ],
+    "unless": [
+     "awm",
+     "private bank",
+     "investment",
+     "finance",
+     "financial",
+     "asset",
+     "wealth",
+     "banking",
+     "risk",
+     "quant",
+     "treasury",
+     "credit"
+    ]
+   },
    {
     "terms": [
      "banker"
@@ -9840,7 +9892,28 @@
    "name": "Gopuff",
    "ats": "lever",
    "slug": "gopuff",
-   "title_require": ["treasury", "liquidity", "capital markets", "quantitative", "quant", "market risk", "credit risk", "financial risk", "derivatives", "hedging", "foreign exchange", "fx", "fixed income", "investment", "investments", "asset liability", "model risk", "balance sheet", "financial analyst", "finance analyst"]
+   "title_require": [
+    "treasury",
+    "liquidity",
+    "capital markets",
+    "quantitative",
+    "quant",
+    "market risk",
+    "credit risk",
+    "financial risk",
+    "derivatives",
+    "hedging",
+    "foreign exchange",
+    "fx",
+    "fixed income",
+    "investment",
+    "investments",
+    "asset liability",
+    "model risk",
+    "balance sheet",
+    "financial analyst",
+    "finance analyst"
+   ]
   },
   {
    "name": "Scopely",
@@ -31167,6 +31240,13 @@
    "name": "Wolfe Research",
    "ats": "jazzhr",
    "host": "wolferesearch.applytojob.com"
+  },
+  {
+   "name": "Sunbit",
+   "ats": "comeet",
+   "uid": "37.001",
+   "token": "7312B261593159323F540B91CC4E627313257",
+   "host": "https://www.comeet.com/jobs/sunbit/37.001"
   }
  ],
  "keywords": [
