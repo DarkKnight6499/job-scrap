@@ -31,8 +31,9 @@
  },
  "edwardjones": {
   "name": "Edward Jones",
-  "date": "2026-11-10",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://careers.edwardjones.com/ ; Symphony Talent (CWS) front end, no adapter; very large home-office finance hiring (St. Louis, Tempe)"
  },
  "archer": {
   "name": "Archer",
@@ -678,8 +679,9 @@
  },
  "hudsonbaycapital": {
   "name": "Hudson Bay Capital",
-  "date": "2026-11-10",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.hudsonbaycapital.com/careers ; email only (careers@), no listings"
  },
  "msdpartners": {
   "name": "MSD Partners",
@@ -724,8 +726,9 @@
  },
  "centerviewpartners": {
   "name": "Centerview Partners",
-  "date": "2026-11-22",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.centerviewpartners.com/careers ; NY investment bank analyst and associate recruiting"
  },
  "rothschildco": {
   "name": "Rothschild & Co",
@@ -806,8 +809,9 @@
  },
  "lloydsbankinggroup": {
   "name": "Lloyds Banking Group",
-  "date": "2026-11-10",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://lbg.wd3.myworkdayjobs.com/LBG_Careers ; Workday, NY corporate markets presence; dry run blocked by 429 bot challenge, retry later"
  },
  "unicredit": {
   "name": "UniCredit",
@@ -1388,8 +1392,9 @@
  },
  "silverpointcapital": {
   "name": "Silver Point Capital",
-  "date": "2026-11-10",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.silverpointcapital.com/careers/ ; investment analyst roles, application form or email"
  },
  "sculptor": {
   "name": "Sculptor",
@@ -2033,8 +2038,9 @@
  },
  "gqgpartners": {
   "name": "GQG Partners",
-  "date": "2026-11-17",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://gqg.csod.com/ATS/careersite/da.aspx?site=1&c=gqg ; CSOD; local dry run failed on SSL certificate verification"
  },
  "sanfranciscostateuniversity": {
   "name": "San Francisco State University",
@@ -2614,9 +2620,9 @@
  },
  "progressive": {
   "name": "Progressive",
-  "date": "2026-11-20",
+  "date": "2026-12-13",
   "found": null,
-  "note": "no_supported_url"
+  "note": "no supported board; https://www.progressive.com/careers/our-teams/finance-and-accounting ; finance, treasury analyst and FP&A-type roles; careers.progressive.com returns 403 to scripts"
  },
  "sentryinsurance": {
   "name": "Sentry Insurance",
@@ -3300,9 +3306,9 @@
  },
  "klarna": {
   "name": "Klarna",
-  "date": "2026-11-20",
+  "date": "2026-12-13",
   "found": null,
-  "note": "no_supported_url"
+  "note": "no supported board; https://jobs.deel.com/job-boards/klarna ; Deel job board, no adapter"
  },
  "sternbrothersco": {
   "name": "Stern Brothers & Co.",
@@ -7606,8 +7612,9 @@
  },
  "royalbusinessbank": {
   "name": "Royal Business Bank",
-  "date": "2026-11-20",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://royalbusinessbankusa.com/careers/ ; form plus LinkedIn/Indeed links"
  },
  "alerusfinancial": {
   "name": "Alerus Financial",
@@ -8176,8 +8183,9 @@
  },
  "simplifyassetmanagement": {
   "name": "Simplify Asset Management",
-  "date": "2026-11-20",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.simplify.us/careers ; own job pages; ETF trading operations and fund accounting roles"
  },
  "paceradvisors": {
   "name": "Pacer Advisors",
@@ -8757,8 +8765,9 @@
  },
  "cifcassetmanagement": {
   "name": "CIFC Asset Management",
-  "date": "2026-11-20",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://cifc.com/about/careers-at-cifc ; postings go through LinkedIn"
  },
  "bridgeinvestmentgroup": {
   "name": "Bridge Investment Group",
@@ -17619,13 +17628,15 @@
  },
  "atlanticus": {
   "name": "Atlanticus",
-  "date": "2026-11-22",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.atlanticus.com/careers/ ; Paycom board (no repo adapter); Atlanta consumer credit"
  },
  "lmrpartners": {
-  "name": "Lmr Partners",
-  "date": "2026-11-22",
-  "found": null
+  "name": "LMR Partners",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.lmrpartners.com/careers ; custom page; investment risk and quant research roles"
  },
  "sunrisefutures": {
   "name": "Sunrise Futures",
@@ -17819,8 +17830,9 @@
  },
  "mercuriaenergy": {
   "name": "Mercuria Energy",
-  "date": "2026-11-22",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://mercuria.com/careers/ ; Greenwich CT middle office and trading support roles; vacancies posted on own site and LinkedIn"
  },
  "johnsonfinancialgroup": {
   "name": "Johnson Financial Group",
@@ -21454,8 +21466,9 @@
  },
  "dualitascapitalmanagement": {
   "name": "Dualitas Capital Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.dualitascapital.co/careers.html ; own static page; trading operations analyst and quant developer openings (those read were Asia based; US openings not confirmed)"
  },
  "orbimedadvisors": {
   "name": "Orbimed Advisors",
@@ -21664,8 +21677,9 @@
  },
  "freightinvestorservices": {
   "name": "Freight Investor Services",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://freightinvestorservices.zohorecruit.eu/jobs/Careers ; Zoho Recruit, no adapter"
  },
  "lovellminnick": {
   "name": "Lovell Minnick",
@@ -21744,8 +21758,9 @@
  },
  "qatalystpartners": {
   "name": "Qatalyst Partners",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://qatalyst.com/ ; email only (uscareers@), no listings"
  },
  "qmscapitalmanagement": {
   "name": "QMS Capital Management",
@@ -21869,8 +21884,9 @@
  },
  "firsttechnologyfederalcreditunion": {
   "name": "First Technology Federal Credit Union",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://firsttechfedcareers.ttcportals.com/ ; Jibe-style portal, returns bot-challenge 403; an old Jobvite board is empty"
  },
  "alkeoncapitalmanagement": {
   "name": "Alkeon Capital Management",
@@ -23235,8 +23251,9 @@
  },
  "orchestrade": {
   "name": "Orchestrade",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.orchestrade.com/careers/ ; capital markets software; business, technical and quantitative analyst postings, US locations not confirmed"
  },
  "lafayettesquareholding": {
   "name": "Lafayette Square Holding",
@@ -23701,8 +23718,9 @@
  },
  "credicorpcapital": {
   "name": "Credicorp Capital",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.carrerascredicorpcapital.com/ ; HireHive postings seen in search (Miami), board returned no readable listings"
  },
  "builtwellbank": {
   "name": "Builtwell Bank",
@@ -24157,8 +24175,9 @@
  },
  "fulcrumassetmanagement": {
   "name": "Fulcrum Asset Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://fulcrumasset.com/about-us/careers/ ; own page with a Quantitative Analyst posting; office of that role not confirmed"
  },
  "unitedams": {
   "name": "United AMS",
@@ -24342,9 +24361,10 @@
   "found": null
  },
  "zaisgroup": {
-  "name": "Zais Group",
-  "date": "2026-12-12",
-  "found": null
+  "name": "ZAIS Group",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.zaisgroup.com/careers.html ; Contact form only; structured credit analyst roles seen on third-party boards"
  },
  "mccannyanholdings": {
   "name": "McCann Yan Holdings",
@@ -24584,8 +24604,9 @@
  },
  "angeloakcapitaladvisors": {
   "name": "Angel Oak Capital Advisors",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.paycomonline.net/v4/ats/web.php/jobs?jobSearchSettingsId=595&clientkey=9FD670687B0D23E82C1272BF75BA93B0 ; Paycom, no adapter"
  },
  "dechengcapitalsv": {
   "name": "Decheng Capital Sv",
@@ -24825,8 +24846,9 @@
  },
  "alignedclimatecapital": {
   "name": "Aligned Climate Capital",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://alignedclimatecapital.com/careers/ ; New York; Analyst, Investor Relations and Operations posting on page"
  },
  "axqcapital": {
   "name": "AXQ Capital",
@@ -25509,8 +25531,9 @@
  },
  "texasmunicipalretirementsystem": {
   "name": "Texas Municipal Retirement System",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.paycomonline.net/v4/ats/web.php/jobs?clientkey=57BD7A3FB6AF155BF42E684FBDEAEB8A ; Paycom, no adapter"
  },
  "taiyopacificpartners": {
   "name": "Taiyo Pacific Partners",
@@ -25674,8 +25697,9 @@
  },
  "brigadecapitalmanagement": {
   "name": "Brigade Capital Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://brigadecapital.com/careers ; New York credit manager; Associate, CLO Operations posting on page"
  },
  "fig": {
   "name": "Fig",
@@ -26060,8 +26084,9 @@
  },
  "mercedesbenzfinancialservices": {
   "name": "Mercedes-Benz Financial Services",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://jobs.mercedes-benz.com/ ; custom group portal (from search results, not fetched)"
  },
  "plugandplay": {
   "name": "Plug and Play",
@@ -27020,8 +27045,9 @@
  },
  "patientcapitalmanagement": {
   "name": "Patient Capital Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://patientcapitalmanagement.com/careers ; Baltimore; Research Analyst mentioned on page"
  },
  "collegeavenuestudentloans": {
   "name": "College Avenue Student Loans",
@@ -27322,8 +27348,9 @@
  },
  "newedgecapitalgroup": {
   "name": "NewEdge Capital Group",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.newedgecapitalgroup.com/careers/ ; own page lists VP and wealth strategy roles"
  },
  "statacapitali": {
   "name": "Stata Capital I",
@@ -28637,8 +28664,9 @@
  },
  "chainbridgebank": {
   "name": "Chain Bridge Bank",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.chainbridgebank.com/connect-with-us/contact/careers ; Own pages, apply by email; small number of bank finance and operations roles"
  },
  "selfreliancefederalcreditunion": {
   "name": "Selfreliance Federal Credit Union",
@@ -29063,8 +29091,9 @@
  },
  "balbeccapital": {
   "name": "Balbec Capital",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://balbec.com/careers/ ; NY and Alpharetta investment and accounting roles, email applications; 403 to scripts"
  },
  "advantagecapital": {
   "name": "Advantage Capital",
@@ -29381,8 +29410,9 @@
  },
  "zacksinvestmentmanagement": {
   "name": "Zacks Investment Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.zacks.com/careers.php ; own page, apply by email (from search results, not fetched)"
  },
  "dasbanq": {
   "name": "Dasbanq",
@@ -29482,8 +29512,9 @@
  },
  "soferadvisors": {
   "name": "Sofer Advisors",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://soferadvisors.com/about-us/careers/ ; valuation firm; Valuations Analyst posting on page"
  },
  "associatesininsuranceconceptservices": {
   "name": "Associates In Insurance Concept Services",
@@ -29702,8 +29733,9 @@
  },
  "rapyd": {
   "name": "Rapyd",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.rapyd.net/company/careers-search/ ; custom fintech careers page; US hiring not confirmed"
  },
  "victoryparkcapitaladvisors": {
   "name": "Victory Park Capital Advisors",
@@ -30094,8 +30126,9 @@
  },
  "rtxfintechresearch": {
   "name": "RTX Fintech & Research",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://app.trinethire.com/companies/656577-rtx-fintech-research-llc/jobs ; TriNet Hire, no adapter"
  },
  "sdcprivateequity": {
   "name": "SDC Private Equity",
@@ -30109,8 +30142,9 @@
  },
  "325capital": {
   "name": "325 Capital",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.325capital.com/about/careers ; New York investment firm; Research Associate posting on page"
  },
  "colchesterpartners": {
   "name": "Colchester Partners",
@@ -30245,8 +30279,9 @@
  },
  "concoracredit": {
   "name": "Concora Credit",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://about.concoracredit.com/careers ; Paycom board (no repo adapter); consumer credit company with many openings"
  },
  "ullicoinvestmentadvisors": {
   "name": "Ullico Investment Advisors",
@@ -30380,8 +30415,9 @@
  },
  "reverecapitalmanagement": {
   "name": "Revere Capital Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.reverecapital.com/careers/ ; VP Asset Management, real estate credit; apply by email or LinkedIn"
  },
  "ustechnologyworld": {
   "name": "US Technology World",
@@ -30710,8 +30746,9 @@
  },
  "syncarphacapital": {
   "name": "Syncarpha Capital",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://syncarpha.com/careers/ ; Own WordPress job pages; Financial Analyst, Director Project Finance"
  },
  "investcorpinternational": {
   "name": "Investcorp International",
@@ -31040,8 +31077,9 @@
  },
  "bradescobank": {
   "name": "Bradesco Bank",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://bradescobank.com/en/careers/ ; custom page with individual postings, Coral Gables FL"
  },
  "eruditetrading": {
   "name": "Erudite Trading",
@@ -31115,13 +31153,15 @@
  },
  "pegasustechventures": {
   "name": "Pegasus Tech Ventures",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.pegasustechventures.com/careers ; San Jose VC; Accounting Analyst posting on page"
  },
  "myciowealthpartners": {
   "name": "MyCIO Wealth Partners",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://myciowp.com/careers/ ; Financial Planning Analyst opening listed; apply by email"
  },
  "platanusholding": {
   "name": "Platanus Holding",
@@ -31175,8 +31215,9 @@
  },
  "heartlandcreditunion": {
   "name": "Heartland Credit Union",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://heartlandcu.org/about-us/careers/ ; Hutchinson KS; Financial Analyst posting on page"
  },
  "deviationcapital": {
   "name": "Deviation Capital",
@@ -33194,5 +33235,101 @@
   "date": "2026-12-13",
   "found": "lever great-gray-group",
   "note": "12 jobs verified 2026-12-13"
+ },
+ "apgassetmanagementus": {
+  "name": "APG Asset Management US",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://werkenbij.apg.nl/en/job-openings ; Own site; finance, risk and investment roles, US ones apply by email"
+ },
+ "ardeapartners": {
+  "name": "Ardea Partners",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.ardeapartners.com/careers ; Analyst internship programme in New York, no job board seen"
+ },
+ "cbreinvestmentmanagement": {
+  "name": "CBRE Investment Management",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://careers.cbre.com/en_US/careers/SearchJobs ; Avature (not custom), answers automated requests with HTTP 202 and no content, so not verified"
+ },
+ "acorecapital": {
+  "name": "ACORE Capital",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://acorecapital.com/positions/ ; own position pages; analyst/associate and investor relations roles"
+ },
+ "crowholdings": {
+  "name": "Crow Holdings",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.crowholdings.com/careers/ ; own career pages; mostly compliance and corporate roles"
+ },
+ "victoryparkcapital": {
+  "name": "Victory Park Capital",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.victoryparkcapital.com/careers/ ; Paychex AppOne, no adapter"
+ },
+ "crisil": {
+  "name": "CRISIL",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://career.crisil.com/crisil/ ; own job portal of the S&P Global subsidiary; finance research and risk hiring expected, US openings not read"
+ },
+ "miax": {
+  "name": "MIAX",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.miaxglobal.com/company/about/careers ; Princeton options exchange; financial surveillance and tech roles, apply by email"
+ },
+ "tokiomarinenorthamericaservices": {
+  "name": "Tokio Marine North America Services",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://careers.tmnas.com/ ; finance and accounting shared services in Bala Cynwyd; Cloudflare challenge blocks scripts"
+ },
+ "volkswagengroupvwcredit": {
+  "name": "Volkswagen Group (VW Credit)",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://jobs.volkswagen-group.com/VWFS ; SuccessFactors; Reston FP&A and insurance finance roles; local dry run failed on SSL certificate verification"
+ },
+ "lombardodier": {
+  "name": "Lombard Odier",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://lombardodier.wd3.myworkdayjobs.com/Lombard_Odier_Careers ; Workday, NY asset management entity; dry run blocked by 429 bot challenge, retry later"
+ },
+ "payroc": {
+  "name": "Payroc",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://recruiterflow.com/payroc/jobs ; Recruiterflow (no repo adapter)"
+ },
+ "rothschildcofivearrows": {
+  "name": "Rothschild & Co (Five Arrows)",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.rothschildandco.com/en/careers/experienced-professionals/five-arrows/ ; NY experienced-hire vacancies; only the campus board is tracked"
+ },
+ "massprim": {
+  "name": "Mass PRIM",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.mapension.com/careers/ ; Boston public pension investment roles"
+ },
+ "healthcarerealty": {
+  "name": "Healthcare Realty",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.healthcarerealty.com/careers/ ; Nashville corporate finance and FP&A roles, email applications; 403 to scripts"
+ },
+ "nanhuausa": {
+  "name": "Nanhua USA",
+  "date": "2026-12-13",
+  "found": null,
+  "note": "no supported board; https://www.nanhua-usa.com ; Chicago FCM risk, compliance and accounting roles seen on job boards; no ATS found"
  }
 }
