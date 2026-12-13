@@ -119,6 +119,8 @@ SCRIPT = r"""<style>
         if (n.nodeType !== 1) return;
         if (n.tagName === 'TR') watch(n); else sweep(n);
       });
+      // the compact page drops rows on every filter change; stop observing them so they can be freed
+      if (io) Array.prototype.forEach.call(m.removedNodes, function(n) { if (n.tagName === 'TR') io.unobserve(n); });
     });
   }).observe(document.body, {subtree: true, childList: true});
   sweep(document);
