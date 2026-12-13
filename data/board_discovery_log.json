@@ -6285,9 +6285,9 @@
  },
  "pathfinderbancorp": {
   "name": "Pathfinder Bancorp",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "paylocity https://recruiting.paylocity.com/recruiting/jobs/All/0462cc8f-a979-4105-b05f-0a785cdfcb1c/Pathfinder-Bank",
+  "note": "ats_directory.py: website https://pathfinderbank.com/ (lca_email) directory row '' (name match)"
  },
  "openlending": {
   "name": "Open Lending",
@@ -17769,9 +17769,10 @@
   "note": "16 jobs verified 2026-12-13"
  },
  "ccficompanies": {
-  "name": "Ccfi Companies",
-  "date": "2026-11-22",
-  "found": null
+  "name": "CCFI Companies",
+  "date": "2026-12-13",
+  "found": "icims ['field-tmxfinancefamily.icims.com']",
+  "note": "ats_directory.py: website https://ccfi.com/ (lca_email) directory row '' (name match)"
  },
  "mscience": {
   "name": "M Science",
@@ -22443,8 +22444,9 @@
  },
  "sedgwickclaimsmanagementservices": {
   "name": "Sedgwick Claims Management Services",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday sedgwick.wd1.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://sedgwick.com/ (lca_email) directory row '' (name match)"
  },
  "jasperridgepartners": {
   "name": "Jasper Ridge Partners",
@@ -22618,8 +22620,9 @@
  },
  "jennisonassociates": {
   "name": "Jennison Associates",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "board is Prudential's, polled already"
  },
  "khawk": {
   "name": "Khawk",
@@ -23236,8 +23239,9 @@
  },
  "australiaandnewzealandbankinggroup": {
   "name": "Australia And New Zealand Banking Group",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "board is ANZ's, polled already"
  },
  "kuramocapitalmanagement": {
   "name": "Kuramo Capital Management",
@@ -23920,8 +23924,9 @@
  },
  "axcessfinancialservices": {
   "name": "Axcess Financial Services",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday cngholdingsinc.wd5.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://cng.com/ (lca_email) directory row '' (name match)"
  },
  "lewisclarkequitypartners": {
   "name": "Lewis & Clark Equity Partners",
@@ -24373,8 +24378,9 @@
  },
  "cardoneventures": {
   "name": "Cardone Ventures",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "ukg https://cardoneventures.rec.pro.ukg.net/CAR1508CVEN/JobBoard/2e50fbf2-8e6e-4c50-b106-e5f325d720b8",
+  "note": "ats_directory.py: website https://cardoneventures.com/ (lca_email) directory row '' (name match)"
  },
  "4sbaypartners": {
   "name": "4S Bay Partners",
@@ -24404,8 +24410,9 @@
  },
  "frontlineinsurancemanagers": {
   "name": "Frontline Insurance Managers",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "adp_wfn 5b8f22a5-62c6-48a6-83a1-05524c5316bc",
+  "note": "ats_directory.py: website https://frontlineinsurance.com/ (lca_email) directory row '' (name match)"
  },
  "globeflexcapital": {
   "name": "GlobeFlex Capital",
@@ -25059,8 +25066,9 @@
  },
  "chsusmanagement": {
   "name": "CHS US Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "successfactors careers.chsinc.com",
+  "note": "ats_directory.py: website https://chsinc.com/ (lca_email) directory row '' (name match)"
  },
  "secfi": {
   "name": "Secfi",
@@ -25109,8 +25117,9 @@
  },
  "euronextfx": {
   "name": "Euronext FX",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday hrhub.wd3.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://euronext.com/ (lca_email) directory row '' (name match)"
  },
  "multicoincapitalmanagement": {
   "name": "Multicoin Capital Management",
@@ -26720,8 +26729,9 @@
  },
  "ouroglobal": {
   "name": "Ouro Global",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "ashby Netspend-Careers-Page",
+  "note": "ats_directory.py: website https://netspend.com/ (lca_email) directory row '' (name match)"
  },
  "verofinancetechnologies": {
   "name": "Vero Finance Technologies",
@@ -27046,8 +27056,9 @@
  },
  "newmarketinvestmentmanagement": {
   "name": "Newmarket Investment Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "ukg https://recruiting.ultipro.com/ETH1000ETHYL/JobBoard/e0732649-2ded-43fc-9866-bec7e7dedb3d",
+  "note": "ats_directory.py: website https://newmarket.com/ (lca_email) directory row '' (name match)"
  },
  "alkaoakspartners": {
   "name": "Alka Oaks Partners",
@@ -27153,8 +27164,9 @@
  },
  "moomoofinancial": {
   "name": "Moomoo Financial",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workable moomoo",
+  "note": "ats_directory.py: website https://moomoo.com/ (lca_email) directory row '' (name match)"
  },
  "cinchhomeservices": {
   "name": "Cinch Home Services",
@@ -27264,8 +27276,9 @@
  },
  "ascentholding": {
   "name": "Ascent Holding",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "paylocity https://recruiting.paylocity.com/recruiting/jobs/All/f560361c-4446-4fd5-8543-0c06bab7283e/Goal-Structured-Launch-Turnstile-Capital",
+  "note": "ats_directory.py: website https://ascentfunding.com/ (lca_email) directory row '' (name match)"
  },
  "abramsbisoninvestment": {
   "name": "Abrams Bison Investment",
@@ -27659,8 +27672,9 @@
  },
  "arabbankingcorporationbsc": {
   "name": "Arab Banking Corporation B.S.C",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "jazzhr bankabc.applytojob.com",
+  "note": "ats_directory.py: website https://bank-abc.com/ (lca_email) directory row '' (name match)"
  },
  "pancapitalmultistrategymanagement": {
   "name": "Pan Capital Multi-Strategy Management",
@@ -28426,8 +28440,9 @@
  },
  "bciny": {
   "name": "Bci Ny",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday bci.wd10.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://bci.ca/ (lca_email) directory row '' (name match)"
  },
  "incommodities": {
   "name": "In Commodities",
@@ -33469,5 +33484,17 @@
   "date": "2026-12-13",
   "found": "paylocity https://recruiting.paylocity.com/recruiting/jobs/All/5b273a87-9d89-4524-a01c-ea292c036c32/Sunflower-Bank-NA",
   "note": "ats_directory.py: website https://www.firstfoundationinc.com/careers (not covered list) directory row '' (name match)"
+ },
+ "universityofsoutherncalifornia": {
+  "name": "University of Southern California",
+  "date": "2026-12-13",
+  "found": "workday usc.wd5.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://usc.edu/ (lca_email) directory row '' (name match)"
+ },
+ "coldspringharborlaboratory": {
+  "name": "Cold Spring Harbor Laboratory",
+  "date": "2026-12-13",
+  "found": "workday cshl.wd12.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://cshl.edu/ (lca_email) directory row '' (name match)"
  }
 }
