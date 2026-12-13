@@ -29,9 +29,12 @@ OUT = DATA / "not_covered_links.json"
 SOURCES = (HERE / "website_candidates.json", DATA / "lca_employer_domains.json")
 WORKERS = 8
 
-# Link text or address that reads like a careers page; strongest first.
-STRONG = re.compile(r"career|jobs?\b|join[- ]?(our[- ]?)?(us|team)|work[- ]?(with|for)[- ]?us|employment|opportunit|hiring",
-                    re.I)
+# A careers link: its address or its text reads like a careers page. Bare "opportunities" is left out because
+# fund sites use it for investment pages.
+PATH_WORDS = re.compile(r"career|jobs?\b|join[-_]?(us|our[-_]?team|the[-_]?team)|employment|hiring|vacanc|work[-_]?(with|for)[-_]?us",
+                        re.I)
+TEXT_WORDS = re.compile(r"career|\bjobs?\b|join (us|our team|the team)|employment|we.re hiring|vacanc|work (with|for) us|"
+                        r"open (positions|roles)|job opportunit", re.I)
 SKIP = re.compile(r"\.(pdf|jpe?g|png|docx?)$|mailto:|tel:|linkedin\.com|facebook\.com|twitter\.com|x\.com/|instagram\.com|"
                   r"youtube\.com|glassdoor\.|indeed\.com", re.I)
 GUESS_PATHS = ("/careers", "/careers/", "/about/careers", "/about-us/careers", "/company/careers", "/jobs", "/join-us",
@@ -70,7 +73,7 @@ def career_links(base, page):
         label = re.sub(r"<[^>]+>", " ", text)
         if not u.startswith("http") or SKIP.search(u) or u in seen:
             continue
-        if STRONG.search(urllib.parse.urlsplit(u).path) or STRONG.search(label):
+        if PATH_WORDS.search(urllib.parse.urlsplit(u).path) or TEXT_WORDS.search(label):
             seen.add(u)
             (own if same_site(base, u) else other).append(u)
     return own + other

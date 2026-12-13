@@ -50,3 +50,8 @@ def test_merge_reads_link_lines(tmp_path, monkeypatch):
     cl.main(["merge", str(log)])
     import json
     assert json.loads(out.read_text())["links"] == {"A": {"url": "https://a.com/careers", "kind": "careers", "from": "x"}}
+
+
+def test_investment_opportunities_link_is_not_careers():
+    page = '<a href="/solutions/">Opportunities</a><a href="/how-opportunities-are-made">Our approach</a>'
+    assert cl.career_links("https://fund.com/", page) == []
