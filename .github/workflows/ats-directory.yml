@@ -1,0 +1,63 @@
+name: ats-directory
+
+# Proves the boards ats_directory.py matched for the Not covered employers in open ATS company directories on GitHub
+# (stapply ats-scrapers, upstreamit, job-board-aggregator; all MIT). Each candidate is fetched with job_scout's own
+# fetcher across 12 shards; the combined report (best proven board per employer) is committed back to the branch.
+# Report only: boards go into config.json with "python ats_directory.py apply ats_directory_report.txt" and a PR.
+# Start: python ats_directory.py match, commit data/ats_directory_candidates.json to a claude/ats-directory* branch.
+on:
+  push:
+    branches: ["claude/ats-directory*"]
+    paths: ["data/ats_directory_candidates.json", "ats_directory.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: timeout 50m python -u ats_directory.py prove --shard ${{ matrix.shard }}/12 | tee prove.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prove-${{ matrix.shard }}
+          path: prove.log
+
+  combine:
+    needs: prove
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: prove-*
+          path: shards
+      - name: Combine
+        run: |
+          cat shards/prove-*/prove.log > ats_directory_prove.log
+          python ats_directory.py report ats_directory_prove.log | tee ats_directory_report.txt
+          head -1 ats_directory_report.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the report to the branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -f ats_directory_prove.log ats_directory_report.txt
+          git commit -m "ATS directory prove report [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
+          exit 1
