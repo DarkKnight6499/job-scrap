@@ -2628,8 +2628,9 @@
  },
  "sentryinsurance": {
   "name": "Sentry Insurance",
-  "date": "2026-11-20",
-  "found": "workday SentryCareers"
+  "date": "2026-12-13",
+  "found": "workday sentryinsurance.wd1.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://www.dairylandinsurance.com (not covered list) directory row '' (name match)"
  },
  "federalreservebankofphiladelphia": {
   "name": "Federal Reserve Bank of Philadelphia",
@@ -2656,9 +2657,9 @@
  },
  "kinsaleinsurance": {
   "name": "Kinsale Insurance",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "ukg https://recruiting.ultipro.com/KIN1009KINMA/JobBoard/6aefd236-d009-4627-bfe3-a26e76467d51",
+  "note": "ats_directory.py: website https://www.kinsaleins.com/ (not covered list) directory row '' (name match)"
  },
  "rlicorp": {
   "name": "RLI Corp",
@@ -4579,9 +4580,9 @@
  },
  "securitynationalbankofomaha": {
   "name": "Security National Bank of Omaha",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "adp_wfn 347c094d-8195-4bb0-91e1-ee13d524b6c8",
+  "note": "ats_directory.py: website https://securitynational.bank/content.php?page=Careers (not covered list) directory row '' (name match)"
  },
  "southsidebank": {
   "name": "Southside Bank",
@@ -4902,9 +4903,9 @@
  },
  "rhodeislandhousing": {
   "name": "Rhode Island Housing",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "adp_wfn 25b512b3-b725-4bc6-9f6b-56b4f96f792f",
+  "note": "ats_directory.py: website https://osa.rihousing.com/ (not covered list) directory row '' (name match)"
  },
  "lendmarkfinancialservices": {
   "name": "Lendmark Financial Services",
@@ -33462,5 +33463,11 @@
   "date": "2026-12-13",
   "found": "taleo tcnj.taleo.net",
   "note": "ats_directory.py: stapply directory row 'The College of New Jersey' (name match)"
+ },
+ "sunflowerbank": {
+  "name": "Sunflower Bank",
+  "date": "2026-12-13",
+  "found": "paylocity https://recruiting.paylocity.com/recruiting/jobs/All/5b273a87-9d89-4524-a01c-ea292c036c32/Sunflower-Bank-NA",
+  "note": "ats_directory.py: website https://www.firstfoundationinc.com/careers (not covered list) directory row '' (name match)"
  }
 }
