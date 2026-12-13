@@ -8,7 +8,8 @@ data/not_covered_links.json:
 
 Employers with no known website get no entry; the page gives them a web search for "<name> careers" instead and
 marks it as a search. Home pages come from unsupported.json's url, website_candidates.json (FDIC, SEC adviser list,
-Wikidata) and data/lca_employer_domains.json (H-1B filing email domains).
+Wikidata), data/lca_employer_domains.json (H-1B filing email domains) and data/guessed_websites.json
+(guess_websites.py).
 
     python careers_links.py homepages --out homepages.json        # who has a website, and which
     python careers_links.py find homepages.json --shard 0/10       # LINK lines: name, careers page (needs the web)
@@ -26,7 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 OUT = DATA / "not_covered_links.json"
-SOURCES = (HERE / "website_candidates.json", DATA / "lca_employer_domains.json")
+SOURCES = (HERE / "website_candidates.json", DATA / "lca_employer_domains.json", DATA / "guessed_websites.json")
 WORKERS = 8
 
 # A careers link: its address or its text reads like a careers page. Bare "opportunities" is left out because
