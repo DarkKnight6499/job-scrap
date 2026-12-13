@@ -176,6 +176,10 @@ def test_scout_merges_recruiter_rows_once(monkeypatch, tmp_path):
     assert [e["id"] for e in queue] == ["recruiter:selby-1"]
     assert queue[0]["source"] == js.RECRUITER_SOURCE and queue[0]["state"] == "new"
     assert js.platform_of(queue[0], {}) == "Recruiter"
+    assert queue[0]["experience"] is None  # readers compare it with numbers
+    queue[0]["experience"] = "Unclear"
+    js._merge_recruiter(queue, cfg, counts)
+    assert queue[0]["experience"] is None
 
     js._drop_location_filtered(queue, cfg["filters"], counts)  # an unknown place is not a rejected one
     assert len(queue) == 1

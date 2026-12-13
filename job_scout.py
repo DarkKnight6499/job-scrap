@@ -7971,7 +7971,7 @@ def _merge_handshake(queue, cfg, counts):
             link=r.get("link", ""), posted=r.get("posted", ""), posted_source="exact" if r.get("posted") else "",
             posted_reverified=False, description_status=r.get("description_status", "failed"), site=None,
             source=HANDSHAKE_SOURCE, first_seen=today, sponsorship_status=spons, sponsorship_evidence=evidence,
-            experience=r.get("experience", "Unclear"), experience_evidence=r.get("experience_evidence", ""),
+            experience=r.get("experience"), experience_evidence=r.get("experience_evidence", ""),
             salary=r.get("salary_range") or "Unclear", salary_evidence=r.get("salary_evidence", ""),
             kw_hits=r.get("kw_hits", []),
             state={"Blocked": "auto_blocked", "OPT Only": "opt_only"}.get(spons, "new"), first_run=False,
@@ -7997,6 +7997,9 @@ def _merge_recruiter(queue, cfg, counts):
     queue[:] = [e for e in queue if not (e.get("source") == RECRUITER_SOURCE and e.get("state") in HANDSHAKE_OPEN
                                          and not passes(e["role"], e.get("location", ""), e.get("link", "")))]
     counts["recruiter_filtered"] = untouched - len(queue)
+    for e in queue:  # experience is a number or None; rows queued on 2026-12-13 carry the text "Unclear"
+        if isinstance(e.get("experience"), str):
+            e["experience"] = None
     ids = {e["id"] for e in queue}
     links = {identity_lib.normalize_link(e.get("link")) for e in queue if e.get("link")}
     today = date.today().isoformat()
@@ -8014,7 +8017,7 @@ def _merge_recruiter(queue, cfg, counts):
             id=eid, company=r["company"], role=r["title"], location=r.get("location", ""), link=r.get("link", ""),
             posted=r.get("posted", ""), posted_source=("exact" if r.get("source") == "madisondavis-rss" else "approx") if r.get("posted") else "", posted_reverified=False,
             description_status="failed", site=None, source=RECRUITER_SOURCE, first_seen=today,
-            sponsorship_status=spons, sponsorship_evidence=evidence, experience="Unclear", experience_evidence="",
+            sponsorship_status=spons, sponsorship_evidence=evidence, experience=None, experience_evidence="",
             salary=r.get("salary") or "Unclear", salary_evidence="", kw_hits=[],
             state={"Blocked": "auto_blocked", "OPT Only": "opt_only"}.get(spons, "new"), first_run=False,
             last_seen_live=None, miss_count=0, closed_on=None, closed_reason=None, repost_count=0, repost_of=None,
