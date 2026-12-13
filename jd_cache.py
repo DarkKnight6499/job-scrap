@@ -35,7 +35,6 @@ def fetch_text(entry, c, board_cache):
         if c["name"] not in board_cache:
             board_cache[c["name"]] = (job_scout.lever if c["ats"] == "lever" else job_scout.ashby)(c)[0]
         return next((j.get("desc", "") for j in board_cache[c["name"]] if str(j["id"]) == job_id), "")
-    last = ""
     for attempt in range(3):  # session-based sites fail intermittently
         try:
             text, _, _ = job_scout.describe(c, {"id": job_id, "site": entry.get("site"), "url": entry.get("link"),
@@ -43,8 +42,8 @@ def fetch_text(entry, c, board_cache):
                                                    "career_url": entry.get("career_link")})
             if text:
                 return text
-        except Exception as e:  # noqa: BLE001
-            last = str(e)
+        except Exception:  # noqa: BLE001
+            pass
         time.sleep(1.5)
     return ""
 
@@ -62,7 +61,6 @@ def probe(n):
         if c and len(by_ats.setdefault(c["ats"], [])) < n:
             by_ats[c["ats"]].append((e, c))
     jobs = [(a, e, c) for a, lst in by_ats.items() for e, c in lst]
-    bad = {}
     cache = {}
 
     def one(t):

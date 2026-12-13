@@ -1,5 +1,4 @@
 """Offline tests for the 2026-10-12 fetchers (Eightfold PCSX, Rippling, CareerPuck, Sitecore Search): canned responses stand in for http()."""
-import json
 from unittest import mock
 
 import job_scout as js

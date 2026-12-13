@@ -1,7 +1,6 @@
 """Offline tests: terms page past max_per_term to the reported total, and a posting the list diff missed
 is only closed when its own lookup says it is gone."""
 import urllib.error
-from datetime import date
 from unittest import mock
 
 import job_scout as js

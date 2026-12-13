@@ -251,7 +251,6 @@ def test_closure_waits_for_a_day_after_last_sighting():
 
 
 def test_prune_writes_tombstones_and_recall_skips_them(tmp_path, monkeypatch):
-    import argparse
     monkeypatch.setattr(js, "HOME", tmp_path)
     queue = [_old_entry("X", closed_on="2026-10-02")]
     counts = {}
