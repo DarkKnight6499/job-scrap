@@ -264,10 +264,11 @@ def page_reqs(name, url, text, known, by_req):
 
 
 def known_ids(name, state, queue):
-    """Workday ids the scout already holds for one company: state.json keys plus queue.json "Company:/job/..." ids."""
-    ids = set(state.get(name) or [])
+    """Workday ids the scout already holds for one company: state.json ids plus queue.json "Company:/job/..." ids.
+    `in` covers every one; iterating (the requisition joins) yields only ids still stored raw, as hashed ones have no path."""
+    ids = js.seen_state.SeenIds(state.get(name))
     prefix = name + ":"
-    ids.update(e["id"][len(prefix):] for e in queue if e.get("company") == name and str(e.get("id", "")).startswith(prefix + "/job/"))
+    ids.raw.update(e["id"][len(prefix):] for e in queue if e.get("company") == name and str(e.get("id", "")).startswith(prefix + "/job/"))
     return ids
 
 
