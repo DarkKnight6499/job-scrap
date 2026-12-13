@@ -2813,9 +2813,9 @@
  },
  "southernfarmbureaulifeinsurance": {
   "name": "Southern Farm Bureau Life Insurance",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "ukg https://recruiting2.ultipro.com/SOU1016SFBLI/JobBoard/adba73e4-f371-45d0-a5d2-32260abcd2f8",
+  "note": "ats_directory.py: website https://www.sfbli.com/Careers (careers_link) directory row '' (name match)"
  },
  "equitrustlifeinsurancecompany": {
   "name": "EquiTrust Life Insurance Company",
@@ -22349,8 +22349,9 @@
  },
  "copenhageninfrastructurepartners": {
   "name": "Copenhagen Infrastructure Partners",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday cip.wd103.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://www.cip.com/careers/ (careers_link) directory row '' (name match)"
  },
  "argoinfrastructurepartners": {
   "name": "Argo Infrastructure Partners",
@@ -23726,8 +23727,9 @@
  },
  "spidermanagement": {
   "name": "Spider Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday richmond.wd5.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://hr.richmond.edu/careers/index.html (careers_link) directory row '' (name match)"
  },
  "atlasventurelifescienceadvisors": {
   "name": "Atlas Venture Life Science Advisors",
@@ -23767,8 +23769,9 @@
  },
  "i5growth": {
   "name": "I5growth",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "breezy i5invest",
+  "note": "ats_directory.py: website https://www.i5growth.com/ (careers_link) directory row '' (name match)"
  },
  "tickrsclearing": {
   "name": "Tickrs Clearing",
@@ -31541,8 +31544,9 @@
  },
  "concordservicing": {
   "name": "Concord Servicing",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workable concord-servicing",
+  "note": "ats_directory.py: website https://concordfinance.com/jobs (careers_link) directory row '' (name match)"
  },
  "linnovatepartnersafsus": {
   "name": "Linnovate Partners AFS (US)",
@@ -33496,5 +33500,11 @@
   "date": "2026-12-13",
   "found": "workday cshl.wd12.myworkdayjobs.com",
   "note": "ats_directory.py: website https://cshl.edu/ (lca_email) directory row '' (name match)"
+ },
+ "ohiostateuniversity": {
+  "name": "Ohio State University",
+  "date": "2026-12-13",
+  "found": "workday osu.wd1.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://osu.edu/ (careers_link) directory row '' (name match)"
  }
 }
