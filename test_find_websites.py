@@ -62,3 +62,9 @@ def test_wikidata_lookup_needs_core_label_and_finance_description(monkeypatch):
     monkeypatch.setattr(fw.time, "sleep", lambda _s: None)
     out = fw.wikidata_lookup(["Acme Capital"], fetch)
     assert out["Acme Capital"][0]["url"] == "https://www.acme.com/"
+
+
+def test_fdic_rows_only_match_bank_names():
+    reg = [{"source": "fdic", "name": "Ocean Bank", "alt": "", "state": "FL", "url": "https://oceanbank.com/"}]
+    assert fw.match_all(["Ocean Partners"], {}, reg, {})[0] == {}
+    assert fw.match_all(["Ocean Bank, N.A."], {}, reg, {})[0]["Ocean Bank, N.A."]["url"] == "https://oceanbank.com/"

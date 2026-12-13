@@ -52,6 +52,7 @@ BAD_HOSTS = ("facebook.com", "linkedin.com", "twitter.com", "x.com", "instagram.
              "bloomberg.com", "sec.gov", "fdic.gov", "google.com")
 CAREER_LINK = re.compile(r"career|jobs?\b|join[- ]?us|work[- ]with[- ]us|opportunit", re.I)
 WORKERS = 6
+BANK_WORDS = re.compile(r"\b(bank|banco|bancorp|banc|savings|ssb|fsb|n\.?a\.?|trust|credit union)\b", re.I)
 # --- end config ---
 
 
@@ -209,6 +210,8 @@ def match_all(employers, lca, registry, wiki):
     found, why = {}, {}
     for n in employers:
         rows = [r for k in employer_keys(n, lca) for r in idx.get(k, [])]
+        if not BANK_WORDS.search(n):  # a bank's core name can match a trading firm's ("Ocean Bank", "Ocean Partners")
+            rows = [r for r in rows if r["source"] != "fdic"]
         rows = rows or wiki.get(n, [])
         if not rows:
             continue
