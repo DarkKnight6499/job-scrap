@@ -1,0 +1,23 @@
+name: riskprobe
+# temp: read public pages of risk and recruiter job boards from a GitHub runner; removed before the PR
+on:
+  push:
+    branches: ["claude/risk-recruiter-feeds"]
+    paths: ["probe_risk_boards.sh", "probe_cmd.sh", ".github/workflows/riskprobe.yml"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: if [ -f probe_cmd.sh ]; then bash probe_cmd.sh; else bash probe_risk_boards.sh; fi
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -f probe_out
+          git commit -qm "probe output [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
