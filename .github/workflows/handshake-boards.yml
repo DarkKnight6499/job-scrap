@@ -1,0 +1,82 @@
+name: handshake-boards
+
+# Looks for the employer's own job board for every employer in data/handshake_candidates.json (handshake_feed.py output:
+# employers of Handshake leads that job-scrap has no board for, with the website Handshake lists, sponsors first).
+# Handshake shows many of those leads as unauthorised to a signed-in student, so the board is the way to reach the job.
+# discover_boards.py runs report-only across 12 parallel jobs, using the listed website instead of guessing a domain,
+# and lca_sponsors.py verify reads each board found so the match can be checked by eye. Boards go into config.json by
+# hand. Start: push a handshake-boards-* branch, or run it by hand. On a branch the reports are committed back to it.
+on:
+  push:
+    branches: ["handshake-boards-*"]
+  workflow_dispatch:
+    inputs:
+      sponsors_only:
+        description: "only the Not covered H-1B sponsors (true/false)"
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Look for job boards
+        run: |
+          set -o pipefail
+          only=""; [ "${{ github.event.inputs.sponsors_only }}" = "true" ] && only="--sponsors-only"
+          python -u discover_boards.py --retry --from-handshake $only --shard "${{ matrix.shard }}/12" | tee discover.log
+          python -u lca_sponsors.py verify discover.log | tee verify.log
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: handshake-boards-shard-${{ matrix.shard }}
+          path: |
+            discover.log
+            verify.log
+
+  combine:
+    needs: probe
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: handshake-boards-shard-*
+          path: shards
+
+      - name: Combine shard reports
+        run: |
+          cat shards/*/discover.log > handshake_boards_discover.log
+          cat shards/*/verify.log > handshake_boards_verify.log
+          echo "boards found $(grep -c ' | jobs ' handshake_boards_discover.log || true), read $(grep -c '^VERIFY' handshake_boards_verify.log || true)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: handshake-boards
+          path: |
+            handshake_boards_discover.log
+            handshake_boards_verify.log
+
+      - name: Commit reports to the branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -f handshake_boards_discover.log handshake_boards_verify.log
+          git commit -m "Handshake employer board reports [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
