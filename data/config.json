@@ -37302,6 +37302,19 @@
    "name": "Pathfinder Bancorp",
    "ats": "paylocity",
    "board": "https://recruiting.paylocity.com/recruiting/jobs/All/0462cc8f-a979-4105-b05f-0a785cdfcb1c/Pathfinder-Bank"
+  },
+  {
+   "name": "Quantifi",
+   "ats": "jsonld_page",
+   "pages": [
+    "https://quantifisolutions.freshteam.com/jobs"
+   ],
+   "follow": "/(?:jobs?|careers?|positions?|openings?|vacanc\\w*|opportunit\\w*)/[^\\\"'#?]*[a-z0-9-]{6,}"
+  },
+  {
+   "name": "Coastal Credit Union",
+   "ats": "sitemap",
+   "sitemap": "https://coastal24.applicantpool.com/sitemap.xml"
   }
  ],
  "keywords": [

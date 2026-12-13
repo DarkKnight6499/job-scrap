@@ -25,6 +25,8 @@ def test_each_ats_accepts_minimal_fields(ats, fields):
     values = {field: "value" for field in fields}
     if ats == "icims":
         values["host"] = "careers.example.com"
+    if ats == "jsonld_page":
+        values["pages"] = ["https://careers.example.com/jobs"]
     assert vc.validate({"companies": [company(ats=ats, **values)]}, []) == ([], [])
 
 
