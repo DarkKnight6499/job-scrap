@@ -1,0 +1,20 @@
+name: posted-probe-2
+
+# Temporary, read-only probe of true posted-date sources; writes nothing back.
+on:
+  push:
+    branches: [claude/posted-dates-probe-2]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -u date_probe.py 2>&1 | tee probe.log
