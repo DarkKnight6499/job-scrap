@@ -7588,16 +7588,10 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
     uns = [c for c in load_json(HOME / "unsupported.json", {}).get("companies", []) if c.get("name")]
     unsupported_html = ""
     if uns:
-        def uns_name(c):
-            name = html.escape(c["name"])
-            if not c.get("url"):
-                return name
-            return f'<a href="{html.escape(c["url"], quote=True)}" target="_blank" rel="noopener">{name}</a>'
-        items = "".join(f"<li>{uns_name(c)}<span>{html.escape(c.get('reason', ''))}</span></li>"
-                        for c in sorted(uns, key=lambda c: c["name"].lower()))
-        unsupported_html = (f'<details id="unsupported"><summary title="Employers this scout cannot read yet">Not covered ({len(uns)})</summary>'
-                            f'<div class="uns-panel"><p>Postings from these employers will not appear here. Check their sites directly.</p>'
-                            f'<ul>{items}</ul></div></details>')
+        # The full list, with a careers link per employer, search and filters, is its own page (not_covered_page.py)
+        unsupported_html = (f'<a id="unsupported" href="not_covered.html" target="_blank" rel="noopener" '
+                            f'title="Employers this scout cannot read yet, with a careers link for each">'
+                            f'Not covered ({len(uns):,})</a>')
 
     page = f"""<!doctype html>
 <html><head><meta charset="utf-8"><title>Jobs Tracker</title>
@@ -7642,15 +7636,8 @@ label.chip:has(input:checked) {{ background: #e6f0fb; border-color: #6aa5e0; }}
 tr.hidden-by-filter {{ display: none; }}
 .exp-filter {{ margin-top: 6px; font-size: 0.85rem; color: #333; }}
 .exp-filter select {{ padding: 3px 6px; font-size: 0.85rem; margin: 0 4px; }}
-#unsupported {{ margin: 0 0 0 auto; position: relative; order: 98; }}
-#unsupported summary {{ list-style: none; padding: 5px 14px; font-size: 0.9rem; font-weight: 400; cursor: pointer; border: 1px solid #999; border-radius: 999px; background: #fff; color: #555; }}
-#unsupported summary::-webkit-details-marker {{ display: none; }}
-#unsupported[open] summary {{ background: #f1f1f1; }}
-#unsupported .uns-panel {{ position: absolute; right: 0; top: 34px; width: 340px; max-height: 340px; overflow-y: auto; background: #fff; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.15); padding: 8px 12px; z-index: 5; font-size: 0.85rem; }}
-#unsupported .uns-panel p {{ margin: 0 0 6px; color: #666; font-size: 0.78rem; }}
-#unsupported .uns-panel ul {{ margin: 0; padding: 0; list-style: none; }}
-#unsupported .uns-panel li {{ display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-top: 1px solid #eee; }}
-#unsupported .uns-panel li span {{ color: #777; text-align: right; }}
+#unsupported {{ margin: 0 0 0 auto; order: 98; padding: 5px 14px; font-size: 0.9rem; border: 1px solid #999; border-radius: 999px; background: #fff; color: #555; text-decoration: none; }}
+#unsupported:hover {{ background: #f1f1f1; }}
 #expReset {{ order: 99; }}
 html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
 #filterBar {{ border: 1px solid #e3e3e3; border-radius: 10px; padding: 0.7rem 0.9rem; box-shadow: 0 1px 2px #0000000d; }}

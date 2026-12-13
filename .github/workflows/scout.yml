@@ -190,6 +190,7 @@ jobs:
         run: |
           mkdir -p docs
           python job_scout.py --queue --all --html docs/index.html --closed-json docs/closed.json --filtered-json docs/filtered.json
+          python not_covered_page.py docs/not_covered.html
 
       - name: Save JD cache
         uses: actions/cache/save@v4
