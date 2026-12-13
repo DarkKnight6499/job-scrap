@@ -3822,10 +3822,32 @@ def _workday_id(c, apply_url):
     return (site, m.group(3)) if site else None
 
 
-def _mirror_row(c, found, title, location, career_url, posted):
+def _mirror_row(c, found, title, location, career_url, posted, posted_source=""):
     site, path = found
-    return dict(id=path, title=title, location=location, site=site, posted=posted, career_url=career_url,
-                url=f"{c.get('url_base') or 'https://' + c['host']}/{site}{path}")
+    row = dict(id=path, title=title, location=location, site=site, posted=posted, career_url=career_url,
+               url=f"{c.get('url_base') or 'https://' + c['host']}/{site}{path}")
+    if posted and posted_source:
+        row["posted_source"] = posted_source
+    return row
+
+
+def _mirror_date_agrees(mirror_date, estimate="", floored=False, today=None):
+    """True when a career site's exact posting date fits what Workday's own listing says. A Phenom career site can
+    show a newer date after the employer refreshes a posting (about 1 in 100, Dec 2026 check), so the date is
+    taken only when Workday's "Posted N Days Ago" estimate is within a day of it, or "30+ Days Ago" and the
+    date is at least that old. With no Workday reading at all, the career site's date stands."""
+    try:
+        d = date.fromisoformat(mirror_date)
+    except (TypeError, ValueError):
+        return False
+    if estimate:
+        try:
+            return abs((d - date.fromisoformat(estimate)).days) <= 1
+        except ValueError:
+            return False
+    if floored:
+        return d <= (today or date.today()) - timedelta(days=FLOOR_AGE_DAYS - 1)
+    return True
 
 
 def _phenom_mirror(c):
@@ -3860,8 +3882,12 @@ def _phenom_mirror(c):
             places = [p for p in (r.get("multi_location") or []) if isinstance(p, str)]
             location = next((p for p in places if _US_LOCATION.search(p)), r.get("location") or r.get("cityStateCountry") or "")
             slug = re.sub(r"[^A-Za-z0-9]+", "-", r.get("title") or "").strip("-")
+            # postedDate is the Workday posting day: same day as startDate for 887 of 912 postings on 37 career sites
+            # (Dec 13 2026), most of the rest one day apart, the drift startDate itself shows. The page's own
+            # JSON-LD datePosted is a render date on many of these sites, so only the list value is used.
+            posted = str(r.get("postedDate") or "")[:10]
             out.append(_mirror_row(c, found, r.get("title") or "", location, f"https://{host}{base}/job/{r.get('jobSeqNo')}/{slug}",
-                                   str(r.get("postedDate") or "")[:10]))
+                                   posted, "exact" if iso_date(posted) == posted else ""))
         offset += len(rows)
         if not rows or offset >= int(data.get("totalHits") or 0):
             break
@@ -3885,6 +3911,13 @@ def _talentbrew_mirror(c):
     return [r for r in _pool_map(resolve, wanted, 4) if r]
 
 
+# Sitemap career sites whose job pages' JSON-LD datePosted matched Workday's startDate (same day or one day off) on
+# every sampled posting, 4 to 10 each (live check, Dec 13 2026). Elsewhere it was a render, refresh or repost date
+# (Accenture, Labcorp, DaVita, LPL, MassMutual, Amgen) or absent (Cardinal Health, Parsons, Centene), so it stays an
+# estimate there. Even here the date is taken only when Workday's own listing agrees (_mirror_date_agrees).
+MIRROR_PAGE_DATES = frozenset({"Citi", "Gap Inc", "Beth Israel Lahey Health", "Nike", "Gartner", "Eversource",
+                               "Xcel Energy", "Bank of America", "Carrier", "BlackRock", "Sanofi"})
+MIRROR_RECHECK_CAP = 40  # stored pages re-opened per board per run to learn where their date came from
 MIRROR_GAP_MIN, MIRROR_GAP_SHARE = 3, 0.2  # below both, a gap is just the career site lagging
 MIRROR_PAGE_CAP = 120  # new job pages a sitemap mirror opens per board per run; the rest wait for later runs
 MIRROR_JOB_URL = re.compile(r"/(?:jobs?|jobdetails|vacanc(?:y|ies))/[^?#]*\d|/jobdetails\?id=[A-Z]*\d|/job-detail/\d", re.I)
@@ -4024,6 +4057,10 @@ def _sitemap_mirror(c):
     store = HOME / "mirror_pages" / (re.sub(r"[^a-z0-9]+", "-", c["name"].lower()).strip("-") + ".json")
     known = load_json(store, {})
     wanted = [(m, u) for m, u in sorted(listed, reverse=True) if u not in known][:int(c["mirror"].get("page_cap", MIRROR_PAGE_CAP))]
+    if c["name"] in MIRROR_PAGE_DATES:  # pages stored before the date's origin was kept, for rows still short of a date
+        need = _undated_workday_ids(c["name"])
+        wanted += [(m, u) for m, u in sorted(listed, reverse=True)
+                   if known.get(u) and len(known[u]) < 6 and known[u][1] in need][:MIRROR_RECHECK_CAP]
 
     def resolve(item):
         mod, url = item
@@ -4037,7 +4074,8 @@ def _sitemap_mirror(c):
         title = html.unescape(str((posting or {}).get("title") or "")).strip() or _og_title(page)
         if not (found and title):
             return url, 0
-        return url, [found[0], found[1], title, _jsonld_us_location(posting or {}), iso_date((posting or {}).get("datePosted")) or iso_date(mod)]
+        on_page = iso_date((posting or {}).get("datePosted"))
+        return url, [found[0], found[1], title, _jsonld_us_location(posting or {}), on_page or iso_date(mod), "page" if on_page else "lastmod"]
     fresh = dict(r for r in _pool_map(resolve, wanted, 4) if r)
     live = {u for _, u in listed}
     kept = {u: v for u, v in {**known, **fresh}.items() if u in live}
@@ -4047,8 +4085,23 @@ def _sitemap_mirror(c):
     rows = {}
     for url, v in kept.items():
         if v:
-            rows.setdefault(v[1], _mirror_row(c, (v[0], v[1]), v[2], v[3], url, v[4]))
+            exact = c["name"] in MIRROR_PAGE_DATES and len(v) > 5 and v[5] == "page"
+            rows.setdefault(v[1], _mirror_row(c, (v[0], v[1]), v[2], v[3], url, v[4], "exact" if exact else ""))
     return list(rows.values())
+
+
+_UNDATED_IDS, _UNDATED_LOCK = {}, threading.Lock()
+
+
+def _undated_workday_ids(name):
+    """Workday ids of this company's open queue rows that still lack an exact posted date. Read once per run."""
+    with _UNDATED_LOCK:
+        if not _UNDATED_IDS:
+            for e in load_json(HOME / "queue.json", []):
+                if e.get("state") in ("new", "opt_only") and not e.get("closed_on") and e.get("posted_source") != "exact":
+                    _UNDATED_IDS.setdefault(e.get("company", ""), set()).add(str(e.get("id", "")).split(":", 1)[-1])
+            _UNDATED_IDS.setdefault("", set())  # loaded, even when nothing is missing
+        return _UNDATED_IDS.get(name, set())
 
 
 def workday_mirror(c):
@@ -4180,6 +4233,16 @@ def mirror_gaps(fill, mirrored, filters):
     return out
 
 
+def _with_mirror(j, m):
+    """A Workday listing row with its career-site link, and the career site's exact date when Workday's estimate
+    agrees with it (_mirror_date_agrees)."""
+    out = dict(j, career_url=m["career_url"])
+    if m.get("posted_source") == "exact" and _mirror_date_agrees(m.get("posted"), "" if j.get("posted_floor") else j.get("posted", ""),
+                                                                 bool(j.get("posted_floor"))):  # "30+ Days Ago" is a bound
+        out.update(posted=m["posted"], posted_source="exact", posted_floor=False)
+    return out
+
+
 def merge_local_workday(snapshot_path, shards_dir, marker_path=None, now=None):
     """Fills this run's unread Workday boards from the laptop loop's snapshot (workday_local.py). A board this run read
     itself keeps its own newer result. Each laptop read is used once (marker per board), because reusing one would count
@@ -4209,7 +4272,7 @@ def merge_local_workday(snapshot_path, shards_dir, marker_path=None, now=None):
             print(line)
     for n in set(fill) & set(mirrored):  # the Workday listing decides closures; the career site adds its links and newer postings
         site = {j["id"]: j for j in mirrored[n]["jobs"]}
-        both = [dict(j, career_url=site[j["id"]]["career_url"]) if j["id"] in site else j for j in fill[n]["jobs"]]
+        both = [_with_mirror(j, site[j["id"]]) if j["id"] in site else j for j in fill[n]["jobs"]]
         have = {j["id"] for j in both}
         fill[n]["jobs"] = both + [j for i, j in site.items() if i not in have]
     for p, rows in shards.items():
@@ -8079,6 +8142,14 @@ def _merge_handshake(queue, cfg, counts):
               f"{counts['handshake_filtered']} dropped by the filters, {counts['handshake_expired']} closed")
 
 
+def _recruiter_posted_source(r):
+    """Madison-Davis RSS pubDate and Oxford Knight's page datePublished are the posting day; a sitemap lastmod
+    (Selby Jennings, Oxford Knight when its page could not be read) is the last edit, so it stays an estimate."""
+    if not r.get("posted"):
+        return ""
+    return "exact" if r.get("posted_exact") or r.get("source") == "madisondavis-rss" else "approx"
+
+
 def _merge_recruiter(queue, cfg, counts):
     """Adds data/recruiter_jobs.json leads (recruiter_feeds.py) not already queued by id or link, and removes an
     untouched one once the filters no longer pass it. The client is unnamed, so there is no employer match. No alerts."""
@@ -8097,7 +8168,13 @@ def _merge_recruiter(queue, cfg, counts):
     today = date.today().isoformat()
     cutoff = (date.today() - timedelta(days=PRUNE_AFTER_DAYS)).isoformat()
     added = 0
-    for r in load_json(HOME / "recruiter_jobs.json", []):
+    leads = load_json(HOME / "recruiter_jobs.json", [])
+    by_id = {f"recruiter:{r['id']}": r for r in leads}
+    for e in queue:  # a queued lead takes the exact date once its feed has one (Oxford Knight pages, Dec 2026)
+        r = by_id.get(e["id"])
+        if r and e.get("source") == RECRUITER_SOURCE:
+            _set_exact_date(e, r.get("posted", ""), _recruiter_posted_source(r))
+    for r in leads:
         eid = f"recruiter:{r['id']}"
         link = identity_lib.normalize_link(r.get("link"))
         if eid in ids or link in links or (r.get("posted") or r.get("first_seen") or today)[:10] < cutoff:
@@ -8107,7 +8184,7 @@ def _merge_recruiter(queue, cfg, counts):
         spons, evidence = classify_sponsorship("", r["title"])
         queue.append(dict(
             id=eid, company=r["company"], role=r["title"], location=r.get("location", ""), link=r.get("link", ""),
-            posted=r.get("posted", ""), posted_source=("exact" if r.get("source") == "madisondavis-rss" else "approx") if r.get("posted") else "", posted_reverified=False,
+            posted=r.get("posted", ""), posted_source=_recruiter_posted_source(r), posted_reverified=False,
             description_status="failed", site=None, source=RECRUITER_SOURCE, first_seen=today,
             sponsorship_status=spons, sponsorship_evidence=evidence, experience=None, experience_evidence="",
             salary=r.get("salary") or "Unclear", salary_evidence="", kw_hits=[],
@@ -8432,7 +8509,11 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
         e["last_seen_live"] = today
         e["miss_count"] = 0
         jid = e["id"].split(":", 1)[1]
-        _set_exact_date(e, listed_posted.get(jid, ""), listed_source.get(jid, ""))  # undated or estimated row, exact listing date
+        got = listed_posted.get(jid, "")
+        if not (workday_list and listed_source.get(jid) == "exact" and e.get("posted_source") != "exact"
+                and not _mirror_date_agrees(got, e.get("posted", "") if e.get("posted_source") == "approx" else "",
+                                            bool(e.get("posted_floor_on")))):  # a Workday row's exact date is a career site's
+            _set_exact_date(e, got, listed_source.get(jid, ""))  # undated or estimated row, exact listing date
         if jid in floored and not e.get("posted"):
             e.setdefault("posted_floor_on", today)  # the first day it was seen as 30+, the tightest bound
         if e["id"].split(":", 1)[1] in career:
