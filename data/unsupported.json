@@ -22,19 +22,11 @@
    "reason": "Careers site returns 403 to scripts; no public ATS board found"
   },
   {
-   "name": "SS&C",
-   "reason": "No ATS board link found on the careers page and no Workday tenant under common names; check by hand"
-  },
-  {
    "name": "Hannover Re",
    "reason": "No ATS board link found on the careers page and no Workday tenant under common names; check by hand"
   },
   {
    "name": "Annaly",
-   "reason": "No ATS board link found on the careers page and no Workday tenant under common names; check by hand"
-  },
-  {
-   "name": "Rithm Capital",
    "reason": "No ATS board link found on the careers page and no Workday tenant under common names; check by hand"
   },
   {
@@ -70,11 +62,6 @@
    "name": "Farmers & Merchants Bank of Long Beach",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.fmb.com/about-fmb/careers"
-  },
-  {
-   "name": "First Foundation Bank",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.firstfoundationinc.com/careers"
   },
   {
    "name": "WesBanco",
@@ -262,17 +249,8 @@
    "url": "https://www.teachersfcu.org/about/careers"
   },
   {
-   "name": "Simmons Financial Group",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly"
-  },
-  {
    "name": "Semper Capital Management",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly"
-  },
-  {
-   "name": "Kinsale Insurance",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.kinsaleins.com/"
   },
   {
    "name": "F&G Annuities & Life",
@@ -288,11 +266,6 @@
    "name": "American National Insurance Company",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.americannational.com/careers"
-  },
-  {
-   "name": "Aspen Insurance",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://aspen.co"
   },
   {
    "name": "Berkshire Hathaway Specialty Insurance",
@@ -585,19 +558,9 @@
    "url": "https://careers.heritagebanknw.com/jobs"
   },
   {
-   "name": "Heritage Bank of Commerce",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.cbbank.com"
-  },
-  {
    "name": "Safra National Bank of New York",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.safra.com"
-  },
-  {
-   "name": "Security National Bank of Omaha",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://securitynational.bank/content.php?page=Careers"
   },
   {
    "name": "Texas Regional Bank",
@@ -655,11 +618,6 @@
    "url": "https://www.vsac.org/careers"
   },
   {
-   "name": "Rhode Island Housing",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://osa.rihousing.com/"
-  },
-  {
    "name": "New York State Housing Finance Agency",
    "reason": "NYS Homes and Community Renewal (HFA, SONYMA and DHCR) lists openings on its own jobs page, each linking to a downloadable job description, with no ATS or feed (checked 2026-12-06); check the site directly",
    "url": "https://hcr.ny.gov/jobs"
@@ -708,11 +666,6 @@
    "name": "Cotton States Mutual Insurance",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.countryfinancial.com"
-  },
-  {
-   "name": "Dairyland Insurance",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.dairylandinsurance.com"
   },
   {
    "name": "CSS Life",
@@ -1048,11 +1001,6 @@
    "url": "https://incenterdiligence.com/careers/"
   },
   {
-   "name": "Manufacturers Bank",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://www.smbcmanubank.com/ManufacturersBank/Careers"
-  },
-  {
    "name": "Maxim Group",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.maximgrp.com/careers"
@@ -1090,10 +1038,6 @@
   {
    "name": "LMR Partners",
    "reason": "H-1B LCA sponsor (9 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Lloyds Bank Corporate Markets",
-   "reason": "H-1B LCA sponsor (7 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Ardmore Road Asset Management",
@@ -1289,10 +1233,6 @@
   },
   {
    "name": "Fifth Lane Capital",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "OMI Management U.S. Limited Partnership",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
@@ -1812,10 +1752,6 @@
    "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "SageSure Capital Holdings",
-   "reason": "H-1B LCA sponsor (5 quant, risk or finance LCAs FY2024-26, Jersey City, NJ); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "ARB Trading Group",
    "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, Jersey City, NJ); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -1830,10 +1766,6 @@
   {
    "name": "TAP Advisors",
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "CitiMortgage",
-   "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Crosby Resource Capital",
@@ -1876,10 +1808,6 @@
    "reason": "H-1B LCA sponsor (7 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Sedgwick Claims Management Services",
-   "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, Jersey City, NJ); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Jasper Ridge Partners",
    "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -1900,19 +1828,11 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Stamford, CT); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Ibg",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Greenwich, CT); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Hawkshaw",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Traxys North",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Sagard Holdings Management",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
@@ -1968,10 +1888,6 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "TSL Advisers - NY",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Blue Ridge Capital Ventures",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -2020,10 +1936,6 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Jennison Associates",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Khawk",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -2037,10 +1949,6 @@
   },
   {
    "name": "GrowthCurve Capital",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Temasek International",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
@@ -2300,10 +2208,6 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Atlanta,, GA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Tower Loan of Mississippi",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Flowood, MS); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Sai Mortgage",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Vienna, VA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -2412,10 +2316,6 @@
    "reason": "H-1B LCA sponsor (6 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Reach Financial LLC (fka Liberty Lending, LLC)",
-   "reason": "H-1B LCA sponsor (6 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "First Eagle Investment Management",
    "reason": "H-1B LCA sponsor (5 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -2476,10 +2376,6 @@
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Australia And New Zealand Banking Group",
-   "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Kuramo Capital Management",
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -2530,10 +2426,6 @@
   {
    "name": "Nia Impact Advisors",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Brooklyn, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "OSTTRA Services",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Apterra Infrastructure Capital",
@@ -2645,10 +2537,6 @@
   },
   {
    "name": "Propel32",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Bridge IT",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
@@ -2992,10 +2880,6 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Chicago, IL); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Axcess Financial Services",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Cincinnati, OH); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Lewis & Clark Equity Partners",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, St. Louis, MO); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -3060,10 +2944,6 @@
    "reason": "H-1B LCA sponsor (5 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "TP ICAP Americas Holdings",
-   "reason": "H-1B LCA sponsor (9 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Polymer Capital Management",
    "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -3110,10 +2990,6 @@
   {
    "name": "RedBird X",
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Greenhill &",
-   "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Harvest Partners",
@@ -3320,10 +3196,6 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Nuvei Technologies",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Jersey City, NJ); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Strategic Funding Source",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -3368,10 +3240,6 @@
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Davie, FL); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Cardone Ventures",
-   "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Scottsdale, AZ); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "4S Bay Partners",
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Highland Park, IL); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -3390,10 +3258,6 @@
   {
    "name": "Quantis",
    "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, Boston, MA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Frontline Insurance Managers",
-   "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Lake Mary, FL); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "GlobeFlex Capital",
@@ -3464,10 +3328,6 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, La Jolla, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Forrest T. Jones &",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Kansas City, MO); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Dorotea Tuzon Insurance Agency",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Milpitas, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -3514,10 +3374,6 @@
   {
    "name": "Gatewood Wealth Solutions",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Brentwood, MO); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Polar Operations LLC d/b/a IMC Markets",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Chicago, IL); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "FieldLevel",
@@ -3856,10 +3712,6 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Loop Capital Markets",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "AI23-Labs",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Brooklyn, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -3889,10 +3741,6 @@
   },
   {
    "name": "Moorstone",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "CHS US Management",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
@@ -3929,10 +3777,6 @@
   },
   {
    "name": "Accumulus Capital Management",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Euronext FX",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
@@ -3996,10 +3840,6 @@
    "reason": "H-1B LCA sponsor (7 quant, risk or finance LCAs FY2024-26, Irvine, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "NextEra Analytics",
-   "reason": "H-1B LCA sponsor (6 quant, risk or finance LCAs FY2024-26, Juno Beach, FL); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "New Wave Lending Group",
    "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, City Of Industry, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -4046,10 +3886,6 @@
   {
    "name": "Vera Investment Partners",
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, San Francisco, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "CMFG Life Insurance",
-   "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, Chicago, IL); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Beta Capital Securities",
@@ -4428,10 +4264,6 @@
    "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Fig",
-   "reason": "H-1B LCA sponsor (6 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "TRG Management",
    "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -4516,10 +4348,6 @@
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Cover Genius US Employee Services",
-   "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Trivariate Research",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -4600,10 +4428,6 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Allied World National Assurance",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "MARA Holdings",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -4629,10 +4453,6 @@
   },
   {
    "name": "Anchorage Capital Advisors",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Cobbs Allen Capital",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
@@ -4674,10 +4494,6 @@
   {
    "name": "Quantlab Financial",
    "reason": "H-1B LCA sponsor (6 quant, risk or finance LCAs FY2024-26, Columbus, OH); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "EDF Trading North",
-   "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, Houston, TX); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Joseph A. Morris",
@@ -4722,10 +4538,6 @@
   {
    "name": "Wcm Investment Management",
    "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, Laguna Beach, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Serent Capital Management",
-   "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, San Francisco, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Mercedes-Benz Financial Services",
@@ -4790,10 +4602,6 @@
   {
    "name": "Apella Employment",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Bellevue, WA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Higginbotham Payroll Services",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Duluth, GA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "QE Securities",
@@ -4870,10 +4678,6 @@
   {
    "name": "Health Advocate Solutions",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Apex, NC); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "The Beneficient Company Group",
-   "reason": "H-1B LCA sponsor (5 quant, risk or finance LCAs FY2024-26, Dallas, TX); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Vector Capital",
@@ -5076,10 +4880,6 @@
    "reason": "H-1B LCA sponsor (15 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Castleton Commodities Management Services",
-   "reason": "H-1B LCA sponsor (10 quant, risk or finance LCAs FY2024-26, Stamford, CT); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "ARGA Investment Management",
    "reason": "H-1B LCA sponsor (8 quant, risk or finance LCAs FY2024-26, Stamford, CT); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -5124,10 +4924,6 @@
    "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Strike Technologies",
-   "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Hartree Partners",
    "reason": "H-1B LCA sponsor (7 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -5142,10 +4938,6 @@
   {
    "name": "Fox Run Management",
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Greenwich, CT); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Institutional Shareholder Services",
-   "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Edison, NJ); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Azimut Alternative Capital Partners",
@@ -5193,10 +4985,6 @@
   },
   {
    "name": "Mortgage Industry Advisory",
-   "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Ouro Global",
    "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
@@ -5352,10 +5140,6 @@
    "reason": "H-1B LCA sponsor (15 quant, risk or finance LCAs FY2024-26, Salt Lake City, UT); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Victory Capital Management",
-   "reason": "H-1B LCA sponsor (5 quant, risk or finance LCAs FY2024-26, Boston, MA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Xponance",
    "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, Durham, NC); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -5416,24 +5200,12 @@
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Portland, OR); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Aypa Power Enterprise",
-   "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Sulphur, LA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Capital Integration Systems",
-   "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Austin, TX); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Questa Capital Management",
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Washington, DC); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Azzad Asset Managment",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Falls Church, VA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Newmarket Investment Management",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Philadelphia, PA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Alka Oaks Partners",
@@ -5512,10 +5284,6 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Menlo Park, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Moomoo Financial",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Dallas, TX); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Elephant Financial",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Los Angeles, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -5592,16 +5360,8 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Newport Beach, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Ascent Holding",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, San Diego, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Abrams Bison Investment",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Bethesda, MD); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "iptiQ Americas",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Falls Church, VA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Next Steps IT Services",
@@ -5736,10 +5496,6 @@
    "reason": "H-1B LCA sponsor (5 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Angelo, Gordon &",
-   "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "United States Fire Insurance",
    "reason": "H-1B LCA sponsor (6 quant, risk or finance LCAs FY2024-26, Morristown, NJ); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -5793,10 +5549,6 @@
   },
   {
    "name": "Niobrara Capital Partners",
-   "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Angelo, Gordon &",
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
@@ -5904,16 +5656,8 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Frec Markets",
-   "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Jersey City, NJ); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Lykos Global Management",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Stamford, CT); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Arab Banking Corporation B.S.C",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Pan Capital Multi-Strategy Management",
@@ -6384,10 +6128,6 @@
    "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "BNRE US Services",
-   "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Global X Management",
    "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -6452,10 +6192,6 @@
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "AL Advisors Management",
-   "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Roscommon Analytics",
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -6464,20 +6200,12 @@
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Brooklyn, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Heraeus Metals New York",
-   "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Equinox Partners Investment Management",
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Stamford, CT); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Comun",
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Robert W. Baird &",
-   "reason": "H-1B LCA sponsor (15 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "George Smith Partners",
@@ -6497,10 +6225,6 @@
   },
   {
    "name": "White Star Capital",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Bci Ny",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
@@ -6662,10 +6386,6 @@
   {
    "name": "Amplify Management",
    "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, San Francisco, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "CCFI Companies",
-   "reason": "H-1B LCA sponsor (8 quant, risk or finance LCAs FY2024-26, Carrollton, TX); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "ACORE Capital Mortgage",
@@ -6868,10 +6588,6 @@
    "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, Washington, DC); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Manulife Investment Management Timberland and Agriculture",
-   "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, Boston, MA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "LendingUSA",
    "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, Sherman Oaks, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -7044,20 +6760,12 @@
    "reason": "H-1B LCA sponsor (6 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "BC Partners Advisors",
-   "reason": "H-1B LCA sponsor (5 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Jupiter Research",
    "reason": "H-1B LCA sponsor (5 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "eXalt-Fi North",
    "reason": "H-1B LCA sponsor (5 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "WisdomTree Asset Management",
-   "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "KEB Hana Bank New York Agency",
@@ -7536,14 +7244,6 @@
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, San Francisco, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Plymouth Rock Management Company of New Jersey",
-   "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Woodbridge, NJ); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Pathfinder Bancorp",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Oswego, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Schreiber Investments",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Lake Forest, IL); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -7632,10 +7332,6 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, San Francisco, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Vfs",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Greensboro, NC); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "National Union Fire Insurance Company of Pittsburgh, Pa",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Chicago, IL); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -7702,14 +7398,6 @@
   {
    "name": "PEI Global Partners Holdings",
    "reason": "H-1B LCA sponsor (6 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Group 1001 Resources",
-   "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, Stamford, CT); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "SESCO PJM Strategy",
-   "reason": "H-1B LCA sponsor (8 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Eazzy Consulting",
@@ -7912,14 +7600,6 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Trillium Management",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "B.S.D. Capital",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Jersey City, NJ); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Lfpi",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -7964,10 +7644,6 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "NextEra Energy Marketing",
-   "reason": "H-1B LCA sponsor (20 quant, risk or finance LCAs FY2024-26, Juno Beach, FL); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Westbridge Capital Us Advisors",
    "reason": "H-1B LCA sponsor (7 quant, risk or finance LCAs FY2024-26, San Mateo, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -8000,10 +7676,6 @@
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Pheonix, AZ); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Credit Unions in the State of Washington Boeing Employees Credit Union",
-   "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, Tukwila, WA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Concora Credit",
    "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, Beaverton, OR); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -8022,10 +7694,6 @@
   {
    "name": "Yayati",
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Northridge, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Happen Bank, National Association",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, San Francisco, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Beckway Group",
@@ -8384,10 +8052,6 @@
    "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "BC Partners PE",
-   "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Continental Grain",
    "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -8434,10 +8098,6 @@
   {
    "name": "Ghisallo Group",
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, Stamford, CT); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Marcus & Millichap Capital",
-   "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Serengeti Asset Management",
@@ -8569,10 +8229,6 @@
   },
   {
    "name": "BentallGreenOak Real Estate Advisors",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Deer Management Company LLC d/b/a Bessemer Venture Partners",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
@@ -8764,10 +8420,6 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Miami, FL); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Edgehog",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Chicago, IL); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "New Century Block & Chain",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, The Dalles, OR); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -8782,10 +8434,6 @@
   {
    "name": "Blue Gem",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Bellevue, WA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Purpose Financial, Inc. f/k/a Advance America, Cash Advance Centers",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Greenville, SC); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Dunn Capital Management",
@@ -8878,10 +8526,6 @@
   {
    "name": "Acumen Financial Advantage",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Little Elm, TX); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "ICMA Retirement",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Washington, DC); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Tulsa Local Ventures",
@@ -9000,11 +8644,6 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Menlo Park, CA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Deutsche Bank Graduate Programmes",
-   "reason": "Graduate and internship applications run on a separate Yello site (careers.db.com students and graduates), which the scout cannot read; experienced roles are covered by the Deutsche Bank Workday board",
-   "url": "https://careers.db.com/students-graduates/"
-  },
-  {
    "name": "Numeraxial",
    "reason": "Posts openings only on LinkedIn; numeraxial.com has no careers page and no Greenhouse, Lever, Ashby or Workable board was found (checked 2026-12-12)",
    "url": "https://www.linkedin.com/company/numeraxial-llc/"
@@ -9070,10 +8709,6 @@
    "reason": "H-1B cap-exempt employer (likely (nonprofit research organization)); no job board the scout can read was found on its careers pages"
   },
   {
-   "name": "Cold Spring Harbor Laboratory",
-   "reason": "H-1B cap-exempt employer (likely (nonprofit research organization)); no job board the scout can read was found on its careers pages"
-  },
-  {
    "name": "Harvard Management Company",
    "reason": "H-1B cap-exempt employer (likely (manages the Harvard endowment)); careers page uses a SilkRoad OpenHire portal the scout cannot read"
   },
@@ -9084,10 +8719,6 @@
   {
    "name": "MIT Investment Management Company",
    "reason": "H-1B cap-exempt employer (likely (manages the MIT endowment)); no job board the scout can read was found on its careers pages"
-  },
-  {
-   "name": "Princeton University Investment Company (PRINCO)",
-   "reason": "H-1B cap-exempt employer (likely (manages the Princeton endowment)); hires through Princeton University's iCIMS board, already scanned"
   },
   {
    "name": "University of Pennsylvania",
@@ -9108,14 +8739,6 @@
   {
    "name": "Duke Management Company (DUMAC)",
    "reason": "H-1B cap-exempt employer (likely (manages the Duke endowment)); no job board the scout can read was found on its careers pages"
-  },
-  {
-   "name": "University of Virginia Investment Management Company (UVIMCO)",
-   "reason": "H-1B cap-exempt employer (likely (manages the UVA endowment)); no job board the scout can read was found on its careers pages"
-  },
-  {
-   "name": "University of Southern California",
-   "reason": "H-1B cap-exempt employer (confirmed (university)); its Workday board refuses the reader (HTTP 422)"
   },
   {
    "name": "Boston University",
