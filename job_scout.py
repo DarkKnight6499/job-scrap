@@ -6985,9 +6985,40 @@ POSTED_TITLES = {
     "none": "no posting date available from the source - this is when job-scout first discovered it, not when it was actually posted",
 }
 
+# Repeats: the same employer posting the same title more than once (one requisition per city, or a re-listed req).
+# The page shows one of them with a "+N similar" tag; the "Show repeats" chip brings the rest back.
+_REPEAT_TITLE_RE = re.compile(r"[^a-z0-9]+")
+_REPEAT_METRO_RE = re.compile(r"\b(?:new york|nyc|manhattan|brooklyn|new jersey|nj|jersey city|newark|hoboken|stamford|ny)\b", re.I)
+
+
+def fold_repeats(rows):
+    """{id: ("lead", group) or ("dup", lead)} for open New/No H1B rows sharing employer and title. The lead is a
+    NY metro row when there is one, then the most recently posted."""
+    groups = {}
+    for e in rows:
+        if e.get("closed_on") or e.get("state") not in ("new", "opt_only"):
+            continue
+        key = ((e.get("company") or "").strip().lower(), _REPEAT_TITLE_RE.sub(" ", (e.get("role") or "").lower()).strip())
+        groups.setdefault(key, []).append(e)
+    out = {}
+    for g in groups.values():
+        if len(g) < 2:
+            continue
+        lead = max(g, key=lambda e: (bool(_REPEAT_METRO_RE.search(e.get("location") or "")),
+                                     e.get("posted") or floor_date(e) or e.get("first_seen") or ""))
+        out[lead["id"]] = ("lead", g)
+        for e in g:
+            if e is not lead:
+                out[e["id"]] = ("dup", lead)
+    return out
+
+
+REPEATS_CHIP_HTML = ('<label class="chip" id="repeatsLbl" title="List every posting of a title the same employer posts more than '
+                     'once (one per city, or re-listed); unticked shows one with a +N similar tag">'
+                     '<input type="checkbox" id="repeatsBtn"> Show repeats</label>')
 # Compact page row fields: field name -> short JSON key, shared with the page script so both sides use names.
 ROW_KEYS = dict(html="h", state="c", jid="i", jdkey="k", exp="x", posted="p", floor="fl", first_seen="f", posted_source="ps",
-                opt="o", spons="b", spring="s", low_odds="lo", handshake="hs", platform="pf")
+                opt="o", spons="b", spring="s", low_odds="lo", handshake="hs", platform="pf", dup="dp")
 # Markup repeated on every row, sent once and swapped back in by the page script (keeps rows.json small).
 ROW_FRAGMENTS = [ACTIONS_TD, ' target="_blank" rel="noopener"', '<td class="posted" title="'] + \
                 [html.escape(t) + '">' for t in POSTED_TITLES.values()]
@@ -7162,6 +7193,7 @@ _COMPACT_SCRIPT = r"""
   var springBtn = document.getElementById('springBtn');
   var lowOddsBtn = document.getElementById('lowOddsBtn');
   var pfMain = document.getElementById('pfMain');
+  var repeatsBtn = document.getElementById('repeatsBtn');
   var optMode = 'all', springMode = 'all';
   function setOpt(mode) { optMode = mode === 'no' ? 'no' : 'all'; optBtn.checked = optMode === 'no'; }
   function setSpring(mode) { springMode = mode === 'only' ? 'only' : 'all'; springBtn.checked = springMode === 'only'; }
@@ -7266,6 +7298,7 @@ _COMPACT_SCRIPT = r"""
         if (optMode !== 'all' && (r[K.opt] === 1) !== (optMode === 'no')) return;
         if (springMode !== 'all' && (r[K.spring] === 1) !== (springMode === 'only')) return;
         if (lowOddsBtn.checked && r[K.low_odds] === 1) return;
+        if (repeatsBtn && !repeatsBtn.checked && r[K.dup] === 1) return;
         pfCounts[r[K.platform]] = (pfCounts[r[K.platform]] || 0) + 1; pfTotal++;  // platform counts follow the other filters
         if (pf && r[K.platform] !== pf) return;
         shown++; any = true;
@@ -7294,6 +7327,7 @@ _COMPACT_SCRIPT = r"""
       localStorage.setItem('jobScoutSpring', springMode);
       localStorage.setItem('jobScoutHideLowOdds', lowOddsBtn.checked ? '1' : '0');
       if (pfMain) localStorage.setItem('jobScoutPlatform', pfMain.value);
+      if (repeatsBtn) localStorage.setItem('jobScoutShowRepeats', repeatsBtn.checked ? '1' : '0');
       localStorage.setItem('jobScoutCategoryTicks', JSON.stringify(ticked));
       hideBoxes.forEach(function(h) { localStorage.setItem(h.key, h.box.checked ? '1' : '0'); });
       localStorage.setItem('jobScoutMetroOnly', metro ? '1' : '0');
@@ -7319,6 +7353,7 @@ _COMPACT_SCRIPT = r"""
     setSpring(localStorage.getItem('jobScoutSpring') || (localStorage.getItem('jobScoutHideSpring') === '1' ? 'hide' : 'all'));
     lowOddsBtn.checked = localStorage.getItem('jobScoutHideLowOdds') === '1';
     if (pfMain) pfMain.value = localStorage.getItem('jobScoutPlatform') || '';
+    if (repeatsBtn) repeatsBtn.checked = localStorage.getItem('jobScoutShowRepeats') === '1';
     var savedTicks = JSON.parse(localStorage.getItem('jobScoutCategoryTicks') || '[]');
     checkboxes.forEach(function(cb) { cb.checked = savedTicks.indexOf(cb.dataset.catKey) !== -1; });
     hideBoxes.forEach(function(h) { h.box.checked = localStorage.getItem(h.key) === '1'; });
@@ -7338,6 +7373,7 @@ _COMPACT_SCRIPT = r"""
     setOpt('all');
     setSpring('all');
     lowOddsBtn.checked = false;
+    if (repeatsBtn) repeatsBtn.checked = false;
     if (pfMain) pfMain.value = '';
     checkboxes.forEach(function(cb) { cb.checked = false; });
     hideBoxes.forEach(function(h) { h.box.checked = false; });
@@ -7346,7 +7382,7 @@ _COMPACT_SCRIPT = r"""
   });
   optBtn.addEventListener('change', function() { setOpt(optBtn.checked ? 'no' : 'all'); applyNow(); });
   springBtn.addEventListener('change', function() { setSpring(springBtn.checked ? 'only' : 'all'); applyNow(); });
-  [lowOddsBtn, pfMain, expMin, expMax, expIncludeNA, dateMin, dateMax, dateIncludeNA, metroBox].concat(checkboxes, hideBoxes.map(function(h) { return h.box; }))
+  [lowOddsBtn, repeatsBtn, pfMain, expMin, expMax, expIncludeNA, dateMin, dateMax, dateIncludeNA, metroBox].concat(checkboxes, hideBoxes.map(function(h) { return h.box; }))
     .forEach(function(el) { if (el) el.addEventListener('change', applyNow); });
   searchBtn.addEventListener('click', applyNow);
   box.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); applyNow(); } });
@@ -7429,6 +7465,8 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
     def is_spring(e):
         return bool(_SPRING_2027_RE.search(e.get("role") or "") or is_off_cycle_internship(e.get("role")))
 
+    folds = fold_repeats(q)
+
     def row_html(e):
         posted = e.get("posted") or ""
         closed = bool(e.get("closed_on"))
@@ -7450,6 +7488,12 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
         role = html.escape(e["role"])
         if e.get("repost_count"):
             role += f' <span class="repost" title="repost of {html.escape(e.get("repost_of") or "?")}">repost x{e["repost_count"]}</span>'
+        fold = folds.get(e["id"])
+        if fold and fold[0] == "lead":
+            others = sorted({(x.get("location") or "").strip() for x in fold[1] if x is not e} - {""})
+            more = "; ".join(others[:15]) + (f"; and {len(others) - 15} more" if len(others) > 15 else "")
+            role += (f' <span class="repost" title="{len(fold[1]) - 1} more posting(s) with this title'
+                     f'{": " + html.escape(more) if more else ""}. Tick Show repeats to list them.">+{len(fold[1]) - 1} similar</span>')
         if e.get("sponsorship_status") == "OPT Only":
             _ev = html.escape(e.get("sponsorship_evidence") or "")
             role = f'<span class="optbadge" title="{_ev}">No H1B</span>' + role
@@ -7490,6 +7534,8 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
             opt_data += ' data-lowodds="1"'
         if _from_handshake(e):
             opt_data += ' data-hs="1"'
+        if folds.get(e["id"], ("",))[0] == "dup":
+            opt_data += ' data-dup="1"'
         opt_data += f' data-pf="{platform_of(e, ats_by_company)}"'
         row_class = e["state"] + (" closed" if closed else "")
         if e.get("posted_source") == "approx":
@@ -7546,7 +7592,7 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
                     "posted_source": e.get("posted_source") or "",
                     "opt": int(e.get("sponsorship_status") == "OPT Only"), "spons": int(e.get("sponsorship_status") == "Blocked"),
                     "spring": int(is_spring(e)), "low_odds": int(bool(low_odds_entry(e.get("company"), low_odds))),
-                    "handshake": int(_from_handshake(e))}
+                    "handshake": int(_from_handshake(e)), "dup": int(folds.get(e["id"], ("",))[0] == "dup")}
         r.update({ROW_KEYS[k]: v for k, v in optional.items() if v})  # falsy fields left out to keep the data small
         return r
 
@@ -7696,7 +7742,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
 <span class="lbl">Show</span>
 <label class="chip" id="optOnlyLbl" title="Show only roles that refuse employer sponsorship but do not exclude OPT or STEM OPT"><input type="checkbox" id="optOnlyBtn"> No H1B only</label>
 <label class="chip" id="springLbl" title="Filter Spring 2027 programs and spring, winter or off-cycle internships"><input type="checkbox" id="springBtn"> Spring only</label>
-<label class="chip" id="lowOddsLbl" title="Hide roles at companies listed in data/low_odds.json"><input type="checkbox" id="lowOddsBtn"> Hide low odds</label>
+<label class="chip" id="lowOddsLbl" title="Hide roles at companies listed in data/low_odds.json"><input type="checkbox" id="lowOddsBtn"> Hide low odds</label>{REPEATS_CHIP_HTML if compact else ""}
 </div>
 <div class="fb-row">
 <span class="lbl">Experience (years)</span>
