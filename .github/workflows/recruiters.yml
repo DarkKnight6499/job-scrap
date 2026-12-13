@@ -1,0 +1,50 @@
+name: recruiters
+
+# Reads public job lists of quant and risk recruiters (recruiter_feeds.py): Selby Jennings' job sitemaps,
+# Madison-Davis' RSS feed and Oxford Knight's job page. No sign-in, no job pages behind bot checks. Rows that pass the
+# scout's title and location filters and are not already in queue.json go to data/recruiter_jobs.json. On main the
+# data file is committed; a manual run on any other branch is a dry run whose log is committed back to that branch.
+on:
+  schedule:
+    - cron: "41 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recruiters-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read recruiter job lists
+        run: |
+          set -o pipefail
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then mode=""; else mode="--dry-run"; fi
+          python -u recruiter_feeds.py $mode 2>&1 | tee recruiters.log
+          grep -E "^(selby|madison|oxford|!)" recruiters.log >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            git add data/recruiter_jobs.json
+            msg="Recruiter job lists [skip ci]"
+          else
+            git add -f recruiters.log
+            msg="Recruiter feeds dry-run log [skip ci]"
+          fi
+          git commit -m "$msg" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
+          exit 1
