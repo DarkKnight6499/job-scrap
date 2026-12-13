@@ -45,7 +45,7 @@ def test_unverified_shard_outcomes_keep_old_queue_rows(inputs, outcome):
     queue = json.loads((home / "queue.json").read_text(encoding="utf-8"))
     old = next(e for e in queue if e["id"] == "X:old")
     assert old["miss_count"] == 0 and old["closed_on"] is None
-    assert "old" in json.loads((home / "state.json").read_text(encoding="utf-8"))["X"]
+    assert "old" in js.seen_state.SeenIds(json.loads((home / "state.json").read_text(encoding="utf-8"))["X"])
 
 
 def test_empty_first_shard_result_does_not_seed_state(inputs):

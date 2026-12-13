@@ -65,6 +65,7 @@ sys.path.insert(0, str(REPO_DIR))
 import atomic_json
 import identity_lib  # noqa: E402
 import outreach_links  # noqa: E402
+import seen_state  # noqa: E402
 from keyword_matching import contains_any, first_match  # noqa: E402
 
 HOME = Path(os.environ.get("JOB_SCOUT_HOME", REPO_DIR / "data"))
@@ -7077,7 +7078,7 @@ def run(args):
     _load_rate_limits(cfg)
     filters = cfg.get("filters", {})
     keywords = cfg.get("keywords", [])
-    state = load_json(HOME / "state.json", {})
+    state = seen_state.migrate(load_json(HOME / "state.json", {}))  # old raw lists become hashes here, no manual step
     queue = load_json(HOME / "queue.json", [])
     renames = apply_renames(cfg["companies"], state, queue)
     queued_ids = {e["id"] for e in queue}
@@ -7132,7 +7133,7 @@ def run(args):
 
             if not args.dry_run:
                 filtered_fresh[name] = _filtered_rows(jobs, hits, filters)
-            seen = set(state.get(name, []))
+            seen = seen_state.SeenIds(state.get(name))
             first_run = name not in state
             fresh = [j for j in (hits if first_run else [j for j in hits if j["id"] not in seen])
                      if f"{name}:{j['id']}" not in queued_ids]
@@ -7482,7 +7483,7 @@ def _process_company(c, name, fresh, descriptions, first_run, jobs, complete, se
                     counts.setdefault("failed_now", set()).add(eid)  # not retried again within this same run
     if not args.dry_run and (jobs or not first_run):
         # a first fetch that returned nothing must not seed state: once the config is fixed, every match would alert
-        state[name] = sorted(seen | {j["id"] for j in jobs})  # union: a capped search must not re-alert on drift
+        state[name] = seen.encode(name, (j["id"] for j in jobs))  # union: a capped search must not re-alert on drift
     elif first_run:
         print(f"[dry-run] {name}: first run, would queue {len(fresh)} current matches silently")
 
@@ -7710,7 +7711,7 @@ def apply_renames(companies, state, queue):
     renames = {c["formerly"]: c["name"] for c in companies if c.get("formerly")}
     for old, new in renames.items():
         if old in state:
-            state[new] = sorted(set(state.pop(old)) | set(state.get(new, [])))
+            state[new] = seen_state.merge(new, state.pop(old), state.get(new))  # set() of a packed value would split it into characters
     for row in queue:
         new = renames.get(row.get("company"))
         if not new:

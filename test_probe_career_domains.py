@@ -174,7 +174,7 @@ def test_known_ids_come_from_state_and_queue():
     state = {"Acme": {"/job/A/B_R-1": {}}}
     queue = [{"id": "Acme:/job/A/C_R-2", "company": "Acme"}, {"id": "Other:/job/A/D_R-3", "company": "Other"},
              {"id": "Acme:12345", "company": "Acme"}]
-    assert pcd.known_ids("Acme", state, queue) == {"/job/A/B_R-1", "/job/A/C_R-2"}
+    assert set(pcd.known_ids("Acme", state, queue)) == {"/job/A/B_R-1", "/job/A/C_R-2"}
 
 
 def test_main_writes_results_and_proposals(tmp_path, monkeypatch):
