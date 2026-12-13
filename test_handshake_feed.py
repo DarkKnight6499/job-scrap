@@ -448,3 +448,24 @@ def test_discover_boards_reads_handshake_candidates(tmp_path):
     p.write_text(json.dumps([dict(name="S", domain="s.com", sponsor=True), dict(name="T", domain="", sponsor=False), "Old"]))
     assert discover_boards.handshake_names(p) == [("S", "s.com"), ("T", ""), ("Old", "")]
     assert discover_boards.handshake_names(p, sponsors_only=True) == [("S", "s.com")]
+
+
+def test_handshake_title_opens_the_employer_side_not_handshake():
+    base = dict(company="Acme Capital", role="Risk Analyst", link="https://app.joinhandshake.com/public/jobs/9")
+    assert job_scout.handshake_target(dict(base, job_url="https://acme.wd1.myworkdayjobs.com/x/job/1")) == (
+        "https://acme.wd1.myworkdayjobs.com/x/job/1", "employer posting")
+    assert job_scout.handshake_target(dict(base, original_url="https://acme.com/careers"))[1] == "careers page"
+    assert job_scout.handshake_target(dict(base, employer_url="https://acme.com")) == ("https://acme.com", "company site")
+    url, kind = job_scout.handshake_target(base)
+    assert kind == "web search" and "Acme+Capital+careers" in url and "joinhandshake" not in url
+
+
+def test_handshake_row_links_handshake_last(tmp_path):
+    row = dict(id="handshake:9", company="Acme Capital", role="Risk Analyst", location="New York, NY", state="new",
+               link="https://app.joinhandshake.com/public/jobs/9", posted="2026-12-01", posted_source="exact",
+               first_seen="2026-12-01", kw_hits=[], source=job_scout.HANDSHAKE_SOURCE, employer_url="https://acme.com")
+    out = tmp_path / "page.html"
+    job_scout.write_queue_html([row], str(out))
+    page = out.read_text(encoding="utf-8")
+    assert 'data-open="https://acme.com"' in page and "company site" in page
+    assert page.index("duckduckgo.com") < page.index('>Handshake</a>')

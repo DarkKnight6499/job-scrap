@@ -7456,24 +7456,23 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
         if low:
             role = f'<span class="lowodds" title="{html.escape(low_odds_title(low))}">Low odds</span>' + role
         opens = ""  # the href stays the row's identity for the page scripts; a click opens the employer's posting
-        if _from_handshake(e) and e.get("job_url"):
-            opens = (f' data-open="{html.escape(e["job_url"])}" title="opens the employer\'s posting"'
+        if _from_handshake(e):
+            hs_url, hs_kind = handshake_target(e)
+            opens = (f' data-open="{html.escape(hs_url)}" title="opens the {hs_kind}"'
                      ' onclick="window.open(this.dataset.open,\'_blank\',\'noopener\');return false"')
         role_cell = (f'<a href="{html.escape(e["link"])}" target="_blank" rel="noopener"{opens}>{role}</a>'
                      if not closed else role)
         if e.get("career_link") and not closed:  # after the role link: page scripts read the first anchor
             role_cell += (f' <a class="career" href="{html.escape(e["career_link"])}" target="_blank" rel="noopener"'
                           f' title="the same posting on the employer\'s own career site">career site</a>')
-        if _from_handshake(e) and not closed:
-            if e.get("job_url"):  # the title already opens the employer's posting; this reaches the Handshake page
-                role_cell += (f' <a class="career" href="{html.escape(e["link"])}" target="_blank" rel="noopener"'
-                              f' title="the same job on Handshake">Handshake</a>')
-            elif e.get("original_url"):
-                role_cell += (f' <a class="career" href="{html.escape(e["original_url"])}" target="_blank" rel="noopener"'
-                              f' title="the careers link named in the job description">careers page</a>')
-            elif e.get("employer_url"):
-                role_cell += (f' <a class="career" href="{html.escape(e["employer_url"])}" target="_blank" rel="noopener"'
-                              f' title="the employer\'s website as listed on Handshake">company site</a>')
+        if _from_handshake(e) and not closed:  # the title opens the employer's side (handshake_target); Handshake last
+            role_cell += f' <span class="hs-kind">{hs_kind}</span>'
+            if hs_kind == "company site":
+                q = urllib.parse.quote_plus(f'{e.get("company", "")} careers {e.get("role", "")}'.strip())
+                role_cell += (f' <a class="career" href="https://duckduckgo.com/?q={q}" target="_blank" rel="noopener"'
+                              f' title="web search for this role on the employer\'s careers page">search</a>')
+            role_cell += (f' <a class="career" href="{html.escape(e["link"])}" target="_blank" rel="noopener"'
+                          f' title="the same job on Handshake (needs a Handshake login that can see it)">Handshake</a>')
         row_title = ""
         if closed:
             row_title = (f' title="closed {html.escape(e["closed_on"])} ({html.escape(e.get("closed_reason") or "")}); '
@@ -7615,6 +7614,7 @@ td.posted {{ white-space: nowrap; }}
 .approx-marker {{ font-weight: 700; color: #b45309; }}
 td.kw {{ color: #555; font-size: 0.85rem; }}
 td.salary {{ white-space: nowrap; }}
+span.hs-kind {{ color: #888; font-size: 0.75rem; }}
 span.repost {{ color: #b45309; font-weight: 600; font-size: 0.8rem; text-decoration: none; }}
 details {{ margin-bottom: 0.5rem; }}
 summary {{ cursor: pointer; font-weight: 600; padding: 4px 0; }}
@@ -8220,6 +8220,21 @@ HANDSHAKE_OPEN = ("new", "opt_only", "auto_blocked")  # states nobody has acted 
 
 def _from_handshake(e):
     return e.get("source") == HANDSHAKE_SOURCE
+
+
+def handshake_target(e):
+    """Where a Handshake row's title should open, since Handshake asks a signed-out visitor to sign up and shows a
+    signed-in student "not authorized" for jobs their school does not list: (url, label). The employer's posting when
+    the description names one, else the careers link it names, else the employer's website, else a web search for the
+    employer's careers page."""
+    if e.get("job_url"):
+        return e["job_url"], "employer posting"
+    if e.get("original_url"):
+        return e["original_url"], "careers page"
+    if e.get("employer_url"):
+        return e["employer_url"], "company site"
+    q = urllib.parse.quote_plus(f'{e.get("company", "")} careers {e.get("role", "")}'.strip())
+    return f"https://duckduckgo.com/?q={q}", "web search"
 
 
 RECRUITER_SOURCE = "recruiter-feed"  # leads from recruiter_feeds.py: no board behind them either
