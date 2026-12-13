@@ -11,7 +11,7 @@ import unicodedata
 REQUIRED_FIELDS = {
     "greenhouse": ("slug",), "lever": ("slug",), "ashby": ("slug",),
     "jazzhr": ("host",), "workable": ("slug",), "nas_recruitment": ("host",),
-    "teamtailor": ("host",), "comeet": ("host",), "kula": ("slug",), "breezy": ("slug",), "jobvite": ("company",), "isolvedhire": ("host",), "silkroad": ("portal",), "jobaps": ("agency",), "applicantstack": ("host",), "paycor": ("client_id",), "peopleadmin": ("host",), "yc": ("slug",), "gem": ("slug",), "hibob": ("slug",), "usajobs": ("organization",), "neogov": ("agency",), "trakstar": ("slug",), "recruitee": ("slug",), "hiringthing": ("host",), "paycom": ("portal",), "pageup": ("path",), "zoho_recruit": ("host",), "clearcompany": ("site",), "pinpoint": ("slug",), "sitemap": ("sitemap",),
+    "teamtailor": ("host",), "comeet": ("host",), "kula": ("slug",), "breezy": ("slug",), "jobvite": ("company",), "isolvedhire": ("host",), "silkroad": ("portal",), "jobaps": ("agency",), "applicantstack": ("host",), "paycor": ("client_id",), "peopleadmin": ("host",), "yc": ("slug",), "gem": ("slug",), "hibob": ("slug",), "usajobs": ("organization",), "neogov": ("agency",), "trakstar": ("slug",), "recruitee": ("slug",), "hiringthing": ("host",), "paycom": ("portal",), "pageup": ("path",), "zoho_recruit": ("host",), "clearcompany": ("site",), "pinpoint": ("slug",), "sitemap": ("sitemap",), "jsonld_page": ("pages",),
     "smartrecruiters": ("slug",), "personio": ("slug",),
     "workday": ("host", "tenant", "site"), "oracle": ("host", "site"), "uncareers": ("host",),
     "successfactors": ("host",), "icims": (),
@@ -74,6 +74,8 @@ def endpoints(company):
         return {(ats, _path(company["agency"]).lower())}
     if ats == "sitemap":
         return {(ats, company["sitemap"].strip().lower())}
+    if ats == "jsonld_page":
+        return {(ats, u.strip().lower()) for u in company["pages"]}
     if ats == "lever":
         return {(ats, "eu" if company.get("region") == "eu" else "global", _path(company["slug"]))}
     if "slug" in REQUIRED_FIELDS[ats]:

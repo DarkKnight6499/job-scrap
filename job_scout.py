@@ -954,6 +954,86 @@ def sitemap(c):
     return jobs, complete
 
 
+JSONLD_FOLLOW_CAP = 60  # job pages read per run when a jsonld_page board follows links
+
+
+def _jsonld_all(page):
+    """Every schema.org JobPosting object in a page's ld+json blocks (lists and @graph included)."""
+    out = []
+    for block in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', page, re.S | re.I):
+        try:
+            data = json.loads(block.strip())
+        except ValueError:
+            continue
+        stack = [data]
+        while stack:
+            node = stack.pop(0)
+            if isinstance(node, list):
+                stack.extend(node)
+            elif isinstance(node, dict):
+                kind = node.get("@type")
+                if kind == "JobPosting" or (isinstance(kind, list) and "JobPosting" in kind):
+                    out.append(node)
+                for key in ("@graph", "itemListElement"):
+                    if isinstance(node.get(key), list):
+                        stack.extend(node[key])
+                if isinstance(node.get("item"), dict):
+                    stack.append(node["item"])
+    return out
+
+
+def _posting_row(posting, url):
+    place = posting.get("jobLocation")
+    place = place[0] if isinstance(place, list) and place else place
+    addr = (place or {}).get("address", {}) if isinstance(place, dict) else {}
+    where = ", ".join(x for x in (addr.get("addressLocality"), addr.get("addressRegion")) if x) if isinstance(addr, dict) else ""
+    if posting.get("jobLocationType") == "TELECOMMUTE":
+        where = f"{where} | Remote" if where else "Remote"
+    ident = posting.get("identifier")
+    ident = ident.get("value") if isinstance(ident, dict) else ident
+    link = posting.get("url") if isinstance(posting.get("url"), str) and posting["url"].startswith("http") else url
+    title = html.unescape(str(posting.get("title") or "")).strip()
+    return dict(id=str(ident or (link if link != url else f"{url}#{title}")), title=title, url=link, location=where,
+                desc=strip_html(html.unescape(str(posting.get("description") or ""))), posted=iso_date(posting.get("datePosted")))
+
+
+def jsonld_page(c):
+    """Generic reader for a custom careers page that publishes its openings as schema.org JobPosting JSON-LD.
+    Needs 'pages' (careers page URLs). Every JobPosting on those pages becomes a job. With 'follow' (a regex), links
+    on the same host that match it are opened too (newest-first order is unknown, so up to JSONLD_FOLLOW_CAP) and
+    each one's JobPosting is read; the list is marked incomplete when links were capped or a page failed."""
+    jobs, seen, complete = [], set(), True
+    follow = re.compile(c["follow"], re.I) if c.get("follow") else None
+    links = []
+    for page_url in c["pages"]:
+        raw = http(page_url, raw=True, timeout=40, headers={"User-Agent": BROWSER_UA, "Accept": "text/html"}).decode("utf-8", "ignore")
+        for posting in _jsonld_all(raw):
+            row = _posting_row(posting, page_url)
+            if row["title"] and row["id"] not in seen:
+                seen.add(row["id"])
+                jobs.append(row)
+        if follow:
+            host = urllib.parse.urlparse(page_url).netloc
+            for href in re.findall(r'href=["\']([^"\'#]+)["\']', raw):
+                full = urllib.parse.urljoin(page_url, html.unescape(href))
+                if urllib.parse.urlparse(full).netloc == host and follow.search(full) and full not in links:
+                    links.append(full)
+    if len(links) > JSONLD_FOLLOW_CAP:
+        links, complete = links[:JSONLD_FOLLOW_CAP], False
+    for link in links:
+        try:
+            raw = http(link, raw=True, timeout=30, headers={"User-Agent": BROWSER_UA, "Accept": "text/html"}).decode("utf-8", "ignore")
+        except Exception:
+            complete = False
+            continue
+        for posting in _jsonld_all(raw)[:1]:
+            row = _posting_row(posting, link)
+            if row["title"] and row["id"] not in seen:
+                seen.add(row["id"])
+                jobs.append(row)
+    return jobs, complete
+
+
 NEOGOV_PAGE_CAP = 30  # 20 rows per page
 
 
@@ -4262,7 +4342,7 @@ FETCH = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=sm
              balyasny=balyasny, tal=tal, amazon=amazon, bofa_campus=bofa_campus,
              dayforce=dayforce, rippling=rippling, careerpuck=careerpuck, sitecore_search=sitecore_search, bamboohr=bamboohr,
              jazzhr=jazzhr, workable=workable, nas_recruitment=nas_recruitment,
-             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, recruitee=recruitee, hiringthing=hiringthing, paycom=paycom, pageup=pageup, zoho_recruit=zoho_recruit, clearcompany=clearcompany, sitemap=sitemap, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin,
+             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, recruitee=recruitee, hiringthing=hiringthing, paycom=paycom, pageup=pageup, zoho_recruit=zoho_recruit, clearcompany=clearcompany, sitemap=sitemap, jsonld_page=jsonld_page, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin,
              gem=gem, hibob=hibob, usajobs=usajobs)
 STALE_ALERT_HOURS = 10  # page shows a red banner when the last scout run is older than this
 FETCH_WORKERS = 12  # fetches are I/O-bound (network wait); parallelizing across companies cuts wall-clock a lot
