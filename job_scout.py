@@ -1104,6 +1104,122 @@ def paycom(c):
     return jobs, False
 
 
+_PAGEUP_NS = "{http://pageuppeople.com/}"
+
+
+def pageup(c):
+    """PageUp career sites (careers.pageuppeople.com/<client>/<channel>/<locale>). Reads the tenant's RSS feed
+    <base>/latest_jobs.rss, which lists every open job with title, link, pubDate, location and the full text
+    (the HTML list moves to a JavaScript-challenged site for some tenants; the feed stays on this host). Needs
+    path, e.g. "823/cw/en-us". Built 2026-12-13 from the field layout in kalil0321/ats-scrapers (MIT)."""
+    path = c["path"].strip("/")
+    if not re.fullmatch(r"\d+/[A-Za-z0-9-]+/[A-Za-z]{2}(?:-[A-Za-z]{2})?", path):
+        raise ValueError(f"pageup path {path!r} is not <client>/<channel>/<locale>")
+    base = f"https://careers.pageuppeople.com/{path}"
+    root = ET.fromstring(http(f"{base}/latest_jobs.rss", raw=True, timeout=40, headers={"User-Agent": BROWSER_UA}))
+    channel = root.find("channel")
+    if root.tag != "rss" or channel is None:
+        raise ValueError("pageup feed is not RSS")
+    out, seen = [], set()
+    for item in channel.findall("item"):
+        txt = lambda tag: (item.findtext(tag) or "").strip()
+        link = txt("link")
+        m = re.search(r"/job/(\d+)", link)
+        title = strip_html(txt("title"))
+        if not m or not title or m.group(1) in seen:
+            continue
+        seen.add(m.group(1))
+        loc = "; ".join(", ".join(reversed([p.strip() for p in v.split("|") if p.strip()]))
+                        for v in re.split(r",(?=\S)", txt(f"{_PAGEUP_NS}location")) if v.strip())
+        posted = ""
+        try:
+            posted = parsedate_to_datetime(txt("pubDate")).date().isoformat() if txt("pubDate") else ""
+        except (TypeError, ValueError):
+            pass
+        desc = strip_html(txt(f"{_PAGEUP_NS}description") or txt("description"))
+        url = link if link.startswith("https://careers.pageuppeople.com/") else f"{base}/job/{m.group(1)}"
+        out.append(dict(id=m.group(1), title=title, location=loc, url=url, posted=posted, desc=desc[:30000]))
+    return out, True
+
+
+_ZOHO_INPUT = re.compile(r"""<input\b(?:[^>"']|"[^"]*"|'[^']*')*>""")
+
+
+def _zoho_hidden(page, element_id):
+    for tag in _ZOHO_INPUT.findall(page):
+        if re.search(rf'\bid="{re.escape(element_id)}"', tag):
+            v = re.search(r'\bvalue="([^"]*)"', tag)
+            return json.loads(html.unescape(v.group(1))) if v else None
+    return None
+
+
+def zoho_recruit(c):
+    """Zoho Recruit career sites (https://<tenant>.zohorecruit.<tld>/jobs/<portal>, portal usually "Careers").
+    The page holds every published job as JSON in <input type="hidden" id="jobs">, with title, city, state,
+    country, Date_Opened and the description. A page carries at most 750 jobs, so a full page reads as
+    incomplete. Needs host; portal defaults to Careers. Built 2026-12-13 from the layout in
+    kalil0321/ats-scrapers (MIT)."""
+    host, portal = c["host"].strip().lower(), c.get("portal", "Careers")
+    url = f"https://{host}/jobs/{portal}"
+    page = http(url, raw=True, timeout=40, headers={"User-Agent": BROWSER_UA}).decode("utf-8", "ignore")
+    if re.search(r"<title>\s*Page does not exist\s*</title>", page, re.I):
+        return [], True
+    rows = _zoho_hidden(page, "jobs")
+    if not isinstance(rows, list):
+        raise ValueError("zoho_recruit page carries no job list")
+    out = []
+    for r in rows:
+        jid = str(r.get("id") or "").strip()
+        title = (r.get("Posting_Title") or r.get("Job_Opening_Name") or "").strip()
+        if not jid or not title or r.get("Publish") is False:
+            continue
+        loc = ", ".join(dict.fromkeys(p.strip() for p in (r.get(k) for k in ("City", "State", "Country")) if isinstance(p, str) and p.strip()))
+        if r.get("Remote_Job") is True:
+            loc = f"{loc} | Remote" if loc else "Remote"
+        out.append(dict(id=jid, title=title, location=loc, url=f"{url}/{jid}", posted=str(r.get("Date_Opened") or "")[:10],
+                        desc=strip_html(r.get("Job_Description") or "")[:30000]))
+    return out, len(rows) < 750
+
+
+CLEARCOMPANY_API = "https://careers-api.clearcompany.com/v1/{site_id}?pageIndex={page}&pageSize=100"
+
+
+def clearcompany(c):
+    """ClearCompany career sites (apply.clearcompany.com/<site>). The page names the widget's site id
+    (data-site-id); GET careers-api.clearcompany.com/v1/<site id>?pageIndex=N&pageSize=100 lists the openings
+    with title, location, postedDate and the description. Pages count from 0; the list ends on an empty page or
+    once totalCount is reached. Needs site. Built 2026-12-13 from the layout in kalil0321/ats-scrapers (MIT).
+    Older <site>.hrmdirect.com boards use hrmdirect()."""
+    site = c["site"].strip("/")
+    page = http(f"https://apply.clearcompany.com/{site}", raw=True, timeout=40,
+                headers={"User-Agent": BROWSER_UA, "Accept": "text/html"}).decode("utf-8", "ignore")
+    m = re.search(r"""data-site-id\s*=\s*["']([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})["']""", page, re.I)
+    if not m:
+        raise ValueError("clearcompany page names no site id")
+    out, seen, n, total, complete = [], set(), 0, None, False
+    while n < int(c.get("max_pages", 50)):
+        d = http(CLEARCOMPANY_API.format(site_id=m.group(1).lower(), page=n), headers={"Accept": "application/json"}, timeout=40)
+        rows = d.get("results") or []
+        total = d.get("totalCount") if isinstance(d.get("totalCount"), int) else total
+        for r in rows:
+            jid = str(r.get("id") or "")
+            if not jid or jid in seen or not (r.get("positionTitle") or "").strip():
+                continue
+            seen.add(jid)
+            locs = r.get("locations") or []
+            loc = "; ".join(", ".join(p for p in (l.get("city"), l.get("subdivision")) if p) for l in locs if isinstance(l, dict)) or (r.get("location") or "")
+            if any(isinstance(l, dict) and l.get("isRemote") for l in locs) and "remote" not in loc.lower():
+                loc = f"{loc} | Remote" if loc else "Remote"
+            out.append(dict(id=jid, title=r["positionTitle"].strip(), location=loc,
+                            url=f"https://apply.clearcompany.com/{site}?jobId={jid}", posted=str(r.get("postedDate") or "")[:10],
+                            desc=strip_html(r.get("description") or "")[:30000]))
+        n += 1
+        if not rows or (total is not None and n * 100 >= total):
+            complete = True
+            break
+    return out, complete
+
+
 def _rel_to_iso(raw):
     """ISO date from a YC createdAt: an ISO stamp, or relative text such as '3 months' or 'about 2 hours' (rendered 'NaNd ago' when stored raw)."""
     raw = str(raw or "").strip()
@@ -4065,7 +4181,7 @@ FETCH = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=sm
              balyasny=balyasny, tal=tal, amazon=amazon, bofa_campus=bofa_campus,
              dayforce=dayforce, rippling=rippling, careerpuck=careerpuck, sitecore_search=sitecore_search, bamboohr=bamboohr,
              jazzhr=jazzhr, workable=workable, nas_recruitment=nas_recruitment,
-             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, recruitee=recruitee, hiringthing=hiringthing, paycom=paycom, sitemap=sitemap, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin,
+             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, recruitee=recruitee, hiringthing=hiringthing, paycom=paycom, pageup=pageup, zoho_recruit=zoho_recruit, clearcompany=clearcompany, sitemap=sitemap, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin,
              gem=gem, hibob=hibob, usajobs=usajobs)
 STALE_ALERT_HOURS = 10  # page shows a red banner when the last scout run is older than this
 FETCH_WORKERS = 12  # fetches are I/O-bound (network wait); parallelizing across companies cuts wall-clock a lot

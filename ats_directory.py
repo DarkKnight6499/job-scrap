@@ -26,8 +26,10 @@ Matching: a directory row is a candidate when its display name or its slug has t
   slug   only the slug matches and the directory has no name (upstreamit, rda lists); read the titles before adding
 prove keeps a candidate only when the scout's own fetcher returns at least one job, and prints its first titles and
 places. apply adds only "name" rows by default; pass --min core to take core rows you have read.
-Rows on ATSs the scout has no fetcher for (Paycom, HiringThing, Zoho Recruit, ClearCompany, Recruiterbox, CarePlug,
-Recruitee, ...) are counted in the report as "needs adapter", so the next adapter can be picked by yield.
+Rows on ATSs the scout has no fetcher for (CareerPlug, Manatal, CATS, Hireology, ...) are counted in the report as
+"needs adapter", so the next adapter can be picked by yield.
+guess tries each employer's own name as the board name on the systems in GUESS_ATS (workflow ats-guess.yml); its
+proven rows carry the board page's title, since a guessed name can belong to another firm. Check those by hand.
 """
 import argparse
 import csv
@@ -68,7 +70,30 @@ MIN_SLUG_ONLY = 6  # slug-only rows need a longer key, since there is no name to
 WORKERS = 10
 SUFFIXES = {"inc", "llc", "lp", "llp", "ltd", "corp", "corporation", "co", "company", "group", "holdings", "the", "na",
             "plc", "us", "usa", "pc", "pllc", "l", "p", "limited", "incorporated"}
-RANK = {"name": 0, "core": 1, "slug": 2}
+RANK = {"name": 0, "core": 1, "slug": 2, "guess": 3}
+GUESS_FILE = HERE / "data" / "ats_guess_candidates.json"
+MIN_GUESS_SLUG = 5  # shorter guessed slugs ("apex") belong to someone else too often
+GUESS_TIMEOUT = 12  # seconds per request while proving guesses; a missing tenant should fail fast
+# Systems whose board address is just a name, so a Not covered employer's name can be tried on each. The board's
+# own title is recorded for every proven guess, because a guessed name can belong to another firm.
+GUESS_ATS = {
+    "recruitee": lambda s: {"ats": "recruitee", "slug": s},
+    "hiringthing": lambda s: {"ats": "hiringthing", "host": f"{s}.hiringthing.com"},
+    "trakstar": lambda s: {"ats": "trakstar", "slug": s},
+    "jazzhr": lambda s: {"ats": "jazzhr", "host": f"{s}.applytojob.com"},
+    "teamtailor": lambda s: {"ats": "teamtailor", "host": f"{s}.teamtailor.com"},
+    "pinpoint": lambda s: {"ats": "pinpoint", "slug": s},
+    "rippling": lambda s: {"ats": "rippling", "slug": s},
+    "jobvite": lambda s: {"ats": "jobvite", "company": s},
+    "isolved_hire": lambda s: {"ats": "isolvedhire", "host": f"{s}.isolvedhire.com"},
+    "applicantpro": lambda s: {"ats": "isolvedhire", "host": f"{s}.applicantpro.com"},
+    "icims": lambda s: {"ats": "icims", "hosts": [f"careers-{s}.icims.com"]},
+    "zoho_recruit": lambda s: {"ats": "zoho_recruit", "host": f"{s}.zohorecruit.com"},
+    "clearcompany": lambda s: {"ats": "clearcompany", "site": s},
+    "personio": lambda s: {"ats": "personio", "slug": s},
+    "gem": lambda s: {"ats": "gem", "slug": s},
+    "careerpuck": lambda s: {"ats": "careerpuck", "slug": s},
+}
 # --- end config ---
 
 
@@ -129,8 +154,7 @@ def load_rows(fetch=get):
 
 SLUG_ATS = {"greenhouse", "lever", "ashby", "smartrecruiters", "workable", "bamboohr", "breezy", "rippling", "pinpoint",
             "gem", "personio"}
-NEEDS_ADAPTER = {"zoho_recruit", "clearcompany", "careerplug",
-                 "applitrack", "hireology", "manatal", "catsone", "avature", "phenom", "eightfold", "taleo_enterprise", "pageup"}
+NEEDS_ADAPTER = {"careerplug", "applitrack", "hireology", "manatal", "catsone", "avature", "phenom"}
 
 
 def to_fields(ats, slug, url):
@@ -208,6 +232,25 @@ def to_fields(ats, slug, url):
     if ats == "recruiterbox":  # Recruiterbox is Trakstar Hire now; the scout's trakstar reader uses the same client name
         label = host.split(".")[0] if host.endswith((".recruiterbox.com", ".hire.trakstar.com")) else slug
         return {"ats": "trakstar", "slug": label} if label and re.fullmatch(r"[a-z0-9-]+", label) else None
+    if ats == "pageup":
+        m = re.search(r"pageuppeople\.com/(\d+/[A-Za-z0-9-]+/[A-Za-z]{2}(?:-[A-Za-z]{2})?)", url or "") \
+            or re.fullmatch(r"(\d+/[A-Za-z0-9-]+/[A-Za-z]{2}(?:-[A-Za-z]{2})?)", slug or "")
+        return {"ats": "pageup", "path": m.group(1).lower()} if m else None
+    if ats == "zoho_recruit":
+        m = re.search(r"/jobs/([A-Za-z0-9._~-]+)", url or "")
+        h = host or (f"{slug}.zohorecruit.com" if slug and re.fullmatch(r"[a-z0-9-]+", slug) else "")
+        if not h:
+            return None
+        return {"ats": "zoho_recruit", "host": h, **({"portal": m.group(1)} if m and m.group(1) != "Careers" else {})}
+    if ats == "clearcompany":
+        m = re.search(r"apply\.clearcompany\.com/([A-Za-z0-9][A-Za-z0-9_-]*)", url or "")
+        site = m.group(1) if m else (slug if slug and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", slug) else "")
+        return {"ats": "clearcompany", "site": site} if site else None
+    if ats == "taleo_enterprise":  # the portal number is read from the section page when the candidate is proved
+        m = re.search(r"/careersection/([A-Za-z0-9_]+)/", url or "")
+        return {"ats": "taleo", "host": host, "section": m.group(1)} if host.endswith(".taleo.net") and m else None
+    if ats == "eightfold":  # the domain is read from the careers page when the candidate is proved
+        return {"ats": "eightfold", "host": host} if host else None
     return None
 
 
@@ -301,14 +344,98 @@ def cmd_match(a):
     return 0
 
 
+def guess_slugs(name):
+    """Board names to try for one employer: its core words joined and hyphenated, and all its words joined."""
+    words = [w for w in plain(name).split() if w not in SUFFIXES]
+    allw = re.findall(r"[a-z0-9]+", name.lower().replace("&", "and"))
+    out = ["".join(words), "-".join(words), "".join(allw)]
+    return [x for x in dict.fromkeys(out) if len(x.replace("-", "")) >= MIN_GUESS_SLUG]
+
+
+def cmd_guess(a):
+    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    covered = covered_signatures(cfg)
+    employers = [c["name"] for c in json.loads(UNSUPPORTED.read_text(encoding="utf-8"))["companies"]]
+    found, n = {}, 0
+    for e in employers:
+        cands = []
+        for s in guess_slugs(e):
+            for ats, build in GUESS_ATS.items():
+                f = build(s)
+                if json.dumps(f, sort_keys=True).lower() not in covered:
+                    cands.append({"check": "guess", "ats": ats, "fields": f, "directory_name": "", "source": "guess", "url": ""})
+        if cands:
+            found[e] = cands
+            n += len(cands)
+    Path(a.out).write_text(json.dumps(found, indent=0, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"employers {len(employers)}, guesses {n} on {len(GUESS_ATS)} systems")
+    return 0
+
+
 # --- prove ---
 
-def prove_one(name, cand, fetchers):
+def complete_fields(f, get_text):
+    """Fill fields the directory row lacks and the board's own page names: a Taleo section's portal number and an
+    Eightfold site's domain. Returns new fields, or None when the page does not name them."""
+    if f["ats"] == "taleo" and not f.get("portal"):
+        m = re.search(r"portal=(\d+)", get_text(f"https://{f['host']}/careersection/{f['section']}/jobsearch.ftl"))
+        return {**f, "portal": m.group(1)} if m else None
+    if f["ats"] == "eightfold" and not f.get("domain"):
+        page = get_text(f"https://{f['host']}/careers")
+        m = re.search(r"""["']domain["']\s*:\s*["']([a-z0-9.-]+\.[a-z]{2,})["']""", page) or re.search(r"[?&]domain=([a-z0-9.-]+\.[a-z]{2,})", page)
+        return {**f, "domain": m.group(1)} if m else None
+    return f
+
+
+BOARD_PAGE = {
+    "recruitee": "https://{slug}.recruitee.com/", "trakstar": "https://{slug}.hire.trakstar.com/",
+    "pinpoint": "https://{slug}.pinpointhq.com/", "rippling": "https://ats.rippling.com/{slug}/jobs",
+    "personio": "https://{slug}.jobs.personio.de/", "gem": "https://jobs.gem.com/{slug}",
+    "careerpuck": "https://app.careerpuck.com/job-board/{slug}", "jobvite": "https://jobs.jobvite.com/{company}/jobs",
+    "clearcompany": "https://apply.clearcompany.com/{site}",
+}
+
+
+def board_title(f, get_text):
+    """The board page's own title and site name, so a guessed board can be checked against the employer."""
+    tmpl = BOARD_PAGE.get(f["ats"])
+    if tmpl:
+        url = tmpl.format(**f)
+    elif f.get("hosts"):
+        url = f"https://{f['hosts'][0]}/jobs/search?ss=1"
+    elif f.get("host"):
+        url = f"https://{f['host']}/"
+    else:
+        return ""
+    try:
+        page = get_text(url)
+    except Exception:  # noqa: BLE001
+        return ""
+    bits = [m.group(1) for m in (re.search(r"<title[^>]*>(.*?)</title>", page, re.S | re.I),
+                                 re.search(r"""og:site_name["']\s+content=["']([^"']+)""", page, re.I)) if m]
+    return re.sub(r"\s+", " ", " | ".join(dict.fromkeys(b.strip() for b in bits)))[:140]
+
+
+def page_text(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124 Safari/537.36"})
+    with urllib.request.urlopen(req, timeout=GUESS_TIMEOUT) as r:
+        return r.read(400000).decode("utf-8", "ignore")
+
+
+def prove_one(name, cand, fetchers, get_text=page_text):
     f = cand["fields"]
     if not f:
         return {"status": "needs adapter", "jobs": None, "sample": []}
     if f["ats"] not in fetchers:
         return {"status": "needs adapter", "jobs": None, "sample": []}
+    try:
+        f2 = complete_fields(f, get_text)
+    except Exception as exc:  # noqa: BLE001
+        return {"status": f"page failed: {type(exc).__name__}", "jobs": 0, "sample": []}
+    if f2 is None:
+        return {"status": "page names no portal or domain", "jobs": 0, "sample": []}
+    extra = {"fields": f2} if f2 != f else {}
+    f = f2
     entry = {"name": name, **f}
     if f["ats"] in ("workday", "oracle"):
         entry["search"] = cand.get("search") or []
@@ -318,7 +445,9 @@ def prove_one(name, cand, fetchers):
         return {"status": f"fetch failed: {type(exc).__name__}", "jobs": 0, "sample": []}
     jobs = jobs or []
     sample = [f"{j.get('title', '')} @ {j.get('location', '')}"[:90] for j in jobs[:4]]
-    return {"status": "proven" if jobs else "empty", "jobs": len(jobs), "sample": sample}
+    if jobs and cand.get("check") == "guess":
+        extra["board_title"] = board_title(f, get_text)
+    return {"status": "proven" if jobs else "empty", "jobs": len(jobs), "sample": sample, **extra}
 
 
 def cmd_prove(a):
@@ -331,22 +460,33 @@ def cmd_prove(a):
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     tmpl = next((c.get("search") for c in cfg["companies"] if c.get("ats") == "workday" and c.get("search")), [])
 
+    if a.guess:  # guessed tenants mostly do not exist: cap every request so a dead host fails fast
+        real_http = job_scout.http
+        job_scout.http = lambda url, data=None, headers=None, timeout=20, raw=False, opener=None: real_http(
+            url, data=data, headers=headers, timeout=min(timeout, GUESS_TIMEOUT), raw=raw, opener=opener)
+
     def one(name):
-        res = []
-        for cand in found[name][:MAX_PER_EMPLOYER]:
+        res, proven = [], 0
+        for cand in found[name][:a.max_per]:
             cand = dict(cand, search=tmpl)
             r = prove_one(name, cand, job_scout.FETCH)
             res.append((cand, r))
+            proven += r["status"] == "proven"
             if r["status"] == "proven" and cand["check"] == "name":
                 break  # a proven exact-name board settles the employer
+            if proven >= 3:
+                break
         return name, res
 
     print(f"# employers {len(names)}", flush=True)
     with ThreadPoolExecutor(WORKERS) as ex:
         for name, res in ex.map(one, names):
             for cand, r in res:
+                if a.guess and r["status"] != "proven":
+                    continue  # most guesses miss; the log keeps the hits only
                 print("ROW\t" + json.dumps({"name": name, "check": cand["check"], "ats": cand["ats"], "fields": cand["fields"],
-                                            "directory_name": cand["directory_name"], "source": cand["source"], **r},
+                                            "directory_name": cand["directory_name"], "source": cand["source"],
+                                            **{k: v for k, v in r.items() if v is not None or k == "jobs"}},
                                            ensure_ascii=False), flush=True)
     return 0
 
@@ -451,6 +591,10 @@ def main(argv=None):
     p = sub.add_parser("prove")
     p.add_argument("--candidates", default=str(CANDIDATES))
     p.add_argument("--shard")
+    p.add_argument("--max-per", type=int, default=MAX_PER_EMPLOYER, help="candidates tried per employer")
+    p.add_argument("--guess", action="store_true", help="guessed boards: short request timeouts")
+    g = sub.add_parser("guess", help="write a guessed board per Not covered employer and name-based system")
+    g.add_argument("--out", default=str(GUESS_FILE))
     r = sub.add_parser("report")
     r.add_argument("logs", nargs="+")
     ap_ = sub.add_parser("apply")
@@ -461,7 +605,7 @@ def main(argv=None):
     ap_.add_argument("--from-report", action="store_true", help="trust the report's live check instead of fetching again")
     ap_.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
-    return {"match": cmd_match, "prove": cmd_prove, "report": cmd_report, "apply": cmd_apply}[a.cmd](a) or 0
+    return {"match": cmd_match, "guess": cmd_guess, "prove": cmd_prove, "report": cmd_report, "apply": cmd_apply}[a.cmd](a) or 0
 
 
 if __name__ == "__main__":
