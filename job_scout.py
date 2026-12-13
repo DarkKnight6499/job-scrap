@@ -90,12 +90,13 @@ FLOOD_FRACTION = 0.5       # matches) as new is almost surely an id-scheme or se
 ALERT_MAX_ATTEMPTS = 3     # failed alerts are retried on later runs until this many total attempts
 ALERT_CAP_PER_RUN = 30     # per-run ceiling on individual alerts; the rest queue silently and roll into one summary
 ENRICH_RETRY_BUDGET = 40    # per run: failed description fetches and undated entries of DETAIL_DATED_ATS retried at most this many times
-DETAIL_DATED_ATS = frozenset({"workday", "icims", "avature", "kpmg", "adp_rm", "talentsoft", "talentbrew"})  # describe() can supply the posting date
+DETAIL_DATED_ATS = frozenset({"workday", "icims", "avature", "kpmg", "adp_rm", "talentsoft", "talentbrew",
+                              "pinpoint", "trakstar", "neogov", "rippling"})  # describe() can supply the posting date
 ENRICH_MAX_ATTEMPTS = 5    # then the entry is left as it is (one try per day)
 # Workday's detail endpoint has the exact startDate, so a row still holding the listing's "Posted N Days Ago"
 # estimate is upgraded from the laptop snapshot (free) or one detail call (this many per run; the runner is mostly
 # refused on Workday since 2026-12-02, so the laptop loop reads these rows too - see workday_local.detail_targets).
-APPROX_UPGRADE_ATS = frozenset({"workday"})
+APPROX_UPGRADE_ATS = frozenset({"workday", "yc", "nas_recruitment"})  # rows whose estimate describe() can replace with the page's own date
 APPROX_UPGRADE_BUDGET = 40
 RECALL_MAX = 150           # --recall queues at most this many never-queued matching roles per run
 PRUNE_AFTER_DAYS = 60      # queue.json only ever accumulates (matches() re-runs at intake, never
@@ -608,6 +609,21 @@ def jazzhr(c):
     return out, bool(seen) or "Current Openings" in raw
 
 
+def _nas_posted(raw):
+    """Posting date (YYYY-MM-DD) of a NAS Recruitment job page: its "PostedDateJson" field, else the JSON-LD
+    datePosted, both written M/D/YYYY ("11/5/2026"). Verified 2026-12-13 on careers.osaic.com detail pages."""
+    for key in ("PostedDateJson", "datePosted"):
+        m = re.search(r'"%s"\s*:\s*"([^"]+)"' % key, raw)
+        v = m.group(1).strip() if m else ""
+        if re.match(r"\d{4}-\d\d-\d\d", v):
+            return v[:10]
+        try:
+            return datetime.strptime(v, "%m/%d/%Y").date().isoformat()
+        except ValueError:
+            continue
+    return ""
+
+
 def nas_recruitment(c):
     """NAS job sitemap supplies URLs and lastmod; detail pages supply title and location."""
     base = f"https://{c['host']}"
@@ -633,9 +649,10 @@ def nas_recruitment(c):
             loc = re.search(r'<li\b[^>]*>\s*(?:<(?:strong|b|span)\b[^>]*>\s*)?Location:\s*(?:</(?:strong|b|span)>)?(.*?)</li>', raw, re.S | re.I)
             location = strip_html(loc.group(1)) if loc else ""
         location = "; ".join(dict.fromkeys(p.strip() for p in location.split('">') if p.strip()))  # Osaic repeats the address after a stray ">
+        posted = _nas_posted(raw)  # the page's own posted date; the sitemap lastmod is only a fallback estimate
         lastmod = (row.findtext("{*}lastmod") or "").strip()[:10]
         out.append(dict(id=jid, title=title.strip(), location=location, url=url,
-                        posted=lastmod, posted_source="approx" if lastmod else "",
+                        posted=posted or lastmod, posted_source="exact" if posted else ("approx" if lastmod else ""),
                         desc=desc))
     return out, True
 
@@ -3290,11 +3307,28 @@ def _rippling_text(d):
     return strip_html(" ".join(p for p in parts if isinstance(p, str)))
 
 
+def _rippling_post(slug, jid):
+    """One Rippling posting from its public job page https://ats.rippling.com/<slug>/jobs/<id>: the page's
+    __NEXT_DATA__ props.pageProps.apiData.jobPost holds name, description {company, role} and createdOn (the
+    exact creation time). The API detail /api/v2/board/<slug>/jobs/<id> it replaces answers 404 since late 2026
+    (checked 2026-12-13 on six boards); the page was checked the same day on Order.co and Renaissance."""
+    raw = http(f"https://ats.rippling.com/{slug}/jobs/{jid}", raw=True, timeout=40,
+               headers={"Accept": "text/html, */*", "User-Agent": BROWSER_UA}).decode("utf-8", "ignore")
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', raw, re.S)
+    if not m:
+        return {}
+    try:
+        post = json.loads(m.group(1))["props"]["pageProps"]["apiData"]["jobPost"]
+    except (ValueError, KeyError, TypeError):
+        return {}
+    return post if isinstance(post, dict) else {}
+
+
 def rippling(c):
     """Rippling ATS boards (ats.rippling.com/<slug>/jobs). The page's own API /api/v2/board/<slug>/jobs lists every
     posting (pageSize 100, page is 0-based, totalPages stated) but carries no date or text, so each posting's
-    /jobs/<uuid> detail is read too: exact createdOn plus the description. Needs slug. Verified live 2026-10-12
-    against Webull (23 jobs)."""
+    job page is read too (_rippling_post): exact createdOn plus the description. Needs slug. Verified live
+    2026-10-12 against Webull (23 jobs); detail source moved to the job page 2026-12-13."""
     items, seen, page, d = [], set(), 0, {}
     base = f"https://ats.rippling.com/api/v2/board/{c['slug']}/jobs"
     while page < int(c.get("max_pages", 50)):
@@ -3310,7 +3344,7 @@ def rippling(c):
 
     def one(j):
         try:
-            det = http(f"{base}/{j['id']}", headers={"Accept": "application/json"}, timeout=40)
+            det = _rippling_post(c["slug"], j["id"])
         except Exception:  # noqa: BLE001  a failed detail keeps the row, undated
             det = {}
         locs = [l.get("name") for l in j.get("locations") or [] if l.get("name")] or det.get("workLocations") or []
@@ -4253,8 +4287,21 @@ def describe(c, job):
     if ats == "adp_rm":  # the list call carries the text, but only this endpoint has the posting date
         text, posted = _adp_rm_detail(c, job["id"])
         return job.get("desc") or strip_html(text), posted, "exact" if posted else ""
+    if ats in ("pinpoint", "trakstar", "yc") and job.get("url"):  # the list call has no posting date (YC's is relative text); the page's JSON-LD datePosted is exact
+        try:
+            raw = http(job["url"], raw=True, timeout=40, headers={"Accept": "text/html, */*", "User-Agent": BROWSER_UA}).decode("utf-8", "ignore")
+        except Exception:  # noqa: BLE001  the list text still stands; the date retry reads the page another day
+            if job.get("desc"):
+                return job["desc"], "", ""
+            raise
+        posted = _page_date(raw)
+        return job.get("desc") or _jsonld_text(raw), posted, "exact" if posted else ""
     if job.get("desc"):
         return job["desc"], "", ""
+    if ats == "neogov" and job.get("url"):  # the list says only "Posted today" or nothing; the job page's JSON-LD has the date and text
+        raw, _, text = _public_job_detail(job["url"])
+        posted = _page_date(raw)
+        return text, posted, "exact" if posted else ""
     if ats == "ukg":
         return _ukg_detail(c, job), "", ""
     if ats == "amazon":  # the list call carries the text; a queued row has none, so look the job up by its id
@@ -4401,7 +4448,7 @@ def describe(c, job):
         return _jsonld_description(job["url"]), "", ""
     if ats in ("workable", "jazzhr", "nas_recruitment", "teamtailor", "comeet", "kula", "breezy", "jobvite", "isolvedhire", "silkroad", "jobaps", "applicantstack", "paycor", "peopleadmin"):
         raw, _, text = _public_job_detail(job["url"])
-        posted = _page_date(raw) if ats not in ("nas_recruitment", "comeet") else ""
+        posted = _nas_posted(raw) if ats == "nas_recruitment" else _page_date(raw) if ats != "comeet" else ""
         return text, posted, "exact" if posted else ""
     if ats == "paylocity":  # the page's own datePosted beats the list date; a date equal to today is a render stamp, so ignored
         raw = http(job["url"], raw=True, timeout=40, headers={"Accept": "text/html, */*", "User-Agent": BROWSER_UA}).decode("utf-8", "ignore")
@@ -4468,7 +4515,7 @@ def describe(c, job):
     if ats == "eightfold":
         return strip_html(_eightfold_detail(c, job["id"])), "", ""
     if ats == "rippling":
-        d = http(f"https://ats.rippling.com/api/v2/board/{c['slug']}/jobs/{job['id']}")
+        d = _rippling_post(c["slug"], job["id"])
         return _rippling_text(d)[:30000], str(d.get("createdOn") or "")[:10], "exact" if d.get("createdOn") else ""
     if ats == "bamboohr":
         det = http(f"https://{c['slug']}.bamboohr.com/careers/{job['id']}/detail", headers={"Accept": "application/json"})["result"]["jobOpening"]
@@ -5482,8 +5529,16 @@ def _set_exact_date(e, posted, posted_source):
 
 
 def _upgrade_approx_date(e, c, local):
-    """Swaps a Workday row's relative-text estimate for the detail endpoint's exact startDate: from the laptop
-    snapshot when it has the row, otherwise one detail call. Returns 1 when the row changed, else 0."""
+    """Swaps a row's estimate for the employer's exact date. Workday: the detail endpoint's startDate, from the
+    laptop snapshot when it has the row, otherwise one detail call. Other APPROX_UPGRADE_ATS: one describe() call
+    (the posting page's own date). Returns 1 when the row changed, else 0."""
+    if c.get("ats") != "workday":
+        job = dict(id=e["id"].split(":", 1)[1], url=e.get("link") or "", title=e.get("role", ""), location=e.get("location", ""))
+        try:
+            _text, posted, source = describe(c, job)
+        except Exception:  # noqa: BLE001  unreachable today: try again tomorrow, up to the attempt limit
+            return 0
+        return _set_exact_date(e, posted, source)
     if local:
         hit = _local_detail(e["id"]) or {}
         return _set_exact_date(e, hit.get("posted", ""), hit.get("posted_source", ""))
@@ -5507,9 +5562,9 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
     today = date.today().isoformat()
     budget, approx_budget, fixed = ENRICH_RETRY_BUDGET, APPROX_UPGRADE_BUDGET, 0
     for e in sorted(queue, key=lambda x: x.get("first_seen") or "", reverse=True):  # newest first: those are about to be scored
-        if budget <= 0 and approx_budget <= 0:
-            break
         local = _local_detail(e["id"]) is not None  # costs no request, so the daily and total limits do not apply
+        if budget <= 0 and approx_budget <= 0 and not local:
+            continue  # out of requests, but a laptop read further down the queue still costs nothing
         if e.get("closed_on") or (not local and (e.get("enrich_next", "") > today or e.get("enrich_attempts", 0) >= ENRICH_MAX_ATTEMPTS)):
             continue
         c = by_company.get(e["company"])
@@ -5530,7 +5585,7 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
                 e["enrich_attempts"] = e.get("enrich_attempts", 0) + 1
                 e["enrich_next"] = (date.today() + timedelta(days=1)).isoformat()
             continue
-        if budget <= 0:
+        if budget <= 0 and not local:
             continue
         if not local:
             budget -= 1
