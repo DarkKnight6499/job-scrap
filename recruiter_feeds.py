@@ -21,7 +21,7 @@ access without permission), Hunter Bond (same platform, jobs load by script, UK 
 route for GARP).
 
 Output: data/recruiter_jobs.json, rows that pass the scout's title and location filters and are not in queue.json,
-each kept KEEP_DAYS after it was first read. Every row says which recruiter posted it; company is the client when the
+each kept KEEP_DAYS after it was first read; the scout merges them into queue.json (_merge_recruiter). Every row says which recruiter posted it; company is the client when the
 recruiter names one, else "<Recruiter> (client undisclosed)". Links are the recruiter's own job pages.
 
     python recruiter_feeds.py [--only selby,madison,oxford] [--dry-run]
@@ -53,7 +53,8 @@ MADISON_RSS = ("https://careers.madisondavis.com/rss/rss.smpl?ff=1&field1=&POST_
                "&field5=&field6=&keywords=&state=&api=&zip=&view=1&order=&SAVED_SEARCH_ID=&location=&category=")
 OXFORD_JOBS = "https://oxfordknight.co.uk/jobs/"
 OXFORD_SITEMAP = "https://oxfordknight.co.uk/crb_job-sitemap.xml"
-LOCATION_UNKNOWN = "location unknown"
+STATE = DATA / "recruiter_state.json"
+LOCATION_UNKNOWN = job_scout.LOCATION_UNKNOWN
 # --- end config ---
 
 SM_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
@@ -276,6 +277,8 @@ def run(a):
     # a source that failed this run keeps its earlier rows rather than losing them
     kept = [r for r in old if r.get("first_seen", "") >= cutoff and r.get("id") not in have] + leads
     atomic_json.write(str(JOBS_OUT), kept)
+    # the workflow skips a run started by the scout when this is recent
+    atomic_json.write(str(STATE), dict(read_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())))
     print("wrote", JOBS_OUT.name, len(kept), "rows")
     return 1 if failed and len(failed) == len(names) else 0
 

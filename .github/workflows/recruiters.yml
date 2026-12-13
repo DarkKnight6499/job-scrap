@@ -7,6 +7,11 @@ name: recruiters
 on:
   schedule:
     - cron: "41 11 * * *"
+  # GitHub cron rarely fires here, so each finished job-scout run also starts this one; the first step stops it when
+  # the last read was under a day ago.
+  workflow_run:
+    workflows: [job-scout]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -23,11 +28,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Skip when the last read was under a day ago
+        id: due
+        run: |
+          if [ "${{ github.event_name }}" != "workflow_run" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import calendar, json, time
+          try:
+              at = json.load(open("data/recruiter_state.json")).get("read_at", "")
+              age = time.time() - calendar.timegm(time.strptime(at, "%Y-%m-%dT%H:%M:%SZ"))
+          except (OSError, ValueError):
+              age = float("inf")
+          print("go=" + str(age >= 23 * 3600).lower())
+          PY
+          cat "$GITHUB_OUTPUT"
+
       - uses: actions/setup-python@v5
+        if: steps.due.outputs.go == 'true'
         with:
           python-version: "3.12"
 
       - name: Read recruiter job lists
+        if: steps.due.outputs.go == 'true'
         run: |
           set -o pipefail
           if [ "${{ github.ref }}" = "refs/heads/main" ]; then mode=""; else mode="--dry-run"; fi
@@ -35,11 +57,12 @@ jobs:
           grep -E "^(selby|madison|oxford|!)" recruiters.log >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Commit
+        if: always() && steps.due.outputs.go == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           if [ "${{ github.ref }}" = "refs/heads/main" ]; then
-            git add data/recruiter_jobs.json
+            git add data/recruiter_jobs.json data/recruiter_state.json
             msg="Recruiter job lists [skip ci]"
           else
             git add -f recruiters.log

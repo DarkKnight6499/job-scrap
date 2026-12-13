@@ -127,6 +127,7 @@ def test_full_run_writes_leads_and_keeps_a_failed_source(tmp_path, monkeypatch, 
     monkeypatch.setattr(rf, "CONFIG", cfg)
     monkeypatch.setattr(rf, "QUEUE", queue)
     monkeypatch.setattr(rf, "JOBS_OUT", out)
+    monkeypatch.setattr(rf, "STATE", out.parent / "recruiter_state.json")
     pages = {rf.SELBY_INDEX: SELBY_INDEX, "https://www.selbyjennings.com/sitemap-job-1.xml": SELBY_JOBS,
              rf.MADISON_RSS: MADISON_RSS}
 
@@ -152,6 +153,33 @@ def test_dry_run_writes_nothing(tmp_path, monkeypatch):
     monkeypatch.setattr(rf, "CONFIG", cfg)
     monkeypatch.setattr(rf, "QUEUE", tmp_path / "missing.json")
     monkeypatch.setattr(rf, "JOBS_OUT", out)
+    monkeypatch.setattr(rf, "STATE", out.parent / "recruiter_state.json")
     monkeypatch.setattr(rf, "_get", lambda url, accept="": MADISON_RSS)
     assert rf.main(["--only", "madison", "--dry-run"]) == 0
     assert not out.exists()
+
+
+def _lead(i, title="VP Liquidity Risk", location="location unknown", posted=TODAY, source="selbyjennings-sitemap"):
+    return dict(id=i, company="Selby Jennings (client undisclosed)", title=title, location=location, posted=posted,
+                link=f"https://www.selbyjennings.com/job/{i}", salary="", source=source, first_seen=TODAY)
+
+
+def test_scout_merges_recruiter_rows_once(monkeypatch, tmp_path):
+    js = rf.job_scout
+    monkeypatch.setattr(js, "HOME", tmp_path)
+    (tmp_path / "recruiter_jobs.json").write_text(json.dumps(
+        [_lead("selby-1"), _lead("selby-2", title="Intern"), _lead("selby-3", posted="2020-01-01")]))
+    cfg = {"companies": [], "filters": {"title_exclude": ["intern"], "locations_include": ["new york", "united states"]}}
+    queue, counts = [], {}
+    js._merge_recruiter(queue, cfg, counts)
+    js._merge_recruiter(queue, cfg, counts)
+    assert [e["id"] for e in queue] == ["recruiter:selby-1"]
+    assert queue[0]["source"] == js.RECRUITER_SOURCE and queue[0]["state"] == "new"
+    assert js.platform_of(queue[0], {}) == "Recruiter"
+
+    js._drop_location_filtered(queue, cfg["filters"], counts)  # an unknown place is not a rejected one
+    assert len(queue) == 1
+
+    cfg["filters"]["title_exclude"] = ["intern", "liquidity"]
+    js._merge_recruiter(queue, cfg, counts)
+    assert queue == []
