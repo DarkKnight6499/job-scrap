@@ -398,7 +398,7 @@ def one_pass(max_boards, push):
             if (name in DAILY_BOARDS or name in mirrored) and not cut:
                 read_ok[name] = stamp()
                 write_json(DAILY, read_ok)
-            seen = set(state.get(name) or ())
+            seen = js.seen_state.SeenIds(state.get(name))  # raw list or packed hashes, same `in` either way
             new = [j for j in jobs if str(j["id"]) not in seen and js.matches(j, cfg["filters"])]
             listed = {str(j["id"]) for j in jobs}
             details = {i: d for i, d in ((boards.get(name) or {}).get("details") or {}).items() if i in listed}
