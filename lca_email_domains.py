@@ -9,6 +9,9 @@ are skipped, and so is any domain shared by several different employers (an outs
                                                              # runners and cloud sessions: run it on a laptop)
     python lca_email_domains.py --files a.xlsx b.xlsx        # files already downloaded
 
+If dol.gov refuses the address --fy builds, download the newest LCA disclosure files from the links on DOL's
+performance data page (https://www.dol.gov/agencies/eta/foreign-labor/performance) in a browser and use --files.
+
 Writes data/lca_employer_domains.json in find_websites.py's candidates shape ({"found": {name: {"url", ...}}}), so
 "python find_websites.py resolve data/lca_employer_domains.json" (workflow lca-domains.yml) looks for a job board on each.
 pip install python-calamine makes reading the 300 MB xlsx files about 10 times faster.
