@@ -65,12 +65,19 @@ sys.path.insert(0, str(REPO_DIR))
 import atomic_json
 import identity_lib  # noqa: E402
 import outreach_links  # noqa: E402
+import seen_state  # noqa: E402
 from keyword_matching import contains_any, first_match  # noqa: E402
 
 HOME = Path(os.environ.get("JOB_SCOUT_HOME", REPO_DIR / "data"))
 UA = {"User-Agent": "job-scout/1.0", "Accept": "application/json"}
 BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 RETRY_429_MAX = 4  # Workday 429s on bursts; a short backoff clears them (40 of 40 recovered in testing)
+GEM_API = "https://api.gem.com/job_board/v0/{slug}/job_posts"
+HIBOB_API = "https://{slug}.careers.hibob.com/api/job-ad"
+USAJOBS_API = "https://data.usajobs.gov/api/search"
+USAJOBS_KEY_ENV = "USAJOBS_API_KEY"  # free key from developer.usajobs.gov; never committed
+USAJOBS_EMAIL_ENV = "USAJOBS_EMAIL"  # the key's registered email, which USAJOBS wants as User-Agent
+USAJOBS_PAGE_SIZE = 500  # the API's maximum ResultsPerPage
 QUEUE_STATES = ("new", "shortlisted", "applied", "dismissed", "opt_only", "auto_blocked")
 
 CLOSE_AFTER_MISSES = 2     # consecutive complete-listing runs an id must be absent before we call it closed
@@ -875,12 +882,25 @@ def _jsonld_jobposting(page):
     return None
 
 
+def _rss_posted(pub, stamps=()):
+    """ISO date of an RSS pubDate in its own time zone; '' when unparseable or equal to the feed's build stamp."""
+    pub = (pub or "").strip()
+    if not pub or pub in stamps:
+        return ""
+    try:
+        return parsedate_to_datetime(pub).date().isoformat()
+    except (TypeError, ValueError, IndexError):
+        return iso_date(pub)
+
+
 def sitemap(c):
     """Generic board for a career site without a supported ATS. Needs 'sitemap' (URL of a sitemap.xml, a sitemap
     index, or an RSS job feed) and optional 'job_pattern' (regex for job page URLs, default SITEMAP_JOB_URL).
-    RSS feeds give title, link and date directly. A urlset is filtered by job_pattern and the newest
+    RSS feeds give title, link and text directly; with 'rss_posted' set, an item's pubDate becomes its posted date
+    unless it equals the channel's build stamp. A urlset is filtered by job_pattern and the newest
     SITEMAP_PAGE_CAP pages are read for a JSON-LD JobPosting. Marks the list incomplete when pages were capped.
-    Verified live 2026-11-20 on careers.bankwithunited.com (RSS feed served at /sitemap.xml)."""
+    Verified live 2026-11-20 on careers.bankwithunited.com (RSS feed served at /sitemap.xml), and 2026-12-12 on a
+    BrightMove JobRSS.do feed (Essent, 14 items, rss_posted on)."""
     import xml.etree.ElementTree as ET
 
     def strip_ns(tag):
@@ -893,12 +913,15 @@ def sitemap(c):
     pattern = re.compile(c.get("job_pattern") or SITEMAP_JOB_URL, re.I)
     jobs, complete = [], True
     if strip_ns(root.tag) == "rss":
+        chan = root.find("channel")
+        stamps = {(chan.findtext(k) or "").strip() for k in ("lastBuildDate", "pubDate")} if chan is not None else set()
         for item in root.iter("item"):
             f = {strip_ns(e.tag): (e.text or "").strip() for e in item}
             link = f.get("link") or f.get("guid", "")
             if link:
                 jobs.append(dict(id=f.get("guid") or link, title=html.unescape(f.get("title", "")), url=link,
-                                 location=f.get("location", ""), desc=strip_html(html.unescape(f.get("description", ""))), posted=""))
+                                 location=f.get("location", ""), desc=strip_html(html.unescape(f.get("description", ""))),
+                                 posted=_rss_posted(f.get("pubDate", ""), stamps) if c.get("rss_posted") else ""))
         return jobs, True
     entries = []  # (lastmod, url)
     if strip_ns(root.tag) == "sitemapindex":
@@ -1184,6 +1207,102 @@ def paycor(c):
     if not jobs and "CareerHome.action" not in raw and "JobIntroduction" not in raw:
         raise ValueError("Paycor CareerHome returned no career page (redirected or wrong clientId)")
     return jobs, True  # the page lists the whole board in one table
+
+
+def _gem_row(slug, j):
+    places = [(j.get("location") or {}).get("name") or ""]
+    places += [((o.get("location") or {}).get("name") or "") for o in j.get("offices") or []]
+    if j.get("location_type") == "remote":
+        places.append("Remote")
+    return dict(id=str(j["id"]), title=(j.get("title") or "").strip(), location=" | ".join(dict.fromkeys(p for p in places if p)),
+                url=j.get("absolute_url") or f"https://jobs.gem.com/{slug}/{j['id']}",
+                posted=iso_date(j.get("first_published_at") or j.get("created_at")),
+                desc=strip_html(j.get("content") or "") or (j.get("content_plain") or "").strip())
+
+
+def gem(c):
+    """Gem job boards (jobs.gem.com/<slug>). The board's public API GET api.gem.com/job_board/v0/<slug>/job_posts
+    returns every posting in one response with full text, locations and first_published_at; job_posts/<id> is the
+    per-posting route describe() uses. Needs slug. Verified live 2026-12-12 against Aeropay (4) and Bilt."""
+    rows = http(GEM_API.format(slug=c["slug"]), timeout=40)
+    jobs, seen = [], set()
+    for j in rows if isinstance(rows, list) else []:
+        if j.get("id") and str(j["id"]) not in seen:
+            seen.add(str(j["id"]))
+            jobs.append(_gem_row(c["slug"], j))
+    return jobs, True  # one uncapped call returns the whole board
+
+
+def _hibob_row(slug, j):
+    places = []
+    for p in j.get("postingLocations") or []:
+        places.append(", ".join(x for x in (p.get("city"), p.get("region"), p.get("country")) if x) or p.get("name") or "")
+    if not any(places):
+        places = [", ".join(x for x in (j.get("site"), j.get("country")) if x)]
+    if (j.get("workspaceTypeId") or "").lower() == "remote" or "remote" in (j.get("site") or "").lower():
+        places.append("Remote")
+    text = " ".join(strip_html(j.get(k) or "") for k in ("description", "responsibilities", "requirements", "benefits")).strip()
+    text += _pay_text(j.get("payTransparencySalaryCurrency"), j.get("payTransparencyMinSalary"),
+                      j.get("payTransparencyMaxSalary"), j.get("payTransparencySalaryPayPeriod") or "")
+    return dict(id=str(j["id"]), title=(j.get("title") or "").strip(), location=" | ".join(dict.fromkeys(p for p in places if p)),
+                url=f"https://{slug}.careers.hibob.com/jobs/{j['id']}", posted=iso_date(j.get("publishedAt")), desc=text)
+
+
+def hibob(c):
+    """HiBob career sites (<slug>.careers.hibob.com). The site's own call GET /api/job-ad with a companyIdentifier
+    header naming the subdomain (routing, not a login) returns every published job ad with full text, site, posting
+    locations and publishedAt. Needs slug. Verified live 2026-12-12 against Fundbox (4 jobs)."""
+    d = http(HIBOB_API.format(slug=c["slug"]), headers={"companyIdentifier": c["slug"]}, timeout=40)
+    jobs, seen = [], set()
+    for j in (d or {}).get("jobAdDetails") or []:
+        if j.get("id") and str(j["id"]) not in seen:
+            seen.add(str(j["id"]))
+            jobs.append(_hibob_row(c["slug"], j))
+    return jobs, True  # the call is not paged
+
+
+def _usajobs_text(desc):
+    det = ((desc.get("UserArea") or {}).get("Details") or {})
+    duties = det.get("MajorDuties")
+    duties = " ".join(duties) if isinstance(duties, list) else (duties or "")
+    reqs = det.get("KeyRequirements")
+    reqs = " ".join(reqs) if isinstance(reqs, list) else (reqs or "")
+    parts = (desc.get("QualificationSummary"), det.get("JobSummary"), duties, reqs, det.get("Requirements"))
+    return strip_html(" ".join(p for p in parts if isinstance(p, str) and p))
+
+
+def usajobs(c):
+    """USAJOBS Search API (data.usajobs.gov/api/search) for federal agencies such as FDIC, OCC, SEC and CFTC. Needs
+    'organization' (Agency Subelement code(s) from the USAJOBS Code List, ';' separated) and optional 'keyword'.
+    The API wants a free key in the Authorization-Key header and the key's email as User-Agent; both come from the
+    USAJOBS_KEY_ENV and USAJOBS_EMAIL_ENV environment variables and the fetch raises without them, so the board stays
+    unread rather than empty. Header and paging rules checked against developer.usajobs.gov 2026-12-12; not run
+    live (no key on this machine)."""
+    key, email = os.environ.get(USAJOBS_KEY_ENV, "").strip(), os.environ.get(USAJOBS_EMAIL_ENV, "").strip()
+    if not key or not email:
+        raise RuntimeError(f"USAJOBS needs {USAJOBS_KEY_ENV} and {USAJOBS_EMAIL_ENV} in the environment")
+    hdr = {"User-Agent": email, "Authorization-Key": key, "Accept": "application/json"}
+    jobs, seen, page, total = [], set(), 1, 0
+    while page <= int(c.get("max_pages", 10)):
+        q = {"Organization": c["organization"], "ResultsPerPage": USAJOBS_PAGE_SIZE, "Page": page}
+        if c.get("keyword"):
+            q["Keyword"] = c["keyword"]
+        res = (http(f"{USAJOBS_API}?{urllib.parse.urlencode(q)}", headers=hdr, timeout=60) or {}).get("SearchResult") or {}
+        rows = res.get("SearchResultItems") or []
+        total = int(res.get("SearchResultCountAll") or 0)
+        for r in rows:
+            d = r.get("MatchedObjectDescriptor") or {}
+            jid = str(r.get("MatchedObjectId") or d.get("PositionID") or "")
+            if not jid or jid in seen:
+                continue
+            seen.add(jid)
+            jobs.append(dict(id=jid, title=(d.get("PositionTitle") or "").strip(), location=d.get("PositionLocationDisplay") or "",
+                             url=d.get("PositionURI") or f"https://www.usajobs.gov/job/{jid}",
+                             posted=iso_date(d.get("PublicationStartDate")), desc=_usajobs_text(d)))
+        if not rows or len(seen) >= total:
+            return jobs, True
+        page += 1
+    return jobs, False  # hit the page cap
 
 
 def peopleadmin(c):
@@ -3854,7 +3973,8 @@ FETCH = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=sm
              balyasny=balyasny, tal=tal, amazon=amazon, bofa_campus=bofa_campus,
              dayforce=dayforce, rippling=rippling, careerpuck=careerpuck, sitecore_search=sitecore_search, bamboohr=bamboohr,
              jazzhr=jazzhr, workable=workable, nas_recruitment=nas_recruitment,
-             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, sitemap=sitemap, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin)
+             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, sitemap=sitemap, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin,
+             gem=gem, hibob=hibob, usajobs=usajobs)
 STALE_ALERT_HOURS = 10  # page shows a red banner when the last scout run is older than this
 FETCH_WORKERS = 12  # fetches are I/O-bound (network wait); parallelizing across companies cuts wall-clock a lot
 
@@ -4312,6 +4432,10 @@ def describe(c, job):
         return text, posted, "exact" if posted else ""
     if ats == "ukg":
         return _ukg_detail(c, job), "", ""
+    if ats == "gem":  # queued rows keep no text; the per-posting route carries it
+        return _gem_row(c["slug"], http(f"{GEM_API.format(slug=c['slug'])}/{job['id']}", timeout=40))["desc"], "", ""
+    if ats == "hibob":  # no per-ad route answers; the list call carries every ad's text
+        return next((r["desc"] for r in hibob(c)[0] if r["id"] == str(job["id"])), ""), "", ""
     if ats == "amazon":  # the list call carries the text; a queued row has none, so look the job up by its id
         q = urllib.parse.urlencode({"base_query": job["id"], "country": c.get("country", "USA"), "result_limit": 10})
         rows = http(f"https://www.amazon.jobs/en/search.json?{q}", headers={"Accept": "application/json"}, timeout=40).get("jobs") or []
@@ -4528,7 +4652,7 @@ def describe(c, job):
     if ats == "bamboohr":
         det = http(f"https://{c['slug']}.bamboohr.com/careers/{job['id']}/detail", headers={"Accept": "application/json"})["result"]["jobOpening"]
         return strip_html(det.get("description") or "")[:30000], str(det.get("datePosted") or "")[:10], "exact" if det.get("datePosted") else ""
-    if ats in ("careerpuck", "sitecore_search"):  # one call lists every posting with its text; pick ours out
+    if ats in ("careerpuck", "sitecore_search", "hibob", "usajobs"):  # one call lists every posting with its text; pick ours out
         rows, _ = FETCH[ats](c)
         hit = next((r for r in rows if str(r["id"]) == str(job["id"])), None)
         return ((hit or {}).get("desc", "") or "")[:30000], "", ""
@@ -7077,7 +7201,7 @@ def run(args):
     _load_rate_limits(cfg)
     filters = cfg.get("filters", {})
     keywords = cfg.get("keywords", [])
-    state = load_json(HOME / "state.json", {})
+    state = seen_state.migrate(load_json(HOME / "state.json", {}))  # old raw lists become hashes here, no manual step
     queue = load_json(HOME / "queue.json", [])
     renames = apply_renames(cfg["companies"], state, queue)
     queued_ids = {e["id"] for e in queue}
@@ -7132,7 +7256,7 @@ def run(args):
 
             if not args.dry_run:
                 filtered_fresh[name] = _filtered_rows(jobs, hits, filters)
-            seen = set(state.get(name, []))
+            seen = seen_state.SeenIds(state.get(name))
             first_run = name not in state
             fresh = [j for j in (hits if first_run else [j for j in hits if j["id"] not in seen])
                      if f"{name}:{j['id']}" not in queued_ids]
@@ -7482,7 +7606,7 @@ def _process_company(c, name, fresh, descriptions, first_run, jobs, complete, se
                     counts.setdefault("failed_now", set()).add(eid)  # not retried again within this same run
     if not args.dry_run and (jobs or not first_run):
         # a first fetch that returned nothing must not seed state: once the config is fixed, every match would alert
-        state[name] = sorted(seen | {j["id"] for j in jobs})  # union: a capped search must not re-alert on drift
+        state[name] = seen.encode(name, (j["id"] for j in jobs))  # union: a capped search must not re-alert on drift
     elif first_run:
         print(f"[dry-run] {name}: first run, would queue {len(fresh)} current matches silently")
 
@@ -7710,7 +7834,7 @@ def apply_renames(companies, state, queue):
     renames = {c["formerly"]: c["name"] for c in companies if c.get("formerly")}
     for old, new in renames.items():
         if old in state:
-            state[new] = sorted(set(state.pop(old)) | set(state.get(new, [])))
+            state[new] = seen_state.merge(new, state.pop(old), state.get(new))  # set() of a packed value would split it into characters
     for row in queue:
         new = renames.get(row.get("company"))
         if not new:
