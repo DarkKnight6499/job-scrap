@@ -448,3 +448,16 @@ def test_discover_boards_reads_handshake_candidates(tmp_path):
     p.write_text(json.dumps([dict(name="S", domain="s.com", sponsor=True), dict(name="T", domain="", sponsor=False), "Old"]))
     assert discover_boards.handshake_names(p) == [("S", "s.com"), ("T", ""), ("Old", "")]
     assert discover_boards.handshake_names(p, sponsors_only=True) == [("S", "s.com")]
+
+
+def test_page_hides_handshake_rows_while_the_switch_is_on(tmp_path, monkeypatch):
+    from test_compact_page import rows
+    q = rows()
+    q[0].update(source=job_scout.HANDSHAKE_SOURCE, company="Hidden Lead Co")
+    q[0]["state"] = "new"
+    out = tmp_path / "page.html"
+    job_scout.write_queue_html(q, str(out))
+    assert "Hidden Lead Co" not in out.read_text(encoding="utf-8") and len(q) == len(rows())
+    monkeypatch.setattr(job_scout, "HIDE_HANDSHAKE_ON_PAGE", False)
+    job_scout.write_queue_html(q, str(out))
+    assert "Hidden Lead Co" in out.read_text(encoding="utf-8")
