@@ -20,47 +20,6 @@
    "url": ""
   }
  ],
- "NatWest": [
-  {
-   "check": "name",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "rbs.wd3.myworkdayjobs.com",
-    "tenant": "rbs",
-    "site": "RBS"
-   },
-   "directory_name": "NatWest Group",
-   "source": "stapply",
-   "url": "https://rbs.wd3.myworkdayjobs.com/RBS"
-  }
- ],
- "Euroclear": [
-  {
-   "check": "name",
-   "ats": "oracle",
-   "fields": {
-    "ats": "oracle",
-    "host": "don.fa.em2.oraclecloud.com",
-    "site": "CX_1003"
-   },
-   "directory_name": "Euroclear",
-   "source": "stapply",
-   "url": "https://don.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1003"
-  },
-  {
-   "check": "name",
-   "ats": "oracle",
-   "fields": {
-    "ats": "oracle",
-    "host": "don.fa.em2.oraclecloud.com",
-    "site": "CX_1"
-   },
-   "directory_name": "Euroclear",
-   "source": "stapply",
-   "url": "https://don.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
-  }
- ],
  "Elliott Management": [
   {
    "check": "core",
@@ -95,71 +54,6 @@
    "directory_name": "munichre",
    "source": "stapply",
    "url": "https://munichre.bamboohr.com/careers"
-  }
- ],
- "Jackson Financial": [
-  {
-   "check": "core",
-   "ats": "jazzhr",
-   "fields": {
-    "ats": "jazzhr",
-    "host": "jacksonservicesinc.applytojob.com"
-   },
-   "directory_name": "Jackson Services Inc.",
-   "source": "stapply",
-   "url": "https://jacksonservicesinc.applytojob.com"
-  },
-  {
-   "check": "core",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "jackson.wd1.myworkdayjobs.com",
-    "tenant": "jackson",
-    "site": "jackson_careers"
-   },
-   "directory_name": "Jackson",
-   "source": "stapply",
-   "url": "https://jackson.wd1.myworkdayjobs.com/jackson_careers"
-  },
-  {
-   "check": "core",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "jackson.wd1.myworkdayjobs.com",
-    "tenant": "jackson",
-    "site": "PPMA_Careers"
-   },
-   "directory_name": "Jackson",
-   "source": "stapply",
-   "url": "https://jackson.wd1.myworkdayjobs.com/PPMA_Careers"
-  },
-  {
-   "check": "slug",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "jackson.wd1.myworkdayjobs.com",
-    "tenant": "jackson",
-    "site": "jackson_campus"
-   },
-   "directory_name": "",
-   "source": "upstreamit",
-   "url": ""
-  },
-  {
-   "check": "slug",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "jackson.wd1.myworkdayjobs.com",
-    "tenant": "jackson",
-    "site": "ppma_careers"
-   },
-   "directory_name": "",
-   "source": "upstreamit",
-   "url": ""
   }
  ],
  "Stellar Bank": [
@@ -365,85 +259,6 @@
    "url": ""
   }
  ],
- "Guild Mortgage": [
-  {
-   "check": "name",
-   "ats": "ukg",
-   "fields": {
-    "ats": "ukg",
-    "board": "https://recruiting.ultipro.com/GUI1001/JobBoard/634382fd-6424-ec1b-8e37-2aa4ce4c10de"
-   },
-   "directory_name": "Guild Mortgage",
-   "source": "stapply",
-   "url": "https://recruiting.ultipro.com/GUI1001/JobBoard/634382fd-6424-ec1b-8e37-2aa4ce4c10de"
-  }
- ],
- "Coupa Software": [
-  {
-   "check": "name",
-   "ats": "lever",
-   "fields": {
-    "ats": "lever",
-    "slug": "coupa"
-   },
-   "directory_name": "Coupa Software, Inc.",
-   "source": "stapply",
-   "url": "https://jobs.lever.co/coupa"
-  }
- ],
- "Freedom Mortgage": [
-  {
-   "check": "core",
-   "ats": "smartrecruiters",
-   "fields": {
-    "ats": "smartrecruiters",
-    "slug": "FinancialFreedomMortgage"
-   },
-   "directory_name": "Financial Freedom Mortgage",
-   "source": "stapply",
-   "url": "https://careers.smartrecruiters.com/FinancialFreedomMortgage"
-  },
-  {
-   "check": "slug",
-   "ats": "icims",
-   "fields": {
-    "ats": "icims",
-    "hosts": [
-     "careers-freedommortgage.icims.com"
-    ]
-   },
-   "directory_name": "",
-   "source": "rda",
-   "url": ""
-  }
- ],
- "Planet Home Lending": [
-  {
-   "check": "name",
-   "ats": "dayforce",
-   "fields": {
-    "ats": "dayforce",
-    "namespace": "planetfg",
-    "board": "CANDIDATEPORTAL"
-   },
-   "directory_name": "Planet Home Lending",
-   "source": "stapply",
-   "url": "https://jobs.dayforcehcm.com/planetfg/CANDIDATEPORTAL"
-  }
- ],
- "Finance of America": [
-  {
-   "check": "name",
-   "ats": "ukg",
-   "fields": {
-    "ats": "ukg",
-    "board": "https://recruiting.ultipro.com/FIN1006FIOA/JobBoard/ea26052b-b8a2-489f-b1dc-3acc6bac391d"
-   },
-   "directory_name": "Finance of America",
-   "source": "stapply",
-   "url": "https://recruiting.ultipro.com/FIN1006FIOA/JobBoard/ea26052b-b8a2-489f-b1dc-3acc6bac391d"
-  }
- ],
  "Trinity Capital": [
   {
    "check": "core",
@@ -523,19 +338,6 @@
   },
   {
    "check": "core",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "simmonsbank.wd5.myworkdayjobs.com",
-    "tenant": "simmonsbank",
-    "site": "simmonscareers"
-   },
-   "directory_name": "Simmons Bank",
-   "source": "stapply",
-   "url": "https://simmonsbank.wd5.myworkdayjobs.com/simmonscareers"
-  },
-  {
-   "check": "core",
    "ats": "ukg",
    "fields": {
     "ats": "ukg",
@@ -580,16 +382,6 @@
    "url": "https://careers.pageuppeople.com/823/cw/en-us"
   }
  ],
- "Symetra Financial": [
-  {
-   "check": "core",
-   "ats": "eightfold",
-   "fields": null,
-   "directory_name": "Symetra",
-   "source": "stapply",
-   "url": "https://symetra.eightfold.ai/careers"
-  }
- ],
  "Aspen Insurance": [
   {
    "check": "core",
@@ -614,19 +406,6 @@
    "directory_name": "Aspen Group Inc",
    "source": "stapply",
    "url": "https://aspu.isolvedhire.com/jobs/"
-  }
- ],
- "Kuvare Holdings": [
-  {
-   "check": "name",
-   "ats": "rippling",
-   "fields": {
-    "ats": "rippling",
-    "slug": "kuvare-jobs"
-   },
-   "directory_name": "Kuvare",
-   "source": "stapply",
-   "url": "https://ats.rippling.com/kuvare-jobs/jobs"
   }
  ],
  "Stanford Management Company": [
@@ -708,7 +487,10 @@
   {
    "check": "core",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "010c1334ea9aa6c432a064ba49002638"
+   },
    "directory_name": "Columbia Insurance",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/010c1334ea9aa6c432a064ba49002638/career-page"
@@ -729,23 +511,13 @@
   {
    "check": "core",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "38cbf00ec5a30dd0f5859fc6251bfd31"
+   },
    "directory_name": "DOUBLELINE GROUP LP",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/38cbf00ec5a30dd0f5859fc6251bfd31/career-page"
-  }
- ],
- "Wasatch Global Investors": [
-  {
-   "check": "name",
-   "ats": "lever",
-   "fields": {
-    "ats": "lever",
-    "slug": "wasatchglobal"
-   },
-   "directory_name": "Wasatch Global Investors",
-   "source": "stapply",
-   "url": "https://jobs.lever.co/wasatchglobal"
   }
  ],
  "NEPC": [
@@ -787,7 +559,10 @@
   {
    "check": "core",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "71849210be27f383cc69c368b3ce9b78"
+   },
    "directory_name": "Main Street Bank",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/71849210be27f383cc69c368b3ce9b78/career-page"
@@ -828,20 +603,6 @@
    "directory_name": "Gladstone Psych & Wellness",
    "source": "stapply",
    "url": "https://gladstone.bamboohr.com/careers"
-  }
- ],
- "Affinity Federal Credit Union": [
-  {
-   "check": "name",
-   "ats": "adp",
-   "fields": {
-    "ats": "adp_wfn",
-    "cid": "1a779e2a-f32e-424e-a59e-acd1347a0bdf",
-    "ccId": "19000101_000001"
-   },
-   "directory_name": "Affinity Federal Credit Union",
-   "source": "stapply",
-   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=1a779e2a-f32e-424e-a59e-acd1347a0bdf&ccId=19000101_000001&lang=en_US"
   }
  ],
  "RapidRatings": [
@@ -933,19 +694,6 @@
    "directory_name": "",
    "source": "upstreamit",
    "url": ""
-  }
- ],
- "Cassini Systems": [
-  {
-   "check": "name",
-   "ats": "bamboohr",
-   "fields": {
-    "ats": "bamboohr",
-    "slug": "cassini"
-   },
-   "directory_name": "Cassini Systems",
-   "source": "stapply",
-   "url": "https://cassini.bamboohr.com/careers"
   }
  ],
  "Argent Trust Company": [
@@ -1080,7 +828,10 @@
   {
    "check": "name",
    "ats": "hiringthing",
-   "fields": null,
+   "fields": {
+    "ats": "hiringthing",
+    "host": "the-first-security-bank.prismhr-hire.com"
+   },
    "directory_name": "First Security Bank",
    "source": "stapply",
    "url": "https://the-first-security-bank.prismhr-hire.com"
@@ -1167,7 +918,10 @@
   {
    "check": "core",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "c81a928b4e9f2840343e075d71c0cce7"
+   },
    "directory_name": "AMERICAN HERITAGE BANK",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/c81a928b4e9f2840343e075d71c0cce7/career-page"
@@ -1182,46 +936,6 @@
    "directory_name": "The Heritage Foundation",
    "source": "stapply",
    "url": "https://heritage.pinpointhq.com"
-  }
- ],
- "German American Bank": [
-  {
-   "check": "name",
-   "ats": "cornerstone",
-   "fields": {
-    "ats": "csod",
-    "corp": "germanamerican"
-   },
-   "directory_name": "German American Bank",
-   "source": "stapply",
-   "url": "https://germanamerican.csod.com/ux/ats/careersite/1/home?c=germanamerican"
-  }
- ],
- "Trustco Bank": [
-  {
-   "check": "name",
-   "ats": "adp",
-   "fields": {
-    "ats": "adp_wfn",
-    "cid": "4a63a361-7dad-4122-98c5-c5e948f6d913",
-    "ccId": "9200116054819_2"
-   },
-   "directory_name": "Trustco Bank",
-   "source": "stapply",
-   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=4a63a361-7dad-4122-98c5-c5e948f6d913&ccId=9200116054819_2&lang=en_US"
-  }
- ],
- "Westamerica Bank": [
-  {
-   "check": "name",
-   "ats": "paylocity",
-   "fields": {
-    "ats": "paylocity",
-    "board": "https://recruiting.paylocity.com/Recruiting/Jobs/All/e5208dd8-054d-476e-a023-41cf787de93e"
-   },
-   "directory_name": "Westamerica Bank",
-   "source": "stapply",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/e5208dd8-054d-476e-a023-41cf787de93e"
   }
  ],
  "FirstBank Puerto Rico": [
@@ -1241,7 +955,10 @@
   {
    "check": "name",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "4c831a360dc97812ed3cd7ae1ac696e1"
+   },
    "directory_name": "COLORADO HOUSING AND FINANCE AUTHORITY",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/4c831a360dc97812ed3cd7ae1ac696e1/career-page"
@@ -1502,7 +1219,10 @@
   {
    "check": "core",
    "ats": "hiringthing",
-   "fields": null,
+   "fields": {
+    "ats": "hiringthing",
+    "host": "financial-independence-group-llc.rippling-ats.com"
+   },
    "directory_name": "Financial Independence Group, LLC",
    "source": "stapply",
    "url": "https://financial-independence-group-llc.rippling-ats.com"
@@ -1512,7 +1232,10 @@
   {
    "check": "name",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "ea3bda362a50005576d9d330a1c6c2e1"
+   },
    "directory_name": "Merchants Bonding Company",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/ea3bda362a50005576d9d330a1c6c2e1/career-page"
@@ -1540,34 +1263,6 @@
    "directory_name": "",
    "source": "rda",
    "url": ""
-  }
- ],
- "Squire Patton Boggs": [
-  {
-   "check": "name",
-   "ats": "lever",
-   "fields": {
-    "ats": "lever",
-    "slug": "squirepb"
-   },
-   "directory_name": "Squire Patton Boggs",
-   "source": "stapply",
-   "url": "https://jobs.lever.co/squirepb"
-  }
- ],
- "Tokio Marine America": [
-  {
-   "check": "core",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "tmnas.wd5.myworkdayjobs.com",
-    "tenant": "tmnas",
-    "site": "ExternalCareersTMNAS"
-   },
-   "directory_name": "Tokio Marine North America Services",
-   "source": "stapply",
-   "url": "https://tmnas.wd5.myworkdayjobs.com/ExternalCareersTMNAS"
   }
  ],
  "Magnolia Insurance Group": [
@@ -1614,22 +1309,6 @@
    "directory_name": "Magnolia Services",
    "source": "stapply",
    "url": "https://mymagnoliasmile.isolvedhire.com/jobs/"
-  }
- ],
- "Illinois Municipal Retirement Fund": [
-  {
-   "check": "name",
-   "ats": "taleo",
-   "fields": {
-    "ats": "taleo_cws",
-    "host": "phh.tbe.taleo.net",
-    "path": "phh02",
-    "org": "IMRF",
-    "cws": "39"
-   },
-   "directory_name": "Illinois Municipal Retirement Fund",
-   "source": "stapply",
-   "url": "https://phh.tbe.taleo.net/phh02/ats/careers/v2/searchResults?org=IMRF&cws=39"
   }
  ],
  "GoldenTree Asset Management": [
@@ -1912,46 +1591,6 @@
    "url": ""
   }
  ],
- "BTG Pactual": [
-  {
-   "check": "name",
-   "ats": "greenhouse",
-   "fields": {
-    "ats": "greenhouse",
-    "slug": "btgpactual"
-   },
-   "directory_name": "BTG Pactual",
-   "source": "stapply",
-   "url": "https://job-boards.greenhouse.io/btgpactual"
-  }
- ],
- "Sumitomo Mitsui Trust Bank, New York Branch": [
-  {
-   "check": "core",
-   "ats": "smartrecruiters",
-   "fields": {
-    "ats": "smartrecruiters",
-    "slug": "SumitomoMitsuiTrustBankUSALimited"
-   },
-   "directory_name": "Sumitomo Mitsui Trust Bank (U.S.A.) Limited",
-   "source": "stapply",
-   "url": "https://careers.smartrecruiters.com/SumitomoMitsuiTrustBankUSALimited"
-  }
- ],
- "IFM Investors (US)": [
-  {
-   "check": "name",
-   "ats": "oracle",
-   "fields": {
-    "ats": "oracle",
-    "host": "enlc.fa.ap1.oraclecloud.com",
-    "site": "CX_1001"
-   },
-   "directory_name": "IFM Investors",
-   "source": "stapply",
-   "url": "https://enlc.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001"
-  }
- ],
  "Ellington Management Group": [
   {
    "check": "core",
@@ -1990,19 +1629,6 @@
    "directory_name": "Klein",
    "source": "stapply",
    "url": "https://klein.bamboohr.com/careers"
-  }
- ],
- "Astorg Advisory": [
-  {
-   "check": "core",
-   "ats": "pinpoint",
-   "fields": {
-    "ats": "pinpoint",
-    "slug": "astorg"
-   },
-   "directory_name": "Astorg",
-   "source": "stapply",
-   "url": "https://astorg.pinpointhq.com"
   }
  ],
  "Taurus Financial": [
@@ -2061,7 +1687,10 @@
   {
    "check": "core",
    "ats": "recruitee",
-   "fields": null,
+   "fields": {
+    "ats": "recruitee",
+    "slug": "veritas"
+   },
    "directory_name": "Veritas",
    "source": "stapply",
    "url": "https://veritas.recruitee.com"
@@ -2091,20 +1720,6 @@
    "directory_name": "",
    "source": "upstreamit",
    "url": ""
-  }
- ],
- "AustralianSuper": [
-  {
-   "check": "name",
-   "ats": "oracle",
-   "fields": {
-    "ats": "oracle",
-    "host": "ejjl.fa.ap1.oraclecloud.com",
-    "site": "CX_1"
-   },
-   "directory_name": "AustralianSuper",
-   "source": "stapply",
-   "url": "https://ejjl.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
   }
  ],
  "Freight Investor Services": [
@@ -2202,7 +1817,10 @@
   {
    "check": "core",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "b6bed18780c94ec52dc90b0b170ee317"
+   },
    "directory_name": "METRO BANK",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/b6bed18780c94ec52dc90b0b170ee317/career-page"
@@ -2265,19 +1883,6 @@
    "url": ""
   }
  ],
- "Goodville Mutual Casualty": [
-  {
-   "check": "name",
-   "ats": "paylocity",
-   "fields": {
-    "ats": "paylocity",
-    "board": "https://recruiting.paylocity.com/Recruiting/Jobs/All/8f46d949-c401-47b3-98f6-325a707e1198"
-   },
-   "directory_name": "Goodville Mutual Casualty Company",
-   "source": "stapply",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/8f46d949-c401-47b3-98f6-325a707e1198"
-  }
- ],
  "Gateway Group": [
   {
    "check": "name",
@@ -2337,7 +1942,10 @@
   {
    "check": "slug",
    "ats": "recruitee",
-   "fields": null,
+   "fields": {
+    "ats": "recruitee",
+    "slug": "gateway"
+   },
    "directory_name": "Gateway to Germany",
    "source": "stapply",
    "url": "https://gateway.recruitee.com"
@@ -2367,32 +1975,6 @@
    "directory_name": "American First Finance",
    "source": "stapply",
    "url": "https://jobs.jobvite.com/affcareers"
-  }
- ],
- "Safepoint MGA": [
-  {
-   "check": "name",
-   "ats": "jazzhr",
-   "fields": {
-    "ats": "jazzhr",
-    "host": "safepointinsurance.applytojob.com"
-   },
-   "directory_name": "Safepoint MGA, LLC",
-   "source": "stapply",
-   "url": "https://safepointinsurance.applytojob.com"
-  }
- ],
- "Payward Operations": [
-  {
-   "check": "slug",
-   "ats": "ashby",
-   "fields": {
-    "ats": "ashby",
-    "slug": "payward"
-   },
-   "directory_name": "",
-   "source": "upstreamit",
-   "url": ""
   }
  ],
  "Novo Holdings (US)": [
@@ -2449,27 +2031,6 @@
    "url": ""
   }
  ],
- "Ascot US Services": [
-  {
-   "check": "core",
-   "ats": "pinpoint",
-   "fields": {
-    "ats": "pinpoint",
-    "slug": "ascot"
-   },
-   "directory_name": "Ascot",
-   "source": "stapply",
-   "url": "https://ascot.pinpointhq.com"
-  },
-  {
-   "check": "core",
-   "ats": "clearcompany",
-   "fields": null,
-   "directory_name": "Ascot Capital Group",
-   "source": "stapply",
-   "url": "https://apply.clearcompany.com/ascotcapitalgroup"
-  }
- ],
  "Forest Capital Management": [
   {
    "check": "core",
@@ -2496,7 +2057,10 @@
   {
    "check": "core",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "65dd45f56bac510864472a0b887e3262"
+   },
    "directory_name": "AMERICAN FOREST MANAGEMENT INC",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/65dd45f56bac510864472a0b887e3262/career-page"
@@ -2530,7 +2094,10 @@
   {
    "check": "core",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "f60c6809d8803a80a3f436ed87128f77"
+   },
    "directory_name": "The Moore",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/f60c6809d8803a80a3f436ed87128f77/career-page"
@@ -2788,45 +2355,6 @@
    "url": "https://career2.successfactors.eu/career?company=temasekcapP2"
   }
  ],
- "Cabot Properties": [
-  {
-   "check": "name",
-   "ats": "paylocity",
-   "fields": {
-    "ats": "paylocity",
-    "board": "https://recruiting.paylocity.com/Recruiting/Jobs/All/7186761b-1318-47f2-b709-d7e7995cd3f3"
-   },
-   "directory_name": "Cabot Properties Inc",
-   "source": "stapply",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/7186761b-1318-47f2-b709-d7e7995cd3f3"
-  },
-  {
-   "check": "slug",
-   "ats": "greenhouse",
-   "fields": {
-    "ats": "greenhouse",
-    "slug": "cabotproperties"
-   },
-   "directory_name": "",
-   "source": "upstreamit",
-   "url": ""
-  }
- ],
- "NISA Investment Advisors": [
-  {
-   "check": "name",
-   "ats": "icims",
-   "fields": {
-    "ats": "icims",
-    "hosts": [
-     "careers-nisa.icims.com"
-    ]
-   },
-   "directory_name": "NISA Investment Advisors, LLC",
-   "source": "stapply",
-   "url": "https://careers-nisa.icims.com"
-  }
- ],
  "Galapagos Advisory": [
   {
    "check": "slug",
@@ -2940,7 +2468,10 @@
   {
    "check": "core",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "fd4b7dbb659067a60d37f6fe09be7030"
+   },
    "directory_name": "CAERUS CORP",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/fd4b7dbb659067a60d37f6fe09be7030/career-page"
@@ -2968,21 +2499,6 @@
    "directory_name": "",
    "source": "upstreamit",
    "url": ""
-  }
- ],
- "Healthcare Realty Trust": [
-  {
-   "check": "core",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "healthcarerealty.wd501.myworkdayjobs.com",
-    "tenant": "healthcarerealty",
-    "site": "external_career_site"
-   },
-   "directory_name": "Healthcare Realty",
-   "source": "stapply",
-   "url": "https://healthcarerealty.wd501.myworkdayjobs.com/external_career_site"
   }
  ],
  "Firefly Capital Management": [
@@ -3068,41 +2584,6 @@
    "url": "https://asiapacific.bamboohr.com/careers"
   }
  ],
- "Lido Advisors": [
-  {
-   "check": "name",
-   "ats": "paylocity",
-   "fields": {
-    "ats": "paylocity",
-    "board": "https://recruiting.paylocity.com/Recruiting/Jobs/All/9f1ac8ac-6ea4-4679-9d1c-cc67f666def8"
-   },
-   "directory_name": "Lido Advisors, LLC",
-   "source": "stapply",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/9f1ac8ac-6ea4-4679-9d1c-cc67f666def8"
-  },
-  {
-   "check": "core",
-   "ats": "ashby",
-   "fields": {
-    "ats": "ashby",
-    "slug": "lido.fi"
-   },
-   "directory_name": "Lido",
-   "source": "stapply",
-   "url": "https://jobs.ashbyhq.com/Lido.fi"
-  },
-  {
-   "check": "core",
-   "ats": "bamboohr",
-   "fields": {
-    "ats": "bamboohr",
-    "slug": "lido"
-   },
-   "directory_name": "lido",
-   "source": "stapply",
-   "url": "https://lido.bamboohr.com/careers"
-  }
- ],
  "Elementum Advisors": [
   {
    "check": "slug",
@@ -3127,88 +2608,6 @@
    "directory_name": "",
    "source": "upstreamit",
    "url": ""
-  }
- ],
- "Vouch": [
-  {
-   "check": "slug",
-   "ats": "ashby",
-   "fields": {
-    "ats": "ashby",
-    "slug": "vouch"
-   },
-   "directory_name": "",
-   "source": "upstreamit",
-   "url": ""
-  }
- ],
- "Tidal Investments": [
-  {
-   "check": "core",
-   "ats": "breezy",
-   "fields": {
-    "ats": "breezy",
-    "slug": "tidalpartners"
-   },
-   "directory_name": "Tidal Partners",
-   "source": "stapply",
-   "url": "https://tidalpartners.breezy.hr"
-  },
-  {
-   "check": "core",
-   "ats": "rippling",
-   "fields": {
-    "ats": "rippling",
-    "slug": "open-roles"
-   },
-   "directory_name": "Tidal Financial Group",
-   "source": "stapply",
-   "url": "https://ats.rippling.com/open-roles/jobs"
-  },
-  {
-   "check": "core",
-   "ats": "manatal",
-   "fields": null,
-   "directory_name": "Tidal",
-   "source": "stapply",
-   "url": "https://www.careers-page.com/hiretidal"
-  }
- ],
- "Forward Financing": [
-  {
-   "check": "name",
-   "ats": "ashby",
-   "fields": {
-    "ats": "ashby",
-    "slug": "forward financing"
-   },
-   "directory_name": "Forward Financing",
-   "source": "stapply",
-   "url": "https://jobs.ashbyhq.com/Forward%20Financing"
-  },
-  {
-   "check": "slug",
-   "ats": "greenhouse",
-   "fields": {
-    "ats": "greenhouse",
-    "slug": "forwardfinancing"
-   },
-   "directory_name": "",
-   "source": "upstreamit",
-   "url": ""
-  }
- ],
- "HighVista Strategies": [
-  {
-   "check": "name",
-   "ats": "paylocity",
-   "fields": {
-    "ats": "paylocity",
-    "board": "https://recruiting.paylocity.com/Recruiting/Jobs/All/aacbb400-bcad-4985-8131-3d5f8ac7f98e"
-   },
-   "directory_name": "HighVista Strategies LLC",
-   "source": "stapply",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/aacbb400-bcad-4985-8131-3d5f8ac7f98e"
   }
  ],
  "Victoria Financial": [
@@ -3296,43 +2695,6 @@
    "url": "https://reachu.bamboohr.com/careers"
   }
  ],
- "Wilshire Advisors": [
-  {
-   "check": "name",
-   "ats": "smartrecruiters",
-   "fields": {
-    "ats": "smartrecruiters",
-    "slug": "wilshireadvisorsllc"
-   },
-   "directory_name": "Wilshire Advisors LLC",
-   "source": "stapply",
-   "url": "https://careers.smartrecruiters.com/wilshireadvisorsllc"
-  },
-  {
-   "check": "core",
-   "ats": "greenhouse",
-   "fields": {
-    "ats": "greenhouse",
-    "slug": "thewilshiregroup"
-   },
-   "directory_name": "The Wilshire Group",
-   "source": "stapply",
-   "url": "https://job-boards.greenhouse.io/thewilshiregroup"
-  }
- ],
- "Waterfall Asset Management": [
-  {
-   "check": "core",
-   "ats": "lever",
-   "fields": {
-    "ats": "lever",
-    "slug": "waterfall"
-   },
-   "directory_name": "Waterfall",
-   "source": "stapply",
-   "url": "https://jobs.lever.co/waterfall"
-  }
- ],
  "Stratosphere Capital Management": [
   {
    "check": "core",
@@ -3346,30 +2708,6 @@
    "url": "https://movimentum.breezy.hr"
   }
  ],
- "Maven Securities": [
-  {
-   "check": "name",
-   "ats": "pinpoint",
-   "fields": {
-    "ats": "pinpoint",
-    "slug": "mavensecurities"
-   },
-   "directory_name": "Maven Securities",
-   "source": "stapply",
-   "url": "https://mavensecurities.pinpointhq.com"
-  },
-  {
-   "check": "core",
-   "ats": "ashby",
-   "fields": {
-    "ats": "ashby",
-    "slug": "maven"
-   },
-   "directory_name": "Maven",
-   "source": "stapply",
-   "url": "https://jobs.ashbyhq.com/maven"
-  }
- ],
  "Lafayette Square Holding": [
   {
    "check": "slug",
@@ -3381,19 +2719,6 @@
    "directory_name": "",
    "source": "upstreamit",
    "url": ""
-  }
- ],
- "17Capital Americas": [
-  {
-   "check": "core",
-   "ats": "bamboohr",
-   "fields": {
-    "ats": "bamboohr",
-    "slug": "17capital"
-   },
-   "directory_name": "17Capital",
-   "source": "stapply",
-   "url": "https://17capital.bamboohr.com/careers"
   }
  ],
  "Montagu US Advisors": [
@@ -3591,41 +2916,6 @@
    "url": "https://careers.noble.ca"
   }
  ],
- "Milliman": [
-  {
-   "check": "name",
-   "ats": "ukg",
-   "fields": {
-    "ats": "ukg",
-    "board": "https://recruiting2.ultipro.com/MIL1017/JobBoard/f54234e9-dfde-b183-fd20-4fbdb19cba7a"
-   },
-   "directory_name": "Milliman",
-   "source": "stapply",
-   "url": "https://recruiting2.ultipro.com/MIL1017/JobBoard/f54234e9-dfde-b183-fd20-4fbdb19cba7a"
-  }
- ],
- "First United Bank and Trust": [
-  {
-   "check": "name",
-   "ats": "dayforce",
-   "fields": {
-    "ats": "dayforce",
-    "namespace": "mybank",
-    "board": "CANDIDATEPORTAL"
-   },
-   "directory_name": "First United Bank & Trust",
-   "source": "stapply",
-   "url": "https://jobs.dayforcehcm.com/mybank/CANDIDATEPORTAL"
-  },
-  {
-   "check": "core",
-   "ats": "paycom",
-   "fields": null,
-   "directory_name": "FIRST UNITED BANK",
-   "source": "stapply",
-   "url": "https://www.paycomonline.net/v4/ats/web.php/portal/e9aeff928ae126cce1bf864d18a6d62a/career-page"
-  }
- ],
  "Apex Capital Growth Partners": [
   {
    "check": "core",
@@ -3679,19 +2969,6 @@
    "url": ""
   }
  ],
- "Crow Holdings Capital Partners": [
-  {
-   "check": "core",
-   "ats": "ukg",
-   "fields": {
-    "ats": "ukg",
-    "board": "https://recruiting2.ultipro.com/CRO1013CRFM/JobBoard/96781b0d-b298-4bd5-a9d9-c0f8b2102e4c"
-   },
-   "directory_name": "Crow Holdings",
-   "source": "stapply",
-   "url": "https://recruiting2.ultipro.com/CRO1013CRFM/JobBoard/96781b0d-b298-4bd5-a9d9-c0f8b2102e4c"
-  }
- ],
  "Lithium Capital Management": [
   {
    "check": "slug",
@@ -3742,7 +3019,10 @@
   {
    "check": "core",
    "ats": "recruitee",
-   "fields": null,
+   "fields": {
+    "ats": "recruitee",
+    "slug": "delegate"
+   },
    "directory_name": "Context&",
    "source": "stapply",
    "url": "https://delegate.recruitee.com"
@@ -3750,7 +3030,10 @@
   {
    "check": "core",
    "ats": "recruitee",
-   "fields": null,
+   "fields": {
+    "ats": "recruitee",
+    "slug": "contextand"
+   },
    "directory_name": "Context&",
    "source": "stapply",
    "url": "https://contextand.recruitee.com"
@@ -3838,58 +3121,6 @@
    "url": "https://blueline.bamboohr.com/careers"
   }
  ],
- "Truelink Capital Management": [
-  {
-   "check": "core",
-   "ats": "ashby",
-   "fields": {
-    "ats": "ashby",
-    "slug": "truelinkfinancial"
-   },
-   "directory_name": "True Link Financial",
-   "source": "stapply",
-   "url": "https://jobs.ashbyhq.com/truelinkfinancial"
-  }
- ],
- "Accion International": [
-  {
-   "check": "name",
-   "ats": "icims",
-   "fields": {
-    "ats": "icims",
-    "hosts": [
-     "jobs-accion.icims.com"
-    ]
-   },
-   "directory_name": "Accion International",
-   "source": "stapply",
-   "url": "https://jobs-accion.icims.com"
-  },
-  {
-   "check": "slug",
-   "ats": "greenhouse",
-   "fields": {
-    "ats": "greenhouse",
-    "slug": "accion"
-   },
-   "directory_name": "",
-   "source": "upstreamit",
-   "url": ""
-  },
-  {
-   "check": "slug",
-   "ats": "icims",
-   "fields": {
-    "ats": "icims",
-    "hosts": [
-     "careers-accion.icims.com"
-    ]
-   },
-   "directory_name": "",
-   "source": "rda",
-   "url": ""
-  }
- ],
  "Hat Trick Capital": [
   {
    "check": "core",
@@ -3916,21 +3147,6 @@
    "directory_name": "AGNC Mortgage Management, LLC.",
    "source": "stapply",
    "url": "https://careers-agnc.icims.com"
-  }
- ],
- "Mackenzie Investments": [
-  {
-   "check": "core",
-   "ats": "icims",
-   "fields": {
-    "ats": "icims",
-    "hosts": [
-     "careersen-mackenzieinvestments.icims.com"
-    ]
-   },
-   "directory_name": "Mackenzie Financial Corporation",
-   "source": "stapply",
-   "url": "https://careersen-mackenzieinvestments.icims.com"
   }
  ],
  "Greenhill &": [
@@ -4054,7 +3270,10 @@
   {
    "check": "core",
    "ats": "hiringthing",
-   "fields": null,
+   "fields": {
+    "ats": "hiringthing",
+    "host": "halo-llc.hiringthing.com"
+   },
    "directory_name": "HALO llc",
    "source": "stapply",
    "url": "https://halo-llc.hiringthing.com"
@@ -4103,7 +3322,10 @@
   {
    "check": "core",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "abeca955461f4b5f131ac904e836562c"
+   },
    "directory_name": "GLOBAL DYNAMICS LLC",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/abeca955461f4b5f131ac904e836562c/career-page"
@@ -4175,7 +3397,10 @@
   {
    "check": "slug",
    "ats": "recruiterbox",
-   "fields": null,
+   "fields": {
+    "ats": "trakstar",
+    "slug": "truenorth"
+   },
    "directory_name": "True North Classical Academy",
    "source": "stapply",
    "url": "https://truenorth.hire.trakstar.com"
@@ -4297,7 +3522,10 @@
   {
    "check": "core",
    "ats": "recruitee",
-   "fields": null,
+   "fields": {
+    "ats": "recruitee",
+    "slug": "fulcrum"
+   },
    "directory_name": "Fulcrum",
    "source": "stapply",
    "url": "https://fulcrum.recruitee.com"
@@ -4550,7 +3778,10 @@
   {
    "check": "core",
    "ats": "hiringthing",
-   "fields": null,
+   "fields": {
+    "ats": "hiringthing",
+    "host": "c513.hostedats.com"
+   },
    "directory_name": "Angel Oak",
    "source": "stapply",
    "url": "https://c513.hostedats.com"
@@ -4573,7 +3804,10 @@
   {
    "check": "core",
    "ats": "recruitee",
-   "fields": null,
+   "fields": {
+    "ats": "recruitee",
+    "slug": "translink"
+   },
    "directory_name": "Translink",
    "source": "stapply",
    "url": "https://translink.recruitee.com"
@@ -4583,7 +3817,10 @@
   {
    "check": "core",
    "ats": "hiringthing",
-   "fields": null,
+   "fields": {
+    "ats": "hiringthing",
+    "host": "new-century-corporate-account.verahr-hiring.com"
+   },
    "directory_name": "New Century Group",
    "source": "stapply",
    "url": "https://new-century-corporate-account.verahr-hiring.com"
@@ -4731,30 +3968,6 @@
    "url": ""
   }
  ],
- "Hannon Armstrong Capital": [
-  {
-   "check": "core",
-   "ats": "bamboohr",
-   "fields": {
-    "ats": "bamboohr",
-    "slug": "hannonarmstrong"
-   },
-   "directory_name": "Hannon Armstrong",
-   "source": "stapply",
-   "url": "https://hannonarmstrong.bamboohr.com/careers"
-  },
-  {
-   "check": "slug",
-   "ats": "lever",
-   "fields": {
-    "ats": "lever",
-    "slug": "hannonarmstrong"
-   },
-   "directory_name": "",
-   "source": "upstreamit",
-   "url": ""
-  }
- ],
  "Hudson Americas": [
   {
    "check": "core",
@@ -4850,19 +4063,6 @@
    "directory_name": "Rock Global",
    "source": "stapply",
    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/481faa90-8ab8-43c9-8875-00a46dea82c1"
-  }
- ],
- "Altfest Personal Wealth Management": [
-  {
-   "check": "name",
-   "ats": "bamboohr",
-   "fields": {
-    "ats": "bamboohr",
-    "slug": "altfest"
-   },
-   "directory_name": "Altfest Personal Wealth Management",
-   "source": "stapply",
-   "url": "https://altfest.bamboohr.com/careers"
   }
  ],
  "Sycamore Partners Management": [
@@ -5009,19 +4209,6 @@
    "directory_name": "Dowling Corporation",
    "source": "stapply",
    "url": "https://dowlingcorp.bamboohr.com/careers"
-  }
- ],
- "Moneycorp": [
-  {
-   "check": "name",
-   "ats": "jobvite",
-   "fields": {
-    "ats": "jobvite",
-    "company": "moneycorp"
-   },
-   "directory_name": "Moneycorp",
-   "source": "stapply",
-   "url": "https://jobs.jobvite.com/moneycorp"
   }
  ],
  "Irth Capital Management": [
@@ -5277,7 +4464,10 @@
   {
    "check": "core",
    "ats": "hiringthing",
-   "fields": null,
+   "fields": {
+    "ats": "hiringthing",
+    "host": "halo-llc.hiringthing.com"
+   },
    "directory_name": "HALO llc",
    "source": "stapply",
    "url": "https://halo-llc.hiringthing.com"
@@ -5359,7 +4549,10 @@
   {
    "check": "name",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "57bd7a3fb6af155bf42e684fbdeaeb8a"
+   },
    "directory_name": "TEXAS MUNICIPAL RETIREMENT SYSTEM",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/57bd7a3fb6af155bf42e684fbdeaeb8a/career-page"
@@ -5500,7 +4693,10 @@
   {
    "check": "core",
    "ats": "hiringthing",
-   "fields": null,
+   "fields": {
+    "ats": "hiringthing",
+    "host": "midwest-management-llc.prismhr-hire.com"
+   },
    "directory_name": "MIDWEST MANAGEMENT LLC",
    "source": "stapply",
    "url": "https://midwest-management-llc.prismhr-hire.com"
@@ -5508,38 +4704,13 @@
   {
    "check": "core",
    "ats": "hiringthing",
-   "fields": null,
+   "fields": {
+    "ats": "hiringthing",
+    "host": "midwest-inc.prismhr-hire.com"
+   },
    "directory_name": "Midwest, Inc.",
    "source": "stapply",
    "url": "https://midwest-inc.prismhr-hire.com"
-  }
- ],
- "Cdpq U.S": [
-  {
-   "check": "core",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "cdpq.wd10.myworkdayjobs.com",
-    "tenant": "cdpq",
-    "site": "CDPQ-recrutement-universitaire"
-   },
-   "directory_name": "CDPQ (CDPQ recrutement universitaire)",
-   "source": "stapply",
-   "url": "https://cdpq.wd10.myworkdayjobs.com/CDPQ-recrutement-universitaire"
-  },
-  {
-   "check": "core",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "cdpq.wd10.myworkdayjobs.com",
-    "tenant": "cdpq",
-    "site": "cdpq"
-   },
-   "directory_name": "CDPQ",
-   "source": "stapply",
-   "url": "https://cdpq.wd10.myworkdayjobs.com/cdpq"
   }
  ],
  "MARA Holdings": [
@@ -5640,38 +4811,6 @@
    "url": "https://nordic.wd1.myworkdayjobs.com/nordic"
   }
  ],
- "Monroe Capital": [
-  {
-   "check": "name",
-   "ats": "paylocity",
-   "fields": {
-    "ats": "paylocity",
-    "board": "https://recruiting.paylocity.com/Recruiting/Jobs/All/77341b4e-fd21-4a4e-9c1d-aab28fb3fa30"
-   },
-   "directory_name": "Monroe Capital LLC",
-   "source": "stapply",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/77341b4e-fd21-4a4e-9c1d-aab28fb3fa30"
-  },
-  {
-   "check": "core",
-   "ats": "paylocity",
-   "fields": {
-    "ats": "paylocity",
-    "board": "https://recruiting.paylocity.com/Recruiting/Jobs/All/925888e3-0a0d-42ea-bc37-d65ba70853fd"
-   },
-   "directory_name": "Monroe Group LTD",
-   "source": "stapply",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/925888e3-0a0d-42ea-bc37-d65ba70853fd"
-  },
-  {
-   "check": "slug",
-   "ats": "careerplug",
-   "fields": null,
-   "directory_name": "ComForCare Home Health Care - Monroe",
-   "source": "stapply",
-   "url": "https://monroe.careerplug.com/jobs"
-  }
- ],
  "Mercedes-Benz Financial Services": [
   {
    "check": "core",
@@ -5680,32 +4819,6 @@
    "directory_name": "Mercedes-Benz Group",
    "source": "stapply",
    "url": "https://daimler.taleo.net/careersection/ex/jobsearch.ftl"
-  }
- ],
- "Plymouth Rock Assurance": [
-  {
-   "check": "name",
-   "ats": "smartrecruiters",
-   "fields": {
-    "ats": "smartrecruiters",
-    "slug": "PlymouthRockAssurance2"
-   },
-   "directory_name": "Plymouth Rock Assurance",
-   "source": "stapply",
-   "url": "https://careers.smartrecruiters.com/PlymouthRockAssurance2"
-  }
- ],
- "Clearstead": [
-  {
-   "check": "core",
-   "ats": "paylocity",
-   "fields": {
-    "ats": "paylocity",
-    "board": "https://recruiting.paylocity.com/Recruiting/Jobs/All/9a3dee80-bbe4-4e4e-8f80-954526c3a053"
-   },
-   "directory_name": "Clearstead Advisors LLC",
-   "source": "stapply",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/9a3dee80-bbe4-4e4e-8f80-954526c3a053"
   }
  ],
  "Energy Impact Partners": [
@@ -5928,73 +5041,6 @@
    "url": "https://apply.workable.com/antarcticaglobal"
   }
  ],
- "Lloyds Bank": [
-  {
-   "check": "core",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "lbg.wd3.myworkdayjobs.com",
-    "tenant": "lbg",
-    "site": "broadbean_external"
-   },
-   "directory_name": "Lloyds Banking Group (Broadbean External)",
-   "source": "stapply",
-   "url": "https://lbg.wd3.myworkdayjobs.com/broadbean_external"
-  },
-  {
-   "check": "core",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "lbg.wd3.myworkdayjobs.com",
-    "tenant": "lbg",
-    "site": "Lloyds_Technology_Centre"
-   },
-   "directory_name": "Lloyds Banking Group (Lloyds Technology Centre)",
-   "source": "stapply",
-   "url": "https://lbg.wd3.myworkdayjobs.com/Lloyds_Technology_Centre"
-  },
-  {
-   "check": "core",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "lbg.wd3.myworkdayjobs.com",
-    "tenant": "lbg",
-    "site": "lbg_careers"
-   },
-   "directory_name": "Lloyds Banking Group",
-   "source": "stapply",
-   "url": "https://lbg.wd3.myworkdayjobs.com/lbg_careers"
-  },
-  {
-   "check": "slug",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "lloyds.wd3.myworkdayjobs.com",
-    "tenant": "lloyds",
-    "site": "lloyds-of-london"
-   },
-   "directory_name": "Lloyd’s aim",
-   "source": "stapply",
-   "url": "https://lloyds.wd3.myworkdayjobs.com/Lloyds-of-London"
-  },
-  {
-   "check": "slug",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "lloyds.wd3.myworkdayjobs.com",
-    "tenant": "lloyds",
-    "site": "early-careers"
-   },
-   "directory_name": "",
-   "source": "upstreamit",
-   "url": ""
-  }
- ],
  "Saba Capital Management": [
   {
    "check": "core",
@@ -6036,7 +5082,10 @@
   {
    "check": "slug",
    "ats": "recruitee",
-   "fields": null,
+   "fields": {
+    "ats": "recruitee",
+    "slug": "alpine"
+   },
    "directory_name": "Alpine Nederland B.V",
    "source": "stapply",
    "url": "https://alpine.recruitee.com"
@@ -6136,21 +5185,6 @@
    "url": ""
   }
  ],
- "Gunvor": [
-  {
-   "check": "name",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "gunvor.wd3.myworkdayjobs.com",
-    "tenant": "gunvor",
-    "site": "gunvor_careers"
-   },
-   "directory_name": "Gunvor",
-   "source": "stapply",
-   "url": "https://gunvor.wd3.myworkdayjobs.com/gunvor_careers"
-  }
- ],
  "Preqin, Inc. (BlackRock)": [
   {
    "check": "slug",
@@ -6164,32 +5198,6 @@
    "directory_name": "",
    "source": "rda",
    "url": ""
-  }
- ],
- "Crescent Capital Group": [
-  {
-   "check": "core",
-   "ats": "greenhouse",
-   "fields": {
-    "ats": "greenhouse",
-    "slug": "crescent"
-   },
-   "directory_name": "Crescent",
-   "source": "stapply",
-   "url": "https://job-boards.greenhouse.io/crescent"
-  },
-  {
-   "check": "core",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "crescentenergyco.wd108.myworkdayjobs.com",
-    "tenant": "crescentenergyco",
-    "site": "crescent_energy_careers"
-   },
-   "directory_name": "Crescent",
-   "source": "stapply",
-   "url": "https://crescentenergyco.wd108.myworkdayjobs.com/crescent_energy_careers"
   }
  ],
  "Logos Global Management": [
@@ -6268,7 +5276,10 @@
   {
    "check": "name",
    "ats": "recruitee",
-   "fields": null,
+   "fields": {
+    "ats": "recruitee",
+    "slug": "studentmedicover"
+   },
    "directory_name": "Student Medicover",
    "source": "stapply",
    "url": "https://studentmedicover.recruitee.com"
@@ -6285,69 +5296,6 @@
    "directory_name": "kimc",
    "source": "stapply",
    "url": "https://kimc.bamboohr.com/careers"
-  }
- ],
- "OneDigital Investment Advisors": [
-  {
-   "check": "core",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "onedigital.wd504.myworkdayjobs.com",
-    "tenant": "onedigital",
-    "site": "onedigital"
-   },
-   "directory_name": "OneDigital",
-   "source": "stapply",
-   "url": "https://onedigital.wd504.myworkdayjobs.com/onedigital"
-  },
-  {
-   "check": "slug",
-   "ats": "jobvite",
-   "fields": {
-    "ats": "jobvite",
-    "company": "onedigital"
-   },
-   "directory_name": "OneDigital Northeast",
-   "source": "stapply",
-   "url": "https://jobs.jobvite.com/onedigital"
-  },
-  {
-   "check": "slug",
-   "ats": "greenhouse",
-   "fields": {
-    "ats": "greenhouse",
-    "slug": "onedigital"
-   },
-   "directory_name": "",
-   "source": "upstreamit",
-   "url": ""
-  },
-  {
-   "check": "slug",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "onedigital.wd5.myworkdayjobs.com",
-    "tenant": "onedigital",
-    "site": "centro"
-   },
-   "directory_name": "",
-   "source": "upstreamit",
-   "url": ""
-  },
-  {
-   "check": "slug",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "onedigital.wd5.myworkdayjobs.com",
-    "tenant": "onedigital",
-    "site": "onedigital"
-   },
-   "directory_name": "",
-   "source": "upstreamit",
-   "url": ""
   }
  ],
  "PROOF Management": [
@@ -6400,19 +5348,6 @@
    "directory_name": "Forgepoint",
    "source": "stapply",
    "url": "https://jobs.ashbyhq.com/forgepoint"
-  }
- ],
- "Aristotle Capital Management": [
-  {
-   "check": "core",
-   "ats": "workable",
-   "fields": {
-    "ats": "workable",
-    "slug": "aristotle"
-   },
-   "directory_name": "Aristotle",
-   "source": "stapply",
-   "url": "https://apply.workable.com/aristotle"
   }
  ],
  "Moomoo Financial": [
@@ -6582,19 +5517,6 @@
    "url": "https://jobs.jobvite.com/ascentresources"
   }
  ],
- "Abarca Health": [
-  {
-   "check": "name",
-   "ats": "smartrecruiters",
-   "fields": {
-    "ats": "smartrecruiters",
-    "slug": "AbarcaHealthLLC"
-   },
-   "directory_name": "abarca health LLC",
-   "source": "stapply",
-   "url": "https://careers.smartrecruiters.com/AbarcaHealthLLC"
-  }
- ],
  "Churchill Finance": [
   {
    "check": "slug",
@@ -6709,21 +5631,6 @@
    "url": "https://astro.wd3.myworkdayjobs.com/astro_careers"
   }
  ],
- "Stone Ridge Asset Management": [
-  {
-   "check": "core",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "stoneridge.wd5.myworkdayjobs.com",
-    "tenant": "stoneridge",
-    "site": "careers"
-   },
-   "directory_name": "Stoneridge",
-   "source": "stapply",
-   "url": "https://stoneridge.wd5.myworkdayjobs.com/careers"
-  }
- ],
  "Holmes Investment Management": [
   {
    "check": "core",
@@ -6758,19 +5665,6 @@
     "ats": "workday",
     "host": "amherst.wd5.myworkdayjobs.com",
     "tenant": "amherst",
-    "site": "amherst_jobs"
-   },
-   "directory_name": "",
-   "source": "upstreamit",
-   "url": ""
-  },
-  {
-   "check": "slug",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "amherst.wd5.myworkdayjobs.com",
-    "tenant": "amherst",
     "site": "fsl_employment_opportunities"
    },
    "directory_name": "",
@@ -6778,35 +5672,14 @@
    "url": ""
   }
  ],
- "Grasshopper Bank National Association": [
-  {
-   "check": "core",
-   "ats": "greenhouse",
-   "fields": {
-    "ats": "greenhouse",
-    "slug": "grasshopperasia"
-   },
-   "directory_name": "Grasshopper",
-   "source": "stapply",
-   "url": "https://job-boards.greenhouse.io/grasshopperasia"
-  },
-  {
-   "check": "core",
-   "ats": "pinpoint",
-   "fields": {
-    "ats": "pinpoint",
-    "slug": "grasshopper"
-   },
-   "directory_name": "Grasshopper Bank",
-   "source": "stapply",
-   "url": "https://grasshopper.pinpointhq.com"
-  }
- ],
  "U.S. Global Investors": [
   {
    "check": "core",
    "ats": "recruiterbox",
-   "fields": null,
+   "fields": {
+    "ats": "trakstar",
+    "slug": "investorsgroup"
+   },
    "directory_name": "Investors Group",
    "source": "stapply",
    "url": "https://investorsgroup.recruiterbox.com"
@@ -6840,7 +5713,10 @@
   {
    "check": "core",
    "ats": "hiringthing",
-   "fields": null,
+   "fields": {
+    "ats": "hiringthing",
+    "host": "the-ocean-corporation.prismhr-hire.com"
+   },
    "directory_name": "The Ocean Corporation",
    "source": "stapply",
    "url": "https://the-ocean-corporation.prismhr-hire.com"
@@ -6931,7 +5807,10 @@
   {
    "check": "core",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "6bcf5e1136652b43243761a2eedb2a4b"
+   },
    "directory_name": "COTTONWOOD INC",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/6bcf5e1136652b43243761a2eedb2a4b/career-page"
@@ -6960,49 +5839,13 @@
   {
    "check": "core",
    "ats": "recruitee",
-   "fields": null,
+   "fields": {
+    "ats": "recruitee",
+    "slug": "megagroupinternational"
+   },
    "directory_name": "Mega Group International S.A.",
    "source": "stapply",
    "url": "https://megagroupinternational.recruitee.com"
-  }
- ],
- "Zenith Insurance": [
-  {
-   "check": "name",
-   "ats": "icims",
-   "fields": {
-    "ats": "icims",
-    "hosts": [
-     "career-opportunities-thezenith.icims.com"
-    ]
-   },
-   "directory_name": "Zenith Insurance Company",
-   "source": "stapply",
-   "url": "https://career-opportunities-thezenith.icims.com"
-  },
-  {
-   "check": "core",
-   "ats": "bamboohr",
-   "fields": {
-    "ats": "bamboohr",
-    "slug": "zenith"
-   },
-   "directory_name": "zenith",
-   "source": "stapply",
-   "url": "https://zenith.bamboohr.com/careers"
-  },
-  {
-   "check": "core",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "zenithamerican.wd5.myworkdayjobs.com",
-    "tenant": "zenithamerican",
-    "site": "ZAS"
-   },
-   "directory_name": "Zenith American",
-   "source": "stapply",
-   "url": "https://zenithamerican.wd5.myworkdayjobs.com/ZAS"
   }
  ],
  "Valiant Capital Management": [
@@ -7648,19 +6491,6 @@
    "url": "https://fhcsd.wd1.myworkdayjobs.com/MAIN"
   }
  ],
- "Bartholomew &": [
-  {
-   "check": "name",
-   "ats": "bamboohr",
-   "fields": {
-    "ats": "bamboohr",
-    "slug": "bartandco"
-   },
-   "directory_name": "Bartholomew & Co.",
-   "source": "stapply",
-   "url": "https://bartandco.bamboohr.com/careers"
-  }
- ],
  "Fuse Management": [
   {
    "check": "core",
@@ -7822,23 +6652,13 @@
   {
    "check": "name",
    "ats": "recruitee",
-   "fields": null,
+   "fields": {
+    "ats": "recruitee",
+    "slug": "scrumventures"
+   },
    "directory_name": "Scrum Ventures",
    "source": "stapply",
    "url": "https://scrumventures.recruitee.com"
-  }
- ],
- "Ardea Services": [
-  {
-   "check": "core",
-   "ats": "ashby",
-   "fields": {
-    "ats": "ashby",
-    "slug": "ardea-partners"
-   },
-   "directory_name": "Ardea Partners",
-   "source": "stapply",
-   "url": "https://jobs.ashbyhq.com/ardea-partners"
   }
  ],
  "Polar Asset Management Partners (US)": [
@@ -8131,21 +6951,6 @@
    "url": ""
   }
  ],
- "Providence Equity Partners": [
-  {
-   "check": "name",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "provequity.wd5.myworkdayjobs.com",
-    "tenant": "provequity",
-    "site": "PEP_External_Career_Site"
-   },
-   "directory_name": "Providence Equity Partners",
-   "source": "stapply",
-   "url": "https://provequity.wd5.myworkdayjobs.com/PEP_External_Career_Site"
-  }
- ],
  "NewOak Capital": [
   {
    "check": "slug",
@@ -8165,7 +6970,10 @@
   {
    "check": "name",
    "ats": "recruiterbox",
-   "fields": null,
+   "fields": {
+    "ats": "trakstar",
+    "slug": "sunrisefutures"
+   },
    "directory_name": "Sunrise Futures, LLC",
    "source": "stapply",
    "url": "https://sunrisefutures.hire.trakstar.com"
@@ -8291,7 +7099,10 @@
   {
    "check": "core",
    "ats": "recruitee",
-   "fields": null,
+   "fields": {
+    "ats": "recruitee",
+    "slug": "synergy"
+   },
    "directory_name": "Synergy",
    "source": "stapply",
    "url": "https://synergy.recruitee.com"
@@ -8323,19 +7134,6 @@
    "url": "https://nssohio.pinpointhq.com"
   }
  ],
- "The Freedom Bank of Virginia": [
-  {
-   "check": "name",
-   "ats": "paylocity",
-   "fields": {
-    "ats": "paylocity",
-    "board": "https://recruiting.paylocity.com/Recruiting/Jobs/All/9e3db0d7-c5b3-4a3c-8650-eb38e10d15c9"
-   },
-   "directory_name": "The Freedom Bank of Virginia",
-   "source": "stapply",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/9e3db0d7-c5b3-4a3c-8650-eb38e10d15c9"
-  }
- ],
  "Winthrop Capital Management": [
   {
    "check": "slug",
@@ -8360,19 +7158,6 @@
    "directory_name": "oxbow",
    "source": "stapply",
    "url": "https://oxbow.bamboohr.com/careers"
-  }
- ],
- "Brown Gibbons Lang &": [
-  {
-   "check": "name",
-   "ats": "smartrecruiters",
-   "fields": {
-    "ats": "smartrecruiters",
-    "slug": "BrownGibbonsLangCompany"
-   },
-   "directory_name": "Brown Gibbons Lang & Company",
-   "source": "stapply",
-   "url": "https://careers.smartrecruiters.com/BrownGibbonsLangCompany"
   }
  ],
  "The Alpha Finance": [
@@ -8715,91 +7500,6 @@
    "url": "https://paramount.bamboohr.com/careers"
   }
  ],
- "Advantage Capital": [
-  {
-   "check": "core",
-   "ats": "smartrecruiters",
-   "fields": {
-    "ats": "smartrecruiters",
-    "slug": "Advantage2"
-   },
-   "directory_name": "Advantage",
-   "source": "stapply",
-   "url": "https://careers.smartrecruiters.com/Advantage2"
-  },
-  {
-   "check": "core",
-   "ats": "smartrecruiters",
-   "fields": {
-    "ats": "smartrecruiters",
-    "slug": "AdvantageGroup3"
-   },
-   "directory_name": "Advantage Group",
-   "source": "stapply",
-   "url": "https://careers.smartrecruiters.com/AdvantageGroup3"
-  },
-  {
-   "check": "core",
-   "ats": "jazzhr",
-   "fields": {
-    "ats": "jazzhr",
-    "host": "advantagegroup.applytojob.com"
-   },
-   "directory_name": "Advantage Group",
-   "source": "stapply",
-   "url": "https://advantagegroup.applytojob.com"
-  },
-  {
-   "check": "core",
-   "ats": "icims",
-   "fields": {
-    "ats": "icims",
-    "hosts": [
-     "careers-feeltheadvantage.icims.com"
-    ]
-   },
-   "directory_name": "Advantage",
-   "source": "stapply",
-   "url": "https://careers-feeltheadvantage.icims.com"
-  },
-  {
-   "check": "core",
-   "ats": "icims",
-   "fields": {
-    "ats": "icims",
-    "hosts": [
-     "careers-youneedadvantage.icims.com"
-    ]
-   },
-   "directory_name": "Advantage",
-   "source": "stapply",
-   "url": "https://careers-youneedadvantage.icims.com"
-  },
-  {
-   "check": "core",
-   "ats": "paylocity",
-   "fields": {
-    "ats": "paylocity",
-    "board": "https://recruiting.paylocity.com/Recruiting/Jobs/All/15b846f1-764a-46a4-84e7-2d465d425374"
-   },
-   "directory_name": "Advantage Capital Management",
-   "source": "stapply",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/15b846f1-764a-46a4-84e7-2d465d425374"
-  }
- ],
- "Arc Fund Manager": [
-  {
-   "check": "name",
-   "ats": "bamboohr",
-   "fields": {
-    "ats": "bamboohr",
-    "slug": "arcny"
-   },
-   "directory_name": "Arc Fund Manager LLC",
-   "source": "stapply",
-   "url": "https://arcny.bamboohr.com/careers"
-  }
- ],
  "Lumina Markets": [
   {
    "check": "core",
@@ -8885,19 +7585,6 @@
    "url": "https://jobs.ashbyhq.com/voxel"
   }
  ],
- "Biz2Credit": [
-  {
-   "check": "name",
-   "ats": "paylocity",
-   "fields": {
-    "ats": "paylocity",
-    "board": "https://recruiting.paylocity.com/Recruiting/Jobs/All/fb18ee9a-350b-4232-93fb-50a3ed1b9e2b"
-   },
-   "directory_name": "Biz2Credit Inc",
-   "source": "stapply",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/fb18ee9a-350b-4232-93fb-50a3ed1b9e2b"
-  }
- ],
  "Zephyr Capital Management": [
   {
    "check": "core",
@@ -8946,19 +7633,6 @@
    "url": "https://jobs.ashbyhq.com/tenexlabs"
   }
  ],
- "OakNorth Bank": [
-  {
-   "check": "core",
-   "ats": "pinpoint",
-   "fields": {
-    "ats": "pinpoint",
-    "slug": "oaknorth"
-   },
-   "directory_name": "OakNorth",
-   "source": "stapply",
-   "url": "https://oaknorth.pinpointhq.com"
-  }
- ],
  "Seven Eight Capital": [
   {
    "check": "slug",
@@ -8970,19 +7644,6 @@
    "directory_name": "",
    "source": "upstreamit",
    "url": ""
-  }
- ],
- "Zacks Investment Management": [
-  {
-   "check": "core",
-   "ats": "smartrecruiters",
-   "fields": {
-    "ats": "smartrecruiters",
-    "slug": "ZacksInvestments"
-   },
-   "directory_name": "Zacks Investments",
-   "source": "stapply",
-   "url": "https://careers.smartrecruiters.com/ZacksInvestments"
   }
  ],
  "Quantum Financial Advisors": [
@@ -9020,63 +7681,6 @@
    "directory_name": "Irvine Partners",
    "source": "stapply",
    "url": "https://irvinepartners.bamboohr.com/careers"
-  }
- ],
- "Hercules Capital": [
-  {
-   "check": "core",
-   "ats": "ashby",
-   "fields": {
-    "ats": "ashby",
-    "slug": "hercules"
-   },
-   "directory_name": "Hercules",
-   "source": "stapply",
-   "url": "https://jobs.ashbyhq.com/hercules"
-  },
-  {
-   "check": "core",
-   "ats": "rippling",
-   "fields": {
-    "ats": "rippling",
-    "slug": "hercules-careers"
-   },
-   "directory_name": "Hercules",
-   "source": "stapply",
-   "url": "https://ats.rippling.com/hercules-careers/jobs"
-  },
-  {
-   "check": "core",
-   "ats": "paylocity",
-   "fields": {
-    "ats": "paylocity",
-    "board": "https://recruiting.paylocity.com/Recruiting/Jobs/All/121d8c5c-6b4d-4c64-847f-a7711aefbda8"
-   },
-   "directory_name": "Hercules, Inc.",
-   "source": "rda",
-   "url": ""
-  },
-  {
-   "check": "slug",
-   "ats": "pinpoint",
-   "fields": {
-    "ats": "pinpoint",
-    "slug": "hercules"
-   },
-   "directory_name": "HerculesAI",
-   "source": "stapply",
-   "url": "https://hercules.pinpointhq.com"
-  },
-  {
-   "check": "slug",
-   "ats": "greenhouse",
-   "fields": {
-    "ats": "greenhouse",
-    "slug": "hercules"
-   },
-   "directory_name": "",
-   "source": "upstreamit",
-   "url": ""
   }
  ],
  "Kensington Capital Management": [
@@ -9162,7 +7766,10 @@
   {
    "check": "core",
    "ats": "recruiterbox",
-   "fields": null,
+   "fields": {
+    "ats": "trakstar",
+    "slug": "krgsoft"
+   },
    "directory_name": "Nimble",
    "source": "stapply",
    "url": "https://krgsoft.recruiterbox.com"
@@ -9196,7 +7803,10 @@
   {
    "check": "core",
    "ats": "recruiterbox",
-   "fields": null,
+   "fields": {
+    "ats": "trakstar",
+    "slug": "linkventures"
+   },
    "directory_name": "Link Ventures",
    "source": "stapply",
    "url": "https://linkventures.recruiterbox.com"
@@ -9213,19 +7823,6 @@
    "directory_name": "Kirin",
    "source": "stapply",
    "url": "https://jobs.ashbyhq.com/kirin"
-  }
- ],
- "The Oakleaf Group": [
-  {
-   "check": "name",
-   "ats": "paylocity",
-   "fields": {
-    "ats": "paylocity",
-    "board": "https://recruiting.paylocity.com/Recruiting/Jobs/All/f283e23d-eb2d-485a-b879-0f58cafb2178"
-   },
-   "directory_name": "Oakleaf Group LLC",
-   "source": "stapply",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/f283e23d-eb2d-485a-b879-0f58cafb2178"
   }
  ],
  "PLC Communities": [
@@ -9351,45 +7948,6 @@
    "directory_name": "SMASH",
    "source": "stapply",
    "url": "https://ats.rippling.com/smash/jobs"
-  }
- ],
- "Antin Infrastructure Partners US Services": [
-  {
-   "check": "core",
-   "ats": "teamtailor",
-   "fields": {
-    "ats": "teamtailor",
-    "host": "antininfrastructurepartners-1655458195.teamtailor.com"
-   },
-   "directory_name": "Antin Infrastructure Partners",
-   "source": "stapply",
-   "url": "https://antininfrastructurepartners-1655458195.teamtailor.com"
-  }
- ],
- "Vista Equity Partners Management": [
-  {
-   "check": "name",
-   "ats": "icims",
-   "fields": {
-    "ats": "icims",
-    "hosts": [
-     "careers-vistaequitypartners.icims.com"
-    ]
-   },
-   "directory_name": "Vista Equity Partners Management, LLC",
-   "source": "stapply",
-   "url": "https://careers-vistaequitypartners.icims.com"
-  },
-  {
-   "check": "core",
-   "ats": "smartrecruiters",
-   "fields": {
-    "ats": "smartrecruiters",
-    "slug": "vistaequitypartners"
-   },
-   "directory_name": "Vista Equity Partners",
-   "source": "stapply",
-   "url": "https://careers.smartrecruiters.com/vistaequitypartners"
   }
  ],
  "Icarus Fund": [
@@ -9611,19 +8169,6 @@
    "url": "https://plutus.jobs.personio.com"
   }
  ],
- "Paloma Partners Management": [
-  {
-   "check": "name",
-   "ats": "greenhouse",
-   "fields": {
-    "ats": "greenhouse",
-    "slug": "palomapartners"
-   },
-   "directory_name": "Paloma Partners Management Company",
-   "source": "stapply",
-   "url": "https://job-boards.greenhouse.io/palomapartners"
-  }
- ],
  "Trillium Management": [
   {
    "check": "core",
@@ -9689,7 +8234,10 @@
   {
    "check": "core",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "7ff98bdb027d9f9644b644d93eb039ab"
+   },
    "directory_name": "ATLANTICUS",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/7ff98bdb027d9f9644b644d93eb039ab/career-page"
@@ -9708,24 +8256,14 @@
    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/ebc0fcf2-7ee2-4007-9014-46ae61654a7d"
   }
  ],
- "Trucordia Insurance Services": [
-  {
-   "check": "core",
-   "ats": "smartrecruiters",
-   "fields": {
-    "ats": "smartrecruiters",
-    "slug": "trucordia1"
-   },
-   "directory_name": "Trucordia",
-   "source": "stapply",
-   "url": "https://careers.smartrecruiters.com/trucordia1"
-  }
- ],
  "Leader Bank": [
   {
    "check": "name",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "2d0660f048d1577553c84da2e7e542e0"
+   },
    "directory_name": "Leader Bank",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/2d0660f048d1577553c84da2e7e542e0/career-page"
@@ -9949,19 +8487,6 @@
    "url": "https://jobs.gem.com/seen"
   }
  ],
- "RA Capital Management": [
-  {
-   "check": "name",
-   "ats": "greenhouse",
-   "fields": {
-    "ats": "greenhouse",
-    "slug": "racapitalmanagementllc"
-   },
-   "directory_name": "RA Capital Management, LLC",
-   "source": "stapply",
-   "url": "https://job-boards.greenhouse.io/racapitalmanagementllc"
-  }
- ],
  "Suffolk Fund": [
   {
    "check": "core",
@@ -10062,21 +8587,6 @@
    "url": ""
   }
  ],
- "Ardian": [
-  {
-   "check": "name",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "ardian.wd103.myworkdayjobs.com",
-    "tenant": "ardian",
-    "site": "ardiancareers"
-   },
-   "directory_name": "Ardian",
-   "source": "stapply",
-   "url": "https://ardian.wd103.myworkdayjobs.com/ardiancareers"
-  }
- ],
  "Dextra Partners": [
   {
    "check": "core",
@@ -10127,21 +8637,6 @@
    "url": "https://jobs.lever.co/marcusmillichap"
   }
  ],
- "Lombard Odier Asset Management": [
-  {
-   "check": "core",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "lombardodier.wd3.myworkdayjobs.com",
-    "tenant": "lombardodier",
-    "site": "lombard_odier_careers"
-   },
-   "directory_name": "Lombard Odier",
-   "source": "stapply",
-   "url": "https://lombardodier.wd3.myworkdayjobs.com/lombard_odier_careers"
-  }
- ],
  "Mane Global Capital Management": [
   {
    "check": "core",
@@ -10155,24 +8650,14 @@
    "url": "https://mane.pinpointhq.com"
   }
  ],
- "Odeon Capital Group": [
-  {
-   "check": "name",
-   "ats": "workable",
-   "fields": {
-    "ats": "workable",
-    "slug": "odeon-capital-group"
-   },
-   "directory_name": "Odeon Capital Group",
-   "source": "stapply",
-   "url": "https://apply.workable.com/odeon-capital-group"
-  }
- ],
  "Junto Capital Management": [
   {
    "check": "core",
    "ats": "recruitee",
-   "fields": null,
+   "fields": {
+    "ats": "recruitee",
+    "slug": "junto"
+   },
    "directory_name": "Junto",
    "source": "stapply",
    "url": "https://junto.recruitee.com"
@@ -10228,27 +8713,6 @@
    "directory_name": "",
    "source": "upstreamit",
    "url": ""
-  }
- ],
- "Lendmarq Capital": [
-  {
-   "check": "name",
-   "ats": "rippling",
-   "fields": {
-    "ats": "rippling",
-    "slug": "lendmarq-capital-llc"
-   },
-   "directory_name": "Lendmarq Capital LLC",
-   "source": "stapply",
-   "url": "https://ats.rippling.com/lendmarq-capital-llc/jobs"
-  },
-  {
-   "check": "core",
-   "ats": "zoho_recruit",
-   "fields": null,
-   "directory_name": "lendmarq",
-   "source": "stapply",
-   "url": "https://lendmarq.zohorecruit.com/jobs/Careers"
   }
  ],
  "American Securities": [
@@ -10369,57 +8833,6 @@
    "directory_name": "",
    "source": "upstreamit",
    "url": ""
-  }
- ],
- "Currency Exchange International": [
-  {
-   "check": "name",
-   "ats": "adp",
-   "fields": {
-    "ats": "adp_wfn",
-    "cid": "63d70d07-57e5-43e7-83c1-08bd91543a54",
-    "ccId": "19000101_000001"
-   },
-   "directory_name": "Currency Exchange International",
-   "source": "stapply",
-   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=63d70d07-57e5-43e7-83c1-08bd91543a54&ccId=19000101_000001&lang=en_US"
-  }
- ],
- "Thornburg Investment Management": [
-  {
-   "check": "name",
-   "ats": "paylocity",
-   "fields": {
-    "ats": "paylocity",
-    "board": "https://recruiting.paylocity.com/Recruiting/Jobs/All/d323efad-1983-4bc1-b755-4e4279591da4"
-   },
-   "directory_name": "Thornburg Investment Management",
-   "source": "stapply",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/d323efad-1983-4bc1-b755-4e4279591da4"
-  }
- ],
- "Curi Management": [
-  {
-   "check": "core",
-   "ats": "greenhouse",
-   "fields": {
-    "ats": "greenhouse",
-    "slug": "curicapital"
-   },
-   "directory_name": "Curi Capital",
-   "source": "stapply",
-   "url": "https://job-boards.greenhouse.io/curicapital"
-  },
-  {
-   "check": "core",
-   "ats": "greenhouse",
-   "fields": {
-    "ats": "greenhouse",
-    "slug": "curiholdingsinc"
-   },
-   "directory_name": "Curi Holdings, Inc.",
-   "source": "stapply",
-   "url": "https://job-boards.greenhouse.io/curiholdingsinc"
   }
  ],
  "Heartland Credit Union": [
@@ -10547,7 +8960,10 @@
   {
    "check": "core",
    "ats": "paycom",
-   "fields": null,
+   "fields": {
+    "ats": "paycom",
+    "portal": "e4e63dd957a9e2706e8ce57801e9013d"
+   },
    "directory_name": "EDGE FINANCE LLC",
    "source": "stapply",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/e4e63dd957a9e2706e8ce57801e9013d/career-page"
@@ -10728,32 +9144,6 @@
    "url": "https://nexus-solutions.zohorecruit.com/jobs/Careers"
   }
  ],
- "Verde Capital": [
-  {
-   "check": "core",
-   "ats": "bamboohr",
-   "fields": {
-    "ats": "bamboohr",
-    "slug": "verdecm"
-   },
-   "directory_name": "Verde Capital Management, Inc.",
-   "source": "stapply",
-   "url": "https://verdecm.bamboohr.com/careers"
-  }
- ],
- "Healthcare Management Administrators": [
-  {
-   "check": "name",
-   "ats": "workable",
-   "fields": {
-    "ats": "workable",
-    "slug": "healthcare-management-administrators"
-   },
-   "directory_name": "Healthcare Management Administrators",
-   "source": "stapply",
-   "url": "https://apply.workable.com/healthcare-management-administrators"
-  }
- ],
  "Anti Fund Investment Fund": [
   {
    "check": "core",
@@ -10906,63 +9296,6 @@
    "url": ""
   }
  ],
- "Albert Einstein College of Medicine": [
-  {
-   "check": "name",
-   "ats": "icims",
-   "fields": {
-    "ats": "icims",
-    "hosts": [
-     "careers-einstein.icims.com"
-    ]
-   },
-   "directory_name": "Albert Einstein College of Medicine",
-   "source": "stapply",
-   "url": "https://careers-einstein.icims.com"
-  },
-  {
-   "check": "name",
-   "ats": "jibe",
-   "fields": {
-    "ats": "jibe",
-    "host": "careers.einsteinmed.edu",
-    "job_path": "jobs"
-   },
-   "directory_name": "Albert Einstein College of Medicine",
-   "source": "stapply",
-   "url": "https://careers.einsteinmed.edu"
-  }
- ],
- "The New School": [
-  {
-   "check": "name",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "newschool.wd1.myworkdayjobs.com",
-    "tenant": "newschool",
-    "site": "external"
-   },
-   "directory_name": "New School",
-   "source": "stapply",
-   "url": "https://newschool.wd1.myworkdayjobs.com/external"
-  }
- ],
- "Stevens Institute of Technology": [
-  {
-   "check": "name",
-   "ats": "workday",
-   "fields": {
-    "ats": "workday",
-    "host": "stevens.wd5.myworkdayjobs.com",
-    "tenant": "stevens",
-    "site": "external"
-   },
-   "directory_name": "Stevens Institute of Technology",
-   "source": "stapply",
-   "url": "https://stevens.wd5.myworkdayjobs.com/external"
-  }
- ],
  "Seton Hall University": [
   {
    "check": "name",
@@ -11033,19 +9366,6 @@
    "directory_name": "Institute for Advanced Study",
    "source": "stapply",
    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/All/c24a9c54-1187-44ff-ad7a-eff70e4a1553"
-  }
- ],
- "Harvard University": [
-  {
-   "check": "name",
-   "ats": "smartrecruiters",
-   "fields": {
-    "ats": "smartrecruiters",
-    "slug": "HarvardUniversity"
-   },
-   "directory_name": "Harvard University",
-   "source": "stapply",
-   "url": "https://careers.smartrecruiters.com/HarvardUniversity"
   }
  ],
  "Harvard Management Company": [
@@ -11202,19 +9522,6 @@
    "url": "https://jhu.eightfold.ai/careers"
   }
  ],
- "University of Notre Dame": [
-  {
-   "check": "name",
-   "ats": "smartrecruiters",
-   "fields": {
-    "ats": "smartrecruiters",
-    "slug": "universityofnotredame"
-   },
-   "directory_name": "University of Notre Dame",
-   "source": "stapply",
-   "url": "https://careers.smartrecruiters.com/universityofnotredame"
-  }
- ],
  "Duke Management Company (DUMAC)": [
   {
    "check": "core",
@@ -11261,36 +9568,6 @@
    "url": "https://careers.pageuppeople.com/1054/cw/en-us"
   }
  ],
- "Caltech": [
-  {
-   "check": "name",
-   "ats": "taleo",
-   "fields": {
-    "ats": "taleo_cws",
-    "host": "phf.tbe.taleo.net",
-    "path": "phf03",
-    "org": "CALTECH",
-    "cws": "37"
-   },
-   "directory_name": "Caltech",
-   "source": "stapply",
-   "url": "https://phf.tbe.taleo.net/phf03/ats/careers/v2/searchResults?org=CALTECH&cws=37"
-  }
- ],
- "Tufts University": [
-  {
-   "check": "name",
-   "ats": "jibe",
-   "fields": {
-    "ats": "jibe",
-    "host": "jobs.tufts.edu",
-    "job_path": "jobs"
-   },
-   "directory_name": "Tufts University",
-   "source": "stapply",
-   "url": "https://jobs.tufts.edu"
-  }
- ],
  "Lehigh University": [
   {
    "check": "name",
@@ -11305,24 +9582,13 @@
   {
    "check": "name",
    "ats": "recruiterbox",
-   "fields": null,
+   "fields": {
+    "ats": "trakstar",
+    "slug": "georgiatech"
+   },
    "directory_name": "Georgia Institute of Technology",
    "source": "stapply",
    "url": "https://georgiatech.recruiterbox.com"
-  }
- ],
- "Rice University": [
-  {
-   "check": "name",
-   "ats": "oracle",
-   "fields": {
-    "ats": "oracle",
-    "host": "emdz.fa.us2.oraclecloud.com",
-    "site": "CX_1"
-   },
-   "directory_name": "Rice University",
-   "source": "stapply",
-   "url": "https://emdz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
   }
  ],
  "Cleveland Clinic": [
@@ -11351,20 +9617,6 @@
    "directory_name": "Cleveland Clinic",
    "source": "stapply",
    "url": "https://ccf.wd1.myworkdayjobs.com/clevelandcliniccareers"
-  }
- ],
- "BJC HealthCare": [
-  {
-   "check": "name",
-   "ats": "jibe",
-   "fields": {
-    "ats": "jibe",
-    "host": "jobs.bjc.org",
-    "job_path": "jobs"
-   },
-   "directory_name": "BJC HealthCare",
-   "source": "stapply",
-   "url": "https://jobs.bjc.org"
   }
  ]
 }
