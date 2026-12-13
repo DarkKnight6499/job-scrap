@@ -16,6 +16,8 @@ Each file is read at a pinned commit (SOURCES below), so a run is reproducible.
     python ats_directory.py prove  [--shard 3/12] > prove.log                      # run job_scout's fetcher on each candidate
     python ats_directory.py report prove*.log > ats_directory_report.txt           # proven boards, best first
     python ats_directory.py apply ats_directory_report.txt [--min name] [--dry-run]  # add proven boards, drop them from Not covered
+    python ats_directory.py apply ats_directory_report.txt --only-file data/ats_directory_vetted.txt --from-report
+        # the hand-checked list; --from-report trusts the GitHub live check (boards often refuse a laptop or sandbox)
 
 Matching: a directory row is a candidate when its display name or its slug has the same core name as the employer
 (lca_sponsors.core: legal suffixes and generic words dropped, bank brands mapped). The check column says how strong:
@@ -247,7 +249,7 @@ def match(employer, idx, covered=frozenset()):
     for r, check in sorted(hits, key=lambda h: RANK[h[1]]):
         fields = to_fields(r[0], r[1], r[3])
         sig = json.dumps(fields, sort_keys=True) if fields else f"{r[0]}|{r[1]}"
-        if sig in seen or sig in covered:
+        if sig in seen or sig.lower() in covered:
             continue
         seen.add(sig)
         out.append({"check": check, "ats": r[0], "fields": fields, "directory_name": r[2], "source": r[4], "url": r[3]})
@@ -259,7 +261,7 @@ def covered_signatures(cfg):
     sigs = set()
     for c in cfg["companies"]:
         f = {k: v for k, v in c.items() if k in ("ats", "slug", "host", "hosts", "tenant", "site", "board", "cid", "corp", "company", "namespace")}
-        sigs.add(json.dumps(f, sort_keys=True))
+        sigs.add(json.dumps(f, sort_keys=True).lower())  # Workday sites differ only in case (Jackson_Careers)
     return sigs
 
 
@@ -377,27 +379,52 @@ def cmd_report(a):
 def cmd_apply(a):
     import add_board
     rows = [json.loads(ln[5:]) for ln in Path(a.report).read_text(encoding="utf-8").splitlines() if ln.startswith("BEST\t")]
-    keep = [r for r in rows if RANK[r["check"]] <= RANK[a.min] and (not a.only or r["name"] in set(a.only))]
+    only = set(a.only or [])
+    if a.only_file:
+        only |= {ln.strip() for ln in Path(a.only_file).read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")}
+    if only:
+        keep = [r for r in rows if r["name"] in only]  # a hand-checked list overrides --min
+    else:
+        keep = [r for r in rows if RANK[r["check"]] <= RANK[a.min]]
     import job_scout
-    unsupported = json.loads(UNSUPPORTED.read_text(encoding="utf-8"))
-    added = []
+    unsupported_raw = open(UNSUPPORTED, encoding="utf-8", newline="").read()
+    unsupported = json.loads(unsupported_raw)
+    added, already = [], []
+    polled = {}
+    for c in json.loads(CONFIG.read_text(encoding="utf-8"))["companies"]:
+        sig = {k: v for k, v in c.items() if k in ("ats", "slug", "host", "hosts", "tenant", "site", "board", "cid", "corp", "company", "namespace")}
+        polled.setdefault(json.dumps(sig, sort_keys=True).lower(), c["name"])
+        for h in c.get("hosts") or []:  # iCIMS boards list several hosts; one shared host is the same board
+            polled.setdefault(f"icims|{h.lower()}", c["name"])
     for r in keep:
         f = dict(r["fields"])
+        other = polled.get(json.dumps({k: v for k, v in f.items() if k != "search"}, sort_keys=True).lower()) or next(
+            (polled[f"icims|{h.lower()}"] for h in f.get("hosts") or [] if f"icims|{h.lower()}" in polled), None)
+        if other:  # same board, polled under another name: the employer is covered already
+            print(f"COVERED {r['name']}: board already polled as {other}", flush=True)
+            already.append(r["name"])
+            continue
         ats = f.pop("ats")
         if ats in ("workday", "oracle"):
             tmpl = next(c for c in json.loads(CONFIG.read_text(encoding="utf-8"))["companies"] if c.get("ats") == "workday")
             f["search"] = tmpl["search"]
-        ok, msg, _ = add_board.add_board(CONFIG, add_board.LOG_FILE, r["name"], ats, f, job_scout.FETCH[ats],
-                                         add_board.datetime.date.today().isoformat() if hasattr(add_board, "datetime") else "",
+        # --from-report trusts the live check in the report (run on GitHub, where the boards answer);
+        # without it, add_board fetches the board again here.
+        fetch = (lambda _e, n=r["jobs"]: ([{}] * n, True)) if a.from_report else job_scout.FETCH[ats]
+        ok, msg, _ = add_board.add_board(CONFIG, add_board.LOG_FILE, r["name"], ats, f, fetch,
+                                         add_board.datetime.date.today().isoformat(),
                                          note=f"ats_directory.py: {r['source']} directory row '{r['directory_name']}' ({r['check']} match)",
                                          dry_run=a.dry_run)
         print(f"{'ADDED' if ok else 'SKIP '} {r['name']}: {msg}", flush=True)
         if ok:
             added.append(r["name"])
-    if added and not a.dry_run:
-        unsupported["companies"] = [c for c in unsupported["companies"] if c["name"] not in set(added)]
-        UNSUPPORTED.write_text(json.dumps(unsupported, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"added {len(added)} of {len(keep)}; Not covered now {len(unsupported['companies'])}")
+        elif msg.endswith("is already in config.json"):  # stale Not covered row: the scout polls it already
+            already.append(r["name"])
+    if (added or already) and not a.dry_run:
+        gone = set(added) | set(already)
+        unsupported["companies"] = [c for c in unsupported["companies"] if c["name"] not in gone]
+        add_board.write_json(UNSUPPORTED, unsupported, unsupported_raw)
+    print(f"added {len(added)}, already polled {len(already)}, of {len(keep)}; Not covered now {len(unsupported['companies'])}")
     return 0
 
 
@@ -415,6 +442,8 @@ def main(argv=None):
     ap_.add_argument("report")
     ap_.add_argument("--min", choices=list(RANK), default="name", help="weakest check to add (default: exact name only)")
     ap_.add_argument("--only", nargs="*", help="only these employers")
+    ap_.add_argument("--only-file", help="file with one employer name per line (# comments allowed)")
+    ap_.add_argument("--from-report", action="store_true", help="trust the report's live check instead of fetching again")
     ap_.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     return {"match": cmd_match, "prove": cmd_prove, "report": cmd_report, "apply": cmd_apply}[a.cmd](a) or 0

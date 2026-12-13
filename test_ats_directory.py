@@ -83,3 +83,34 @@ def test_report_keeps_the_strongest_proven_row(tmp_path, capsys):
     assert '"paycom": 1' in out
     best = [json.loads(ln[5:]) for ln in out.splitlines() if ln.startswith("BEST\t")]
     assert best[0]["ats"] == "greenhouse"
+
+
+def test_apply_adds_vetted_rows_and_drops_covered_ones(tmp_path, monkeypatch, capsys):
+    import add_board
+    cfg = {"companies": [{"name": "Jackson", "ats": "workday", "host": "j.wd1.myworkdayjobs.com", "tenant": "j", "site": "J_Careers",
+                          "search": ["risk"]},
+                         {"name": "Vista", "ats": "icims", "hosts": ["careers-vista.icims.com", "careers2-vista.icims.com"]}]}
+    (tmp_path / "config.json").write_text(json.dumps(cfg, indent=1) + "\n", encoding="utf-8")
+    unsup = {"note": "n", "companies": [{"name": n, "reason": "r"} for n in ("Jackson Financial", "Vista Mgmt", "Kiavi", "Other")]}
+    (tmp_path / "unsupported.json").write_text(json.dumps(unsup, indent=1) + "\n", encoding="utf-8")
+    monkeypatch.setattr(ad, "CONFIG", tmp_path / "config.json")
+    monkeypatch.setattr(ad, "UNSUPPORTED", tmp_path / "unsupported.json")
+    monkeypatch.setattr(add_board, "LOG_FILE", tmp_path / "log.json")
+    best = [{"name": "Jackson Financial", "check": "core", "ats": "workday", "jobs": 3, "source": "s", "directory_name": "Jackson",
+             "fields": {"ats": "workday", "host": "j.wd1.myworkdayjobs.com", "tenant": "j", "site": "j_careers"}},
+            {"name": "Vista Mgmt", "check": "core", "ats": "icims", "jobs": 3, "source": "s", "directory_name": "Vista",
+             "fields": {"ats": "icims", "hosts": ["careers-vista.icims.com"]}},
+            {"name": "Kiavi", "check": "name", "ats": "greenhouse", "jobs": 4, "source": "s", "directory_name": "Kiavi",
+             "fields": {"ats": "greenhouse", "slug": "kiavi"}},
+            {"name": "Other", "check": "slug", "ats": "lever", "jobs": 2, "source": "s", "directory_name": "x",
+             "fields": {"ats": "lever", "slug": "x"}}]
+    (tmp_path / "r.txt").write_text("".join("BEST\t" + json.dumps(b) + "\n" for b in best), encoding="utf-8")
+    (tmp_path / "only.txt").write_text("# vetted\nJackson Financial\nVista Mgmt\nKiavi\n", encoding="utf-8")
+    a = type("A", (), {"report": str(tmp_path / "r.txt"), "min": "name", "only": None, "only_file": str(tmp_path / "only.txt"),
+                       "from_report": True, "dry_run": False})
+    ad.cmd_apply(a)
+    names = [c["name"] for c in json.loads((tmp_path / "config.json").read_text())["companies"]]
+    assert names == ["Jackson", "Vista", "Kiavi"]  # case-only and shared-host twins are not added again
+    left = [c["name"] for c in json.loads((tmp_path / "unsupported.json").read_text())["companies"]]
+    assert left == ["Other"]  # not on the vetted list, so it stays Not covered
+    assert "added 1, already polled 2" in capsys.readouterr().out

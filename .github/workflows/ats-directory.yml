@@ -8,7 +8,7 @@ name: ats-directory
 on:
   push:
     branches: ["claude/ats-directory*"]
-    paths: ["data/ats_directory_candidates.json", "ats_directory.py"]
+    paths: ["data/ats_directory_candidates.json"]
   workflow_dispatch:
 
 permissions:
