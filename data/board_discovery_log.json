@@ -6284,9 +6284,9 @@
  },
  "pathfinderbancorp": {
   "name": "Pathfinder Bancorp",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "paylocity https://recruiting.paylocity.com/recruiting/jobs/All/0462cc8f-a979-4105-b05f-0a785cdfcb1c/Pathfinder-Bank",
+  "note": "ats_directory.py: website https://pathfinderbank.com/ (lca_email) directory row '' (name match)"
  },
  "openlending": {
   "name": "Open Lending",
@@ -17768,9 +17768,10 @@
   "note": "16 jobs verified 2026-12-13"
  },
  "ccficompanies": {
-  "name": "Ccfi Companies",
-  "date": "2026-11-22",
-  "found": null
+  "name": "CCFI Companies",
+  "date": "2026-12-13",
+  "found": "icims ['field-tmxfinancefamily.icims.com']",
+  "note": "ats_directory.py: website https://ccfi.com/ (lca_email) directory row '' (name match)"
  },
  "mscience": {
   "name": "M Science",
@@ -22617,8 +22618,9 @@
  },
  "jennisonassociates": {
   "name": "Jennison Associates",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "board is Prudential's, polled already"
  },
  "khawk": {
   "name": "Khawk",
@@ -23235,8 +23237,9 @@
  },
  "australiaandnewzealandbankinggroup": {
   "name": "Australia And New Zealand Banking Group",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": null,
+  "note": "board is ANZ's, polled already"
  },
  "kuramocapitalmanagement": {
   "name": "Kuramo Capital Management",
@@ -23919,8 +23922,9 @@
  },
  "axcessfinancialservices": {
   "name": "Axcess Financial Services",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday cngholdingsinc.wd5.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://cng.com/ (lca_email) directory row '' (name match)"
  },
  "lewisclarkequitypartners": {
   "name": "Lewis & Clark Equity Partners",
@@ -25108,8 +25112,9 @@
  },
  "euronextfx": {
   "name": "Euronext FX",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday hrhub.wd3.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://euronext.com/ (lca_email) directory row '' (name match)"
  },
  "multicoincapitalmanagement": {
   "name": "Multicoin Capital Management",
@@ -26719,8 +26724,9 @@
  },
  "ouroglobal": {
   "name": "Ouro Global",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "ashby Netspend-Careers-Page",
+  "note": "ats_directory.py: website https://netspend.com/ (lca_email) directory row '' (name match)"
  },
  "verofinancetechnologies": {
   "name": "Vero Finance Technologies",
@@ -27152,8 +27158,9 @@
  },
  "moomoofinancial": {
   "name": "Moomoo Financial",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workable moomoo",
+  "note": "ats_directory.py: website https://moomoo.com/ (lca_email) directory row '' (name match)"
  },
  "cinchhomeservices": {
   "name": "Cinch Home Services",
@@ -27263,8 +27270,9 @@
  },
  "ascentholding": {
   "name": "Ascent Holding",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "paylocity https://recruiting.paylocity.com/recruiting/jobs/All/f560361c-4446-4fd5-8543-0c06bab7283e/Goal-Structured-Launch-Turnstile-Capital",
+  "note": "ats_directory.py: website https://ascentfunding.com/ (lca_email) directory row '' (name match)"
  },
  "abramsbisoninvestment": {
   "name": "Abrams Bison Investment",
@@ -27658,8 +27666,9 @@
  },
  "arabbankingcorporationbsc": {
   "name": "Arab Banking Corporation B.S.C",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "jazzhr bankabc.applytojob.com",
+  "note": "ats_directory.py: website https://bank-abc.com/ (lca_email) directory row '' (name match)"
  },
  "pancapitalmultistrategymanagement": {
   "name": "Pan Capital Multi-Strategy Management",
@@ -28425,8 +28434,9 @@
  },
  "bciny": {
   "name": "Bci Ny",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday bci.wd10.myworkdayjobs.com",
+  "note": "ats_directory.py: website https://bci.ca/ (lca_email) directory row '' (name match)"
  },
  "incommodities": {
   "name": "In Commodities",
