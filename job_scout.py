@@ -5608,7 +5608,7 @@ def _reverify_recent_posted(queue, cfg):
     hi = (today - timedelta(days=REVERIFY_MIN_AGE_DAYS)).isoformat()
     todo = []
     for e in queue:
-        if e.get("posted_reverified") or e.get("closed_on") or _from_handshake(e):
+        if e.get("posted_reverified") or e.get("closed_on") or _is_lead(e):
             continue
         first_seen = e.get("first_seen") or ""
         if not (lo <= first_seen <= hi):
@@ -5700,7 +5700,7 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
         if e.get("closed_on") or (not local and (e.get("enrich_next", "") > today or e.get("enrich_attempts", 0) >= ENRICH_MAX_ATTEMPTS)):
             continue
         c = by_company.get(e["company"])
-        if not c or _from_handshake(e):
+        if not c or _is_lead(e):
             continue
         desc_failed = e.get("description_status") == "failed" or (e.get("state") in ("new", "opt_only")
                                                                   and e.get("sponsorship_evidence") == NO_DESCRIPTION)
@@ -5819,7 +5819,7 @@ def _fill_dates_from_id(queue, cfg):
     for c in cfg["companies"]:
         if not c.get("date_from_id"):
             continue
-        rows = [(e, e["id"].split(":", 1)[1]) for e in queue if e["company"] == c["name"] and not _from_handshake(e)]
+        rows = [(e, e["id"].split(":", 1)[1]) for e in queue if e["company"] == c["name"] and not _is_lead(e)]
         anchors = []
         for e, jid in rows:
             if e.get("posted") and not e.get("posted_est"):
@@ -6574,7 +6574,8 @@ WORKDAY_NOTICE = ("Workday coverage is compromised since 2 December 2026: Workda
 
 # the Platform filter's entries, as on the dedup page; every other source counts as Other
 PF_ORDER = ["Workday", "Oracle HCM", "Greenhouse", "Lever / Ashby", "Amazon", "iCIMS", "KPMG", "SuccessFactors", "Jibe",
-            "Eightfold", "SmartRecruiters", "Handshake", "Other / custom"]
+            "Eightfold", "SmartRecruiters", "Handshake", "Recruiter",
+            "Other / custom"]
 PF_BY_ATS = {"workday": "Workday", "oracle": "Oracle HCM", "greenhouse": "Greenhouse", "lever": "Lever / Ashby",
              "ashby": "Lever / Ashby", "amazon": "Amazon", "icims": "iCIMS", "kpmg": "KPMG",
              "successfactors": "SuccessFactors", "jibe": "Jibe", "eightfold": "Eightfold",
@@ -6588,6 +6589,8 @@ def platform_of(e, ats_by_company):
     """The Platform filter entry for a row: its company's configured ats, else what the link's host says."""
     if _from_handshake(e):
         return "Handshake"
+    if e.get("source") == RECRUITER_SOURCE:
+        return "Recruiter"
     ats = ats_by_company.get(e.get("company"))
     if ats:
         return PF_BY_ATS.get(ats, "Other / custom")
@@ -7810,6 +7813,7 @@ def run(args):
         _retry_enrichment(queue, cfg, keywords)
         _fill_dates_from_id(queue, cfg)
     _merge_handshake(queue, cfg, counts)  # after the boards, so a board row wins over a lead for the same role
+    _merge_recruiter(queue, cfg, counts)
     _classify_ghosts(queue)  # queue-wide, so it must run after every company's entries exist
     if not args.dry_run:
         _prune_stale(queue, counts, unverified, configured={c["name"] for c in cfg["companies"]})
@@ -7837,6 +7841,18 @@ HANDSHAKE_OPEN = ("new", "opt_only", "auto_blocked")  # states nobody has acted 
 
 def _from_handshake(e):
     return e.get("source") == HANDSHAKE_SOURCE
+
+
+RECRUITER_SOURCE = "recruiter-feed"  # leads from recruiter_feeds.py: no board behind them either
+LOCATION_UNKNOWN = "location unknown"  # a recruiter row with no place is filtered on its title alone
+
+
+def _is_lead(e):
+    return e.get("source") in (HANDSHAKE_SOURCE, RECRUITER_SOURCE)
+
+
+def _known_place(location):
+    return "United States" if location == LOCATION_UNKNOWN else location
 
 
 # a link that names one job; a board's home page or a benefits page does not qualify
@@ -7971,13 +7987,53 @@ def _merge_handshake(queue, cfg, counts):
               f"{counts['handshake_filtered']} dropped by the filters, {counts['handshake_expired']} closed")
 
 
+def _merge_recruiter(queue, cfg, counts):
+    """Adds data/recruiter_jobs.json leads (recruiter_feeds.py) not already queued by id or link, and removes an
+    untouched one once the filters no longer pass it. The client is unnamed, so there is no employer match. No alerts."""
+    def passes(title, location, link):
+        return matches(dict(title=title, location=_known_place(location), link=link), cfg.get("filters", {}))
+
+    untouched = len(queue)
+    queue[:] = [e for e in queue if not (e.get("source") == RECRUITER_SOURCE and e.get("state") in HANDSHAKE_OPEN
+                                         and not passes(e["role"], e.get("location", ""), e.get("link", "")))]
+    counts["recruiter_filtered"] = untouched - len(queue)
+    ids = {e["id"] for e in queue}
+    links = {identity_lib.normalize_link(e.get("link")) for e in queue if e.get("link")}
+    today = date.today().isoformat()
+    cutoff = (date.today() - timedelta(days=PRUNE_AFTER_DAYS)).isoformat()
+    added = 0
+    for r in load_json(HOME / "recruiter_jobs.json", []):
+        eid = f"recruiter:{r['id']}"
+        link = identity_lib.normalize_link(r.get("link"))
+        if eid in ids or link in links or (r.get("posted") or r.get("first_seen") or today)[:10] < cutoff:
+            continue
+        if not passes(r["title"], r.get("location", ""), r.get("link", "")):
+            continue
+        spons, evidence = classify_sponsorship("", r["title"])
+        queue.append(dict(
+            id=eid, company=r["company"], role=r["title"], location=r.get("location", ""), link=r.get("link", ""),
+            posted=r.get("posted", ""), posted_source=("exact" if r.get("source") == "madisondavis-rss" else "approx") if r.get("posted") else "", posted_reverified=False,
+            description_status="failed", site=None, source=RECRUITER_SOURCE, first_seen=today,
+            sponsorship_status=spons, sponsorship_evidence=evidence, experience="Unclear", experience_evidence="",
+            salary=r.get("salary") or "Unclear", salary_evidence="", kw_hits=[],
+            state={"Blocked": "auto_blocked", "OPT Only": "opt_only"}.get(spons, "new"), first_run=False,
+            last_seen_live=None, miss_count=0, closed_on=None, closed_reason=None, repost_count=0, repost_of=None,
+            reposted_on=None, lineage_root=eid, lineage_first_seen=today, ghost_status="Unclear", ghost_evidence=""))
+        ids.add(eid)
+        links.add(link)
+        added += 1
+    counts["recruiter_added"] = added
+    if added or counts["recruiter_filtered"]:
+        print(f"recruiters: {added} leads queued, {counts['recruiter_filtered']} dropped by the filters")
+
+
 def _drop_location_filtered(queue, filters, counts):
     """Removes still-new queue rows whose location a newer locations_exclude term (or location regex) rejects, so
     the hosted page matches the config without a hand-edit of queue.json. Location only (never the title lists),
     not tombstoned: if a term is later loosened the row simply comes back on the next fetch."""
     loc_only = {"title_include": [], "title_exclude": [], "locations_include": filters.get("locations_include", []),
                 "locations_exclude": filters.get("locations_exclude", [])}
-    keep = [e for e in queue if e.get("state") != "new" or matches({"title": e.get("role", "x"), "location": e.get("location", ""), "link": e.get("link", "")}, loc_only)]
+    keep = [e for e in queue if e.get("state") != "new" or matches({"title": e.get("role", "x"), "location": _known_place(e.get("location", "")), "link": e.get("link", "")}, loc_only)]
     counts["location_dropped"] = len(queue) - len(keep)
     queue[:] = keep
 
@@ -8017,7 +8073,7 @@ def _find_repost_source(queue, name, fp, live_ids, eid, claimed):
     on first_seen would wrongly treat that as "too stale to be a repost". This matters most for
     exactly the long-lived/evergreen postings a repost check should be catching."""
     cutoff = (date.today() - timedelta(days=REPOST_WINDOW_DAYS)).isoformat()
-    candidates = [e for e in queue if e["company"] == name and e["id"] != eid and not _from_handshake(e)
+    candidates = [e for e in queue if e["company"] == name and e["id"] != eid and not _is_lead(e)
                   and role_fingerprint(e["role"], e["location"]) == fp
                   and e["id"].split(":", 1)[1] not in live_ids
                   and e["id"] not in claimed
@@ -8271,7 +8327,7 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
     career = {j["id"]: j["career_url"] for j in jobs if j.get("career_url")}
     floored = {j["id"] for j in jobs if j.get("posted_floor")}
     today = date.today().isoformat()
-    mine = [e for e in queue if e["company"] == name and not _from_handshake(e)]
+    mine = [e for e in queue if e["company"] == name and not _is_lead(e)]
     open_mine = [e for e in mine if not e.get("closed_on")]
     missing = [e for e in open_mine if e["id"].split(":", 1)[1] not in live_ids]
 
@@ -8393,7 +8449,7 @@ def _prune_stale(queue, counts, unverified=frozenset(), configured=None):
     kept = []
     pruned = 0
     for e in queue:
-        lead = _from_handshake(e)
+        lead = _is_lead(e)
         # null dates exist in the queue; len(None) would crash the prune
         posted = e.get("posted") or (e.get("first_seen") if lead else "") or ""
         # an old posting still on the employer's board today is live (employers bump/relist), so keep it
