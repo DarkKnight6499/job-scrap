@@ -2027,7 +2027,35 @@ def icims(c):
                 break
         else:
             complete = False  # hit the page cap on this portal
+    if c.get("jibe_host") and any(not j["posted"] for j in out):
+        dates = _jibe_posted_dates(c["jibe_host"])
+        for j in out:
+            got = dates.get(j["id"], "")
+            # the sitemap lastmod is an edit date, never before the posting; a later Jibe date is a repost
+            if got and not j["posted"] and got <= (_icims_sitemap_dates(urllib.parse.urlsplit(j["url"]).netloc).get(j["id"]) or got):
+                j["posted"], j["posted_source"] = got, "exact"
     return out, complete
+
+
+def _jibe_posted_dates(host, max_pages=30):
+    """{iCIMS job id: YYYY-MM-DD} from an employer's iCIMS Career Sites ("Jibe") front end, whose /api/jobs rows carry
+    posted_date and an apply link with the iCIMS job id. Used where the iCIMS page's own datePosted is a render time
+    (Emory) or the card has none (Rivian); checked live Dec 13 2026: careers.emory.edu, careers.rivian.com."""
+    out = {}
+    for page in range(1, max_pages + 1):
+        try:
+            d = http(f"https://{host}/api/jobs?page={page}&limit=100", headers={"Accept": "application/json"}, timeout=40)
+        except Exception:  # noqa: BLE001  a bonus source: what was read still counts
+            break
+        rows = [r.get("data") or {} for r in d.get("jobs") or []]
+        for j in rows:
+            m = re.search(r"\.icims\.com/jobs/(\d+)/", j.get("apply_url") or "")
+            posted = str(j.get("posted_date") or "")[:10]
+            if m and iso_date(posted) == posted:
+                out.setdefault(m.group(1), posted)
+        if len(rows) < 100:
+            break
+    return out
 
 
 _ICIMS_SITEMAPS = {}  # host -> {job id: lastmod date}; one sitemap fetch serves every describe() call of a run
@@ -8418,11 +8446,11 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
         e["miss_count"] = 0
         jid = e["id"].split(":", 1)[1]
         got = listed_posted.get(jid, "")
-        if not (workday_list and listed_source.get(jid) == "exact" and e.get("posted_source") != "exact"
-                and not (_mirror_date_agrees(got, e.get("posted", "") if e.get("posted_source") == "approx" else "",
-                                             bool(e.get("posted_floor_on")))
-                         and got <= (e.get("first_seen") or got))):  # a Workday row's exact date is a career site's,
-            # and a day after the row was first seen can only be a refresh
+        career_site = workday_list and listed_source.get(jid) == "exact"  # a Workday row's exact date is a career site's
+        if career_site and not _mirror_date_agrees(got, e.get("posted", "") if e.get("posted_source") == "approx" else "",
+                                                   bool(e.get("posted_floor_on"))):
+            pass
+        elif got <= (e.get("first_seen") or got):  # a day after the row was first seen can only be a refresh
             _set_exact_date(e, got, listed_source.get(jid, ""))  # undated or estimated row, exact listing date
         if jid in floored and not e.get("posted"):
             e.setdefault("posted_floor_on", today)  # the first day it was seen as 30+, the tightest bound
