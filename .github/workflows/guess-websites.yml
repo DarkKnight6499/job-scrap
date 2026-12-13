@@ -1,0 +1,58 @@
+name: guess-websites
+
+# Guesses .com websites for Not covered employers with none on file (guess_websites.py), keeps a site only when its
+# home page names the firm, and commits data/guessed_websites.json to the branch that started it. Then rerun
+# careers-links so those sites get careers links. Start: change data/guess_websites_trigger.txt on a
+# claude/careers-links* branch, or run it by hand.
+on:
+  push:
+    branches: ["claude/careers-links*"]
+    paths: ["data/guess_websites_trigger.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python guess_websites.py candidates --out guess_candidates.json
+      - run: timeout 35m python -u guess_websites.py check guess_candidates.json --shard ${{ matrix.shard }}/8 | tee find.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: find-${{ matrix.shard }}
+          path: find.log
+
+  merge:
+    needs: find
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          path: logs
+      - run: python guess_websites.py merge logs/*/find.log
+      - name: Commit links
+        run: |
+          git config user.name "job-scout-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/guessed_websites.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Guessed websites [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
