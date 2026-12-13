@@ -3983,9 +3983,9 @@
  },
  "coastalcreditunion": {
   "name": "Coastal Credit Union",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "sitemap https://coastal24.applicantpool.com/sitemap.xml",
+  "note": "sitemap live check on GitHub 2026-12-13: 5 jobs (Raleigh, NC)"
  },
  "affinityfederalcreditunion": {
   "name": "Affinity Federal Credit Union",
@@ -4151,9 +4151,9 @@
  },
  "quantifi": {
   "name": "Quantifi",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "jsonld_page ['https://quantifisolutions.freshteam.com/jobs']",
+  "note": "jsonld_page live check on GitHub 2026-12-13: 1 job (Sales Executive, NA, New York)"
  },
  "beaconplatform": {
   "name": "Beacon Platform",

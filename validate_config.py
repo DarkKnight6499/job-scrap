@@ -129,6 +129,8 @@ def validate(config, queue):
                 valid = valid or (isinstance(value, int) and not isinstance(value, bool) and value > 0)
             if ats == "workday" and field == "site":
                 valid = valid or _strings(value)
+            if ats == "jsonld_page" and field == "pages":
+                valid = _strings(value) and all(v.startswith("https://") for v in value)
             if not valid or (isinstance(value, str) and not _path(value)):
                 errors.append(f"{label}: missing or invalid {field} for {ats}")
                 invalid = True
