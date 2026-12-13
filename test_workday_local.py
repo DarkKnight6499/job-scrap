@@ -170,7 +170,7 @@ def test_laptop_description_repairs_a_failed_row_past_its_retry_limit(tmp_path, 
 def test_detail_targets_take_new_matches_then_recent_or_failed_rows():
     def row(i, **k):
         return {"id": f"Citi:{i}", "company": "Citi", "state": "new", "first_seen": "2026-12-02", **k}
-    rows = [row("recent"), row("old", first_seen="2026-11-01"), row("failed", first_seen="2026-11-01", description_status="failed"),
+    rows = [row("recent"), row("old", first_seen="2026-11-01", posted="2026-10-30", posted_source="exact"), row("failed", first_seen="2026-11-01", description_status="failed"),
             row("sent"), row("closed", closed_on="2026-12-02"), row("applied", state="applied"), row("have")]
     got = wl.detail_targets("Citi", [{"id": "fresh"}], rows, {"have": {}}, {"Citi:sent": "x"})
     assert [j["id"] for j in got] == ["fresh", "recent", "failed"]

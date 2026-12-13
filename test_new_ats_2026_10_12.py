@@ -1,4 +1,5 @@
 """Offline tests for the 2026-10-12 fetchers (Eightfold PCSX, Rippling, CareerPuck, Sitecore Search): canned responses stand in for http()."""
+import json
 from unittest import mock
 
 import job_scout as js
@@ -39,13 +40,20 @@ def test_eightfold_pcsx_describe_and_non_pcsx_unchanged():
         assert js.describe({"ats": "eightfold", "host": "h", "domain": "d"}, {"id": "9"})[0] == "Old style"
 
 
+def rippling_page(post):
+    """A Rippling job page as served since late 2026: the posting sits in __NEXT_DATA__ apiData.jobPost."""
+    data = {"props": {"pageProps": {"apiData": {"jobBoard": {"title": "Jobs"}, "jobPost": post}}}}
+    return '<html><script id="__NEXT_DATA__" type="application/json">' + json.dumps(data) + "</script></html>"
+
+
 def test_rippling_pages_details_dates_remote():
     listing = {"items": [{"id": "a", "name": " Analyst ", "url": "https://ats.rippling.com/x/jobs/a",
                           "locations": [{"name": "New York, NY", "workplaceType": "ON_SITE"}]},
                          {"id": "b", "name": "Quant", "locations": [{"name": "Remote, US", "workplaceType": "REMOTE"}]}],
                "totalItems": 2, "totalPages": 1}
     det = {"createdOn": "2026-09-02T12:28:00.586000-07:00", "description": {"company": "<p>Co</p>", "role": "<p>Do <b>it</b></p>"}}
-    with mock.patch.object(js, "http", fake_http({"/jobs/a": det, "/jobs/b": dict(det, createdOn=""), "pageSize=100": listing})):
+    with mock.patch.object(js, "http", fake_http({"rippling.com/x/jobs/a": rippling_page(det), "rippling.com/x/jobs/b": rippling_page(dict(det, createdOn="")),
+                                                  "pageSize=100": listing})):
         jobs, complete = js.rippling(dict(slug="x"))
     assert complete and [j["id"] for j in jobs] == ["a", "b"]
     assert jobs[0]["title"] == "Analyst" and jobs[0]["posted"] == "2026-09-02" and jobs[0]["desc"] == "Co Do it"
@@ -55,7 +63,7 @@ def test_rippling_pages_details_dates_remote():
 
 def test_rippling_describe_returns_exact_date():
     det = {"createdOn": "2026-05-27T08:00:00-07:00", "description": {"role": "<p>Text</p>"}}
-    with mock.patch.object(js, "http", fake_http({"/board/webull/jobs/u1": det})):
+    with mock.patch.object(js, "http", fake_http({"rippling.com/webull/jobs/u1": rippling_page(det)})):
         assert js.describe({"ats": "rippling", "slug": "webull"}, {"id": "u1"}) == ("Text", "2026-05-27", "exact")
 
 

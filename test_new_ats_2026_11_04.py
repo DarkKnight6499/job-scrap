@@ -164,7 +164,7 @@ def test_new_ats_dispatch_validation_and_describe(ats, company):
     with mock.patch.object(js, "http", fake_http({"https://example/job": posting_page(datePosted="2026-10-30")})):
         text, posted, source = js.describe(config, dict(id="a", url="https://example/job"))
     assert text == "Manage risk"
-    assert (posted, source) == (("", "") if ats == "nas_recruitment" else ("2026-10-30", "exact"))
+    assert (posted, source) == ("2026-10-30", "exact")  # NAS pages carry their own posted date too (checked on Osaic 2026-12-13)
 
 
 @pytest.mark.parametrize("ats,company,field", [("lever", LEVER, "team"), ("talentbrew", TALENTBREW, "filter")])
