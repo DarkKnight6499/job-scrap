@@ -1,158 +1,52 @@
 [
  {
+  "name": "Armed Forces Benefit Association",
+  "ats": "sitemap",
+  "sitemap": "https://career.afba.com/sitemap.xml",
+  "job_pattern": "/(?:jobs?|careers?|positions?)/[^<]{6,}$"
+ },
+ {
+  "name": "Teacher Retirement System of Texas",
+  "ats": "sitemap",
+  "sitemap": "https://trs.texas.gov/sitemap.xml",
+  "job_pattern": "/(?:jobs?|careers?|positions?)/[^<]{6,}$"
+ },
+ {
+  "name": "Stellar Bank",
+  "ats": "sitemap",
+  "sitemap": "https://www.stellar.bank/sitemap.xml",
+  "job_pattern": "/(?:jobs?|careers?|positions?)/[^<]{6,}$"
+ },
+ {
+  "name": "Third Federal Savings",
+  "ats": "sitemap",
+  "sitemap": "https://www.thirdfederal.com/sitemap.xml",
+  "job_pattern": "/(?:jobs?|careers?|positions?)/[^<]{6,}$"
+ },
+ {
+  "name": "F&G Annuities & Life",
+  "ats": "sitemap",
+  "sitemap": "https://www.fglife.com/sitemap.xml",
+  "job_pattern": "/(?:jobs?|careers?|positions?)/[^<]{6,}$"
+ },
+ {
+  "name": "American National Insurance Company",
+  "ats": "sitemap",
+  "sitemap": "https://www.americannational.com/sitemap.xml",
+  "job_pattern": "/(?:jobs?|careers?|positions?)/[^<]{6,}$"
+ },
+ {
   "name": "Southern Farm Bureau Life Insurance",
   "ats": "jsonld_page",
   "pages": [
    "https://www.sfbli.com"
-  ],
-  "follow": "/(?:jobs?|careers?|positions?|openings?|vacanc\\w*|opportunit\\w*)/[^\\\"'#?]*[a-z0-9-]{6,}"
+  ]
  },
  {
   "name": "Southern Farm Bureau Life Insurance",
-  "ats": "sitemap",
-  "sitemap": "https://www.sfbli.com/sitemap.xml"
- },
- {
-  "name": "Quantifi",
   "ats": "jsonld_page",
   "pages": [
-   "https://quantifisolutions.freshteam.com/jobs"
-  ],
-  "follow": "/(?:jobs?|careers?|positions?|openings?|vacanc\\w*|opportunit\\w*)/[^\\\"'#?]*[a-z0-9-]{6,}"
- },
- {
-  "name": "Quantifi",
-  "ats": "sitemap",
-  "sitemap": "https://quantifisolutions.freshteam.com/sitemap.xml"
- },
- {
-  "name": "Actico",
-  "ats": "jsonld_page",
-  "pages": [
-   "https://www.actico.com/company/careers/"
-  ],
-  "follow": "/(?:jobs?|careers?|positions?|openings?|vacanc\\w*|opportunit\\w*)/[^\\\"'#?]*[a-z0-9-]{6,}"
- },
- {
-  "name": "Actico",
-  "ats": "sitemap",
-  "sitemap": "https://www.actico.com/sitemap.xml"
- },
- {
-  "name": "Coastal Credit Union",
-  "ats": "jsonld_page",
-  "pages": [
-   "https://coastal24.applicantpool.com/jobs/"
-  ],
-  "follow": "/(?:jobs?|careers?|positions?|openings?|vacanc\\w*|opportunit\\w*)/[^\\\"'#?]*[a-z0-9-]{6,}"
- },
- {
-  "name": "Coastal Credit Union",
-  "ats": "sitemap",
-  "sitemap": "https://coastal24.applicantpool.com/sitemap.xml"
- },
- {
-  "name": "Main Street Capital Corporation",
-  "ats": "jsonld_page",
-  "pages": [
-   "https://mainstcapital.com/careers/open-positions/"
-  ],
-  "follow": "/(?:jobs?|careers?|positions?|openings?|vacanc\\w*|opportunit\\w*)/[^\\\"'#?]*[a-z0-9-]{6,}"
- },
- {
-  "name": "Main Street Capital Corporation",
-  "ats": "sitemap",
-  "sitemap": "https://mainstcapital.com/sitemap.xml"
- },
- {
-  "name": "Arvest Bank",
-  "ats": "jsonld_page",
-  "pages": [
-   "https://www.arvest.com/careers"
-  ],
-  "follow": "/(?:jobs?|careers?|positions?|openings?|vacanc\\w*|opportunit\\w*)/[^\\\"'#?]*[a-z0-9-]{6,}"
- },
- {
-  "name": "Arvest Bank",
-  "ats": "sitemap",
-  "sitemap": "https://www.arvest.com/sitemap.xml"
- },
- {
-  "name": "Stellar Bank",
-  "ats": "jsonld_page",
-  "pages": [
-   "https://www.stellar.bank/about/careers"
-  ],
-  "follow": "/(?:jobs?|careers?|positions?|openings?|vacanc\\w*|opportunit\\w*)/[^\\\"'#?]*[a-z0-9-]{6,}"
- },
- {
-  "name": "Stellar Bank",
-  "ats": "sitemap",
-  "sitemap": "https://www.stellar.bank/sitemap.xml"
- },
- {
-  "name": "F&G Annuities & Life",
-  "ats": "jsonld_page",
-  "pages": [
-   "https://www.fglife.com/about/careers"
-  ],
-  "follow": "/(?:jobs?|careers?|positions?|openings?|vacanc\\w*|opportunit\\w*)/[^\\\"'#?]*[a-z0-9-]{6,}"
- },
- {
-  "name": "F&G Annuities & Life",
-  "ats": "sitemap",
-  "sitemap": "https://www.fglife.com/sitemap.xml"
- },
- {
-  "name": "Third Federal Savings",
-  "ats": "jsonld_page",
-  "pages": [
-   "https://www.thirdfederal.com/careers"
-  ],
-  "follow": "/(?:jobs?|careers?|positions?|openings?|vacanc\\w*|opportunit\\w*)/[^\\\"'#?]*[a-z0-9-]{6,}"
- },
- {
-  "name": "Third Federal Savings",
-  "ats": "sitemap",
-  "sitemap": "https://www.thirdfederal.com/sitemap.xml"
- },
- {
-  "name": "Teacher Retirement System of Texas",
-  "ats": "jsonld_page",
-  "pages": [
-   "https://trs.texas.gov/Pages/careers.aspx"
-  ],
-  "follow": "/(?:jobs?|careers?|positions?|openings?|vacanc\\w*|opportunit\\w*)/[^\\\"'#?]*[a-z0-9-]{6,}"
- },
- {
-  "name": "Teacher Retirement System of Texas",
-  "ats": "sitemap",
-  "sitemap": "https://trs.texas.gov/sitemap.xml"
- },
- {
-  "name": "Farm Credit of Western Arkansas",
-  "ats": "jsonld_page",
-  "pages": [
-   "https://myaglender.com/about/careers"
-  ],
-  "follow": "/(?:jobs?|careers?|positions?|openings?|vacanc\\w*|opportunit\\w*)/[^\\\"'#?]*[a-z0-9-]{6,}"
- },
- {
-  "name": "Farm Credit of Western Arkansas",
-  "ats": "sitemap",
-  "sitemap": "https://myaglender.com/sitemap.xml"
- },
- {
-  "name": "Armed Forces Benefit Association",
-  "ats": "jsonld_page",
-  "pages": [
-   "https://career.afba.com"
-  ],
-  "follow": "/(?:jobs?|careers?|positions?|openings?|vacanc\\w*|opportunit\\w*)/[^\\\"'#?]*[a-z0-9-]{6,}"
- },
- {
-  "name": "Armed Forces Benefit Association",
-  "ats": "sitemap",
-  "sitemap": "https://career.afba.com/sitemap.xml"
+   "https://www.sfbli.com/careers"
+  ]
  }
 ]
