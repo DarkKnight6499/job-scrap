@@ -128,8 +128,11 @@ def test_full_run_writes_leads_candidates_and_state(tmp_path, monkeypatch, capsy
     assert set(by_co) == {"Arena Investors", "Quiet Hill Partners"}  # Lakeview's role is already queued
     assert by_co["Arena Investors"]["sponsor"] and by_co["Arena Investors"]["sponsor_name"] == "Arena Investors"
     assert not by_co["Quiet Hill Partners"]["sponsor"] and by_co["Arena Investors"]["first_seen"] == date.today().isoformat()
-    assert json.loads((tmp_path / "handshake_candidates.json").read_text()) == ["Arena Investors", "Quiet Hill Partners"]
+    assert json.loads((tmp_path / "handshake_candidates.json").read_text()) == [  # sponsors first, with the real domain
+        dict(name="Arena Investors", domain="arenaco.com", sponsor=True, leads=1),
+        dict(name="Quiet Hill Partners", domain="", sponsor=False, leads=1)]
     st = json.loads((tmp_path / "handshake_state.json").read_text())
+    assert st["read_at"].endswith("Z")
     assert st["watermark"] == 5 and st["pages_read_total"] == 4
     assert st["sponsors_seen"]["Arena Investors"]["jobs"] == 1
     assert "SPONSOR Arena Investors" in capsys.readouterr().out
@@ -428,3 +431,20 @@ def test_descriptions_read_once_are_kept(tmp_path, monkeypatch):
     monkeypatch.setattr(hf, "JD_DIR", tmp_path / "hs")
     hf.save_text({"id": "7"}, '<script type="application/ld+json">{"@type":"JobPosting","description":"<p>Do risk work</p>"}</script>')
     assert "Do risk work" in (tmp_path / "hs" / "7.txt").read_text(encoding="utf-8")
+
+
+def test_candidates_skip_boards_and_job_sites_and_put_sponsors_first():
+    rows = [dict(company="Big Co", has_board=True, employer_url="https://big.com"),
+            dict(company="Small Co", employer_url="https://www.smallco.com/about"),
+            dict(company="Small Co", employer_url=""),
+            dict(company="Sponsor Co", sponsor=True, employer_url="https://www.linkedin.com/company/sponsor")]
+    assert hf.candidates(rows) == [dict(name="Sponsor Co", domain="", sponsor=True, leads=1),
+                                   dict(name="Small Co", domain="smallco.com", sponsor=False, leads=2)]
+
+
+def test_discover_boards_reads_handshake_candidates(tmp_path):
+    import discover_boards
+    p = tmp_path / "c.json"
+    p.write_text(json.dumps([dict(name="S", domain="s.com", sponsor=True), dict(name="T", domain="", sponsor=False), "Old"]))
+    assert discover_boards.handshake_names(p) == [("S", "s.com"), ("T", ""), ("Old", "")]
+    assert discover_boards.handshake_names(p, sponsors_only=True) == [("S", "s.com")]

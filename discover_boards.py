@@ -12,6 +12,7 @@ company name, so those rows print "verify".
     py -3 discover_boards.py --from-linkedin          # companies in data/linkedin_candidates.json not in config
     py -3 discover_boards.py --from-cfa               # employers in data/cfa_candidates.json (cfa_candidates.py output)
     py -3 discover_boards.py --from-file names.txt    # one name per line
+    py -3 discover_boards.py --from-handshake [--sponsors-only]   # data/handshake_candidates.json, with each employer's website
     add --write to append hits to data/config.json (indent=1, UTF-8)
 Companies on Taleo, UKG, ADP or custom sites print "no board found"; check them by hand.
 """
@@ -30,6 +31,7 @@ HERE = Path(__file__).resolve().parent
 CONFIG = HERE / "data" / "config.json"
 LINKEDIN_FILE = HERE / "data" / "linkedin_candidates.json"
 CFA_FILE = HERE / "data" / "cfa_candidates.json"
+HANDSHAKE_FILE = HERE / "data" / "handshake_candidates.json"
 LOG_FILE = HERE / "data" / "board_discovery_log.json"  # companies already tried, so later sessions skip them
 RETRY_AFTER_DAYS = 30
 WORKERS = 6
@@ -246,6 +248,19 @@ def config_entry(r, cfg):
     return {"name": r["name"], "ats": r["ats"], "slug": r["slug"]}
 
 
+def handshake_names(path, sponsors_only=False):
+    """(name, domain) pairs from handshake_feed.py's candidates file, in its order (sponsors first). An older file
+    holds bare names."""
+    rows = json.loads(Path(path).read_text(encoding="utf-8")) if Path(path).exists() else []
+    out = []
+    for r in rows:
+        r = r if isinstance(r, dict) else {"name": r}
+        if sponsors_only and not r.get("sponsor"):
+            continue
+        out.append((r["name"], r.get("domain") or ""))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("names", nargs="*")
@@ -253,6 +268,8 @@ def main():
     ap.add_argument("--from-linkedin", action="store_true")
     ap.add_argument("--from-cfa", action="store_true")
     ap.add_argument("--from-file")
+    ap.add_argument("--from-handshake", action="store_true", help="employers in data/handshake_candidates.json, sponsors first")
+    ap.add_argument("--sponsors-only", action="store_true", help="with --from-handshake, only the Not covered H-1B sponsors")
     ap.add_argument("--retry", action="store_true", help="re-probe companies logged as tried within the retry window")
     ap.add_argument("--write", action="store_true", help="append hits to data/config.json (skips NAME MISMATCH and Workday)")
     ap.add_argument("--workday", action="store_true", help="with --write, also write Workday hits (site name needs a manual check)")
@@ -263,6 +280,11 @@ def main():
     names = list(a.names)
     if a.from_file:
         names += [x.strip() for x in Path(a.from_file).read_text(encoding="utf-8").splitlines() if x.strip()]
+    if a.from_handshake:
+        for n, d in handshake_names(HANDSHAKE_FILE, a.sponsors_only):
+            names.append(n)
+            if d:
+                doms.setdefault(n, d)
     for flag, src in ((a.from_linkedin, LINKEDIN_FILE), (a.from_cfa, CFA_FILE)):
         if flag:
             cnt = {}
