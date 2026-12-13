@@ -804,8 +804,9 @@
  },
  "natwest": {
   "name": "NatWest",
-  "date": "2026-11-10",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday rbs.wd3.myworkdayjobs.com",
+  "note": "ats_directory.py: stapply directory row 'NatWest Group' (name match)"
  },
  "lloydsbankinggroup": {
   "name": "Lloyds Banking Group",
@@ -1071,8 +1072,9 @@
  },
  "euroclear": {
   "name": "Euroclear",
-  "date": "2026-11-10",
-  "found": null
+  "date": "2026-12-13",
+  "found": "oracle don.fa.em2.oraclecloud.com",
+  "note": "ats_directory.py: stapply directory row 'Euroclear' (name match)"
  },
  "ssc": {
   "name": "SS&C",
@@ -2863,9 +2865,9 @@
  },
  "kuvareholdings": {
   "name": "Kuvare Holdings",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "rippling kuvare-jobs",
+  "note": "ats_directory.py: stapply directory row 'Kuvare' (name match)"
  },
  "texascountydistrictretirementsystem": {
   "name": "Texas County & District Retirement System",
@@ -3038,9 +3040,9 @@
  },
  "wasatchglobalinvestors": {
   "name": "Wasatch Global Investors",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "lever wasatchglobal",
+  "note": "ats_directory.py: stapply directory row 'Wasatch Global Investors' (name match)"
  },
  "westernassetmanagement": {
   "name": "Western Asset Management",
@@ -3555,15 +3557,15 @@
  },
  "guildmortgage": {
   "name": "Guild Mortgage",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "ukg https://recruiting.ultipro.com/GUI1001/JobBoard/634382fd-6424-ec1b-8e37-2aa4ce4c10de",
+  "note": "ats_directory.py: stapply directory row 'Guild Mortgage' (name match)"
  },
  "coupasoftware": {
   "name": "Coupa Software",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "lever coupa",
+  "note": "ats_directory.py: stapply directory row 'Coupa Software, Inc.' (name match)"
  },
  "fairwayindependentmortgagecorporation": {
   "name": "Fairway Independent Mortgage Corporation",
@@ -3600,9 +3602,9 @@
  },
  "planethomelending": {
   "name": "Planet Home Lending",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "dayforce planetfg",
+  "note": "ats_directory.py: stapply directory row 'Planet Home Lending' (name match)"
  },
  "carringtonmortgageservices": {
   "name": "Carrington Mortgage Services",
@@ -3612,9 +3614,9 @@
  },
  "financeofamerica": {
   "name": "Finance of America",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "ukg https://recruiting.ultipro.com/FIN1006FIOA/JobBoard/ea26052b-b8a2-489f-b1dc-3acc6bac391d",
+  "note": "ats_directory.py: stapply directory row 'Finance of America' (name match)"
  },
  "plazahomemortgage": {
   "name": "Plaza Home Mortgage",
@@ -3987,9 +3989,9 @@
  },
  "affinityfederalcreditunion": {
   "name": "Affinity Federal Credit Union",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "adp_wfn 1a779e2a-f32e-424e-a59e-acd1347a0bdf",
+  "note": "ats_directory.py: stapply directory row 'Affinity Federal Credit Union' (name match)"
  },
  "bessemertrust": {
   "name": "Bessemer Trust",
@@ -4262,9 +4264,9 @@
  },
  "cassinisystems": {
   "name": "Cassini Systems",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "bamboohr cassini",
+  "note": "ats_directory.py: stapply directory row 'Cassini Systems' (name match)"
  },
  "broadwaybank": {
   "name": "Broadway Bank",
@@ -4623,9 +4625,9 @@
  },
  "trustcobank": {
   "name": "Trustco Bank",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "adp_wfn 4a63a361-7dad-4122-98c5-c5e948f6d913",
+  "note": "ats_directory.py: stapply directory row 'Trustco Bank' (name match)"
  },
  "unionbanktrust": {
   "name": "Union Bank & Trust",
@@ -4641,9 +4643,9 @@
  },
  "westamericabank": {
   "name": "Westamerica Bank",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "paylocity https://recruiting.paylocity.com/Recruiting/Jobs/All/e5208dd8-054d-476e-a023-41cf787de93e",
+  "note": "ats_directory.py: stapply directory row 'Westamerica Bank' (name match)"
  },
  "wilsonbanktrust": {
   "name": "Wilson Bank & Trust",
@@ -5470,9 +5472,9 @@
  },
  "squirepattonboggs": {
   "name": "Squire Patton Boggs",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "lever squirepb",
+  "note": "ats_directory.py: stapply directory row 'Squire Patton Boggs' (name match)"
  },
  "securitybenefitgroup": {
   "name": "Security Benefit Group",
@@ -5499,9 +5501,9 @@
  },
  "tokiomarineamerica": {
   "name": "Tokio Marine America",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "workday tmnas.wd5.myworkdayjobs.com",
+  "note": "ats_directory.py: stapply directory row 'Tokio Marine North America Services' (core match)"
  },
  "stonebridgelifeinsurancecompany": {
   "name": "Stonebridge Life Insurance Company",
@@ -5649,9 +5651,9 @@
  },
  "illinoismunicipalretirementfund": {
   "name": "Illinois Municipal Retirement Fund",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-13",
+  "found": "taleo_cws phh.tbe.taleo.net",
+  "note": "ats_directory.py: stapply directory row 'Illinois Municipal Retirement Fund' (name match)"
  },
  "stateuniversitiesretirementsystem": {
   "name": "State Universities Retirement System",
@@ -9527,8 +9529,9 @@
  },
  "providenceequitypartners": {
   "name": "Providence Equity Partners",
-  "date": "2026-11-20",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday provequity.wd5.myworkdayjobs.com",
+  "note": "ats_directory.py: stapply directory row 'Providence Equity Partners' (name match)"
  },
  "magmutualmagmutualcom": {
   "name": "MagMutual | magmutual.com",
@@ -19299,8 +19302,9 @@
  },
  "btgpactual": {
   "name": "BTG Pactual",
-  "date": "2026-12-05",
-  "found": "greenhouse btgpactual"
+  "date": "2026-12-13",
+  "found": "greenhouse btgpactual",
+  "note": "ats_directory.py: stapply directory row 'BTG Pactual' (name match)"
  },
  "ramirez": {
   "name": "Ramirez",
@@ -20880,8 +20884,9 @@
  },
  "stevensinstituteoftechnology": {
   "name": "Stevens Institute of Technology",
-  "date": "2026-12-05",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday stevens.wd5.myworkdayjobs.com",
+  "note": "ats_directory.py: stapply directory row 'Stevens Institute of Technology' (name match)"
  },
  "stjohnsuniversity": {
   "name": "St. John's University",
@@ -21381,8 +21386,9 @@
  },
  "ifminvestorsus": {
   "name": "IFM Investors (US)",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "oracle enlc.fa.ap1.oraclecloud.com",
+  "note": "ats_directory.py: stapply directory row 'IFM Investors' (name match)"
  },
  "lloydsbankcorporatemarkets": {
   "name": "Lloyds Bank Corporate Markets",
@@ -21456,8 +21462,9 @@
  },
  "astorgadvisory": {
   "name": "Astorg Advisory",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "pinpoint astorg",
+  "note": "ats_directory.py: stapply directory row 'Astorg' (core match)"
  },
  "dayahcapital": {
   "name": "Dayah Capital",
@@ -21627,8 +21634,9 @@
  },
  "australiansuper": {
   "name": "AustralianSuper",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "oracle ejjl.fa.ap1.oraclecloud.com",
+  "note": "ats_directory.py: stapply directory row 'AustralianSuper' (name match)"
  },
  "yauponcapitalmanagement": {
   "name": "Yaupon Capital Management",
@@ -21895,8 +21903,9 @@
  },
  "goodvillemutualcasualty": {
   "name": "Goodville Mutual Casualty",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "paylocity https://recruiting.paylocity.com/Recruiting/Jobs/All/8f46d949-c401-47b3-98f6-325a707e1198",
+  "note": "ats_directory.py: stapply directory row 'Goodville Mutual Casualty Company' (name match)"
  },
  "pickeringenergypartners": {
   "name": "Pickering Energy Partners",
@@ -22020,13 +22029,15 @@
  },
  "safepointmga": {
   "name": "Safepoint MGA",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "jazzhr safepointinsurance.applytojob.com",
+  "note": "ats_directory.py: stapply directory row 'Safepoint MGA, LLC' (name match)"
  },
  "paywardoperations": {
   "name": "Payward Operations",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "ashby payward",
+  "note": "ats_directory.py: upstreamit directory row '' (slug match)"
  },
  "ikariancapital": {
   "name": "Ikarian Capital",
@@ -22895,8 +22906,9 @@
  },
  "healthcarerealtytrust": {
   "name": "Healthcare Realty Trust",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday healthcarerealty.wd501.myworkdayjobs.com",
+  "note": "ats_directory.py: stapply directory row 'Healthcare Realty' (core match)"
  },
  "pcap": {
   "name": "PCap",
@@ -22980,8 +22992,9 @@
  },
  "lidoadvisors": {
   "name": "Lido Advisors",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "paylocity https://recruiting.paylocity.com/Recruiting/Jobs/All/9f1ac8ac-6ea4-4679-9d1c-cc67f666def8",
+  "note": "ats_directory.py: stapply directory row 'Lido Advisors, LLC' (name match)"
  },
  "towerloanofmississippi": {
   "name": "Tower Loan of Mississippi",
@@ -23081,8 +23094,9 @@
  },
  "tidalinvestments": {
   "name": "Tidal Investments",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "rippling open-roles",
+  "note": "ats_directory.py: stapply directory row 'Tidal Financial Group' (core match)"
  },
  "globalendowmentmanagement": {
   "name": "Global Endowment Management",
@@ -23091,8 +23105,9 @@
  },
  "highvistastrategies": {
   "name": "HighVista Strategies",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "paylocity https://recruiting.paylocity.com/Recruiting/Jobs/All/aacbb400-bcad-4985-8131-3d5f8ac7f98e",
+  "note": "ats_directory.py: stapply directory row 'HighVista Strategies LLC' (name match)"
  },
  "victoriafinancial": {
   "name": "Victoria Financial",
@@ -23297,8 +23312,9 @@
  },
  "17capitalamericas": {
   "name": "17Capital Americas",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "bamboohr 17capital",
+  "note": "ats_directory.py: stapply directory row '17Capital' (core match)"
  },
  "invusfinancialadvisors": {
   "name": "Invus Financial Advisors",
@@ -23518,8 +23534,9 @@
  },
  "firstunitedbankandtrust": {
   "name": "First United Bank and Trust",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "dayforce mybank",
+  "note": "ats_directory.py: stapply directory row 'First United Bank & Trust' (name match)"
  },
  "universainvestments": {
   "name": "Universa Investments",
@@ -23623,8 +23640,9 @@
  },
  "crowholdingscapitalpartners": {
   "name": "Crow Holdings Capital Partners",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "ukg https://recruiting2.ultipro.com/CRO1013CRFM/JobBoard/96781b0d-b298-4bd5-a9d9-c0f8b2102e4c",
+  "note": "ats_directory.py: stapply directory row 'Crow Holdings' (core match)"
  },
  "lithiumcapitalmanagement": {
   "name": "Lithium Capital Management",
@@ -23688,8 +23706,9 @@
  },
  "truelinkcapitalmanagement": {
   "name": "Truelink Capital Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "ashby truelinkfinancial",
+  "note": "ats_directory.py: stapply directory row 'True Link Financial' (core match)"
  },
  "ncpgroup": {
   "name": "NCP Group",
@@ -23885,8 +23904,9 @@
  },
  "mackenzieinvestments": {
   "name": "Mackenzie Investments",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "icims ['careersen-mackenzieinvestments.icims.com']",
+  "note": "ats_directory.py: stapply directory row 'Mackenzie Financial Corporation' (core match)"
  },
  "contextanalytics": {
   "name": "Context Analytics",
@@ -24914,8 +24934,9 @@
  },
  "altfestpersonalwealthmanagement": {
   "name": "Altfest Personal Wealth Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "bamboohr altfest",
+  "note": "ats_directory.py: stapply directory row 'Altfest Personal Wealth Management' (name match)"
  },
  "elequincapital": {
   "name": "Elequin Capital",
@@ -25009,8 +25030,9 @@
  },
  "moneycorp": {
   "name": "Moneycorp",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "jobvite moneycorp",
+  "note": "ats_directory.py: stapply directory row 'Moneycorp' (name match)"
  },
  "irthcapitalmanagement": {
   "name": "Irth Capital Management",
@@ -25848,8 +25870,9 @@
  },
  "cdpqus": {
   "name": "Cdpq U.S",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday cdpq.wd10.myworkdayjobs.com",
+  "note": "ats_directory.py: stapply directory row 'CDPQ' (core match)"
  },
  "euroconsult": {
   "name": "EuroConsult",
@@ -26170,8 +26193,9 @@
  },
  "clearstead": {
   "name": "Clearstead",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "paylocity https://recruiting.paylocity.com/Recruiting/Jobs/All/9a3dee80-bbe4-4e4e-8f80-954526c3a053",
+  "note": "ats_directory.py: stapply directory row 'Clearstead Advisors LLC' (core match)"
  },
  "qesecurities": {
   "name": "QE Securities",
@@ -26576,8 +26600,9 @@
  },
  "lloydsbank": {
   "name": "Lloyds Bank",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday lbg.wd3.myworkdayjobs.com",
+  "note": "ats_directory.py: stapply directory row 'Lloyds Banking Group' (core match)"
  },
  "sabacapitalmanagement": {
   "name": "Saba Capital Management",
@@ -27298,8 +27323,9 @@
  },
  "abarcahealth": {
   "name": "Abarca Health",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "smartrecruiters AbarcaHealthLLC",
+  "note": "ats_directory.py: stapply directory row 'abarca health LLC' (name match)"
  },
  "churchillfinance": {
   "name": "Churchill Finance",
@@ -27852,8 +27878,9 @@
  },
  "grasshopperbanknationalassociation": {
   "name": "Grasshopper Bank National Association",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "pinpoint grasshopper",
+  "note": "ats_directory.py: stapply directory row 'Grasshopper Bank' (core match)"
  },
  "usglobalinvestors": {
   "name": "U.S. Global Investors",
@@ -28109,8 +28136,9 @@
  },
  "bartholomew": {
   "name": "Bartholomew &",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "bamboohr bartandco",
+  "note": "ats_directory.py: stapply directory row 'Bartholomew & Co.' (name match)"
  },
  "lzfinance": {
   "name": "LZ Finance",
@@ -28239,8 +28267,9 @@
  },
  "ardeaservices": {
   "name": "Ardea Services",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "ashby ardea-partners",
+  "note": "ats_directory.py: stapply directory row 'Ardea Partners' (core match)"
  },
  "wolferesearch": {
   "name": "Wolfe Research",
@@ -28888,8 +28917,9 @@
  },
  "browngibbonslang": {
   "name": "Brown Gibbons Lang &",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "smartrecruiters BrownGibbonsLangCompany",
+  "note": "ats_directory.py: stapply directory row 'Brown Gibbons Lang & Company' (name match)"
  },
  "thealphafinance": {
   "name": "The Alpha Finance",
@@ -29113,8 +29143,9 @@
  },
  "arcfundmanager": {
   "name": "Arc Fund Manager",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "bamboohr arcny",
+  "note": "ats_directory.py: stapply directory row 'Arc Fund Manager LLC' (name match)"
  },
  "znaservices": {
   "name": "ZNA Services",
@@ -29411,8 +29442,8 @@
  "zacksinvestmentmanagement": {
   "name": "Zacks Investment Management",
   "date": "2026-12-13",
-  "found": null,
-  "note": "no supported board; https://www.zacks.com/careers.php ; own page, apply by email (from search results, not fetched)"
+  "found": "smartrecruiters ZacksInvestments",
+  "note": "ats_directory.py: stapply directory row 'Zacks Investments' (core match)"
  },
  "dasbanq": {
   "name": "Dasbanq",
@@ -29971,8 +30002,9 @@
  },
  "antininfrastructurepartnersusservices": {
   "name": "Antin Infrastructure Partners US Services",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "teamtailor antininfrastructurepartners-1655458195.teamtailor.com",
+  "note": "ats_directory.py: stapply directory row 'Antin Infrastructure Partners' (core match)"
  },
  "tresalia": {
   "name": "Tresalia",
@@ -30116,8 +30148,9 @@
  },
  "palomapartnersmanagement": {
   "name": "Paloma Partners Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "greenhouse palomapartners",
+  "note": "ats_directory.py: stapply directory row 'Paloma Partners Management Company' (name match)"
  },
  "ninetyonenorth": {
   "name": "Ninety One North",
@@ -30228,8 +30261,9 @@
  },
  "trucordiainsuranceservices": {
   "name": "Trucordia Insurance Services",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "smartrecruiters trucordia1",
+  "note": "ats_directory.py: stapply directory row 'Trucordia' (core match)"
  },
  "ipginvestmentadvisors": {
   "name": "IPG Investment Advisors",
@@ -30601,8 +30635,9 @@
  },
  "racapitalmanagement": {
   "name": "RA Capital Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "greenhouse racapitalmanagementllc",
+  "note": "ats_directory.py: stapply directory row 'RA Capital Management, LLC' (name match)"
  },
  "mindorocapitalpartners": {
   "name": "Mindoro Capital Partners",
@@ -30767,8 +30802,9 @@
  },
  "ardian": {
   "name": "Ardian",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday ardian.wd103.myworkdayjobs.com",
+  "note": "ats_directory.py: stapply directory row 'Ardian' (name match)"
  },
  "aurorawealth": {
   "name": "Aurora Wealth",
@@ -30872,8 +30908,9 @@
  },
  "lombardodierassetmanagement": {
   "name": "Lombard Odier Asset Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workday lombardodier.wd3.myworkdayjobs.com",
+  "note": "ats_directory.py: stapply directory row 'Lombard Odier' (core match)"
  },
  "lmcginvestments": {
   "name": "Lmcg Investments",
@@ -30927,8 +30964,9 @@
  },
  "odeoncapitalgroup": {
   "name": "Odeon Capital Group",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workable odeon-capital-group",
+  "note": "ats_directory.py: stapply directory row 'Odeon Capital Group' (name match)"
  },
  "higcapitalmanagement": {
   "name": "H.I.G. Capital Management",
@@ -31017,8 +31055,9 @@
  },
  "lendmarqcapital": {
   "name": "Lendmarq Capital",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "rippling lendmarq-capital-llc",
+  "note": "ats_directory.py: stapply directory row 'Lendmarq Capital LLC' (name match)"
  },
  "foundersimpact": {
   "name": "Founders Impact",
@@ -31108,8 +31147,9 @@
  },
  "currencyexchangeinternational": {
   "name": "Currency Exchange International",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "adp_wfn 63d70d07-57e5-43e7-83c1-08bd91543a54",
+  "note": "ats_directory.py: stapply directory row 'Currency Exchange International' (name match)"
  },
  "aitoncapital": {
   "name": "Aiton Capital",
@@ -31195,8 +31235,9 @@
  },
  "curimanagement": {
   "name": "Curi Management",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "greenhouse curicapital",
+  "note": "ats_directory.py: stapply directory row 'Curi Capital' (core match)"
  },
  "robinleeinvestment": {
   "name": "Robin Lee Investment",
@@ -31437,8 +31478,9 @@
  },
  "verdecapital": {
   "name": "Verde Capital",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "bamboohr verdecm",
+  "note": "ats_directory.py: stapply directory row 'Verde Capital Management, Inc.' (core match)"
  },
  "communityloansof": {
   "name": "Community Loans of",
@@ -31477,8 +31519,9 @@
  },
  "healthcaremanagementadministrators": {
   "name": "Healthcare Management Administrators",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-13",
+  "found": "workable healthcare-management-administrators",
+  "note": "ats_directory.py: stapply directory row 'Healthcare Management Administrators' (name match)"
  },
  "pacificlakepartners": {
   "name": "Pacific Lake Partners",
@@ -33331,5 +33374,41 @@
   "date": "2026-12-13",
   "found": null,
   "note": "no supported board; https://www.nanhua-usa.com ; Chicago FCM risk, compliance and accounting roles seen on job boards; no ATS found"
+ },
+ "bjchealthcare": {
+  "name": "BJC HealthCare",
+  "date": "2026-12-13",
+  "found": "jibe jobs.bjc.org",
+  "note": "ats_directory.py: stapply directory row 'BJC HealthCare' (name match)"
+ },
+ "harvarduniversity": {
+  "name": "Harvard University",
+  "date": "2026-12-13",
+  "found": "smartrecruiters HarvardUniversity",
+  "note": "ats_directory.py: stapply directory row 'Harvard University' (name match)"
+ },
+ "thenewschool": {
+  "name": "The New School",
+  "date": "2026-12-13",
+  "found": "workday newschool.wd1.myworkdayjobs.com",
+  "note": "ats_directory.py: stapply directory row 'New School' (name match)"
+ },
+ "tuftsuniversity": {
+  "name": "Tufts University",
+  "date": "2026-12-13",
+  "found": "jibe jobs.tufts.edu",
+  "note": "ats_directory.py: stapply directory row 'Tufts University' (name match)"
+ },
+ "alberteinsteincollegeofmedicine": {
+  "name": "Albert Einstein College of Medicine",
+  "date": "2026-12-13",
+  "found": "jibe careers.einsteinmed.edu",
+  "note": "ats_directory.py: stapply directory row 'Albert Einstein College of Medicine' (name match)"
+ },
+ "caltech": {
+  "name": "Caltech",
+  "date": "2026-12-13",
+  "found": "taleo_cws phf.tbe.taleo.net",
+  "note": "ats_directory.py: stapply directory row 'Caltech' (name match)"
  }
 }
