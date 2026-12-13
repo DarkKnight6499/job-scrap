@@ -3,8 +3,9 @@
     python careers_watch.py probe --shard 0/8     # WATCH lines: what the reader sees on each careers page (needs the web)
     python careers_watch.py apply probe-*.log     # add the readable ones to config.json, drop them from unsupported.json
 
-A careers page counts as readable when the reader finds at least one job link or JobPosting on it, or the page says
-plainly that nothing is open ("no current openings"). Pages that show neither are usually filled in by scripts or
+A careers page counts as readable when the reader finds at least one entry titled like a role (analyst, associate,
+manager and so on) on it, or the page says plainly that nothing is open ("no current openings"). A venture firm's
+job board that lists its portfolio companies' roles never counts. Pages that show neither are usually filled in by scripts or
 hand off to a job system, so those employers stay on the Not covered list. Careers pages come from
 data/not_covered_links.json (careers_links.py).
 """
@@ -20,6 +21,14 @@ import job_scout
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 WORKERS = 8
+# A row reads like a role when its title names one
+ROLE = re.compile(r"\b(analyst|associate|manager|director|specialist|officer|engineer|developer|intern(ship)?|vice president|"
+                  r"vp|accountant|controller|adviser|advisor|coordinator|assistant|representative|lead|head of|trader|"
+                  r"strategist|economist|scientist|consultant|underwriter|auditor|teller|banker|counsel|administrator|"
+                  r"architect|planner|actuary|quant|researcher|treasurer|examiner|clerk|processor|lender)\b", re.I)
+# Venture firms' job boards that list their portfolio companies' roles, not the firm's own
+PORTFOLIO = re.compile(r"getro\.com|consider\.com|powered by (getro|consider)|portfolio compan(y|ies) (jobs|careers)|"
+                       r"jobs at (our )?portfolio", re.I)
 
 
 def location(lca_row):
@@ -38,14 +47,20 @@ def probe_one(name, url, loc, filters):
     jobs, complete = job_scout.careers_page({"pages": [url], "location": loc})
     linked = [j for j in jobs if j["url"] != url]
     text = re.sub(r"<[^>]+>", " ", raw)
+    host = re.sub(r"^www\.", "", url.split("/")[2].lower())
+    off_host = sorted({h for h in re.findall(r'href=["\']https?://([^/"\']+)', raw)
+                       if job_scout._CP_JOB_HREF.search(h) or re.search(r"recruit|talent|hire|apply|ats", h)} - {host, "www." + host})
     return {"name": name, "url": url, "ok": True, "complete": complete, "rows": len(jobs), "linked": len(linked),
             "matching": [j["title"] for j in jobs if job_scout.matches(j, filters)][:8],
+            "roles": len([j for j in jobs if ROLE.search(j["title"])]),
             "empty_note": bool(job_scout.CAREERS_PAGE_EMPTY.search(text)), "location": loc,
-            "sample": [j["title"] for j in linked][:5]}
+            "portfolio": bool(PORTFOLIO.search(raw) or PORTFOLIO.search(url)), "off_host": off_host[:5],
+            "sample": [j["title"] for j in jobs if ROLE.search(j["title"])][:5]}
 
 
 def readable(row):
-    return row.get("ok") and (row.get("linked", 0) > 0 or row.get("empty_note"))
+    """The page lists at least one role, or says plainly that nothing is open; never a portfolio job board."""
+    return bool(row.get("ok") and not row.get("portfolio") and (row.get("roles", 0) > 0 or row.get("empty_note")))
 
 
 def cmd_probe(a):
