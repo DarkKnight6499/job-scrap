@@ -220,10 +220,29 @@ def parse_oxford_jobs(page, dates=None):
     return rows
 
 
+OX_PUBLISHED_RE = re.compile(r'"datePublished"\s*:\s*"(\d{4}-\d\d-\d\d)')
+
+
+def oxford_published(page):
+    """The job page's datePublished (WordPress, in its JSON-LD), the day the role was first posted; "" if absent.
+    The sitemap's lastmod is the last edit, which is all the list offers."""
+    m = OX_PUBLISHED_RE.search(page or "")
+    return m.group(1) if m else ""
+
+
 def read_oxford():
     dates = dict(_locs(_get(OXFORD_SITEMAP, "application/xml")))
     rows = parse_oxford_jobs(_get(OXFORD_JOBS), dates)
-    return rows, f"{len(rows)} roles on the job page"
+    exact = 0
+    for r in rows:
+        try:
+            published = oxford_published(_get(r["link"]))
+        except Exception:  # noqa: BLE001  the lastmod estimate stays
+            continue
+        if published:
+            r["posted"], r["posted_exact"] = published, True
+            exact += 1
+    return rows, f"{len(rows)} roles on the job page, {exact} with the page's own posting date"
 
 
 SOURCES = {"selby": read_selby, "madison": read_madison, "oxford": read_oxford}
