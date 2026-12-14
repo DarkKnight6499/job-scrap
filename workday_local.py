@@ -266,34 +266,54 @@ class BoardGuard:
 
 
 def detail_targets(name, new_jobs, queue_rows, have, sent):
-    """Postings of one board that need a description: new matches, then queue rows that are failed, or shown and
-    either recent, undated or still dated by the listing's "Posted N Days Ago" estimate (the detail read carries the
-    exact startDate, which the scout then stores in place of the estimate or the blank)."""
+    """Postings of one board that need a description: new matches, then queue rows whose description failed (newest
+    first: their sponsorship, experience and salary are unchecked until one is read), then rows shown and either
+    recent, undated or still dated by the listing's "Posted N Days Ago" estimate (the detail read carries the exact
+    startDate, which the scout then stores in place of the estimate or the blank)."""
     out = {str(j["id"]): j for j in new_jobs}
     rows = [e for e in queue_rows if e.get("company") == name and not e.get("closed_on") and e["id"] not in sent
             and (e.get("description_status") == "failed"
                  or (e.get("state") in ("new", "opt_only")
                      and (e.get("first_seen", "") >= BACKFILL_SINCE or not e.get("posted")
                           or e.get("posted_source") == "approx")))]
-    for e in sorted(rows, key=lambda e: e.get("first_seen", ""), reverse=True):
+    rows.sort(key=lambda e: e.get("first_seen", ""), reverse=True)
+    rows.sort(key=lambda e: e.get("description_status") != "failed")  # stable: failed rows first, each part newest first
+    for e in rows:
         jid = e["id"].split(":", 1)[1]
         out.setdefault(jid, dict(id=jid, url=e.get("link"), site=e.get("site"), title=e.get("role"), location=e.get("location", "")))
     return [j for i, j in out.items() if i not in have][:DETAIL_MAX]
 
 
-def read_details(js, c, targets, guard):
+def read_details(js, c, targets, guard, tally=None):
+    """Descriptions read for these postings. `tally`, when given, counts the reads that raised ("failed", with the
+    first error kept as "first_error") or came back empty ("empty"), so the log shows why a pass read few."""
     found = {}
+    tally = {} if tally is None else tally
+    tally.update(failed=0, empty=0)
     for j in targets:
         if STOP.exists() or guard.dropped:
             break
         job = dict(j)  # describe() may rewrite the location
         try:
             text, posted, source = js.describe(c, job)
-        except Exception:  # noqa: BLE001  one posting's failure must not end the pass
+        except Exception as exc:  # noqa: BLE001  one posting's failure must not end the pass
+            tally["failed"] += 1
+            tally.setdefault("first_error", f"{type(exc).__name__}: {str(exc)[:80]}")
             continue
-        if text:
+        if not text:
+            tally["empty"] += 1
+        else:
             found[str(j["id"])] = dict(text=text, posted=posted, posted_source=source, location=job.get("location", ""))
     return found
+
+
+def describe_misses(tally):
+    """Log suffix naming the description reads that failed or came back empty, blank when none did."""
+    parts = [f"{tally[k]} {k}" for k in ("failed", "empty") if tally.get(k)]
+    if not parts:
+        return ""
+    first = f", first: {tally['first_error']}" if tally.get("first_error") else ""
+    return f" ({', '.join(parts)}{first})"
 
 
 def publish():
@@ -403,7 +423,8 @@ def one_pass(max_boards, push):
             listed = {str(j["id"]) for j in jobs}
             details = {i: d for i, d in ((boards.get(name) or {}).get("details") or {}).items() if i in listed}
             targets = [] if cut else detail_targets(name, new, queue_rows, details, sent)  # the host is challenging
-            found = read_details(js, c, targets, guard)
+            tally = {}
+            found = read_details(js, c, targets, guard, tally)
             details.update(found)
             sent.update({f"{name}:{i}": stamp() for i in found})
             write_json(SENT, sent)
@@ -416,7 +437,8 @@ def one_pass(max_boards, push):
             dirty = True
             say(f"OK {name}: {len(jobs)} jobs in {took:.0f}s, {len(new)} new matching"
                 f"{' (unchanged)' if reused else '' if complete else ' (incomplete)'}"
-                f"{f', {len(found)}/{len(targets)} descriptions' if targets else ''} [{done}, {len(queue)} left]")
+                f"{f', {len(found)}/{len(targets)} descriptions' if targets else ''}{describe_misses(tally)}"
+                f" [{done}, {len(queue)} left]")
             for j in new[:8]:
                 say(f"   NEW {name} | {j['title']} | {j.get('location', '')}")
             if cut:

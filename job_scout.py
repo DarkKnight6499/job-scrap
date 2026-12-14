@@ -1034,6 +1034,89 @@ def jsonld_page(c):
     return jobs, complete
 
 
+CAREERS_PAGE_HOPS = 3  # "view openings" style links followed from each careers page
+_CP_JOB_HREF = re.compile(r"job|career|position|opening|posting|opportunit|vacanc|role|requisition|apply|\.pdf$", re.I)
+_CP_NAV = re.compile(r"^(home|about( us)?|contact( us)?|careers?|jobs?|job (search|openings|board)|search( jobs)?|apply( now| here| online)?|"
+                     r"learn more|read more|view (all|more|details|job|position|openings)|see (all|more)|more|details|click here|here|"
+                     r"benefits|culture|our (team|people|culture|values|story)|team|people|privacy( policy)?|terms( of use)?|"
+                     r"log ?in|sign ?in|sign up|menu|news|insights|events|blog|faq|back|next|previous|open (positions|roles)|"
+                     r"current (openings|opportunities)|join (us|our team)|working (here|at .*)|life at .*|students?|"
+                     r"internships?|graduates?|experienced (hires|professionals)|accessibility|sitemap|linkedin|twitter|facebook)$", re.I)
+_CP_OPENINGS = re.compile(r"open(ings|\s+positions|\s+roles)|current\s+(openings|opportunities|jobs|vacancies)|"
+                          r"(view|see|search|browse|explore|find)\s+(all\s+|our\s+)?(jobs|openings|opportunities|positions|roles)|"
+                          r"job\s+(openings|opportunities|board|postings)|career\s+opportunities", re.I)
+# A careers page entry counts only when its title names a role; menus, fund names and disclaimers do not
+_CP_ROLE = re.compile(r"\b(analyst|associate|manager|director|specialist|officer|engineer|developer|intern(ship)?|vice president|"
+                      r"vp|accountant|controller|adviser|advisor|coordinator|assistant|representative|lead|head of|trader|"
+                      r"strategist|economist|scientist|consultant|underwriter|auditor|teller|banker|counsel|administrator|"
+                      r"architect|planner|actuary|quant|researcher|treasurer|examiner|clerk|processor|lender)\b", re.I)
+CAREERS_PAGE_EMPTY = re.compile(r"no (current |open )?(openings|opportunities|positions|vacancies)|not currently hiring|"
+                                r"no (jobs|roles) (are )?(currently )?(available|open)|check back|there are currently no", re.I)
+
+
+def _cp_title(text):
+    t = " ".join(strip_html(html.unescape(text)).split()).strip(" -:|>\u00bb\u203a")
+    words = t.split()
+    if (not (2 <= len(words) <= 14 and 6 <= len(t) <= 120) or _CP_NAV.match(t) or not re.search(r"[A-Za-z]{3}", t)
+            or not _CP_ROLE.search(t)):
+        return ""
+    return t
+
+
+def careers_page_rows(page_url, raw):
+    """Job-like entries on one careers page: JobPosting JSON-LD, plus links whose address reads like a job and
+    headings, both only when their text names a role (analyst, associate, trader and so on)."""
+    rows = [_posting_row(p, page_url) for p in _jsonld_all(raw)]
+    body = re.sub(r"<(script|style|nav|footer|header)\b.*?</\1>", " ", raw, flags=re.S | re.I)
+    for href, text in re.findall(r'<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', body, re.I | re.S):
+        full = urllib.parse.urljoin(page_url, html.unescape(href.strip()))
+        title = _cp_title(text)
+        if title and full.startswith("http") and full.rstrip("/") != page_url.rstrip("/") and _CP_JOB_HREF.search(full):
+            rows.append(dict(id=full, title=title, url=full, location="", posted=""))
+    for text in re.findall(r"<h[2-5]\b[^>]*>(.*?)</h[2-5]>", body, re.I | re.S):
+        title = _cp_title(text)
+        if title:
+            rows.append(dict(id=f"{page_url}#{re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')}", title=title,
+                             url=page_url, location="", posted=""))
+    return rows
+
+
+def careers_page(c):
+    """Generic reader for an employer's own careers page with no supported ATS behind it. Needs 'pages' (careers page
+    URLs). Reads each page and up to CAREERS_PAGE_HOPS of its 'view openings' links on the same host, and keeps
+    JobPosting JSON-LD, plus links and headings whose text names a role; the title filters then drop roles that do
+    not match. Optional 'location' fills rows that carry none (such pages rarely give one). Marked
+    incomplete when a page fails."""
+    jobs, seen, complete = [], set(), True
+    for page_url in c["pages"]:
+        try:
+            raw = http(page_url, raw=True, timeout=40, headers={"User-Agent": BROWSER_UA, "Accept": "text/html"}).decode("utf-8", "ignore")
+        except Exception:
+            complete = False
+            continue
+        pages = [(page_url, raw)]
+        host = urllib.parse.urlparse(page_url).netloc
+        hops = []
+        for href, text in re.findall(r'<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', raw, re.I | re.S):
+            full = urllib.parse.urljoin(page_url, html.unescape(href.strip()))
+            if (urllib.parse.urlparse(full).netloc == host and full not in hops and full.rstrip("/") != page_url.rstrip("/")
+                    and _CP_OPENINGS.search(strip_html(text))):
+                hops.append(full)
+        for link in hops[:CAREERS_PAGE_HOPS]:
+            try:
+                pages.append((link, http(link, raw=True, timeout=30, headers={"User-Agent": BROWSER_UA, "Accept": "text/html"}).decode("utf-8", "ignore")))
+            except Exception:
+                complete = False
+        for url, body in pages:
+            for row in careers_page_rows(url, body):
+                if row["title"] and row["id"] not in seen:
+                    seen.add(row["id"])
+                    if not row["location"] and c.get("location"):
+                        row["location"] = c["location"]
+                    jobs.append(row)
+    return jobs, complete
+
+
 NEOGOV_PAGE_CAP = 30  # 20 rows per page
 
 
@@ -4342,7 +4425,7 @@ FETCH = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=sm
              balyasny=balyasny, tal=tal, amazon=amazon, bofa_campus=bofa_campus,
              dayforce=dayforce, rippling=rippling, careerpuck=careerpuck, sitecore_search=sitecore_search, bamboohr=bamboohr,
              jazzhr=jazzhr, workable=workable, nas_recruitment=nas_recruitment,
-             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, recruitee=recruitee, hiringthing=hiringthing, paycom=paycom, pageup=pageup, zoho_recruit=zoho_recruit, clearcompany=clearcompany, sitemap=sitemap, jsonld_page=jsonld_page, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin,
+             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, recruitee=recruitee, hiringthing=hiringthing, paycom=paycom, pageup=pageup, zoho_recruit=zoho_recruit, clearcompany=clearcompany, sitemap=sitemap, jsonld_page=jsonld_page, careers_page=careers_page, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin,
              gem=gem, hibob=hibob, usajobs=usajobs)
 STALE_ALERT_HOURS = 10  # page shows a red banner when the last scout run is older than this
 FETCH_WORKERS = 12  # fetches are I/O-bound (network wait); parallelizing across companies cuts wall-clock a lot
@@ -6985,9 +7068,78 @@ POSTED_TITLES = {
     "none": "no posting date available from the source - this is when job-scout first discovered it, not when it was actually posted",
 }
 
+# Stale rows on the hosted page: a board row the scout has not seen live for STALE_UNSEEN_DAYS (closure detection is
+# off for boards it cannot read whole, so such a row can linger), or one posted STALE_POSTED_DAYS ago and still listed
+# (evergreen or pipeline requisitions). Both get a tag, and the "Hide stale" chip, on by default, leaves them out.
+STALE_UNSEEN_DAYS = 7
+STALE_POSTED_DAYS = 365
+STALE_CHIP_HTML = ('<label class="chip" id="staleLbl" title="Leave out board rows not seen live for 7+ days and roles '
+                   'posted over a year ago that are still listed"><input type="checkbox" id="staleBtn" checked> Hide stale</label>')
+NO_JD_TITLE = "The description could not be read, so sponsorship, experience and salary were not checked"
+# Best-fit sort: a rough 1-100 score from the title, location, experience, sponsorship and age, so the roles the
+# search is for (market and counterparty risk, model validation, valuation, treasury/ALM/FTP, credit risk, stress
+# testing, quant risk) in the NY metro rise above the bulk of the queue. Only the order uses it; nothing is hidden.
+FIT_CORE_RE = re.compile(
+    r"\b(?:market risk|counterparty|ccr|xva|cva|fva|model validation|model risk|valuations?|derivatives? pricing|"
+    r"pricing model|treasury|alm|asset[ /-]liability|liquidity risk|liquidity management|funds transfer pricing|ftp|"
+    r"interest rate risk|irrbb|stress test(?:ing)?|ccar|credit risk|quantitative risk|risk quant|quantitative analyst|"
+    r"quant analyst|value at risk|var|basel|capital (?:planning|management|adequacy)|traded risk|risk analytics|"
+    r"derivatives?)\b", re.I)
+FIT_NEAR_RE = re.compile(
+    r"\b(?:risk|quantitative|quant|fixed income|capital markets|fp&a|financial planning|regulatory reporting|"
+    r"balance sheet|rates|credit analyst|portfolio analytics|structured products|securitized)\b", re.I)
+FIT_JUNIOR_RE = re.compile(r"\b(?:intern|internship|co-?op|summer analyst)\b", re.I)
+FIT_SENIOR_RE = re.compile(r"\b(?:managing director|executive director|director|head of|chief)\b", re.I)
+FIT_OFF_TRACK_RE = re.compile(
+    r"\b(?:engineer|developer|architect|cyber|information security|technology risk|it risk|audit|auditor|compliance|"
+    r"sales|underwriter|underwriting)\b", re.I)
+FIT_METRO_RE = re.compile(
+    r"\b(?:new york|nyc|manhattan|brooklyn|queens|bronx|long island|westchester|white plains|new jersey|nj|"
+    r"jersey city|newark|hoboken|harrison|stamford|greenwich|norwalk|connecticut|ct|ny)\b", re.I)
+FIT_UPSTATE_RE = re.compile(r"\b(?:buffalo|albany|rochester|syracuse|ithaca|binghamton|utica)\b", re.I)
+
+
+def fit_score(e, low_odds=None, today=None):
+    """1-100, higher = closer to the target roles. Same NY metro rule as the page's "NY metro only" chip."""
+    role = e.get("role") or ""
+    score = 40
+    if FIT_CORE_RE.search(role):
+        score += 30
+    elif FIT_NEAR_RE.search(role):
+        score += 12
+    elif FIT_OFF_TRACK_RE.search(role):
+        score -= 10
+    if FIT_JUNIOR_RE.search(role):
+        score -= 15
+    if FIT_SENIOR_RE.search(role):
+        score -= 10
+    exp = e.get("experience")
+    if isinstance(exp, int):
+        score += 10 if exp <= 5 else 3 if exp <= 7 else -5 if exp <= 9 else -12
+    parts = re.split(r"\s*[;|]\s*", e.get("location") or "")
+    if any(FIT_METRO_RE.search(p) and not FIT_UPSTATE_RE.search(p) for p in parts):
+        score += 12
+    elif re.search(r"\bremote\b", e.get("location") or "", re.I):
+        score += 4
+    spons = e.get("sponsorship_status")
+    score += 4 if spons == "Allowed" else -8 if spons == "OPT Only" else 0
+    try:
+        age = ((today or date.today()) - date.fromisoformat((e.get("posted") or floor_date(e) or e.get("first_seen") or "")[:10])).days
+    except ValueError:
+        age = None
+    if age is not None:
+        score += 8 if age <= 7 else 4 if age <= 30 else -8 if age > 120 else 0
+    if low_odds is not None and low_odds_entry(e.get("company"), low_odds):
+        score -= 20
+    return max(1, min(100, score))
+
+
+SORT_SELECT_HTML = ('<span class="lbl sep">Sort</span><select id="sortBy" title="Best fit puts market, counterparty and '
+                    'model risk, valuation, treasury/ALM and credit risk roles in the NY metro first">'
+                    '<option value="fit" selected>Best fit</option><option value="new">Newest</option></select>')
 # Compact page row fields: field name -> short JSON key, shared with the page script so both sides use names.
 ROW_KEYS = dict(html="h", state="c", jid="i", jdkey="k", exp="x", posted="p", floor="fl", first_seen="f", posted_source="ps",
-                opt="o", spons="b", spring="s", low_odds="lo", handshake="hs", platform="pf")
+                opt="o", spons="b", spring="s", low_odds="lo", handshake="hs", platform="pf", fit="ft", last_seen="ls")
 # Markup repeated on every row, sent once and swapped back in by the page script (keeps rows.json small).
 ROW_FRAGMENTS = [ACTIONS_TD, ' target="_blank" rel="noopener"', '<td class="posted" title="'] + \
                 [html.escape(t) + '">' for t in POSTED_TITLES.values()]
@@ -7005,6 +7157,7 @@ _COMPACT_SCRIPT = r"""
   var CATEGORIES = __CATEGORIES__;
   var COMPANIES = __COMPANY__;
   var CHUNK = 150, MARGIN_PX = 1500, SEARCH_DEBOUNCE_MS = 200;
+  var STALE_UNSEEN_DAYS = __STALE_UNSEEN__, STALE_POSTED_DAYS = __STALE_POSTED__;
   var COL_POSTED = 'posted', COL_COMPANY = 'company', COL_ROLE = 'role', COL_LOCATION = 'location';
   var FRAG_RE = new RegExp('[' + Object.keys(FRAGS).join('') + ']', 'g');
   function expand(h) { return h.replace(FRAG_RE, function(t) { return FRAGS[t]; }); }
@@ -7024,6 +7177,8 @@ _COMPACT_SCRIPT = r"""
     else { var fs = r[K.first_seen]; r._label = fs ? 'seen ' + fs.slice(5) : 'unknown'; }
     var k = dateKey(r);
     r._age = k ? daysAgo(k) : null;
+    r._unseen = r[K.last_seen] ? daysAgo(r[K.last_seen]) >= STALE_UNSEEN_DAYS : false;
+    r._old = p ? n >= STALE_POSTED_DAYS : false;
   }
   // Cell text by header name, as tr.cells[i].textContent would read it; built on first need and kept.
   function text(r) {
@@ -7043,6 +7198,8 @@ _COMPACT_SCRIPT = r"""
     if (!kb) return -1;
     return ka < kb ? 1 : -1;
   }
+  // Best fit: the generator's fit score first, newest first among equal scores.
+  function byFitDesc(a, b) { return ((b[K.fit] || 0) - (a[K.fit] || 0)) || byDateDesc(a, b); }
 
   // Lazy list: append CHUNK rows whenever the marker after the table comes within MARGIN_PX of the viewport.
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es) {
@@ -7123,6 +7280,11 @@ _COMPACT_SCRIPT = r"""
       ' data-pf="' + attr(r[K.platform]) + '">' + expand(r[K.html]);
   }
   function postRow(tr, r) {
+    var roleCell = tr.cells[2];
+    if (roleCell && (r._unseen || r._old)) {
+      roleCell.insertAdjacentHTML('afterbegin', (r._unseen ? '<span class="stale" title="The scout has not seen this posting on the board since ' + attr(r[K.last_seen]) + '; it may have closed">Not seen since ' + attr(r[K.last_seen].slice(5)) + '</span>' : '') +
+        (r._old ? '<span class="stale" title="Posted over a year ago and still listed: often an evergreen or pipeline requisition">Posted over a year ago</span>' : ''));
+    }
     var cell = tr.querySelector('td.posted');
     if (cell) cell.textContent = r._label;
     tr.classList.toggle('today', r._today);
@@ -7162,6 +7324,12 @@ _COMPACT_SCRIPT = r"""
   var springBtn = document.getElementById('springBtn');
   var lowOddsBtn = document.getElementById('lowOddsBtn');
   var pfMain = document.getElementById('pfMain');
+  var staleBtn = document.getElementById('staleBtn');
+  var sortBy = document.getElementById('sortBy');
+  function resort() {
+    var cmp = sortBy && sortBy.value === 'new' ? byDateDesc : byFitDesc;
+    SECS.forEach(function(sec) { sec.rows.sort(cmp); });
+  }
   var optMode = 'all', springMode = 'all';
   function setOpt(mode) { optMode = mode === 'no' ? 'no' : 'all'; optBtn.checked = optMode === 'no'; }
   function setSpring(mode) { springMode = mode === 'only' ? 'only' : 'all'; springBtn.checked = springMode === 'only'; }
@@ -7266,6 +7434,7 @@ _COMPACT_SCRIPT = r"""
         if (optMode !== 'all' && (r[K.opt] === 1) !== (optMode === 'no')) return;
         if (springMode !== 'all' && (r[K.spring] === 1) !== (springMode === 'only')) return;
         if (lowOddsBtn.checked && r[K.low_odds] === 1) return;
+        if (staleBtn && staleBtn.checked && (r._unseen || r._old)) return;
         pfCounts[r[K.platform]] = (pfCounts[r[K.platform]] || 0) + 1; pfTotal++;  // platform counts follow the other filters
         if (pf && r[K.platform] !== pf) return;
         shown++; any = true;
@@ -7294,6 +7463,8 @@ _COMPACT_SCRIPT = r"""
       localStorage.setItem('jobScoutSpring', springMode);
       localStorage.setItem('jobScoutHideLowOdds', lowOddsBtn.checked ? '1' : '0');
       if (pfMain) localStorage.setItem('jobScoutPlatform', pfMain.value);
+      if (staleBtn) localStorage.setItem('jobScoutHideStale', staleBtn.checked ? '1' : '0');
+      if (sortBy) localStorage.setItem('jobScoutSort', sortBy.value);
       localStorage.setItem('jobScoutCategoryTicks', JSON.stringify(ticked));
       hideBoxes.forEach(function(h) { localStorage.setItem(h.key, h.box.checked ? '1' : '0'); });
       localStorage.setItem('jobScoutMetroOnly', metro ? '1' : '0');
@@ -7319,6 +7490,8 @@ _COMPACT_SCRIPT = r"""
     setSpring(localStorage.getItem('jobScoutSpring') || (localStorage.getItem('jobScoutHideSpring') === '1' ? 'hide' : 'all'));
     lowOddsBtn.checked = localStorage.getItem('jobScoutHideLowOdds') === '1';
     if (pfMain) pfMain.value = localStorage.getItem('jobScoutPlatform') || '';
+    if (staleBtn) staleBtn.checked = localStorage.getItem('jobScoutHideStale') !== '0';  // on unless turned off
+    if (sortBy && localStorage.getItem('jobScoutSort') === 'new') sortBy.value = 'new';
     var savedTicks = JSON.parse(localStorage.getItem('jobScoutCategoryTicks') || '[]');
     checkboxes.forEach(function(cb) { cb.checked = savedTicks.indexOf(cb.dataset.catKey) !== -1; });
     hideBoxes.forEach(function(h) { h.box.checked = localStorage.getItem(h.key) === '1'; });
@@ -7338,6 +7511,7 @@ _COMPACT_SCRIPT = r"""
     setOpt('all');
     setSpring('all');
     lowOddsBtn.checked = false;
+    if (staleBtn) staleBtn.checked = true;  // back to the default
     if (pfMain) pfMain.value = '';
     checkboxes.forEach(function(cb) { cb.checked = false; });
     hideBoxes.forEach(function(h) { h.box.checked = false; });
@@ -7346,12 +7520,14 @@ _COMPACT_SCRIPT = r"""
   });
   optBtn.addEventListener('change', function() { setOpt(optBtn.checked ? 'no' : 'all'); applyNow(); });
   springBtn.addEventListener('change', function() { setSpring(springBtn.checked ? 'only' : 'all'); applyNow(); });
-  [lowOddsBtn, pfMain, expMin, expMax, expIncludeNA, dateMin, dateMax, dateIncludeNA, metroBox].concat(checkboxes, hideBoxes.map(function(h) { return h.box; }))
+  [lowOddsBtn, staleBtn, pfMain, expMin, expMax, expIncludeNA, dateMin, dateMax, dateIncludeNA, metroBox].concat(checkboxes, hideBoxes.map(function(h) { return h.box; }))
     .forEach(function(el) { if (el) el.addEventListener('change', applyNow); });
   searchBtn.addEventListener('click', applyNow);
   box.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); applyNow(); } });
   // Live search once typing pauses; each pass is a scan of plain strings, not of DOM rows.
   box.addEventListener('input', function() { clearTimeout(timer); timer = setTimeout(applyNow, SEARCH_DEBOUNCE_MS); });
+  if (sortBy) sortBy.addEventListener('change', function() { resort(); applyNow(); });
+  resort();
   apply();
   // Warm the per-row text and categories in idle slices so the first search or chip click does not pay for it.
   var idle = window.requestIdleCallback || function(fn) { return setTimeout(fn, 50); };
@@ -7401,7 +7577,8 @@ html { overflow-anchor: none; }  /* anchoring would hold a list's end in view wh
 def _compact_script(data):
     script = (_COMPACT_SCRIPT
               .replace("__CATEGORIES__", json.dumps(_category_chips()))
-              .replace("__COMPANY__", json.dumps(HIDE_COMPANIES)))
+              .replace("__COMPANY__", json.dumps(HIDE_COMPANIES))
+              .replace("__STALE_UNSEEN__", str(STALE_UNSEEN_DAYS)).replace("__STALE_POSTED__", str(STALE_POSTED_DAYS)))
     payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")  # cannot close the script tag
     return script.replace("__DATA__", payload, 1) + _copy_jd_script()
 
@@ -7423,6 +7600,7 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
     a growing history doesn't bury what's actionable today.
     compact=True (the hosted page) ships rows as JSON and renders only the matching rows near the viewport; the
     default keeps every row in the markup for callers that read the rows from the HTML (the Resume dedup page)."""
+    q = [e for e in q if not hidden_handshake(e)]
     low_odds = load_low_odds()
     ats_by_company = {c["name"]: c.get("ats") for c in load_json(HOME / "config.json", {}).get("companies", [])}
 
@@ -7450,6 +7628,8 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
         role = html.escape(e["role"])
         if e.get("repost_count"):
             role += f' <span class="repost" title="repost of {html.escape(e.get("repost_of") or "?")}">repost x{e["repost_count"]}</span>'
+        if e.get("source") == "job-scout" and e.get("description_status") == "failed" and not closed:
+            role += f' <span class="nojd" title="{html.escape(NO_JD_TITLE)}">JD not read</span>'
         if e.get("sponsorship_status") == "OPT Only":
             _ev = html.escape(e.get("sponsorship_evidence") or "")
             role = f'<span class="optbadge" title="{_ev}">No H1B</span>' + role
@@ -7545,7 +7725,8 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
                     "posted_source": e.get("posted_source") or "",
                     "opt": int(e.get("sponsorship_status") == "OPT Only"), "spons": int(e.get("sponsorship_status") == "Blocked"),
                     "spring": int(is_spring(e)), "low_odds": int(bool(low_odds_entry(e.get("company"), low_odds))),
-                    "handshake": int(_from_handshake(e))}
+                    "handshake": int(_from_handshake(e)), "fit": fit_score(e, low_odds),
+                    "last_seen": (e.get("last_seen_live") or "")[:10] if e.get("source") == "job-scout" else ""}
         r.update({ROW_KEYS[k]: v for k, v in optional.items() if v})  # falsy fields left out to keep the data small
         return r
 
@@ -7587,16 +7768,10 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
     uns = [c for c in load_json(HOME / "unsupported.json", {}).get("companies", []) if c.get("name")]
     unsupported_html = ""
     if uns:
-        def uns_name(c):
-            name = html.escape(c["name"])
-            if not c.get("url"):
-                return name
-            return f'<a href="{html.escape(c["url"], quote=True)}" target="_blank" rel="noopener">{name}</a>'
-        items = "".join(f"<li>{uns_name(c)}<span>{html.escape(c.get('reason', ''))}</span></li>"
-                        for c in sorted(uns, key=lambda c: c["name"].lower()))
-        unsupported_html = (f'<details id="unsupported"><summary title="Employers this scout cannot read yet">Not covered ({len(uns)})</summary>'
-                            f'<div class="uns-panel"><p>Postings from these employers will not appear here. Check their sites directly.</p>'
-                            f'<ul>{items}</ul></div></details>')
+        # The full list, with a careers link per employer, search and filters, is its own page (not_covered_page.py)
+        unsupported_html = (f'<a id="unsupported" href="not_covered.html" target="_blank" rel="noopener" '
+                            f'title="Employers this scout cannot read yet, with a careers link for each">'
+                            f'Not covered ({len(uns):,})</a>')
 
     page = f"""<!doctype html>
 <html><head><meta charset="utf-8"><title>Jobs Tracker</title>
@@ -7616,6 +7791,8 @@ td.kw {{ color: #555; font-size: 0.85rem; }}
 td.salary {{ white-space: nowrap; }}
 span.hs-kind {{ color: #888; font-size: 0.75rem; }}
 span.repost {{ color: #b45309; font-weight: 600; font-size: 0.8rem; text-decoration: none; }}
+span.nojd, span.stale {{ color: #6b7280; font-weight: 600; font-size: 0.8rem; }}
+span.stale {{ margin-right: 4px; }}
 details {{ margin-bottom: 0.5rem; }}
 summary {{ cursor: pointer; font-weight: 600; padding: 4px 0; }}
 #filterBar {{ position: sticky; top: 0; background: #fafafa; padding: 0.6rem 0; margin-bottom: 0.5rem; z-index: 1; border-bottom: 1px solid #e3e3e3; display: flex; flex-direction: column; gap: 8px; }}
@@ -7642,15 +7819,8 @@ label.chip:has(input:checked) {{ background: #e6f0fb; border-color: #6aa5e0; }}
 tr.hidden-by-filter {{ display: none; }}
 .exp-filter {{ margin-top: 6px; font-size: 0.85rem; color: #333; }}
 .exp-filter select {{ padding: 3px 6px; font-size: 0.85rem; margin: 0 4px; }}
-#unsupported {{ margin: 0 0 0 auto; position: relative; order: 98; }}
-#unsupported summary {{ list-style: none; padding: 5px 14px; font-size: 0.9rem; font-weight: 400; cursor: pointer; border: 1px solid #999; border-radius: 999px; background: #fff; color: #555; }}
-#unsupported summary::-webkit-details-marker {{ display: none; }}
-#unsupported[open] summary {{ background: #f1f1f1; }}
-#unsupported .uns-panel {{ position: absolute; right: 0; top: 34px; width: 340px; max-height: 340px; overflow-y: auto; background: #fff; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.15); padding: 8px 12px; z-index: 5; font-size: 0.85rem; }}
-#unsupported .uns-panel p {{ margin: 0 0 6px; color: #666; font-size: 0.78rem; }}
-#unsupported .uns-panel ul {{ margin: 0; padding: 0; list-style: none; }}
-#unsupported .uns-panel li {{ display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-top: 1px solid #eee; }}
-#unsupported .uns-panel li span {{ color: #777; text-align: right; }}
+#unsupported {{ margin: 0 0 0 auto; order: 98; padding: 5px 14px; font-size: 0.9rem; border: 1px solid #999; border-radius: 999px; background: #fff; color: #555; text-decoration: none; }}
+#unsupported:hover {{ background: #f1f1f1; }}
 #expReset {{ order: 99; }}
 html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
 #filterBar {{ border: 1px solid #e3e3e3; border-radius: 10px; padding: 0.7rem 0.9rem; box-shadow: 0 1px 2px #0000000d; }}
@@ -7696,7 +7866,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
 <span class="lbl">Show</span>
 <label class="chip" id="optOnlyLbl" title="Show only roles that refuse employer sponsorship but do not exclude OPT or STEM OPT"><input type="checkbox" id="optOnlyBtn"> No H1B only</label>
 <label class="chip" id="springLbl" title="Filter Spring 2027 programs and spring, winter or off-cycle internships"><input type="checkbox" id="springBtn"> Spring only</label>
-<label class="chip" id="lowOddsLbl" title="Hide roles at companies listed in data/low_odds.json"><input type="checkbox" id="lowOddsBtn"> Hide low odds</label>
+<label class="chip" id="lowOddsLbl" title="Hide roles at companies listed in data/low_odds.json"><input type="checkbox" id="lowOddsBtn"> Hide low odds</label>{STALE_CHIP_HTML if compact else ""}
 </div>
 <div class="fb-row">
 <span class="lbl">Experience (years)</span>
@@ -7719,7 +7889,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
 <option value="inf" selected>any</option>
 </select>
 <label class="chip" title="Keep roles with no posting date"><input type="checkbox" id="dateIncludeNA" checked> include undated</label>
-<span id="pfMainBox"><span class="lbl sep">Platform</span><select id="pfMain"><option value="">all platforms</option>{''.join(f'<option value="{g}">{g}</option>' for g in PF_ORDER)}</select></span>
+{SORT_SELECT_HTML if compact else ""}<span id="pfMainBox"><span class="lbl sep">Platform</span><select id="pfMain"><option value="">all platforms</option>{''.join(f'<option value="{g}">{g}</option>' for g in PF_ORDER)}</select></span>
 </div>
 </div>
 <h2>New ({len(new_rows)})</h2>
@@ -8216,6 +8386,7 @@ def run(args):
 
 HANDSHAKE_SOURCE = "handshake-public"  # leads from handshake_feed.py: no board behind them, so never liveness-checked
 HANDSHAKE_OPEN = ("new", "opt_only", "auto_blocked")  # states nobody has acted on
+HIDE_HANDSHAKE_ON_PAGE = True  # school accounts get "Not authorized" on these; rows stay in queue.json (2026-12-13)
 
 
 def _from_handshake(e):
@@ -8235,6 +8406,13 @@ def handshake_target(e):
         return e["employer_url"], "company site"
     q = urllib.parse.quote_plus(f'{e.get("company", "")} careers {e.get("role", "")}'.strip())
     return f"https://duckduckgo.com/?q={q}", "web search"
+
+
+def hidden_handshake(e):
+    """Handshake rows stay off the pages unless their id is in handshake_allowed.json (confirmed openable)."""
+    if not (HIDE_HANDSHAKE_ON_PAGE and _from_handshake(e)):
+        return False
+    return str(e.get("id", "")).rpartition(":")[2] not in load_json(HOME / "handshake_allowed.json", [])
 
 
 RECRUITER_SOURCE = "recruiter-feed"  # leads from recruiter_feeds.py: no board behind them either

@@ -12,6 +12,7 @@ worker/.wrangler/
 docs/index.html
 docs/closed.json
 docs/filtered.json
+docs/not_covered.html
 
 # Cloudflare account cache holds the account email and id
 .wrangler/
