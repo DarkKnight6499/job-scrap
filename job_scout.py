@@ -1774,6 +1774,9 @@ def _workday_floor(text):
     return "+" in (text or "") and bool(_RELATIVE_DAYS_RE.search(text))
 
 
+UNDATED_SORT_LAG_DAYS = 3  # age unknown, so it sits below roles really posted in the last few days
+
+
 def floor_date(e):
     """The latest day an undated row can have been posted, when the board listed it as 30+ days old; "" otherwise.
     Used to sort and filter the row as old. It is a bound, so it is never shown or stored as the posting date."""
@@ -6404,7 +6407,8 @@ def cmd_queue(args):
             # no posted date: rank by when we first saw it instead of letting every undated
             # posting tie and fall through entirely to the keyword-count tiebreak
             try:
-                ordinal = date.fromisoformat(floor_date(e) or e.get("first_seen") or "").toordinal()
+                ordinal = (date.fromisoformat(floor_date(e)).toordinal() if floor_date(e)
+                           else date.fromisoformat(e.get("first_seen") or "").toordinal() - UNDATED_SORT_LAG_DAYS)
             except ValueError:
                 ordinal = 0
         # low-odds companies (data/low_odds.json) go after everything else, newest first among themselves
@@ -7169,7 +7173,8 @@ _COMPACT_SCRIPT = r"""
   var now = new Date(), TODAY = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   function daysAgo(iso) { return Math.round((TODAY - new Date(iso + 'T00:00:00')) / 86400000); }
   function dateKey(r) { return r[K.posted] || r[K.floor] || r[K.first_seen] || ''; }
-  function orderKey(r) { var k = dateKey(r); return k && k + (r[K.posted] ? '1' : '0'); }  // dated before undated on a day
+  function lagged(iso) { return new Date(Date.parse(iso) - 3 * 864e5).toISOString().slice(0, 10); }  // UNDATED_SORT_LAG_DAYS
+  function orderKey(r) { var k = dateKey(r); if (k && !r[K.posted] && !r[K.floor]) k = lagged(k); return k && k + (r[K.posted] ? '1' : '0'); }
   // Same relative label the full-markup page computes per row, against the viewer's own date.
   function prep(r) {
     var p = r[K.posted], n = p ? daysAgo(p) : NaN;
@@ -8158,8 +8163,10 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
     var trs = Array.prototype.slice.call(tbody.children);
     trs.sort(function(a, b) {{
       var ka = a.getAttribute('data-posted') || a.getAttribute('data-floor') || a.getAttribute('data-first-seen') || '';
+      if (ka && !a.getAttribute('data-posted') && !a.getAttribute('data-floor')) ka = new Date(Date.parse(ka) - 3 * 864e5).toISOString().slice(0, 10);
       if (ka) ka += a.getAttribute('data-posted') ? '1' : '0';
       var kb = b.getAttribute('data-posted') || b.getAttribute('data-floor') || b.getAttribute('data-first-seen') || '';
+      if (kb && !b.getAttribute('data-posted') && !b.getAttribute('data-floor')) kb = new Date(Date.parse(kb) - 3 * 864e5).toISOString().slice(0, 10);
       if (kb) kb += b.getAttribute('data-posted') ? '1' : '0';
       if (ka === kb) return 0;
       if (!ka) return 1;
