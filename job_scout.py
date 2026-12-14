@@ -36,6 +36,7 @@ topic is NOT stored here, see notify() below), state.json, queue.json.
 Override the data dir with JOB_SCOUT_HOME.
 """
 import argparse
+import collections
 import gzip
 import html
 import hashlib
@@ -6407,7 +6408,7 @@ def cmd_queue(args):
             except ValueError:
                 ordinal = 0
         # low-odds companies (data/low_odds.json) go after everything else, newest first among themselves
-        return (bool(low_odds_entry(e["company"], low_odds)), -ordinal, -len(e["kw_hits"]), e["company"])
+        return (bool(low_odds_entry(e["company"], low_odds)), -ordinal, not posted, -len(e["kw_hits"]), e["company"])
 
     q = sorted(q, key=sort_key)
     if args.json:
@@ -7136,7 +7137,7 @@ def fit_score(e, low_odds=None, today=None):
 
 SORT_SELECT_HTML = ('<span class="lbl sep">Sort</span><select id="sortBy" title="Best fit puts market, counterparty and '
                     'model risk, valuation, treasury/ALM and credit risk roles in the NY metro first">'
-                    '<option value="fit" selected>Best fit</option><option value="new">Newest</option></select>')
+                    '<option value="new" selected>Newest</option><option value="fit">Best fit</option></select>')
 # Compact page row fields: field name -> short JSON key, shared with the page script so both sides use names.
 ROW_KEYS = dict(html="h", state="c", jid="i", jdkey="k", exp="x", posted="p", floor="fl", first_seen="f", posted_source="ps",
                 opt="o", spons="b", spring="s", low_odds="lo", handshake="hs", platform="pf", fit="ft", last_seen="ls")
@@ -7168,6 +7169,7 @@ _COMPACT_SCRIPT = r"""
   var now = new Date(), TODAY = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   function daysAgo(iso) { return Math.round((TODAY - new Date(iso + 'T00:00:00')) / 86400000); }
   function dateKey(r) { return r[K.posted] || r[K.floor] || r[K.first_seen] || ''; }
+  function orderKey(r) { var k = dateKey(r); return k && k + (r[K.posted] ? '1' : '0'); }  // dated before undated on a day
   // Same relative label the full-markup page computes per row, against the viewer's own date.
   function prep(r) {
     var p = r[K.posted], n = p ? daysAgo(p) : NaN;
@@ -7192,7 +7194,7 @@ _COMPACT_SCRIPT = r"""
     });
   }
   function byDateDesc(a, b) {
-    var ka = dateKey(a), kb = dateKey(b);
+    var ka = orderKey(a), kb = orderKey(b);
     if (ka === kb) return 0;
     if (!ka) return 1;
     if (!kb) return -1;
@@ -7464,7 +7466,7 @@ _COMPACT_SCRIPT = r"""
       localStorage.setItem('jobScoutHideLowOdds', lowOddsBtn.checked ? '1' : '0');
       if (pfMain) localStorage.setItem('jobScoutPlatform', pfMain.value);
       if (staleBtn) localStorage.setItem('jobScoutHideStale', staleBtn.checked ? '1' : '0');
-      if (sortBy) localStorage.setItem('jobScoutSort', sortBy.value);
+      if (sortBy) localStorage.setItem('jobScoutSortV2', sortBy.value);
       localStorage.setItem('jobScoutCategoryTicks', JSON.stringify(ticked));
       hideBoxes.forEach(function(h) { localStorage.setItem(h.key, h.box.checked ? '1' : '0'); });
       localStorage.setItem('jobScoutMetroOnly', metro ? '1' : '0');
@@ -7491,7 +7493,7 @@ _COMPACT_SCRIPT = r"""
     lowOddsBtn.checked = localStorage.getItem('jobScoutHideLowOdds') === '1';
     if (pfMain) pfMain.value = localStorage.getItem('jobScoutPlatform') || '';
     if (staleBtn) staleBtn.checked = localStorage.getItem('jobScoutHideStale') !== '0';  // on unless turned off
-    if (sortBy && localStorage.getItem('jobScoutSort') === 'new') sortBy.value = 'new';
+    if (sortBy && localStorage.getItem('jobScoutSortV2') === 'fit') sortBy.value = 'fit';
     var savedTicks = JSON.parse(localStorage.getItem('jobScoutCategoryTicks') || '[]');
     checkboxes.forEach(function(cb) { cb.checked = savedTicks.indexOf(cb.dataset.catKey) !== -1; });
     hideBoxes.forEach(function(h) { h.box.checked = localStorage.getItem(h.key) === '1'; });
@@ -7583,6 +7585,31 @@ def _compact_script(data):
     return script.replace("__DATA__", payload, 1) + _copy_jd_script()
 
 
+BULK_DATE_MIN_ROWS, BULK_DATE_SHARE = 30, 0.8  # a board dating most of its roles one day has refreshed them
+
+
+def _mark_bulk_dates(q):
+    """Copies of rows with such a shared date, marked estimated for the page; queue.json keeps the source's date."""
+    days = {}
+    for e in q:
+        if e.get("posted") and e.get("state") in HANDSHAKE_OPEN and not e.get("closed_on") and not _is_lead(e):
+            days.setdefault(e["company"], collections.Counter())[e["posted"][:10]] += 1
+    bulk = {}
+    for company, counts in days.items():
+        day, n = counts.most_common(1)[0]
+        if sum(counts.values()) >= BULK_DATE_MIN_ROWS and n >= BULK_DATE_SHARE * sum(counts.values()):
+            bulk[company] = day
+    return [{**e, "posted_source": "approx"} if bulk.get(e.get("company")) == (e.get("posted") or "")[:10] != "" else e for e in q]
+
+
+def _first_seen_attr(e):
+    """A repost carries the date the role first appeared, shown in brackets after the posting age."""
+    seen = min((d[:10] for d in (e.get("lineage_first_seen"), e.get("first_seen")) if d), default="")
+    if not (e.get("reposted_on") and seen and seen < (e.get("posted") or "")[:10]):
+        return ""
+    return f' data-orig="{html.escape(seen[5:])}"'
+
+
 def _compact_html(row):
     """Row markup with the repeated fragments swapped for one control character each (invalid in HTML text anyway)."""
     row = _CONTROL_CHARS_RE.sub("", row)
@@ -7600,7 +7627,7 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
     a growing history doesn't bury what's actionable today.
     compact=True (the hosted page) ships rows as JSON and renders only the matching rows near the viewport; the
     default keeps every row in the markup for callers that read the rows from the HTML (the Resume dedup page)."""
-    q = [e for e in q if not hidden_handshake(e)]
+    q = _mark_bulk_dates([e for e in q if not hidden_handshake(e)])
     low_odds = load_low_odds()
     ats_by_company = {c["name"]: c.get("ats") for c in load_json(HOME / "config.json", {}).get("companies", [])}
 
@@ -7685,7 +7712,7 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
             f' data-posted="{html.escape(posted)}" data-first-seen="{html.escape(first_seen)}"'
             f' data-floor="{floor_date(e)}"'
             f' data-posted-source="{html.escape(e.get("posted_source") or "")}"{opt_data}>'
-            f'<td class="posted" title="{html.escape(posted_title)}">{html.escape(posted_label(e))}</td>'
+            f'<td class="posted" title="{html.escape(posted_title)}"{_first_seen_attr(e)}>{html.escape(posted_label(e))}</td>'
             f'<td>{html.escape(e["company"])}</td>'
             f'<td>{role_cell}</td>'
             f'{"" if closed else ACTIONS_TD}'
@@ -7786,6 +7813,7 @@ tr.today {{ background: #eaffea; font-weight: 600; }}
 tr.closed {{ color: #999; }}
 tr.closed a, tr.closed {{ text-decoration: line-through; }}
 td.posted {{ white-space: nowrap; }}
+td.posted[data-orig]::after {{ content: " (first seen " attr(data-orig) ")"; color: #6b7280; font-size: 0.8rem; }}
 .approx-marker {{ font-weight: 700; color: #b45309; }}
 td.kw {{ color: #555; font-size: 0.85rem; }}
 td.salary {{ white-space: nowrap; }}
@@ -8130,7 +8158,9 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
     var trs = Array.prototype.slice.call(tbody.children);
     trs.sort(function(a, b) {{
       var ka = a.getAttribute('data-posted') || a.getAttribute('data-floor') || a.getAttribute('data-first-seen') || '';
+      if (ka) ka += a.getAttribute('data-posted') ? '1' : '0';
       var kb = b.getAttribute('data-posted') || b.getAttribute('data-floor') || b.getAttribute('data-first-seen') || '';
+      if (kb) kb += b.getAttribute('data-posted') ? '1' : '0';
       if (ka === kb) return 0;
       if (!ka) return 1;
       if (!kb) return -1;
