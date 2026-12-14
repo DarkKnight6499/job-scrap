@@ -167,13 +167,37 @@ def test_laptop_description_repairs_a_failed_row_past_its_retry_limit(tmp_path, 
     assert row["description_status"] == "ok" and row["posted"] == "2026-12-02"
 
 
-def test_detail_targets_take_new_matches_then_recent_or_failed_rows():
+def test_detail_targets_take_new_matches_then_failed_then_recent_rows():
     def row(i, **k):
         return {"id": f"Citi:{i}", "company": "Citi", "state": "new", "first_seen": "2026-12-02", **k}
     rows = [row("recent"), row("old", first_seen="2026-11-01", posted="2026-10-30", posted_source="exact"), row("failed", first_seen="2026-11-01", description_status="failed"),
             row("sent"), row("closed", closed_on="2026-12-02"), row("applied", state="applied"), row("have")]
     got = wl.detail_targets("Citi", [{"id": "fresh"}], rows, {"have": {}}, {"Citi:sent": "x"})
-    assert [j["id"] for j in got] == ["fresh", "recent", "failed"]
+    assert [j["id"] for j in got] == ["fresh", "failed", "recent"]
+
+
+def test_failed_rows_fill_the_detail_cap_before_backfill_rows(monkeypatch):
+    monkeypatch.setattr(wl, "DETAIL_MAX", 3)
+
+    def row(i, day, **k):
+        return {"id": f"Citi:{i}", "company": "Citi", "state": "new", "first_seen": f"2026-12-{day:02d}", **k}
+    rows = [row(f"recent{d}", d) for d in range(5, 13)] + [row("failedA", 3, description_status="failed"),
+                                                           row("failedB", 9, description_status="failed")]
+    got = wl.detail_targets("Citi", [], rows, {}, {})
+    assert [j["id"] for j in got] == ["failedB", "failedA", "recent12"]
+
+
+def test_detail_reads_count_failures_and_empty_reads():
+    class Js:
+        def describe(self, c, job):
+            if job["id"] == "a":
+                raise RuntimeError("HTTP 429 challenge")
+            return ("" if job["id"] == "b" else "text", "", "")
+    tally = {}
+    got = wl.read_details(Js(), {}, [{"id": "a"}, {"id": "b"}, {"id": "c"}], wl.BoardGuard(), tally)
+    assert list(got) == ["c"] and tally["failed"] == 1 and tally["empty"] == 1
+    assert wl.describe_misses(tally) == " (1 failed, 1 empty, first: RuntimeError: HTTP 429 challenge)"
+    assert wl.describe_misses({"failed": 0, "empty": 0}) == ""
 
 
 def test_detail_reads_stop_once_the_board_is_dropped():
