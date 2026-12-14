@@ -48,8 +48,8 @@
   "changed": "2026-12-14"
  },
  "Capital One": {
-  "n": 499,
-  "sig": "0dbf8149c1e5",
+  "n": 2075,
+  "sig": "975528c68a0f",
   "checked": "2026-12-14",
   "changed": "2026-12-14"
  },
@@ -66,11 +66,11 @@
   "changed": "2026-12-14"
  },
  "Wells Fargo": {
-  "n": 1256,
-  "sig": "edeca1d57831",
+  "n": 1258,
+  "sig": "331863060cdb",
   "checked": "2026-12-14",
   "changed": "2026-12-14",
-  "live": 1256
+  "live": 1258
  },
  "RBC": {
   "n": 760,
@@ -79,10 +79,11 @@
   "changed": "2026-12-14"
  },
  "Barclays": {
-  "n": 18,
-  "sig": "59ae2bd99628",
+  "n": 500,
+  "sig": "6fe4efdce3c3",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 500
  },
  "MUFG": {
   "n": 720,
@@ -125,11 +126,11 @@
   "live": 208
  },
  "Blackstone": {
-  "n": 138,
-  "sig": "179c85914962",
+  "n": 137,
+  "sig": "9cb5aeb8e60b",
   "checked": "2026-12-14",
-  "changed": "2026-12-12",
-  "live": 138
+  "changed": "2026-12-14",
+  "live": 137
  },
  "Prudential": {
   "n": 277,
@@ -398,7 +399,8 @@
   "n": 223,
   "sig": "a5ea807e8ff9",
   "checked": "2026-12-14",
-  "changed": "2026-12-12"
+  "changed": "2026-12-12",
+  "live": 223
  },
  "Global X ETFs": {
   "n": 2,
@@ -500,11 +502,11 @@
   "live": 81
  },
  "AllianceBernstein": {
-  "n": 95,
-  "sig": "3ded0edac71c",
+  "n": 93,
+  "sig": "5a4503993909",
   "checked": "2026-12-14",
-  "changed": "2026-12-11",
-  "live": 95
+  "changed": "2026-12-14",
+  "live": 93
  },
  "MFS Investment Management": {
   "n": 42,
@@ -1014,11 +1016,11 @@
   "live": 25
  },
  "Allstate": {
-  "n": 401,
-  "sig": "c82c6c3c8215",
+  "n": 400,
+  "sig": "0279615b4cce",
   "checked": "2026-12-14",
   "changed": "2026-12-14",
-  "live": 401
+  "live": 400
  },
  "Cigna": {
   "n": 535,
@@ -1035,10 +1037,10 @@
  },
  "PayPal": {
   "n": 444,
-  "sig": "31790b59378e",
+  "sig": "507f3a1a1a00",
   "checked": "2026-12-14",
   "changed": "2026-12-14",
-  "live": 444
+  "live": 445
  },
  "Bain Capital (Private)": {
   "n": 40,
@@ -3313,10 +3315,11 @@
   "live": 1941
  },
  "FIS": {
-  "n": 486,
-  "sig": "6464cebfa5d6",
+  "n": 484,
+  "sig": "a9e93fabe00d",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 484
  },
  "Bristol Myers Squibb": {
   "n": 688,
@@ -3326,10 +3329,11 @@
   "live": 688
  },
  "MassMutual": {
-  "n": 25,
-  "sig": "818970789d5d",
+  "n": 62,
+  "sig": "f4b871765d64",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 62
  },
  "DWS Group": {
   "n": 86,
@@ -3467,10 +3471,11 @@
   "live": 361
  },
  "Carrier": {
-  "n": 73,
-  "sig": "c033d83d6849",
+  "n": 840,
+  "sig": "dc70bace075a",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 840
  },
  "CNA Financial": {
   "n": 92,
@@ -3578,10 +3583,11 @@
   "live": 79
  },
  "Equifax": {
-  "n": 33,
-  "sig": "5180cd2cd298",
+  "n": 167,
+  "sig": "09fe4a8b89f6",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 167
  },
  "Regeneron": {
   "n": 704,
@@ -3618,10 +3624,11 @@
   "live": 30
  },
  "Fiserv": {
-  "n": 457,
-  "sig": "638e8fd141bf",
+  "n": 456,
+  "sig": "92dc2823f326",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 456
  },
  "Workiva": {
   "n": 79,
@@ -3731,10 +3738,11 @@
   "live": 71
  },
  "Crowe": {
-  "n": 54,
-  "sig": "b228224b1624",
+  "n": 161,
+  "sig": "e3b4d272e0ba",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 161
  },
  "Newrez": {
   "n": 9,
@@ -3743,16 +3751,18 @@
   "changed": "2026-12-14"
  },
  "Merck": {
-  "n": 529,
-  "sig": "7b2bf9a17702",
+  "n": 752,
+  "sig": "c77ccde1c4e6",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 752
  },
  "Labcorp": {
-  "n": 39,
-  "sig": "158aa76b450a",
+  "n": 1671,
+  "sig": "590d23f93e4c",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 1671
  },
  "GE HealthCare": {
   "n": 1074,
@@ -4623,10 +4633,11 @@
   "live": 116
  },
  "Cisco": {
-  "n": 1444,
-  "sig": "675a923ec1b9",
+  "n": 1457,
+  "sig": "a1656bd0e075",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 1458
  },
  "KLA": {
   "n": 1224,
