@@ -13,6 +13,7 @@ certified H-1B LCAs across all titles: boutique up to 50, mid up to 300, large a
     python lca_sponsors.py build [--fy FY2026 FY2025] [--max-total 300]      # same, downloading the files from dol.gov
     python lca_sponsors.py names [--region all] [--shard 3/10] > names.txt   # ranked new employers for discover_boards.py
     python lca_sponsors.py verify discover.log                                # fetch each discovered board, print titles to check the match
+    python lca_sponsors.py filers --files lca_raw/LCA_*.csv.gz               # every employer's H-1B counts -> data/h1b_filers.json
 
 Run "build" where the files are: dol.gov refuses GitHub runners and this repo's cloud sessions (403). The Dec 2026 run used the
 selected-column extracts on branch raw-lca (lca_raw/: LCA FY2024 Q4, FY2025 Q1 to Q4, FY2026 Q3; PERM FY2025 Q4), which have
@@ -21,6 +22,7 @@ no worksite county, trade name or wage level, so NYC metro is matched on city na
 which runs "names", discover_boards.py and "verify" on a runner and commits the reports back to the branch.
 """
 import argparse
+import bisect
 import collections
 import datetime
 import json
@@ -36,6 +38,9 @@ CONFIG = HERE / "data" / "config.json"
 UNSUPPORTED = HERE / "data" / "unsupported.json"
 MERGED = HERE / "data" / "merged_employers.json"
 OUT = HERE / "data" / "lca_candidates.json"
+FILERS = HERE / "data" / "h1b_filers.json"
+FILER_MIN_TOTAL = 10  # an employer with no finance-title filing is kept only from this many certified H-1B LCAs
+FILER_PREFIX_MIN = 6  # entity variants ('capitaloneservices') join a name ('capitalone') when the shorter has this many letters
 CACHE = HERE / "lca_cache"  # downloaded xlsx files; gitignored
 URL = "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_{fy}_{q}.xlsx"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
@@ -124,6 +129,8 @@ BRANDS = [(re.compile(p, re.I), b) for p, b in [
     (r"^bread financial\b", "bread"), (r"^aegon\b", "aegon"), (r"^dws\b", "dws"), (r"^ares\b", "ares"), (r"^bunge\b", "bunge"),
     (r"\bberkley insurance\b|\bw\.? ?r\.? berkley\b", "berkley"), (r"^erie (indemnity|insurance)\b", "erie"),
     (r"^hippo (insurance|employee services|enterprises)\b", "hippo"), (r"^tpg\b", "tpg"), (r"\boriental bank\b|\bofg bancorp\b", "ofg"),
+    (r"\bernst\s+(and\s+)?young\b|^ey\b", "ey"), (r"\bjones lang lasalle\b|^jll\b", "jll"), (r"^lowe'?s\b", "lowes"),
+    (r"\bmoody'?s\b", "moodys"), (r"\brutgers\b", "rutgers"), (r"\bmerck sharp\b|^merck( and co)?\b", "merck"),
     (r"\bcredit suisse\b", "ubs"), (r"\bice (clear|ngx|futures|data|mortgage)\b", "ice"), (r"\bnasdaq\b|^adenza\b", "nasdaq"),
 ]]
 GENERIC = set("""llc lp llp inc incorporated corp corporation co company ltd limited na n a plc pllc pc gp the of and usa u s us
@@ -373,6 +380,90 @@ def build(a):
     print(f"wrote {OUT.name}: {len(out)} employers {dict(sorted(c.items()))}", file=sys.stderr)
 
 
+def finance_title(title, soc):
+    """A finance, risk or quant title for any employer: the employer's NAICS is ignored here, so holding companies
+    (JPMorgan Chase files as 551112) and consultancies count. Same title rules as build() otherwise."""
+    t = TITLE_JUNK.sub("", str(title or "")).strip()
+    if DROP_TITLE.search(t):
+        return False
+    return bool(STRONG.search(t) or BROAD.search(t) or str(soc or "").startswith(TARGET_SOC))
+
+
+def filers(a):
+    """Every employer's certified H-1B LCAs, all titles and finance titles, by core name: data/h1b_filers.json.
+    The queue page tags rows at employers with finance-title filings. Unlike build(), no NAICS filter."""
+    total, fin, seen, sources, dates = collections.Counter(), collections.Counter(), set(), [], []
+    picks = sorted((file_label(f, i) for i, f in enumerate(a.files)), key=lambda x: (x[2], x[1]), reverse=True)
+    for path, q, fy in picks:
+        n = 0
+        for r in rows(path):
+            case = r.get("CASE_NUMBER")
+            if not case or case in seen:
+                continue
+            seen.add(case)
+            if str(r.get("CASE_STATUS", "")).strip().lower() != "certified" or str(r.get("VISA_CLASS", "")).strip() != "H-1B":
+                continue
+            key = core(r.get("EMPLOYER_NAME"))
+            if not key:
+                continue
+            n += 1
+            total[key] += 1
+            fin[key] += finance_title(r.get("JOB_TITLE"), r.get("SOC_CODE"))
+            d = r.get("DECISION_DATE")
+            dates.append(d.date().isoformat() if hasattr(d, "date") else str(d or "")[:10])
+        sources.append({"file": path.name, "fiscal_year": fy, "quarter_file": q, "certified_h1b": n})
+        print(f"{path.name}: {n} certified H-1B rows", file=sys.stderr)
+    dates = sorted(d for d in dates if re.match(r"\d{4}-\d\d-\d\d$", d))
+    out = {
+        "note": "Certified H-1B LCAs per employer core name (lca_sponsors.core), from DOL OFLC disclosure data: "
+                "[all titles, finance/risk/quant titles]. Kept when a finance title was filed or the total reaches "
+                f"{FILER_MIN_TOTAL}. Built by: python lca_sponsors.py filers --files LCA_*.csv.gz",
+        "generated": datetime.date.today().isoformat(),
+        "window": [dates[0][:7], dates[-1][:7]] if dates else [],
+        "sources": sources,
+        "employers": {k: [total[k], fin[k]] for k in sorted(total) if fin[k] or total[k] >= FILER_MIN_TOTAL},
+    }
+    Path(a.out).write_text(json.dumps(out, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"{len(out['employers'])} employers, window {out['window']} -> {a.out}", file=sys.stderr)
+
+
+class FilerIndex:
+    """Looks up a company name in data/h1b_filers.json. A name matches its own core and the entity variants that
+    extend it or that it extends ('Capital One' -> capitaloneservices + capitalonenationalassociation), summed."""
+
+    def __init__(self, employers):
+        self.emp = employers or {}
+        self.keys = sorted(self.emp)
+        self.memo = {}
+
+    @classmethod
+    def load(cls, path=None):
+        try:
+            data = json.loads(Path(path or FILERS).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return cls({}), {}
+        return cls(data.get("employers") if isinstance(data, dict) else {}), data if isinstance(data, dict) else {}
+
+    def counts(self, name):
+        """(all-title LCAs, finance-title LCAs), or None when no filing is on record."""
+        if name in self.memo:
+            return self.memo[name]
+        k = core(name)
+        hits = set()
+        if k:
+            if k in self.emp:
+                hits.add(k)
+            if len(k) >= FILER_PREFIX_MIN:
+                hits.update(k[:i] for i in range(FILER_PREFIX_MIN, len(k)) if k[:i] in self.emp)
+                i = bisect.bisect_left(self.keys, k)
+                while i < len(self.keys) and self.keys[i].startswith(k):
+                    hits.add(self.keys[i])
+                    i += 1
+        got = (sum(self.emp[h][0] for h in hits), sum(self.emp[h][1] for h in hits)) if hits else None
+        self.memo[name] = got
+        return got
+
+
 def names(a):
     data = json.loads(OUT.read_text(encoding="utf-8"))
     sel = [e for e in data["employers"] if e["status"] == "new" and (a.region == "all" or e["region"] == a.region)]
@@ -426,8 +517,11 @@ def main():
     n.add_argument("--shard", help="i/n: keep names at positions i, i+n, i+2n ... (0-based)")
     v = sub.add_parser("verify")
     v.add_argument("log")
+    f = sub.add_parser("filers", help="all employers' certified H-1B LCAs by core name -> data/h1b_filers.json")
+    f.add_argument("--files", nargs="+", required=True, help="LCA disclosure files (csv, csv.gz or xlsx)")
+    f.add_argument("--out", default=str(FILERS))
     a = ap.parse_args()
-    {"build": build, "names": names, "verify": verify}[a.cmd](a)
+    {"build": build, "names": names, "verify": verify, "filers": filers}[a.cmd](a)
 
 
 if __name__ == "__main__":

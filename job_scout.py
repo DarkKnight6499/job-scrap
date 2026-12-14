@@ -7076,6 +7076,8 @@ STALE_UNSEEN_DAYS = 7
 STALE_POSTED_DAYS = 365
 STALE_CHIP_HTML = ('<label class="chip" id="staleLbl" title="Leave out board rows not seen live for 7+ days and roles '
                    'posted over a year ago that are still listed"><input type="checkbox" id="staleBtn" checked> Hide stale</label>')
+H1B_CHIP_HTML = ('<label class="chip" id="h1bLbl" title="Show only roles at employers with certified H-1B filings for finance, '
+                 'risk or quant titles in DOL data, plus postings that say they sponsor"><input type="checkbox" id="h1bBtn"> H-1B filers only</label>')
 NO_JD_TITLE = "The description could not be read, so sponsorship, experience and salary were not checked"
 # Best-fit sort: a rough 1-100 score from the title, location, experience, sponsorship and age, so the roles the
 # search is for (market and counterparty risk, model validation, valuation, treasury/ALM/FTP, credit risk, stress
@@ -7140,7 +7142,7 @@ SORT_SELECT_HTML = ('<span class="lbl sep">Sort</span><select id="sortBy" title=
                     '<option value="new" selected>Newest</option><option value="fit">Best fit</option></select>')
 # Compact page row fields: field name -> short JSON key, shared with the page script so both sides use names.
 ROW_KEYS = dict(html="h", state="c", jid="i", jdkey="k", exp="x", posted="p", floor="fl", first_seen="f", posted_source="ps",
-                opt="o", spons="b", spring="s", low_odds="lo", handshake="hs", platform="pf", fit="ft", last_seen="ls")
+                opt="o", spons="b", spring="s", low_odds="lo", handshake="hs", platform="pf", fit="ft", last_seen="ls", h1b="hb")
 # Markup repeated on every row, sent once and swapped back in by the page script (keeps rows.json small).
 ROW_FRAGMENTS = [ACTIONS_TD, ' target="_blank" rel="noopener"', '<td class="posted" title="'] + \
                 [html.escape(t) + '">' for t in POSTED_TITLES.values()]
@@ -7327,6 +7329,7 @@ _COMPACT_SCRIPT = r"""
   var lowOddsBtn = document.getElementById('lowOddsBtn');
   var pfMain = document.getElementById('pfMain');
   var staleBtn = document.getElementById('staleBtn');
+  var h1bBtn = document.getElementById('h1bBtn');
   var sortBy = document.getElementById('sortBy');
   function resort() {
     var cmp = sortBy && sortBy.value === 'new' ? byDateDesc : byFitDesc;
@@ -7437,6 +7440,7 @@ _COMPACT_SCRIPT = r"""
         if (springMode !== 'all' && (r[K.spring] === 1) !== (springMode === 'only')) return;
         if (lowOddsBtn.checked && r[K.low_odds] === 1) return;
         if (staleBtn && staleBtn.checked && (r._unseen || r._old)) return;
+        if (h1bBtn && h1bBtn.checked && r[K.h1b] !== 1) return;
         pfCounts[r[K.platform]] = (pfCounts[r[K.platform]] || 0) + 1; pfTotal++;  // platform counts follow the other filters
         if (pf && r[K.platform] !== pf) return;
         shown++; any = true;
@@ -7452,7 +7456,7 @@ _COMPACT_SCRIPT = r"""
     if (pfMain) Array.prototype.forEach.call(pfMain.options, function(o) {
       o.textContent = (o.value || 'all platforms') + ' (' + (o.value ? pfCounts[o.value] || 0 : pfTotal) + ')';
     });
-    countEl.textContent = (raw || expActive || dActive || optMode !== 'all' || springMode !== 'all' || lowOddsBtn.checked || pf) ? ('showing ' + shown + ' of ' + TOTAL) : '';
+    countEl.textContent = (raw || expActive || dActive || optMode !== 'all' || springMode !== 'all' || lowOddsBtn.checked || pf || (h1bBtn && h1bBtn.checked)) ? ('showing ' + shown + ' of ' + TOTAL) : '';
     try {
       localStorage.setItem('jobScoutFilter', box.value);
       localStorage.setItem('jobScoutExpMin', expMin.value);
@@ -7466,6 +7470,7 @@ _COMPACT_SCRIPT = r"""
       localStorage.setItem('jobScoutHideLowOdds', lowOddsBtn.checked ? '1' : '0');
       if (pfMain) localStorage.setItem('jobScoutPlatform', pfMain.value);
       if (staleBtn) localStorage.setItem('jobScoutHideStale', staleBtn.checked ? '1' : '0');
+      if (h1bBtn) localStorage.setItem('jobScoutH1bOnly', h1bBtn.checked ? '1' : '0');
       if (sortBy) localStorage.setItem('jobScoutSortV2', sortBy.value);
       localStorage.setItem('jobScoutCategoryTicks', JSON.stringify(ticked));
       hideBoxes.forEach(function(h) { localStorage.setItem(h.key, h.box.checked ? '1' : '0'); });
@@ -7493,6 +7498,7 @@ _COMPACT_SCRIPT = r"""
     lowOddsBtn.checked = localStorage.getItem('jobScoutHideLowOdds') === '1';
     if (pfMain) pfMain.value = localStorage.getItem('jobScoutPlatform') || '';
     if (staleBtn) staleBtn.checked = localStorage.getItem('jobScoutHideStale') !== '0';  // on unless turned off
+    if (h1bBtn) h1bBtn.checked = localStorage.getItem('jobScoutH1bOnly') === '1';
     if (sortBy && localStorage.getItem('jobScoutSortV2') === 'fit') sortBy.value = 'fit';
     var savedTicks = JSON.parse(localStorage.getItem('jobScoutCategoryTicks') || '[]');
     checkboxes.forEach(function(cb) { cb.checked = savedTicks.indexOf(cb.dataset.catKey) !== -1; });
@@ -7514,6 +7520,7 @@ _COMPACT_SCRIPT = r"""
     setSpring('all');
     lowOddsBtn.checked = false;
     if (staleBtn) staleBtn.checked = true;  // back to the default
+    if (h1bBtn) h1bBtn.checked = false;
     if (pfMain) pfMain.value = '';
     checkboxes.forEach(function(cb) { cb.checked = false; });
     hideBoxes.forEach(function(h) { h.box.checked = false; });
@@ -7522,7 +7529,7 @@ _COMPACT_SCRIPT = r"""
   });
   optBtn.addEventListener('change', function() { setOpt(optBtn.checked ? 'no' : 'all'); applyNow(); });
   springBtn.addEventListener('change', function() { setSpring(springBtn.checked ? 'only' : 'all'); applyNow(); });
-  [lowOddsBtn, staleBtn, pfMain, expMin, expMax, expIncludeNA, dateMin, dateMax, dateIncludeNA, metroBox].concat(checkboxes, hideBoxes.map(function(h) { return h.box; }))
+  [lowOddsBtn, staleBtn, h1bBtn, pfMain, expMin, expMax, expIncludeNA, dateMin, dateMax, dateIncludeNA, metroBox].concat(checkboxes, hideBoxes.map(function(h) { return h.box; }))
     .forEach(function(el) { if (el) el.addEventListener('change', applyNow); });
   searchBtn.addEventListener('click', applyNow);
   box.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); applyNow(); } });
@@ -7630,6 +7637,15 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
     q = _mark_bulk_dates([e for e in q if not hidden_handshake(e)])
     low_odds = load_low_odds()
     ats_by_company = {c["name"]: c.get("ats") for c in load_json(HOME / "config.json", {}).get("companies", [])}
+    from lca_sponsors import FilerIndex
+    filers, filer_meta = FilerIndex.load(HOME / "h1b_filers.json")
+    window = " to ".join(filer_meta.get("window") or []) or "recent years"
+
+    def h1b_filed(e):
+        """(all-title, finance-title) H-1B LCAs at the row's employer when it filed for finance titles, unless the
+        posting itself refuses sponsorship."""
+        got = filers.counts(e.get("company")) if e.get("sponsorship_status") != "OPT Only" else None
+        return got if got and got[1] else None
 
     def is_spring(e):
         return bool(_SPRING_2027_RE.search(e.get("role") or "") or is_off_cycle_internship(e.get("role")))
@@ -7660,6 +7676,11 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
         if e.get("sponsorship_status") == "OPT Only":
             _ev = html.escape(e.get("sponsorship_evidence") or "")
             role = f'<span class="optbadge" title="{_ev}">No H1B</span>' + role
+        filed = h1b_filed(e)
+        if filed:
+            _t = (f"{filed[1]:,} certified H-1B filings for finance, risk or quant titles ({filed[0]:,} in all titles) "
+                  f"in DOL disclosure data, {window}. A past filing, not a promise for this role.")
+            role = f'<span class="h1bbadge" title="{html.escape(_t)}">H-1B filer</span>' + role
         if low:
             role = f'<span class="lowodds" title="{html.escape(low_odds_title(low))}">Low odds</span>' + role
         opens = ""  # the href stays the row's identity for the page scripts; a click opens the employer's posting
@@ -7753,7 +7774,8 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
                     "opt": int(e.get("sponsorship_status") == "OPT Only"), "spons": int(e.get("sponsorship_status") == "Blocked"),
                     "spring": int(is_spring(e)), "low_odds": int(bool(low_odds_entry(e.get("company"), low_odds))),
                     "handshake": int(_from_handshake(e)), "fit": fit_score(e, low_odds),
-                    "last_seen": (e.get("last_seen_live") or "")[:10] if e.get("source") == "job-scout" else ""}
+                    "last_seen": (e.get("last_seen_live") or "")[:10] if e.get("source") == "job-scout" else "",
+                    "h1b": int(bool(h1b_filed(e)) or e.get("sponsorship_status") == "Allowed")}
         r.update({ROW_KEYS[k]: v for k, v in optional.items() if v})  # falsy fields left out to keep the data small
         return r
 
@@ -7833,6 +7855,7 @@ summary {{ cursor: pointer; font-weight: 600; padding: 4px 0; }}
 #lowOddsLbl {{ color: #92400e; border-color: #f59e0b; }}
 #lowOddsLbl:has(input:checked) {{ background: #fde9c4; border-color: #d97706; }}
 .lowodds {{ font-size: 0.7rem; color: #3b2600; background: #f59e0b; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }}
+.h1bbadge {{ font-size: 0.7rem; color: #fff; background: #1f7a4d; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; white-space: nowrap; }}
 .optbadge {{ font-size: 0.7rem; color: #fff; background: #c0392b; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }}
 #expReset {{ margin-left: auto; color: #555; }}
 .fb-row {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }}
@@ -7894,7 +7917,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
 <span class="lbl">Show</span>
 <label class="chip" id="optOnlyLbl" title="Show only roles that refuse employer sponsorship but do not exclude OPT or STEM OPT"><input type="checkbox" id="optOnlyBtn"> No H1B only</label>
 <label class="chip" id="springLbl" title="Filter Spring 2027 programs and spring, winter or off-cycle internships"><input type="checkbox" id="springBtn"> Spring only</label>
-<label class="chip" id="lowOddsLbl" title="Hide roles at companies listed in data/low_odds.json"><input type="checkbox" id="lowOddsBtn"> Hide low odds</label>{STALE_CHIP_HTML if compact else ""}
+<label class="chip" id="lowOddsLbl" title="Hide roles at companies listed in data/low_odds.json"><input type="checkbox" id="lowOddsBtn"> Hide low odds</label>{STALE_CHIP_HTML + H1B_CHIP_HTML if compact else ""}
 </div>
 <div class="fb-row">
 <span class="lbl">Experience (years)</span>
