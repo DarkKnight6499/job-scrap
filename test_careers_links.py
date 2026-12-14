@@ -74,3 +74,17 @@ def test_sitemap_without_careers_page_keeps_home():
     pages = {"https://acme.com/": "<p>Hi</p>",
              "https://acme.com/sitemap.xml": "<urlset><url><loc>https://acme.com/portfolio</loc></url></urlset>"}
     assert cl.find_careers("https://acme.com/", fake(pages)) == ("https://acme.com/", "site")
+
+
+def test_sitemap_blog_posts_about_jobs_do_not_count():
+    pages = {"https://acme.com/": "<p>Hi</p>",
+             "https://acme.com/sitemap.xml": "<urlset>"
+             "<url><loc>https://acme.com/2024/06/jobs-report-fed/</loc></url>"
+             "<url><loc>https://acme.com/news/acme-announces-hiring-of-cfo/</loc></url>"
+             "<url><loc>https://acme.com/team/robert-job-cfa/</loc></url>"
+             "<url><loc>https://acme.com/blog/job-loss-checklist</loc></url></urlset>"}
+    assert cl.find_careers("https://acme.com/", fake(pages)) == ("https://acme.com/", "site")
+    ok = {"https://acme.com/": "<p>Hi</p>",
+          "https://acme.com/sitemap.xml": "<urlset><url><loc>https://acme.com/careers.html</loc></url></urlset>",
+          "https://acme.com/careers.html": "<p>Roles</p>"}
+    assert cl.find_careers("https://acme.com/", fake(ok)) == ("https://acme.com/careers.html", "careers")

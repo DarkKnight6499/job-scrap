@@ -43,6 +43,13 @@ GUESS_PATHS = ("/careers", "/careers/", "/about/careers", "/about-us/careers", "
                "/employment", "/career", "/careers.html", "/join", "/work-with-us")
 SITEMAPS = ("/sitemap.xml", "/sitemap_index.xml", "/wp-sitemap.xml")
 MAX_CHILD_SITEMAPS = 4
+# A sitemap page counts only when its last path part is itself a careers name ("careers", "join-us", "careers-at-acme"),
+# at most two levels down and not under a blog or news section. Blog posts that mention jobs or hiring never count.
+SITEMAP_PAGE = re.compile(r"^(careers?\d?|jobs?|join([-_](us|our[-_]team|the[-_]team))?|employment|work[-_](with|for)[-_]us|"
+                          r"open[-_](positions|roles)|vacancies|job[-_]openings|careers?[-_][a-z0-9-]{1,25}|"
+                          r"[a-z0-9-]{1,20}[-_]careers?)(\.html?|\.php)?$", re.I)
+SITEMAP_NOT = re.compile(r"/(blog|news|insights?|stories|story|articles?|press|publications?|podcasts?|videos?|"
+                         r"posts?|media|thoughts?|research|team|people|portfolio|\d{4})/", re.I)
 PAGE_WORDS = re.compile(r"career|job opening|open position|join (our|the) team|employment opportunit|apply", re.I)
 
 
@@ -112,8 +119,12 @@ def sitemap_careers(home, fetch):
                 pages += sitemap_urls(fetch(c)[1])[0]
         if pages:
             break
-    hits = [u for u in pages if u.startswith("http") and same_site(home, u) and not SKIP.search(u)
-            and PATH_WORDS.search(urllib.parse.urlsplit(u).path) and not is_root(u)]
+    def careers_page(u):
+        path = urllib.parse.urlsplit(u).path
+        parts = [x for x in path.split("/") if x]
+        return 1 <= len(parts) <= 2 and bool(SITEMAP_PAGE.match(parts[-1])) and not SITEMAP_NOT.search(path + "/")
+
+    hits = [u for u in pages if u.startswith("http") and same_site(home, u) and not SKIP.search(u) and careers_page(u)]
     return sorted(set(hits), key=lambda u: (len(urllib.parse.urlsplit(u).path.strip("/").split("/")), len(u)))
 
 
