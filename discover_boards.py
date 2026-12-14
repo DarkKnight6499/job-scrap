@@ -13,6 +13,7 @@ company name, so those rows print "verify".
     py -3 discover_boards.py --from-cfa               # employers in data/cfa_candidates.json (cfa_candidates.py output)
     py -3 discover_boards.py --from-file names.txt    # one name per line
     py -3 discover_boards.py --from-handshake [--sponsors-only]   # data/handshake_candidates.json, with each employer's website
+    py -3 discover_boards.py --from-handshake --shard 0/12        # one of 12 parallel slices (handshake-boards workflow)
     add --write to append hits to data/config.json (indent=1, UTF-8)
 Companies on Taleo, UKG, ADP or custom sites print "no board found"; check them by hand.
 """
@@ -270,6 +271,7 @@ def main():
     ap.add_argument("--from-file")
     ap.add_argument("--from-handshake", action="store_true", help="employers in data/handshake_candidates.json, sponsors first")
     ap.add_argument("--sponsors-only", action="store_true", help="with --from-handshake, only the Not covered H-1B sponsors")
+    ap.add_argument("--shard", help='"i/n": probe only every n-th name starting at i, for parallel runner jobs')
     ap.add_argument("--retry", action="store_true", help="re-probe companies logged as tried within the retry window")
     ap.add_argument("--write", action="store_true", help="append hits to data/config.json (skips NAME MISMATCH and Workday)")
     ap.add_argument("--workday", action="store_true", help="with --write, also write Workday hits (site name needs a manual check)")
@@ -301,6 +303,9 @@ def main():
         return (today - datetime.date.fromisoformat(e["date"])).days < RETRY_AFTER_DAYS
 
     todo = [n for n in dict.fromkeys(names) if norm(n) not in have and (a.retry or not recently_tried(n))]
+    if a.shard:
+        i, n_shards = (int(x) for x in a.shard.split("/"))
+        todo = todo[i::n_shards]
     print(f"{len(todo)} to probe, {len(set(names)) - len(todo)} skipped (in config, tried within {RETRY_AFTER_DAYS} days)", file=sys.stderr)
     add = []
 
