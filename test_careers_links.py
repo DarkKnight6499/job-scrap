@@ -55,3 +55,22 @@ def test_merge_reads_link_lines(tmp_path, monkeypatch):
 def test_investment_opportunities_link_is_not_careers():
     page = '<a href="/solutions/">Opportunities</a><a href="/how-opportunities-are-made">Our approach</a>'
     assert cl.career_links("https://fund.com/", page) == []
+
+
+def test_sitemap_finds_careers_page_on_a_script_built_site():
+    pages = {"https://acme.com/": "<div id=root></div>",
+             "https://acme.com/robots.txt": "User-agent: *\nSitemap: https://acme.com/sitemap-index.xml\n",
+             "https://acme.com/sitemap-index.xml": "<sitemapindex><sitemap><loc>https://acme.com/image-sitemap.xml</loc>"
+                                                   "</sitemap><sitemap><loc>https://acme.com/page-sitemap.xml</loc>"
+                                                   "</sitemap></sitemapindex>",
+             "https://acme.com/page-sitemap.xml": "<urlset><url><loc>https://acme.com/team</loc></url>"
+                                                  "<url><loc>https://acme.com/about/careers-at-acme</loc></url>"
+                                                  "<url><loc>https://other.com/careers</loc></url></urlset>",
+             "https://acme.com/about/careers-at-acme": "<h1>Work here</h1>"}
+    assert cl.find_careers("https://acme.com/", fake(pages)) == ("https://acme.com/about/careers-at-acme", "careers")
+
+
+def test_sitemap_without_careers_page_keeps_home():
+    pages = {"https://acme.com/": "<p>Hi</p>",
+             "https://acme.com/sitemap.xml": "<urlset><url><loc>https://acme.com/portfolio</loc></url></urlset>"}
+    assert cl.find_careers("https://acme.com/", fake(pages)) == ("https://acme.com/", "site")

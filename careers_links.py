@@ -16,6 +16,7 @@ Wikidata), data/lca_employer_domains.json (H-1B filing email domains) and data/g
     python careers_links.py merge find-*.log                       # write data/not_covered_links.json
 """
 import argparse
+import html
 import json
 import re
 import sys
@@ -39,7 +40,9 @@ TEXT_WORDS = re.compile(r"career|\bjobs?\b|join (us|our team|the team)|employmen
 SKIP = re.compile(r"\.(pdf|jpe?g|png|docx?)$|mailto:|tel:|linkedin\.com|facebook\.com|twitter\.com|x\.com/|instagram\.com|"
                   r"youtube\.com|glassdoor\.|indeed\.com", re.I)
 GUESS_PATHS = ("/careers", "/careers/", "/about/careers", "/about-us/careers", "/company/careers", "/jobs", "/join-us",
-               "/employment")
+               "/employment", "/career", "/careers.html", "/join", "/work-with-us")
+SITEMAPS = ("/sitemap.xml", "/sitemap_index.xml", "/wp-sitemap.xml")
+MAX_CHILD_SITEMAPS = 4
 PAGE_WORDS = re.compile(r"career|job opening|open position|join (our|the) team|employment opportunit|apply", re.I)
 
 
@@ -80,6 +83,40 @@ def career_links(base, page):
     return own + other
 
 
+def sitemap_urls(xml):
+    """(page urls, child sitemap urls) listed in a sitemap."""
+    locs = [html.unescape(u.strip()) for u in re.findall(r"<loc>\s*(.*?)\s*</loc>", xml or "", re.I | re.S)]
+    if re.search(r"<sitemapindex", xml or "", re.I):
+        return [], locs
+    return locs, []
+
+
+def sitemap_careers(home, fetch):
+    """The site's own careers page named in its sitemap (or the sitemaps robots.txt points to), shortest path first."""
+    maps = [urllib.parse.urljoin(home, m) for m in SITEMAPS]
+    _, robots = fetch(urllib.parse.urljoin(home, "/robots.txt"))
+    maps = [m.strip() for m in re.findall(r"(?im)^\s*sitemap:\s*(\S+)", robots or "")] + maps
+    pages, seen = [], set()
+    for m in maps:
+        if m in seen or len(seen) >= len(SITEMAPS) + MAX_CHILD_SITEMAPS + 2:
+            continue
+        seen.add(m)
+        _, xml = fetch(m)
+        locs, children = sitemap_urls(xml)
+        pages += locs
+        # page and post sitemaps hold the careers page; skip product, image and tag maps
+        children = sorted(children, key=lambda c: (not re.search(r"page|main|site", c, re.I), len(c)))
+        for c in children[:MAX_CHILD_SITEMAPS]:
+            if c not in seen:
+                seen.add(c)
+                pages += sitemap_urls(fetch(c)[1])[0]
+        if pages:
+            break
+    hits = [u for u in pages if u.startswith("http") and same_site(home, u) and not SKIP.search(u)
+            and PATH_WORDS.search(urllib.parse.urlsplit(u).path) and not is_root(u)]
+    return sorted(set(hits), key=lambda u: (len(urllib.parse.urlsplit(u).path.strip("/").split("/")), len(u)))
+
+
 def find_careers(home, fetch):
     """(url, kind) for one website. fetch(url) -> (final_url, html or '')."""
     if not is_root(home):
@@ -95,6 +132,10 @@ def find_careers(home, fetch):
         u = urllib.parse.urljoin(final or home, path)
         f, p = fetch(u)
         if p and PAGE_WORDS.search(p) and not is_root(f or u):
+            return f or u, "careers"
+    for u in sitemap_careers(final or home, fetch)[:2]:
+        f, p = fetch(u)
+        if p:
             return f or u, "careers"
     return final or home, "site"
 
