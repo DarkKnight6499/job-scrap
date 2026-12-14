@@ -8407,6 +8407,7 @@ def run(args):
         _drop_location_filtered(queue, cfg.get("filters", {}), counts)
         _drop_company_title_filtered(queue, cfg["companies"], counts)
         _drop_recall_filtered(queue, cfg.get("filters", {}), counts)
+        _drop_title_filtered(queue, cfg.get("filters", {}), counts)
         HOME.mkdir(parents=True, exist_ok=True)
         # queue first: a crash between the writes must never leave a job marked seen without its queue row
         atomic_json.write(str(HOME / "queue.json"), queue)
@@ -8674,6 +8675,19 @@ def _drop_recall_filtered(queue, filters, counts):
     keep = [e for e in queue if e.get("state") != "new" or e.get("origin") != "recall"
             or e.get("first_seen", "") < RECALL_CLEAN_SINCE or matches({"title": e.get("role", ""), "location": "", "link": ""}, titles)]
     counts["recall_dropped"] = len(queue) - len(keep)
+    queue[:] = keep
+
+
+def _drop_title_filtered(queue, filters, counts):
+    """Removes open board rows (new or No H1B) that today's title lists reject, whatever their age or origin, so a
+    term added to title_exclude also clears the rows it would have stopped. Board rows only: Handshake and recruiter
+    leads keep their own rules. Not tombstoned, like the location pass: loosen the term and the row comes back on
+    the next fetch."""
+    titles = dict(filters, locations_include=[], locations_exclude=[])
+    keep = [e for e in queue if e.get("state") not in ("new", "opt_only") or e.get("closed_on")
+            or e.get("source") != "job-scout"
+            or matches({"title": e.get("role", ""), "location": "", "link": ""}, titles)]
+    counts["title_dropped"] = len(queue) - len(keep)
     queue[:] = keep
 
 
