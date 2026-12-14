@@ -6408,7 +6408,7 @@ def cmd_queue(args):
             except ValueError:
                 ordinal = 0
         # low-odds companies (data/low_odds.json) go after everything else, newest first among themselves
-        return (bool(low_odds_entry(e["company"], low_odds)), -ordinal, -len(e["kw_hits"]), e["company"])
+        return (bool(low_odds_entry(e["company"], low_odds)), -ordinal, not posted, -len(e["kw_hits"]), e["company"])
 
     q = sorted(q, key=sort_key)
     if args.json:
@@ -7137,7 +7137,7 @@ def fit_score(e, low_odds=None, today=None):
 
 SORT_SELECT_HTML = ('<span class="lbl sep">Sort</span><select id="sortBy" title="Best fit puts market, counterparty and '
                     'model risk, valuation, treasury/ALM and credit risk roles in the NY metro first">'
-                    '<option value="fit" selected>Best fit</option><option value="new">Newest</option></select>')
+                    '<option value="new" selected>Newest</option><option value="fit">Best fit</option></select>')
 # Compact page row fields: field name -> short JSON key, shared with the page script so both sides use names.
 ROW_KEYS = dict(html="h", state="c", jid="i", jdkey="k", exp="x", posted="p", floor="fl", first_seen="f", posted_source="ps",
                 opt="o", spons="b", spring="s", low_odds="lo", handshake="hs", platform="pf", fit="ft", last_seen="ls")
@@ -7169,6 +7169,7 @@ _COMPACT_SCRIPT = r"""
   var now = new Date(), TODAY = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   function daysAgo(iso) { return Math.round((TODAY - new Date(iso + 'T00:00:00')) / 86400000); }
   function dateKey(r) { return r[K.posted] || r[K.floor] || r[K.first_seen] || ''; }
+  function orderKey(r) { var k = dateKey(r); return k && k + (r[K.posted] ? '1' : '0'); }  // dated before undated on a day
   // Same relative label the full-markup page computes per row, against the viewer's own date.
   function prep(r) {
     var p = r[K.posted], n = p ? daysAgo(p) : NaN;
@@ -7193,7 +7194,7 @@ _COMPACT_SCRIPT = r"""
     });
   }
   function byDateDesc(a, b) {
-    var ka = dateKey(a), kb = dateKey(b);
+    var ka = orderKey(a), kb = orderKey(b);
     if (ka === kb) return 0;
     if (!ka) return 1;
     if (!kb) return -1;
@@ -7465,7 +7466,7 @@ _COMPACT_SCRIPT = r"""
       localStorage.setItem('jobScoutHideLowOdds', lowOddsBtn.checked ? '1' : '0');
       if (pfMain) localStorage.setItem('jobScoutPlatform', pfMain.value);
       if (staleBtn) localStorage.setItem('jobScoutHideStale', staleBtn.checked ? '1' : '0');
-      if (sortBy) localStorage.setItem('jobScoutSort', sortBy.value);
+      if (sortBy) localStorage.setItem('jobScoutSortV2', sortBy.value);
       localStorage.setItem('jobScoutCategoryTicks', JSON.stringify(ticked));
       hideBoxes.forEach(function(h) { localStorage.setItem(h.key, h.box.checked ? '1' : '0'); });
       localStorage.setItem('jobScoutMetroOnly', metro ? '1' : '0');
@@ -7492,7 +7493,7 @@ _COMPACT_SCRIPT = r"""
     lowOddsBtn.checked = localStorage.getItem('jobScoutHideLowOdds') === '1';
     if (pfMain) pfMain.value = localStorage.getItem('jobScoutPlatform') || '';
     if (staleBtn) staleBtn.checked = localStorage.getItem('jobScoutHideStale') !== '0';  // on unless turned off
-    if (sortBy && localStorage.getItem('jobScoutSort') === 'new') sortBy.value = 'new';
+    if (sortBy && localStorage.getItem('jobScoutSortV2') === 'fit') sortBy.value = 'fit';
     var savedTicks = JSON.parse(localStorage.getItem('jobScoutCategoryTicks') || '[]');
     checkboxes.forEach(function(cb) { cb.checked = savedTicks.indexOf(cb.dataset.catKey) !== -1; });
     hideBoxes.forEach(function(h) { h.box.checked = localStorage.getItem(h.key) === '1'; });
@@ -8157,7 +8158,9 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
     var trs = Array.prototype.slice.call(tbody.children);
     trs.sort(function(a, b) {{
       var ka = a.getAttribute('data-posted') || a.getAttribute('data-floor') || a.getAttribute('data-first-seen') || '';
+      if (ka) ka += a.getAttribute('data-posted') ? '1' : '0';
       var kb = b.getAttribute('data-posted') || b.getAttribute('data-floor') || b.getAttribute('data-first-seen') || '';
+      if (kb) kb += b.getAttribute('data-posted') ? '1' : '0';
       if (ka === kb) return 0;
       if (!ka) return 1;
       if (!kb) return -1;

@@ -65,7 +65,7 @@ def test_compact_page_ships_fit_and_a_sort_control(tmp_path):
     out = tmp_path / "index.html"
     js.write_queue_html(rows, str(out), compact=True)
     text = out.read_text(encoding="utf-8")
-    assert '<select id="sortBy"' in text and '<option value="fit" selected>Best fit</option>' in text
+    assert '<select id="sortBy"' in text and '<option value="new" selected>Newest</option>' in text
     data = json.loads(re.search(r'id="rowData">(.*?)</script>', text, re.S).group(1).replace("<\\/", "</"))
     by_id = {r[data["keys"]["jid"]]: r for r in data["sections"]["new"]}
     assert by_id["Acme:2"][data["keys"]["fit"]] > by_id["Acme:1"][data["keys"]["fit"]]
