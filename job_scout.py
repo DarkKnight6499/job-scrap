@@ -36,6 +36,7 @@ topic is NOT stored here, see notify() below), state.json, queue.json.
 Override the data dir with JOB_SCOUT_HOME.
 """
 import argparse
+import collections
 import gzip
 import html
 import hashlib
@@ -7583,6 +7584,31 @@ def _compact_script(data):
     return script.replace("__DATA__", payload, 1) + _copy_jd_script()
 
 
+BULK_DATE_MIN_ROWS, BULK_DATE_SHARE = 30, 0.8  # a board dating most of its roles one day has refreshed them
+
+
+def _mark_bulk_dates(q):
+    """Copies of rows with such a shared date, marked estimated for the page; queue.json keeps the source's date."""
+    days = {}
+    for e in q:
+        if e.get("posted") and e.get("state") in HANDSHAKE_OPEN and not e.get("closed_on") and not _is_lead(e):
+            days.setdefault(e["company"], collections.Counter())[e["posted"][:10]] += 1
+    bulk = {}
+    for company, counts in days.items():
+        day, n = counts.most_common(1)[0]
+        if sum(counts.values()) >= BULK_DATE_MIN_ROWS and n >= BULK_DATE_SHARE * sum(counts.values()):
+            bulk[company] = day
+    return [{**e, "posted_source": "approx"} if bulk.get(e.get("company")) == (e.get("posted") or "")[:10] != "" else e for e in q]
+
+
+def _first_seen_attr(e):
+    """A repost carries the date the role first appeared, shown in brackets after the posting age."""
+    seen = min((d[:10] for d in (e.get("lineage_first_seen"), e.get("first_seen")) if d), default="")
+    if not (e.get("reposted_on") and seen and seen < (e.get("posted") or "")[:10]):
+        return ""
+    return f' data-orig="{html.escape(seen[5:])}"'
+
+
 def _compact_html(row):
     """Row markup with the repeated fragments swapped for one control character each (invalid in HTML text anyway)."""
     row = _CONTROL_CHARS_RE.sub("", row)
@@ -7600,7 +7626,7 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
     a growing history doesn't bury what's actionable today.
     compact=True (the hosted page) ships rows as JSON and renders only the matching rows near the viewport; the
     default keeps every row in the markup for callers that read the rows from the HTML (the Resume dedup page)."""
-    q = [e for e in q if not hidden_handshake(e)]
+    q = _mark_bulk_dates([e for e in q if not hidden_handshake(e)])
     low_odds = load_low_odds()
     ats_by_company = {c["name"]: c.get("ats") for c in load_json(HOME / "config.json", {}).get("companies", [])}
 
@@ -7685,7 +7711,7 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
             f' data-posted="{html.escape(posted)}" data-first-seen="{html.escape(first_seen)}"'
             f' data-floor="{floor_date(e)}"'
             f' data-posted-source="{html.escape(e.get("posted_source") or "")}"{opt_data}>'
-            f'<td class="posted" title="{html.escape(posted_title)}">{html.escape(posted_label(e))}</td>'
+            f'<td class="posted" title="{html.escape(posted_title)}"{_first_seen_attr(e)}>{html.escape(posted_label(e))}</td>'
             f'<td>{html.escape(e["company"])}</td>'
             f'<td>{role_cell}</td>'
             f'{"" if closed else ACTIONS_TD}'
@@ -7786,6 +7812,7 @@ tr.today {{ background: #eaffea; font-weight: 600; }}
 tr.closed {{ color: #999; }}
 tr.closed a, tr.closed {{ text-decoration: line-through; }}
 td.posted {{ white-space: nowrap; }}
+td.posted[data-orig]::after {{ content: " (first seen " attr(data-orig) ")"; color: #6b7280; font-size: 0.8rem; }}
 .approx-marker {{ font-weight: 700; color: #b45309; }}
 td.kw {{ color: #555; font-size: 0.85rem; }}
 td.salary {{ white-space: nowrap; }}
