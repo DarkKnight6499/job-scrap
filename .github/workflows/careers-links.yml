@@ -1,0 +1,57 @@
+name: careers-links
+
+# Finds a careers page for every Not covered employer with a known website (careers_links.py) across 8 shards and
+# commits data/not_covered_links.json to the branch that started it. Start: change data/careers_links_trigger.txt on a
+# claude/careers-links* branch, or run it by hand. The shared page reads the file on the next scout run.
+on:
+  push:
+    branches: ["claude/careers-links*"]
+    paths: ["data/careers_links_trigger.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python careers_links.py homepages --out homepages.json
+      - run: timeout 35m python -u careers_links.py find homepages.json --shard ${{ matrix.shard }}/8 | tee find.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: find-${{ matrix.shard }}
+          path: find.log
+
+  merge:
+    needs: find
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          path: logs
+      - run: python careers_links.py merge logs/*/find.log
+      - name: Commit links
+        run: |
+          git config user.name "job-scout-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/not_covered_links.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Not covered careers links [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

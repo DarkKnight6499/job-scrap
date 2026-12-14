@@ -48,6 +48,16 @@ live client-side search box (comma = OR, space = AND) so different people
 can filter the same shared data down to their own interests - nothing is
 sent anywhere and each browser remembers only its own last search.
 
+## Not covered list
+
+The **Not covered** button on the shared page opens `not_covered.html`: every employer the scout cannot read yet,
+with search, filters (NYC area, state, link type, reason, minimum H-1B filings, entry-level and green card filings),
+sortable columns and a CSV download. Each name opens the employer's careers page (green tag), its home page when no
+careers page was found (amber), or a web search for "<name> careers" when no website is on file (grey). Links live
+in `data/not_covered_links.json`; refresh them with the careers-links workflow (change
+`data/careers_links_trigger.txt` on a `claude/careers-links*` branch, or run it by hand). Locally:
+`python not_covered_page.py docs/not_covered.html`.
+
 ## Low-odds companies
 
 `data/low_odds.json` lists companies where an application is unlikely to go
