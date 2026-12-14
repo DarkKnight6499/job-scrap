@@ -38,3 +38,28 @@ def test_candidates_skip_known_sites():
     uns = [{"name": "Known Capital"}, {"name": "Listed Capital", "url": "https://listed.com"}, {"name": "New Capital"}]
     out = g.candidates(uns, {"Known Capital"}, {"New Capital": {"legal_name": "New Capital Partners LLC"}})
     assert list(out) == ["New Capital"] and out["New Capital"]["aliases"] == ["New Capital Partners LLC"]
+
+
+def test_domains_other_endings_use_two_name_forms():
+    got = g.domains("Varadero Capital, LLC", ("net", "io"))
+    assert got == ["https://www.varaderocapital.net/", "https://www.varaderocapital.io/",
+                   "https://www.varadero.net/", "https://www.varadero.io/"]
+
+
+def test_second_pass_skips_names_with_a_guessed_site(tmp_path, monkeypatch):
+    uns = [{"name": "New Capital"}, {"name": "Found Capital"}]
+    out = g.candidates(uns, {"Found Capital"}, {}, ("net",))
+    assert list(out) == ["New Capital"]
+    assert all(u.endswith(".net/") for u in out["New Capital"]["urls"])
+
+
+def test_merge_add_keeps_earlier_sites(tmp_path, monkeypatch):
+    out = tmp_path / "guessed.json"
+    out.write_text('{"found": {"Old Capital": {"url": "https://www.oldcapital.com/"}}}')
+    monkeypatch.setattr(g, "OUT", out)
+    log = tmp_path / "find.log"
+    log.write_text('SITE\t{"name": "New Capital", "url": "https://www.newcapital.net/", "matched": "New Capital"}\n')
+    g.main(["merge", "--add", str(log)])
+    import json
+    found = json.loads(out.read_text())["found"]
+    assert set(found) == {"Old Capital", "New Capital"}

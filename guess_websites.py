@@ -9,6 +9,9 @@ reads as one more website source.
     python guess_websites.py candidates --out guess_candidates.json   # who needs a website, and which domains to try
     python guess_websites.py check guess_candidates.json --shard 0/8   # SITE lines (needs the web)
     python guess_websites.py merge check-*.log                          # write data/guessed_websites.json
+
+A second pass tries other endings for the employers still without a site (--tlds net,io,co,...). It uses only the two
+most likely name forms per employer and skips employers that already have a guessed site; merge keeps earlier finds.
 """
 import argparse
 import html
@@ -25,6 +28,8 @@ DATA = HERE / "data"
 OUT = DATA / "guessed_websites.json"
 WORKERS = 12
 MAX_DOMAINS = 6
+# Endings for the second pass, most common first among small US finance firms
+EXTRA_TLDS = ("net", "co", "io", "us", "capital", "partners", "group", "fund", "vc", "finance", "llc")
 
 LEGAL = {"llc", "inc", "incorporated", "lp", "llp", "ltd", "limited", "corp", "corporation", "co", "company", "plc",
          "pllc", "na", "the", "us", "usa", "fsb", "ssb", "pc", "pa", "lllp", "sa", "ag", "nv", "bv", "gmbh"}
@@ -52,8 +57,8 @@ def tokens(name):
     return words
 
 
-def domains(name):
-    """A few .com guesses for one name, most likely first."""
+def domains(name, tlds=("com",)):
+    """A few domain guesses for one name, most likely first. With other endings, only the two likeliest name forms."""
     t = [w for w in tokens(name) if w not in ("and", "of")]
     if not t:
         return []
@@ -66,12 +71,13 @@ def domains(name):
         out.append("-".join(t))
     if len(t) >= 3:
         out.append("".join(w[0] for w in t))
-    seen, res = set(), []
+    stems = []
     for d in out:
-        if len(d) >= 4 and d not in seen:
-            seen.add(d)
-            res.append(f"https://www.{d}.com/")
-    return res[:MAX_DOMAINS]
+        if len(d) >= 4 and d not in stems:
+            stems.append(d)
+    if tuple(tlds) == ("com",):
+        return [f"https://www.{d}.com/" for d in stems][:MAX_DOMAINS]
+    return [f"https://www.{d}.{t}/" for d in stems[:2] for t in tlds]
 
 
 def norm(text):
@@ -111,8 +117,9 @@ def check(name, aliases, urls, fetch):
     return None
 
 
-def candidates(unsupported, known, lca):
+def candidates(unsupported, known, lca, tlds=("com",)):
     out = {}
+    limit = MAX_DOMAINS + 2 if tuple(tlds) == ("com",) else 4 * len(tlds)
     for c in unsupported:
         name = c["name"]
         if name in known or c.get("url"):
@@ -121,21 +128,23 @@ def candidates(unsupported, known, lca):
         aliases = [a for a in (e.get("legal_name"), e.get("dba")) if a and a != name]
         urls = []
         for n in [name] + aliases:
-            urls += [u for u in domains(n) if u not in urls]
+            urls += [u for u in domains(n, tlds) if u not in urls]
         if urls:
-            out[name] = {"aliases": aliases, "urls": urls[:MAX_DOMAINS + 2]}
+            out[name] = {"aliases": aliases, "urls": urls[:limit]}
     return out
 
 
 def cmd_candidates(a):
     import careers_links as cl
     uns = json.loads((DATA / "unsupported.json").read_text(encoding="utf-8"))["companies"]
+    tlds = tuple(t.strip().lstrip(".") for t in a.tlds.split(",") if t.strip()) if a.tlds else ("com",)
     known = set()
     for p in cl.SOURCES:
-        if p.exists() and p != OUT:
+        # the .com pass re-checks its own earlier finds; a later pass skips them
+        if p.exists() and (p != OUT or tlds != ("com",)):
             known |= set(json.loads(p.read_text(encoding="utf-8")).get("found", {}))
     lca = {e["name"]: e for e in json.loads((DATA / "lca_candidates.json").read_text(encoding="utf-8"))["employers"]}
-    found = candidates(uns, known, lca)
+    found = candidates(uns, known, lca, tlds)
     Path(a.out).write_text(json.dumps(found, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"{len(found)} employers to guess, {sum(len(v['urls']) for v in found.values())} domains", file=sys.stderr)
     return 0
@@ -167,6 +176,8 @@ def cmd_check(a):
 
 def cmd_merge(a):
     found = {}
+    if a.add and OUT.exists():
+        found = json.loads(OUT.read_text(encoding="utf-8")).get("found", {})
     for path in a.logs:
         for line in Path(path).read_text(encoding="utf-8", errors="replace").splitlines():
             parts = line.split("SITE\t", 1)
@@ -188,10 +199,12 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("candidates")
     s.add_argument("--out", default="guess_candidates.json")
+    s.add_argument("--tlds", default="", help="comma list of endings for a second pass, e.g. net,io,co")
     s = sub.add_parser("check")
     s.add_argument("candidates")
     s.add_argument("--shard")
     s = sub.add_parser("merge")
+    s.add_argument("--add", action="store_true", help="keep the sites already in data/guessed_websites.json")
     s.add_argument("logs", nargs="+")
     a = p.parse_args(argv)
     return {"candidates": cmd_candidates, "check": cmd_check, "merge": cmd_merge}[a.cmd](a)
