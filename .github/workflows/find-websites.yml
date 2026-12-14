@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -q openpyxl
-      - run: python -u find_websites.py lookup --out website_candidates.json | tee lookup.log
+      - run: cp data/recheck_candidates.json website_candidates.json && echo recheck > lookup.log
       - uses: actions/upload-artifact@v4
         with:
           name: websites
