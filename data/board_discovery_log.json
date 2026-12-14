@@ -6395,9 +6395,9 @@
  },
  "thirdfederalsavings": {
   "name": "Third Federal Savings",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-14",
+  "found": "ukg https://recruiting.ultipro.com/THI1003TFSLA/JobBoard/3cffe15e-93d4-4b9e-a29a-fe881bdce36e",
+  "note": "ats_directory.py: rendered careers link https://www.thirdfederal.com/careers directory row '' (name match)"
  },
  "tompkinsfinancial": {
   "name": "Tompkins Financial",
@@ -28551,8 +28551,9 @@
  },
  "linklogisticsrealestateholdco": {
   "name": "Link Logistics Real Estate Holdco",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-14",
+  "found": "workday linklogistics.wd5.myworkdayjobs.com",
+  "note": "ats_directory.py: rendered site link https://linklogistics.com/ directory row '' (name match)"
  },
  "peaktechsolutions": {
   "name": "Peak Tech Solutions",
@@ -29607,8 +29608,9 @@
  },
  "scalptrade": {
   "name": "Scalp Trade",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-14",
+  "found": "adp_wfn 3cde9278-c1e3-4e86-abb6-c4ecec3390c1",
+  "note": "ats_directory.py: rendered careers link https://scalptrade.com/careers directory row '' (name match)"
  },
  "daybreakfundadvisors": {
   "name": "Daybreak Fund Advisors",
@@ -33514,5 +33516,11 @@
   "date": "2026-12-13",
   "found": "workday osu.wd1.myworkdayjobs.com",
   "note": "ats_directory.py: website https://osu.edu/ (careers_link) directory row '' (name match)"
+ },
+ "beaconfinancial": {
+  "name": "Beacon Financial",
+  "date": "2026-12-14",
+  "found": "adp_rm beaconbankjobs",
+  "note": "ats_directory.py: rendered careers link https://www.beaconbank.com/about-us/our-company/careers directory row '' (name match)"
  }
 }

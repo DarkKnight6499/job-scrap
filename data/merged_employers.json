@@ -126,7 +126,7 @@
    "why": "Merged with Berkshire Hills into Beacon Financial, 2025"
   },
   "FGL Holdings": {
-   "parent": "F&G Annuities & Life",
+   "parent": "Fidelity & Guaranty Life",
    "why": "Same company, listed twice"
   },
   "Univest Bank and Trust Co.": {
@@ -404,6 +404,38 @@
   "MoneyLion Technologies": {
    "parent": "Gen Digital (MoneyLion)",
    "why": "Owned by Gen Digital; its careers page links the Gen Digital Ashby board"
+  },
+  "Guy Carpenter": {
+   "parent": "Marsh McLennan",
+   "why": "Marsh McLennan business; its careers site is Marsh McLennan's Workday board"
+  },
+  "MineralTree": {
+   "parent": "Global Payments",
+   "why": "Acquired by Global Payments (TSYS); its careers page sends to the TSYS Workday board"
+  },
+  "Beacon Platform": {
+   "parent": "Clearwater Analytics",
+   "why": "Acquired by Clearwater Analytics; its careers page loads Clearwater's Workday board"
+  },
+  "BIDS Trading": {
+   "parent": "Cboe",
+   "why": "Owned by Cboe; its careers page sends to Cboe's careers site"
+  },
+  "Latour Trading": {
+   "parent": "Tower Research Capital",
+   "why": "Tower Research affiliate; tower-research.com careers lists its roles"
+  },
+  "Putnam Investment Management": {
+   "parent": "Franklin Templeton",
+   "why": "Acquired by Franklin Templeton, Jan 2024"
+  },
+  "Finco Services": {
+   "parent": "Current",
+   "why": "Legal name of Current, the New York fintech; its careers page is current.com"
+  },
+  "F&G Annuities & Life": {
+   "parent": "Fidelity & Guaranty Life",
+   "why": "Same company (F&G); its careers page loads the Fidelity & Guaranty Life Greenhouse board"
   }
  }
 }
