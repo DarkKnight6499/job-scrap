@@ -60,8 +60,8 @@
   "changed": "2026-12-14"
  },
  "Citi": {
-  "n": 1089,
-  "sig": "a357883baf40",
+  "n": 4112,
+  "sig": "cd228a24645e",
   "checked": "2026-12-14",
   "changed": "2026-12-14"
  },
@@ -147,9 +147,10 @@
  },
  "Mastercard": {
   "n": 480,
-  "sig": "94fd5e0f54b8",
+  "sig": "f9f28ae7301f",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 481
  },
  "Fannie Mae": {
   "n": 56,
@@ -547,10 +548,11 @@
   "live": 370
  },
  "RGA": {
-  "n": 84,
-  "sig": "a5d280d973a2",
+  "n": 83,
+  "sig": "877522bb125c",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 83
  },
  "Federal Reserve Bank of New York": {
   "n": 128,
@@ -1752,10 +1754,11 @@
   "live": 100
  },
  "Regions Bank": {
-  "n": 495,
-  "sig": "084419338ec0",
+  "n": 496,
+  "sig": "551d45c16858",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 497
  },
  "Relay (relayfi.com)": {
   "n": 36,
@@ -3441,16 +3444,18 @@
   "live": 117
  },
  "Amgen": {
-  "n": 368,
-  "sig": "a952a9c8c8aa",
+  "n": 1645,
+  "sig": "fbd0018b47d5",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 1645
  },
  "Stryker": {
-  "n": 290,
-  "sig": "7d8743cb8f23",
+  "n": 1494,
+  "sig": "a12545637d7e",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 1496
  },
  "Stanley Black & Decker": {
   "n": 623,
@@ -3822,10 +3827,11 @@
   "changed": "2026-12-14"
  },
  "CarMax": {
-  "n": 409,
-  "sig": "5898d6e41bd0",
+  "n": 1189,
+  "sig": "77f5d5deb555",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 1189
  },
  "Western Union": {
   "n": 77,
@@ -4166,10 +4172,11 @@
   "live": 4
  },
  "Centene": {
-  "n": 32,
-  "sig": "936a4bdc7336",
+  "n": 420,
+  "sig": "7092b12830c6",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 420
  },
  "Procter & Gamble": {
   "n": 207,
@@ -4201,7 +4208,8 @@
   "n": 97,
   "sig": "e6c89e6cba96",
   "checked": "2026-12-14",
-  "changed": "2026-12-11"
+  "changed": "2026-12-11",
+  "live": 97
  },
  "Nelnet": {
   "n": 59,
@@ -4603,11 +4611,11 @@
   "changed": "2026-10-23"
  },
  "AvalonBay Communities": {
-  "n": 168,
-  "sig": "6a74758784c6",
+  "n": 170,
+  "sig": "fdb793afdde9",
   "checked": "2026-12-14",
   "changed": "2026-12-14",
-  "live": 168
+  "live": 170
  },
  "Iron Mountain": {
   "n": 324,
@@ -4914,10 +4922,11 @@
   "changed": "2026-10-23"
  },
  "Lennar": {
-  "n": 17,
-  "sig": "a52123cdb7c7",
+  "n": 184,
+  "sig": "cc8c56d7bfcc",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 184
  },
  "Nexstar Media Group": {
   "n": 687,
@@ -5035,7 +5044,8 @@
   "n": 28,
   "sig": "52dfe5aae51d",
   "checked": "2026-12-14",
-  "changed": "2026-12-09"
+  "changed": "2026-12-09",
+  "live": 28
  },
  "New York Life": {
   "n": 68,
@@ -7435,10 +7445,11 @@
   "live": 194
  },
  "American Family Insurance": {
-  "n": 7,
-  "sig": "10e880894e64",
+  "n": 40,
+  "sig": "70111e08f3ad",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 40
  },
  "Two Harbors Investment Corp.": {
   "n": 37,
@@ -8744,10 +8755,11 @@
   "live": 234
  },
  "Ecolab": {
-  "n": 1115,
-  "sig": "eb0a680ca69f",
+  "n": 1118,
+  "sig": "48f960af1600",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 1119
  },
  "Deluxe": {
   "n": 52,
@@ -8771,16 +8783,18 @@
   "live": 638
  },
  "Asurion": {
-  "n": 4,
-  "sig": "bbaed4f43d44",
+  "n": 78,
+  "sig": "3bc3de2536cd",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 78
  },
  "Acrisure": {
-  "n": 219,
-  "sig": "065b7e2b0aef",
+  "n": 221,
+  "sig": "f7a0dfe6526e",
   "checked": "2026-12-14",
-  "changed": "2026-12-14"
+  "changed": "2026-12-14",
+  "live": 221
  },
  "Progyny": {
   "n": 15,
@@ -8797,8 +8811,8 @@
   "live": 26
  },
  "First American Financial (Careers)": {
-  "n": 187,
-  "sig": "ee5baa5047d4",
+  "n": 189,
+  "sig": "38b0e9224c1f",
   "checked": "2026-12-14",
   "changed": "2026-12-14"
  },
