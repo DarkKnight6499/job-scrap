@@ -7068,9 +7068,70 @@ POSTED_TITLES = {
     "none": "no posting date available from the source - this is when job-scout first discovered it, not when it was actually posted",
 }
 
+# Best-fit sort: a rough 1-100 score from the title, location, experience, sponsorship and age, so the roles the
+# search is for (market and counterparty risk, model validation, valuation, treasury/ALM/FTP, credit risk, stress
+# testing, quant risk) in the NY metro rise above the bulk of the queue. Only the order uses it; nothing is hidden.
+FIT_CORE_RE = re.compile(
+    r"\b(?:market risk|counterparty|ccr|xva|cva|fva|model validation|model risk|valuations?|derivatives? pricing|"
+    r"pricing model|treasury|alm|asset[ /-]liability|liquidity risk|liquidity management|funds transfer pricing|ftp|"
+    r"interest rate risk|irrbb|stress test(?:ing)?|ccar|credit risk|quantitative risk|risk quant|quantitative analyst|"
+    r"quant analyst|value at risk|var|basel|capital (?:planning|management|adequacy)|traded risk|risk analytics|"
+    r"derivatives?)\b", re.I)
+FIT_NEAR_RE = re.compile(
+    r"\b(?:risk|quantitative|quant|fixed income|capital markets|fp&a|financial planning|regulatory reporting|"
+    r"balance sheet|rates|credit analyst|portfolio analytics|structured products|securitized)\b", re.I)
+FIT_JUNIOR_RE = re.compile(r"\b(?:intern|internship|co-?op|summer analyst)\b", re.I)
+FIT_SENIOR_RE = re.compile(r"\b(?:managing director|executive director|director|head of|chief)\b", re.I)
+FIT_OFF_TRACK_RE = re.compile(
+    r"\b(?:engineer|developer|architect|cyber|information security|technology risk|it risk|audit|auditor|compliance|"
+    r"sales|underwriter|underwriting)\b", re.I)
+FIT_METRO_RE = re.compile(
+    r"\b(?:new york|nyc|manhattan|brooklyn|queens|bronx|long island|westchester|white plains|new jersey|nj|"
+    r"jersey city|newark|hoboken|harrison|stamford|greenwich|norwalk|connecticut|ct|ny)\b", re.I)
+FIT_UPSTATE_RE = re.compile(r"\b(?:buffalo|albany|rochester|syracuse|ithaca|binghamton|utica)\b", re.I)
+
+
+def fit_score(e, low_odds=None, today=None):
+    """1-100, higher = closer to the target roles. Same NY metro rule as the page's "NY metro only" chip."""
+    role = e.get("role") or ""
+    score = 40
+    if FIT_CORE_RE.search(role):
+        score += 30
+    elif FIT_NEAR_RE.search(role):
+        score += 12
+    elif FIT_OFF_TRACK_RE.search(role):
+        score -= 10
+    if FIT_JUNIOR_RE.search(role):
+        score -= 15
+    if FIT_SENIOR_RE.search(role):
+        score -= 10
+    exp = e.get("experience")
+    if isinstance(exp, int):
+        score += 10 if exp <= 5 else 3 if exp <= 7 else -5 if exp <= 9 else -12
+    parts = re.split(r"\s*[;|]\s*", e.get("location") or "")
+    if any(FIT_METRO_RE.search(p) and not FIT_UPSTATE_RE.search(p) for p in parts):
+        score += 12
+    elif re.search(r"\bremote\b", e.get("location") or "", re.I):
+        score += 4
+    spons = e.get("sponsorship_status")
+    score += 4 if spons == "Allowed" else -8 if spons == "OPT Only" else 0
+    try:
+        age = ((today or date.today()) - date.fromisoformat((e.get("posted") or floor_date(e) or e.get("first_seen") or "")[:10])).days
+    except ValueError:
+        age = None
+    if age is not None:
+        score += 8 if age <= 7 else 4 if age <= 30 else -8 if age > 120 else 0
+    if low_odds is not None and low_odds_entry(e.get("company"), low_odds):
+        score -= 20
+    return max(1, min(100, score))
+
+
+SORT_SELECT_HTML = ('<span class="lbl sep">Sort</span><select id="sortBy" title="Best fit puts market, counterparty and '
+                    'model risk, valuation, treasury/ALM and credit risk roles in the NY metro first">'
+                    '<option value="fit" selected>Best fit</option><option value="new">Newest</option></select>')
 # Compact page row fields: field name -> short JSON key, shared with the page script so both sides use names.
 ROW_KEYS = dict(html="h", state="c", jid="i", jdkey="k", exp="x", posted="p", floor="fl", first_seen="f", posted_source="ps",
-                opt="o", spons="b", spring="s", low_odds="lo", handshake="hs", platform="pf")
+                opt="o", spons="b", spring="s", low_odds="lo", handshake="hs", platform="pf", fit="ft")
 # Markup repeated on every row, sent once and swapped back in by the page script (keeps rows.json small).
 ROW_FRAGMENTS = [ACTIONS_TD, ' target="_blank" rel="noopener"', '<td class="posted" title="'] + \
                 [html.escape(t) + '">' for t in POSTED_TITLES.values()]
@@ -7126,6 +7187,8 @@ _COMPACT_SCRIPT = r"""
     if (!kb) return -1;
     return ka < kb ? 1 : -1;
   }
+  // Best fit: the generator's fit score first, newest first among equal scores.
+  function byFitDesc(a, b) { return ((b[K.fit] || 0) - (a[K.fit] || 0)) || byDateDesc(a, b); }
 
   // Lazy list: append CHUNK rows whenever the marker after the table comes within MARGIN_PX of the viewport.
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es) {
@@ -7245,6 +7308,11 @@ _COMPACT_SCRIPT = r"""
   var springBtn = document.getElementById('springBtn');
   var lowOddsBtn = document.getElementById('lowOddsBtn');
   var pfMain = document.getElementById('pfMain');
+  var sortBy = document.getElementById('sortBy');
+  function resort() {
+    var cmp = sortBy && sortBy.value === 'new' ? byDateDesc : byFitDesc;
+    SECS.forEach(function(sec) { sec.rows.sort(cmp); });
+  }
   var optMode = 'all', springMode = 'all';
   function setOpt(mode) { optMode = mode === 'no' ? 'no' : 'all'; optBtn.checked = optMode === 'no'; }
   function setSpring(mode) { springMode = mode === 'only' ? 'only' : 'all'; springBtn.checked = springMode === 'only'; }
@@ -7377,6 +7445,7 @@ _COMPACT_SCRIPT = r"""
       localStorage.setItem('jobScoutSpring', springMode);
       localStorage.setItem('jobScoutHideLowOdds', lowOddsBtn.checked ? '1' : '0');
       if (pfMain) localStorage.setItem('jobScoutPlatform', pfMain.value);
+      if (sortBy) localStorage.setItem('jobScoutSort', sortBy.value);
       localStorage.setItem('jobScoutCategoryTicks', JSON.stringify(ticked));
       hideBoxes.forEach(function(h) { localStorage.setItem(h.key, h.box.checked ? '1' : '0'); });
       localStorage.setItem('jobScoutMetroOnly', metro ? '1' : '0');
@@ -7402,6 +7471,7 @@ _COMPACT_SCRIPT = r"""
     setSpring(localStorage.getItem('jobScoutSpring') || (localStorage.getItem('jobScoutHideSpring') === '1' ? 'hide' : 'all'));
     lowOddsBtn.checked = localStorage.getItem('jobScoutHideLowOdds') === '1';
     if (pfMain) pfMain.value = localStorage.getItem('jobScoutPlatform') || '';
+    if (sortBy && localStorage.getItem('jobScoutSort') === 'new') sortBy.value = 'new';
     var savedTicks = JSON.parse(localStorage.getItem('jobScoutCategoryTicks') || '[]');
     checkboxes.forEach(function(cb) { cb.checked = savedTicks.indexOf(cb.dataset.catKey) !== -1; });
     hideBoxes.forEach(function(h) { h.box.checked = localStorage.getItem(h.key) === '1'; });
@@ -7435,6 +7505,8 @@ _COMPACT_SCRIPT = r"""
   box.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); applyNow(); } });
   // Live search once typing pauses; each pass is a scan of plain strings, not of DOM rows.
   box.addEventListener('input', function() { clearTimeout(timer); timer = setTimeout(applyNow, SEARCH_DEBOUNCE_MS); });
+  if (sortBy) sortBy.addEventListener('change', function() { resort(); applyNow(); });
+  resort();
   apply();
   // Warm the per-row text and categories in idle slices so the first search or chip click does not pay for it.
   var idle = window.requestIdleCallback || function(fn) { return setTimeout(fn, 50); };
@@ -7506,6 +7578,7 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
     a growing history doesn't bury what's actionable today.
     compact=True (the hosted page) ships rows as JSON and renders only the matching rows near the viewport; the
     default keeps every row in the markup for callers that read the rows from the HTML (the Resume dedup page)."""
+    q = [e for e in q if not hidden_handshake(e)]
     low_odds = load_low_odds()
     ats_by_company = {c["name"]: c.get("ats") for c in load_json(HOME / "config.json", {}).get("companies", [])}
 
@@ -7629,7 +7702,7 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
                     "posted_source": e.get("posted_source") or "",
                     "opt": int(e.get("sponsorship_status") == "OPT Only"), "spons": int(e.get("sponsorship_status") == "Blocked"),
                     "spring": int(is_spring(e)), "low_odds": int(bool(low_odds_entry(e.get("company"), low_odds))),
-                    "handshake": int(_from_handshake(e))}
+                    "handshake": int(_from_handshake(e)), "fit": fit_score(e, low_odds)}
         r.update({ROW_KEYS[k]: v for k, v in optional.items() if v})  # falsy fields left out to keep the data small
         return r
 
@@ -7789,7 +7862,7 @@ html {{ scroll-padding-block-start: 9rem; color-scheme: light; }}
 <option value="inf" selected>any</option>
 </select>
 <label class="chip" title="Keep roles with no posting date"><input type="checkbox" id="dateIncludeNA" checked> include undated</label>
-<span id="pfMainBox"><span class="lbl sep">Platform</span><select id="pfMain"><option value="">all platforms</option>{''.join(f'<option value="{g}">{g}</option>' for g in PF_ORDER)}</select></span>
+{SORT_SELECT_HTML if compact else ""}<span id="pfMainBox"><span class="lbl sep">Platform</span><select id="pfMain"><option value="">all platforms</option>{''.join(f'<option value="{g}">{g}</option>' for g in PF_ORDER)}</select></span>
 </div>
 </div>
 <h2>New ({len(new_rows)})</h2>
@@ -8286,10 +8359,18 @@ def run(args):
 
 HANDSHAKE_SOURCE = "handshake-public"  # leads from handshake_feed.py: no board behind them, so never liveness-checked
 HANDSHAKE_OPEN = ("new", "opt_only", "auto_blocked")  # states nobody has acted on
+HIDE_HANDSHAKE_ON_PAGE = True  # school accounts get "Not authorized" on these; rows stay in queue.json (2026-12-13)
 
 
 def _from_handshake(e):
     return e.get("source") == HANDSHAKE_SOURCE
+
+
+def hidden_handshake(e):
+    """Handshake rows stay off the pages unless their id is in handshake_allowed.json (confirmed openable)."""
+    if not (HIDE_HANDSHAKE_ON_PAGE and _from_handshake(e)):
+        return False
+    return str(e.get("id", "")).rpartition(":")[2] not in load_json(HOME / "handshake_allowed.json", [])
 
 
 RECRUITER_SOURCE = "recruiter-feed"  # leads from recruiter_feeds.py: no board behind them either
