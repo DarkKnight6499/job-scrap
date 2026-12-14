@@ -7423,8 +7423,7 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
     a growing history doesn't bury what's actionable today.
     compact=True (the hosted page) ships rows as JSON and renders only the matching rows near the viewport; the
     default keeps every row in the markup for callers that read the rows from the HTML (the Resume dedup page)."""
-    if HIDE_HANDSHAKE_ON_PAGE:
-        q = [e for e in q if not _from_handshake(e)]
+    q = [e for e in q if not hidden_handshake(e)]
     low_odds = load_low_odds()
     ats_by_company = {c["name"]: c.get("ats") for c in load_json(HOME / "config.json", {}).get("companies", [])}
 
@@ -8223,6 +8222,13 @@ HIDE_HANDSHAKE_ON_PAGE = True  # school accounts get "Not authorized" on these; 
 
 def _from_handshake(e):
     return e.get("source") == HANDSHAKE_SOURCE
+
+
+def hidden_handshake(e):
+    """Handshake rows stay off the pages unless their id is in handshake_allowed.json (confirmed openable)."""
+    if not (HIDE_HANDSHAKE_ON_PAGE and _from_handshake(e)):
+        return False
+    return str(e.get("id", "")).rpartition(":")[2] not in load_json(HOME / "handshake_allowed.json", [])
 
 
 RECRUITER_SOURCE = "recruiter-feed"  # leads from recruiter_feeds.py: no board behind them either

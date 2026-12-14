@@ -461,3 +461,9 @@ def test_page_hides_handshake_rows_while_the_switch_is_on(tmp_path, monkeypatch)
     monkeypatch.setattr(job_scout, "HIDE_HANDSHAKE_ON_PAGE", False)
     job_scout.write_queue_html(q, str(out))
     assert "Hidden Lead Co" in out.read_text(encoding="utf-8")
+
+
+def test_an_allowed_handshake_id_stays_on_the_page(monkeypatch):
+    monkeypatch.setattr(job_scout, "load_json", lambda path, default: ["7"])
+    lead = {"source": job_scout.HANDSHAKE_SOURCE, "id": "handshake:7"}
+    assert not job_scout.hidden_handshake(lead) and job_scout.hidden_handshake({**lead, "id": "handshake:8"})
