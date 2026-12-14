@@ -1,52 +1,122 @@
-# Filter audit (2026-12-11)
+# Filter audit (2026-12-14)
 
-18368 roles hidden by title rules across 1360 companies; 218 look like core fits, 20 new since the last audit.
+25318 roles hidden by title rules across 2379 companies; 307 look like core fits, 90 new since the last audit.
 
 ## New flagged roles (check each rule)
-- BOK Financial: [Treasury Senior Product Manager - Receivables/Lockbox](https://jobs.bokf.com/job/Tulsa-Treasury-Senior-Product-Manager-ReceivablesLockbox-OK-74101/1457645200/) (Tulsa, OK, US, 74101) hidden by title_exclude: **lockbox**
-- Balyasny: [Quantitative Developer - Alpha Capture (Summer Internship)](https://bambusdev.my.site.com/s/details?jobReq=Quantitative-Developer---Alpha-Capture--Summer-Internship-_REQ8860) (New York) hidden by title_exclude: **quantitative developer**
-- Bank of America: [Treasury Product Associate - Supply Chain Finance Program Manager](https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/New-York/Treasury-Product-Associate---Supply-Chain-Finance-Program-Manager_26045273-1) (2 Locations (New York)) hidden by title_exclude: **program manager**
-- Bank of America: [Treasury Product Sales Mgr](https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/Cleveland/Treasury-Product-Sales-Mgr_26036881) (3 Locations (Cleveland)) hidden by title_exclude: **treasury product sales**
-- Enterprise Bank & Trust: [Treasury Management Senior Sales Analyst](https://osv-enterprise.wd1.myworkdayjobs.com/EnterpriseBankTrust_Jobs/job/Chandler-AZ/Treasury-Management-Senior-Sales-Analyst_REQ-5603) (Chandler, AZ) hidden by title_exclude: **sales analyst**
-- Fidelity & Guaranty Life: [Actuary - STAT Valuation ](https://www.fglife.com/about/careers/apply.html?gh_jid=8230311003) (Remote) hidden by title_exclude: **actuary**
-- Huntington Bancshares: [Treasury Mgmt Service Specialist I](https://huntington.wd12.myworkdayjobs.com/HNBcareers/job/Boardman-OH/Treasury-Mgmt-Service-Specialist-I_R0078218) (8 Locations (Boardman OH)) hidden by title_exclude: **service specialist**
-- MassMutual: [Annuity Valuation Actuary](https://massmutual.wd1.myworkdayjobs.com/MMCareers/job/Boston-MA/Annuity-Valuation-Actuary_R21831-1) (2 Locations (Boston MA)) hidden by title_exclude: **actuary**
-- Merck: [2027 Future Talent Program – Quantitative Pharmacology & Pharmacometrics – Intern](https://msd.wd5.myworkdayjobs.com/SearchJobs/job/USA---New-Jersey---Rahway/XMLNAME-2027-Future-Talent-Program---Quantitative-Pharmacology---Pharmacometrics---Intern_R412399) (3 Locations (USA   New Jersey   Rahway)) hidden by title_exclude: **pharmacology**
-- Merck: [Principal Scientist, Mass Spec & Quantitative Pharmacology](https://msd.wd5.myworkdayjobs.com/SearchJobs/job/USA---Massachusetts---Boston-MA-Parcel-B-Laboratory/Principal-Scientist--Mass-Spec---Quantitative-Pharmacology_R431070-1) (USA - Massachusetts - Boston (MA Parcel B Laboratory)) hidden by title_exclude: **mass spec**
-- Millennium Management: [Quantitative Developer - Equity Volatility Execution](https://mlp.eightfold.ai/careers/job/755959686249) (New York, New York, United States of America) hidden by title_exclude: **quantitative developer**
-- Peraton: [Cyber Operational Risk Analyst (ORSA)-Senior](https://careers-peraton.icims.com/jobs/181370/cyber-operational-risk-analyst-%28orsa%29-senior/job) (Fort Meade, MD, US) hidden by title_exclude: **cyber**
-- Principal Financial: [Quantitative Developer (Machine Learning & AI)](https://careers.principal.com/us/jobs/59887) (Des Moines, Iowa; Chicago, Illinois; Raleigh, North Carolina; Charlotte, North Carolina; Denver, Colorado; Seattle, Washington; New York, New York) hidden by title_exclude: **quantitative developer**
-- Regions Bank: [Treasury Management Relationship Manager](https://regions.wd5.myworkdayjobs.com/Regions_Careers/job/Memphis-TN---6200-Poplar-Avenue/Treasury-Management-Relationship-Manager_R108176) (Memphis, TN - 6200 Poplar Avenue) hidden by title_exclude: **relationship manager**
-- Regions Bank: [Treasury Management Relationship Support Specialist](https://regions.wd5.myworkdayjobs.com/Regions_Careers/job/Birmingham-AL---Regions-Center/Treasury-Management-Relationship-Support-Specialist_R108024) (Birmingham, AL - Regions Center) hidden by title_exclude: **relationship support specialist**
-- SMBC: [Treasury Project Manager](https://careers.smbcgroup.com/smbc/job/Jersey-City-Treasury-Project-Manager-NJ-07311/1457307200/) (Jersey City, NJ, US, 07311) hidden by title_exclude: **project manager**
-- Santander: [CIB - Interest Rate Product Specialist - Corporate Sales Analyst](https://santander.wd3.myworkdayjobs.com/SantanderCareers/job/Madison-Ave-Corp/CIB---Interest-Rate-Product-Specialist---Corporate-Sales-Analyst_Req1641491) (Madison Ave Corp) hidden by title_exclude: **corporate sales**
-- State of Maryland: [SR. PROJECT MANAGER (088985) (CDA LENDING AND RISK ANALYST SENIOR I SUPERVISOR)](https://www.jobapscloud.com/MD/sup/bulpreview.asp?b=&R1=26&R2=003717&R3=0002) (Prince George's) hidden by title_exclude: **project manager**
-- Stripe: [Account Executive, Product - Issuing & Treasury (Hunter) ](https://stripe.com/jobs/search?gh_jid=8413289) (San Francisco, NYC) hidden by title_exclude: **account executive**
-- Xcel Energy: [Senior Security Risk Analyst](https://xcelenergy.wd1.myworkdayjobs.com/External/job/Minneapolis-MN-55401/Senior-Security-Risk-Analyst_JR117845-1) (3 Locations (Minneapolis MN 55401)) hidden by title_exclude_unless: **security**
+- 3Red Partners: [Quantitative Developer (Experienced)](https://job-boards.greenhouse.io/3redpartners/jobs/4224827002) (Chicago/Miami/New York City) hidden by title_exclude: **quantitative developer**
+- AXQ Capital: [Quantitative Developer](https://job-boards.greenhouse.io/axq/jobs/5575451004) (New York) hidden by title_exclude: **quantitative developer**
+- AXQ Capital: [Senior Quantitative Developer](https://job-boards.greenhouse.io/axq/jobs/6264100004) (Jersey City, New Jersey, United States) hidden by title_exclude: **quantitative developer**
+- Addepar: [Portfolio Analytics Architect](https://job-boards.greenhouse.io/addepar1/jobs/8576364002) (Salt Lake City, UT) hidden by title_exclude: **architect**
+- Addepar: [Portfolio Analytics Architect (Investment Management)](https://job-boards.greenhouse.io/addepar1/jobs/8722300002) (Salt Lake City, UT) hidden by title_exclude: **architect**
+- Alnylam Pharmaceuticals, Inc: [Associate Director, Quantitative Systems Pharmacology](https://job-boards.greenhouse.io/alnylampharmaceuticals/jobs/4400389009) (Cambridge, MA) hidden by title_exclude: **pharmacology**
+- American University: [Assistant Professor / Associate Professor of Journalism in Data Science and Quantitative Methods](https://american.wd1.myworkdayjobs.com/AU/job/Main-Campus-Washington-DC/Assistant-Professor---Associate-Professor-of-Journalism-in-Data-Science-and-Quantitative-Methods_R4950) (Main Campus (Washington, DC)) hidden by title_exclude: **professor**
+- Aquatic Capital Management: [Quantitative Researcher, PhD ](https://job-boards.greenhouse.io/aquaticcapitalmanagement/jobs/8387685002) (Chicago; New York) hidden by title_exclude: **phd**
+- Baird: [Senior Compliance Officer - Institutional Fixed Income](https://wd1.myworkdaysite.com/recruiting/baird/Careers/job/WI-Milwaukee/Senior-Compliance-Officer---Institutional-Fixed-Income_R2026726) (WI-Milwaukee) hidden by title_exclude: **compliance officer**
+- Burke & Herbert Bank: [Treasury Management Consultant](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=23ec8a6d-6221-4669-82f8-82a873119838&ccId=19000101_000001&jobId=2500&lang=en_US) ( Salisbury, MD, US) hidden by title_exclude: **management consultant**
+- Busey Bank: [Treasury Management Quality Control Specialist](https://busey.wd503.myworkdayjobs.com/busey/job/Leawood-KS---11440-Tomahawk-Creek-Parkway/Treasury-Management-Quality-Control-Specialist_JR102717) (2 Locations (Leawood KS   11440 Tomahawk Creek Parkway)) hidden by title_exclude: **quality control**
+- Capgemini: [SAP C_ALM (Mumbai (ex Bombay), IN)](https://careers.capgemini.com/job/Mumbai-%28ex-Bombay%29-SAP-C_ALM/1438058133/) () hidden by title_exclude: **sap**
+- Capgemini: [SAP Cloud ALM Lead (Mumbai (ex Bombay), IN)](https://careers.capgemini.com/job/Mumbai-%28ex-Bombay%29-SAP-Cloud-ALM-Lead/1448344733/) () hidden by title_exclude: **sap**
+- Cerberus Capital Management: [PhD Degree Required - Quantitative Analyst/Programmer, Mortgage Trading Desk (RMBS)](https://cerberus.wd1.myworkdayjobs.com/CerberusCareers/job/New-York-NY/PhD-Degree-Required---Quantitative-Analyst-Programmer--Mortgage-Trading-Desk--RMBS-_R1616) (New York, NY) hidden by title_exclude: **phd**
+- Cigna: [Investment Actuary – Asset Liability & Portfolio Management](https://cigna.wd5.myworkdayjobs.com/cignacareers/job/Bloomfield-CT/Investment-Actuary---Asset-Liability---Portfolio-Management_26015171) (2 Locations (Bloomfield CT)) hidden by title_exclude: **actuary**
+- Citi: [Single Stock Exotics Trader, Equity Derivatives, Vice President](https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Single-Stock-Exotics-Trader--Equity-Derivatives--Vice-President_26995840) (New York New York United States) hidden by title_exclude: **stock**
+- Citi: [Lead Platform Architect & Engineer - Fixed Income Trading Systems - Senior Vice President](https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Lead-Platform-Architect---Engineer---Fixed-Income-Trading-Systems---Senior-Vice-President_261009013) (New York New York United States) hidden by title_exclude: **architect**
+- Deloitte: [SAP Treasury Senior Consultant](https://apply.deloitte.com/en_US/careers/JobDetail/SAP-Treasury-Senior-Consultant/350701) (Multiple Locations) hidden by title_exclude: **sap**
+- Drivetrain: [Engineering Intern – Gen AI for FP&A Platform](https://jobs.lever.co/drivetrain/7266784e-530b-4eb5-a61b-b09557f6e98d) (United States) hidden by title_exclude: **engineering intern**
+- Dualitas Capital Management: [QUANT AI ENGINEER](https://www.dualitascapital.co/careers.html) (White Plains, NY) hidden by title_exclude: **ai engineer**
+- FINRA: [Principal Investigator, Market and Regulatory Reporting](https://finra.wd1.myworkdayjobs.com/FINRA/job/Washington-DC-Job-Posting/Principal-Investigator--Market-and-Regulatory-Reporting_R-010481-1) (14 Locations (Washington DC Job Posting)) hidden by title_exclude: **investigator**
+- Federal Reserve System: [Treasury Enterprise Architect](https://rb.wd5.myworkdayjobs.com/FRS/job/St-Louis-MO/Treasury-Enterprise-Architect_R-0000032760-1) (3 Locations (St Louis MO)) hidden by title_exclude: **architect**
+- First United Bank (Durant): [Treasury Management Client Support Specialist I](https://osv-firstunited.wd5.myworkdayjobs.com/FUBCareersite/job/Plano-Parkwood/Treasury-Management-Client-Support-Specialist-I_R06846) (Plano-Parkwood) hidden by title_exclude: **treasury management client support specialist i**
+- Flow Traders: [PhD Graduate Quantitative Researcher](https://job-boards.greenhouse.io/flowtraders/jobs/8156203) (New York) hidden by title_exclude: **phd**
+- Freddie Mac: [Quantitative Analytics Tech Lead](https://freddiemac.wd5.myworkdayjobs.com/External/job/McLean-VA/Quantitative-Analytics-Tech-Lead_JR17796) (McLean, VA) hidden by title_exclude: **tech lead**
+- Freddie Mac: [IT Risk Tech Lead - Model Risk Governance](https://freddiemac.wd5.myworkdayjobs.com/External/job/McLean-VA/IT-Risk-Technical-Lead_JR17387) (McLean, VA) hidden by title_exclude: **tech lead**
+- Freddie Mac: [Quantitative Analytics Tech Lead (Collateral Models)](https://freddiemac.wd5.myworkdayjobs.com/External/job/McLean-VA/Quantitative-Analytics-Tech-Lead--Collateral-Models-_JR17471) (McLean, VA) hidden by title_exclude: **tech lead**
+- GRAIL: [Senior Executive Assistant to CFO and CLO #5057](https://jobs.lever.co/grailbio/771a985e-7ec1-4bec-9e0c-a4ced3b15f5b) (Sunnyvale, CA) hidden by title_exclude: **executive assistant**
+- GTS Securities: [Talent Acquisition Partner – Quantitative & Campus Recruiting](https://careers-gtsx.icims.com/jobs/1760/talent-acquisition-partner-%e2%80%93-quantitative-%26-campus-recruiting/job) () hidden by title_exclude: **talent acquisition**
+- GTS Securities: [Quantitative Developer- Electronic Market Making](https://careers-gtsx.icims.com/jobs/1694/quantitative-developer--electronic-market-making/job) () hidden by title_exclude: **quantitative developer**
+- Group One Trading: [Senior Quantitative Developer](https://group1.applicantpro.com/jobs/4221805.html) (Chicago, IL) hidden by title_exclude: **quantitative developer**
+- Gunvor: [Treasury Accounting Clerk](https://gunvor.wd3.myworkdayjobs.com/Gunvor_Careers/job/Houston/Treasury-Accountant_JR102884-1) (Houston) hidden by title_exclude: **clerk**
+- Harvard University: [Research Associate (Quantitative and/or Qualitative), Division of Research and Faculty Development](https://jobs.smartrecruiters.com/HarvardUniversity/3743990017397426) (Boston, MA, us) hidden by title_exclude: **faculty**
+- Hewlett Packard Enterprise: [Quantitative AI Scientist, Finance (PhD)](https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Spring-Texas-United-States-of-America/Quantitative-AI-Scientist--Finance--PhD-_1218793-2) (Spring, Texas, United States of America) hidden by title_exclude: **phd**
+- Higginbotham: [Strategic Account Executive- Self Funding](https://recruiting2.ultipro.com/HIG1010HIGG/JobBoard/445d7d1d-5db5-4658-8aa2-80a47743a0c0/OpportunityDetail?opportunityId=075e29c7-0f9c-49b6-8740-76070512cb12) (Houston, TX, USA) hidden by title_exclude: **account executive**
+- Higginbotham: [Strategic Account Executive- Self Funding](https://recruiting2.ultipro.com/HIG1010HIGG/JobBoard/445d7d1d-5db5-4658-8aa2-80a47743a0c0/OpportunityDetail?opportunityId=79a58840-00f0-4121-9b1c-ea1423e7840d) (Fort Worth, TX, USA) hidden by title_exclude: **account executive**
+- HighLevel: [Sr. FP&A Systems Analyst](https://jobs.lever.co/gohighlevel/0c2b2992-ffe4-4663-8d5d-6edc3ed9bfe6) (United States) hidden by title_exclude_unless: **systems analyst**
+- Hightower Advisors: [Senior Client Service Associate- Treasury Partners](https://jobs.dayforcehcm.com/en-US/hightower/CANDIDATEPORTAL/jobs/9260) (New York, NY, USA) hidden by title_exclude: **client service associate**
+- Hudson River Trading: [Algorithm Development (Quant Research & Trading) PhD Internship – Summer 2027](https://www.hudsonrivertrading.com/careers/job/?gh_jid=8059837) (London, United Kingdom; New York, NY, United States; Singapore) hidden by title_exclude: **phd**
+- IMC Trading: [Graduate Quantitative Researcher (PhD)](https://job-boards.eu.greenhouse.io/imc/jobs/4912325101) (Chicago, United States) hidden by title_exclude: **phd**
+- Intuit: [Principal Process Architect, FP&A](https://jobs.intuit.com/job/mountain-view/principal-process-architect-fp-and-a/27595/102173965104) (Multiple Locations) hidden by title_exclude: **architect**
+- Jefferies: [AVP, Fixed Income Compliance Officer](https://hdid.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4613) (New York, NY, United States) hidden by title_exclude: **compliance officer**
+- Jump Trading: [Campus Quantitative Researcher | Trading Team PhD/Postdoc (Full-Time)](https://www.jumptrading.com/hr/job?gh_jid=8209424) (New York) hidden by title_exclude: **phd**
+- LG Electronics: [Korean Bilingual Financial Analyst (FP&A)](https://job-boards.greenhouse.io/lgelectronics/jobs/5463384008) (Huntsville, AL) hidden by title_exclude: **bilingual**
+- MFS Investment Management: [Business Systems Architect - Derivatives Investment & Operations Technology](https://mfs.wd1.myworkdayjobs.com/MFS-Careers/job/Boston/Investment---Operations-Technology-BSA---Derivatives_MFS-232014) (Boston) hidden by title_exclude: **architect**
+- Marvell: [FP&A Systems Principal Professional / Application Architect](https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Santa-Clara-CA/FP-A-Systems-Principal-Professional---Application-Architect_2604524) (2 Locations (Santa Clara CA)) hidden by title_exclude: **architect**
+- McKesson: [Lead Architect, FP&A](https://mckesson.wd3.myworkdayjobs.com/External_Careers/job/USA-TX-Irving/Lead-Architect--FP-A_JR0153976-1) (3 Locations (USA TX Irving)) hidden by title_exclude: **architect**
+- Miami International Holdings: [04 Technology & Cyber Security Risk Analyst](https://www.miaxglobal.com/company/about/careers) (Princeton, NJ) hidden by title_exclude: **cyber**
+- Moderna: [Associate Director, Clinical Pharmacology, Clinical and Quantitative Pharmacology](https://modernatx.wd1.myworkdayjobs.com/M_tx/job/Oxford---England/Associate-Director--Clinical-Pharmacology--Clinical-and-Quantitative-Pharmacology_R20106) () hidden by title_exclude: **clinical**
+- Moderna: [Oracle EPM Cloud Administrator, Digital FP&A](https://modernatx.wd1.myworkdayjobs.com/M_tx/job/Cambridge-Massachusetts/Oracle-EPM-Cloud-Administrator--Digital-FP-A_R20018) () hidden by title_exclude: **oracle**
+- Moderna: [Principal Scientist, CMC Quantitative Sciences](https://modernatx.wd1.myworkdayjobs.com/M_tx/job/Norwood-Massachusetts/Principal-Scientist--CMC-Quantitative-Sciences_R19738) () hidden by title_exclude: **cmc**
+- Moderna: [Sr. Scientist, CMC Quantitative Sciences](https://modernatx.wd1.myworkdayjobs.com/M_tx/job/Norwood-Massachusetts/Sr-Scientist--CMC-Quantitative-Sciences_R19736) () hidden by title_exclude: **cmc**
+- Moderna: [Director, CMC Quantitative Sciences](https://modernatx.wd1.myworkdayjobs.com/M_tx/job/Norwood-Massachusetts/Director--CMC-Quantitative-Sciences_R19739-1) () hidden by title_exclude: **cmc**
+- Moderna: [Scientist, CMC Quantitative Sciences](https://modernatx.wd1.myworkdayjobs.com/M_tx/job/Norwood-Massachusetts/Scientist--CMC-Quantitative-Sciences_R19737) () hidden by title_exclude: **cmc**
+- Morgan Stanley: [Fixed Income Compliance Officer, Vice President - Securitized Products and Rates](https://ms.wd5.myworkdayjobs.com/External/job/New-York-New-York-United-States-of-America/Fixed-Income-Compliance-Officer--Vice-President---Securitized-Products-and-Rates_PT-JR042780) (New York, New York, United States of America) hidden by title_exclude: **compliance officer**
+- NBCUniversal: [Director, FP&A - Executive Compensation & Bonus Planning](https://jobs.smartrecruiters.com/NBCUniversal3/744000166706599) (New York, NEW YORK, us) hidden by title_exclude: **executive compensation**
+- Nomura: [Tech Lead, Investment Quant Tools](https://careers.nomura.com/Nomura/job/Philadelphia-Tech-Lead%2C-Investment-Quant-Tools-PA-19106/1447749600/) (Philadelphia, PA, US, 19106) hidden by title_exclude: **tech lead**
+- OceanFirst Financial: [Treasury Client Service Specialist](https://myjobs.adp.com/ofbexternal/cx/job-details?reqId=5001234966806) (Toms River, NJ, USA) hidden by title_exclude: **client service**
+- Ohio State University: [Professor in Quantitative Psychology](https://osu.wd1.myworkdayjobs.com/OSUCareers/job/Columbus-Campus/Professor-in-Quantitative-Psychology_R162282-1) (Columbus Campus) hidden by title_exclude: **professor**
+- Old National Bank: [Treasury Management Consultant III](https://careers-oldnational.icims.com/jobs/20729/treasury-management-cnslt-iii/job) (Nashville, TN, US) hidden by title_exclude: **management consultant**
+- Old National Bank: [Treasury Management Consultant III](https://careers-oldnational.icims.com/jobs/20728/treasury-management-cnslt-iii/job) (Saint Paul, MN, US) hidden by title_exclude: **management consultant**
+- Optiver: [Graduate Quantitative Researcher, PhD (2027 Start)](https://www.optiver.com/join-us/jobs/8451762002/?gh_jid=8451762002) (Chicago, Illinois, United States) hidden by title_exclude: **phd**
+- Optiver: [Graduate Quantitative Researcher, PhD (2027 Start)](https://www.optiver.com/join-us/jobs/8451764002/?gh_jid=8451764002) (New York, New York) hidden by title_exclude: **phd**
+- Optiver: [Graduate Quantitative Researcher, PhD (2027 Start)](https://www.optiver.com/join-us/jobs/8451763002/?gh_jid=8451763002) (Austin, Texas, United States) hidden by title_exclude: **phd**
+- PIMCO: [2027 PhD/MFE Summer Intern – Quantitative Portfolio Manager](https://pimco.wd1.myworkdayjobs.com/pimco-careers/job/Newport-Beach-CA-USA/XMLNAME-2027-PhD-Summer-Intern---Quantitative-Portfolio-Management_R106830) (Newport Beach, CA USA) hidden by title_exclude: **phd**
+- PIMCO: [2027 PhD Summer Intern – Portfolio Management, Quantitative Research Analyst](https://pimco.wd1.myworkdayjobs.com/pimco-careers/job/Newport-Beach-CA-USA/XMLNAME-2027-PhD-Summer-Intern---Portfolio-Management--Quantitative-Research-Analyst_R106749) (Newport Beach, CA USA) hidden by title_exclude: **phd**
+- Park National Corporation: [Treasury Management Relationship Manager](https://recruiting.ultipro.com/PAR1025PNATB/JobBoard/78198a68-8e94-4f76-b970-3a27214b2ee3/OpportunityDetail?opportunityId=d692aba6-e043-4cbf-893c-2773579d7c31) (Dyersburg, TN, USA) hidden by title_exclude: **relationship manager**
+- Protiviti: [Oracle EPM FCC/FP&A Senior Consultant](https://roberthalf.wd1.myworkdayjobs.com/ProtivitiNA/job/NEW-YORK-CITY/Oracle-EPM-FCC-FP-A-Senior-Consultant_JR-260197) (2 Locations (NEW YORK CITY)) hidden by title_exclude: **oracle**
+- Protiviti: [Oracle EPM FCC/FP&A Senior Consultant](https://roberthalf.wd1.myworkdayjobs.com/ProtivitiNA/job/HOUSTON/Oracle-Cloud-FP-A-Senior-Consultant_JR-258184) (11 Locations (HOUSTON)) hidden by title_exclude: **oracle**
+- PwC: [SAP FP&A Finance Consultant - Senior Manager](https://pwc.wd3.myworkdayjobs.com/US_Experienced_Careers/job/GA-Atlanta/SAP-FP-A-Finance-Consultant---Senior-Manager_774382WD) (61 Locations (GA Atlanta)) hidden by title_exclude: **sap**
+- Radix Trading: [Quantitative Researcher (Full-Time - PhD+)](https://job-boards.greenhouse.io/radixuniversity/jobs/7841874002) (Chicago, New York, Amsterdam) hidden by title_exclude: **phd**
+- Raymond James: [Deposits & Treasury Management Domain Enterprise Architect](https://raymondjames.wd1.myworkdayjobs.com/RaymondJamesCareers/job/Pittsburgh-Pennsylvania---United-States/Deposits---Treasury-Management-Domain-Enterprise-Architect_R-0013804) () hidden by title_exclude: **architect**
+- Seven Research: [Quantitative Developer](https://job-boards.greenhouse.io/sevenresearch/jobs/5503412008) (New York) hidden by title_exclude: **quantitative developer**
+- SpaceX: [Insider Risk Analyst ](https://boards.greenhouse.io/spacex/jobs/8886724002?gh_jid=8886724002) (Hawthorne, CA) hidden by title_exclude: **insider risk**
+- Stock Yards Bancorp: [Treasury Management Business Development Officer - Evansville / Henderson](https://jobs.dayforcehcm.com/en-US/sybt/CANDIDATEPORTAL/jobs/2006) (Evansville, 1020 N Burkhardt Rd, Evansville, Indiana, United States of America) hidden by title_exclude: **business development**
+- Susquehanna International Group: [Quantitative Systematic Trader – PhD: 2027](https://careers.sig.com/jobs/11021) (New York, New York) hidden by title_exclude: **phd**
+- Susquehanna International Group: [Quantitative Systematic Trader – PhD: 2027](https://careers.sig.com/jobs/11019) (Bala Cynwyd (Greater Philadelphia), Pennsylvania) hidden by title_exclude: **phd**
+- Susquehanna International Group: [Quantitative Researcher - PhD: 2027](https://careers.sig.com/jobs/11017) (New York, New York) hidden by title_exclude: **phd**
+- Susquehanna International Group: [Quantitative Researcher - PhD: 2027](https://careers.sig.com/jobs/11015) (Bala Cynwyd (Greater Philadelphia), Pennsylvania) hidden by title_exclude: **phd**
+- Susquehanna International Group: [Compliance Officer - Fixed Income](https://careers.sig.com/jobs/10689) (Bala Cynwyd (Greater Philadelphia), Pennsylvania) hidden by title_exclude: **compliance officer**
+- Teza Technologies: [Quantitative Researcher, PhD](https://jobs.ashbyhq.com/teza-technologies/7319556d-40bf-442e-bb78-e658e938a7a3) (Austin) hidden by title_exclude: **phd**
+- Teza Technologies: [Quantitative Developer](https://jobs.ashbyhq.com/teza-technologies/508534c6-ec5e-4b50-9d84-84d812102853) (Austin) hidden by title_exclude: **quantitative developer**
+- Tower Research Capital: [Quantitative Trader Intern, PhD](https://www.tower-research.com/open-positions/?gh_jid=8024138) (New York) hidden by title_exclude: **phd**
+- Trexquant: [Quantitative Researcher - PhD (USA)](https://apply.workable.com/trexquant/j/07B70CBD4D/) (New York, New York, United States) hidden by title_exclude: **phd**
+- Two Sigma: [Quantitative Architect / Software Engineer: Macro Engineering](https://careers.twosigma.com/careers/JobDetail/New-York-City-United-States-Quantitative-Architect-Software-Engineer-Macro-Engineering/13077) (United States - NY New York) hidden by title_exclude: **architect**
+- Valley National Bank: [Treasury Solutions Documentation Specialist](https://myjobs.adp.com/vnbcareers/cx/job-details?reqId=5001242997806) (New York, NY, USA) hidden by title_exclude: **treasury solutions documentation specialist**
+- Virtu Financial: [2027 Internship - Quantitative Researcher (PhD)](https://job-boards.greenhouse.io/virtu/jobs/8624424002) (New York) hidden by title_exclude: **phd**
+- Virtu Financial: [Quantitative Researcher (PhD)](https://job-boards.greenhouse.io/virtu/jobs/4205353002) (Austin, TX; New York) hidden by title_exclude: **phd**
+- Wells Fargo: [Principal Engineer Fixed Income, Currencies & Commodities (FICC)](https://wf.wd1.myworkdayjobs.com/WellsFargoJobs/job/BOSTON-MA/Principal-Engineer-Fixed-Income--Currencies---Commodities--FICC-_R-591634) (2 Locations (BOSTON MA)) hidden by title_exclude: **principal engineer**
+- Western Digital: [Supply Chain Principal Engineer - Capacity and Capital Planning](https://jobs.smartrecruiters.com/WesternDigital/744000164645395) (San Jose, CA, us) hidden by title_exclude: **principal engineer**
 
 ## Top rules by roles hidden
-- sales associate: 1216
+- sales associate: 890
+- summer: 564
+- seasonal: 495
+- tax: 411
 - client experience associate: 409
-- summer: 392
-- associate banker: 367
-- personal banker: 356
-- tax: 329
-- client service associate: 324
-- marketing: 255
-- part time: 226
-- intern: 203
-- software: 194
-- wealth management associate: 191
-- scientist: 179
-- warehouse associate: 179
-- counsel: 153
-- wealth management client associate: 133
-- inventory associate: 131
-- financial advisor: 126
-- engineer: 121
-- sales support: 117
-- sales representative: 105
-- business development: 104
-- senior director: 101
-- transformation: 100
-- service associate: 97
+- marketing: 374
+- personal banker: 353
+- associate banker: 347
+- client service associate: 334
+- intern: 321
+- postdoctoral: 306
+- software: 299
+- systems analyst: 277
+- security: 253
+- part time: 247
+- behavior analyst: 238
+- scientist: 216
+- warehouse associate: 213
+- engineer: 211
+- professor: 196
+- clinical: 189
+- cyber: 187
+- wealth management associate: 187
+- counsel: 173
+- production associate: 148
