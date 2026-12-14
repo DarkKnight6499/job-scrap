@@ -32,6 +32,11 @@ PORTFOLIO = re.compile(r"getro\.com|consider\.com|powered by (getro|consider)|po
                        r"jobs at (our )?portfolio", re.I)
 
 
+# Sites whose terms forbid scripted reading, or that are other people's job listings, never become a careers page
+NO_READ_HOSTS = re.compile(r"(^|\.)(linkedin\.com|efinancialcareers\.[a-z.]+|harringtonstarr\.com|indeed\.com|"
+                           r"glassdoor\.[a-z.]+|ziprecruiter\.com)$", re.I)
+
+
 def location(lca_row):
     sites = (lca_row or {}).get("worksites") or []
     return sites[0] if sites else ""
@@ -66,6 +71,9 @@ def role_like(title):
 def readable(row):
     """The page lists at least one role, or says plainly that nothing is open; never a portfolio job board."""
     roles = [t for t in row.get("sample", []) if role_like(t)]
+    host = (row.get("url") or "").split("/")[2].lower() if "//" in (row.get("url") or "") else ""
+    if NO_READ_HOSTS.search(host):
+        return False
     return bool(row.get("ok") and not row.get("portfolio") and (roles or row.get("empty_note")))
 
 

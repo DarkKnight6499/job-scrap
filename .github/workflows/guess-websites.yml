@@ -1,6 +1,6 @@
 name: guess-websites
 
-# Guesses .com websites for Not covered employers with none on file (guess_websites.py), keeps a site only when its
+# Guesses websites (.com, or the endings on a tlds= line in the trigger file) for Not covered employers with none on file (guess_websites.py), keeps a site only when its
 # home page names the firm, and commits data/guessed_websites.json to the branch that started it. Then rerun
 # careers-links so those sites get careers links. Start: change data/guess_websites_trigger.txt on a
 # claude/careers-links* branch, or run it by hand.
@@ -26,7 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python guess_websites.py candidates --out guess_candidates.json
+      # A "tlds=net,io,..." line in the trigger file runs the second pass with those endings
+      - run: python guess_websites.py candidates --out guess_candidates.json --tlds "$(sed -n 's/^tlds=//p' data/guess_websites_trigger.txt)"
       - run: timeout 35m python -u guess_websites.py check guess_candidates.json --shard ${{ matrix.shard }}/8 | tee find.log
       - uses: actions/upload-artifact@v4
         if: always()
@@ -46,7 +47,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: logs
-      - run: python guess_websites.py merge logs/*/find.log
+      - run: python guess_websites.py merge --add logs/*/find.log
       - name: Commit links
         run: |
           git config user.name "job-scout-bot"

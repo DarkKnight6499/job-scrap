@@ -16,3 +16,9 @@ def test_role_and_portfolio_patterns():
     assert cw.role_like("2026 Summer Analyst Internship Program") and not cw.role_like("Internship Program")
     assert cw.PORTFOLIO.search('<a href="https://www.getro.com">Powered by Getro</a>')
     assert not cw.PORTFOLIO.search("<p>Our portfolio managers</p>")
+
+
+def test_job_sites_with_scraping_terms_are_never_readable():
+    row = {"ok": True, "url": "https://www.linkedin.com/company/x/", "sample": ["Risk Analyst"]}
+    assert not cw.readable(row)
+    assert cw.readable(dict(row, url="https://www.x.com/careers"))

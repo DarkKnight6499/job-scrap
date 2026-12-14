@@ -1,6 +1,6 @@
 {
  "note": "Websites guessed from Not covered employers' names (guess_websites.py); kept only when the home page names the firm. careers_links.py reads this as a website source.",
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "found": {
   "1970 Group": {
    "url": "https://www.1970group.com/",
@@ -73,6 +73,12 @@
    "source": "name_guess",
    "registry_name": "accesspointfinancial.com",
    "how": "home page names Access Point Financial"
+  },
+  "Advaita Capital": {
+   "url": "https://www.advaita.capital/",
+   "source": "name_guess",
+   "registry_name": "advaita.capital",
+   "how": "home page names Advaita Capital"
   },
   "Advantage Alpha Capital Partners": {
    "url": "https://www.advantagealpha.com/",
@@ -152,6 +158,12 @@
    "registry_name": "altopenergy.com",
    "how": "home page names Altop Energy"
   },
+  "Altos Ventures Management": {
+   "url": "https://altos.vc/",
+   "source": "name_guess",
+   "registry_name": "altos.vc",
+   "how": "home page names Altos Ventures Management"
+  },
   "AmWest Funding": {
    "url": "https://www.amwestfunding.com/",
    "source": "name_guess",
@@ -169,6 +181,12 @@
    "source": "name_guess",
    "registry_name": "truehold.com",
    "how": "home page names American Secure Living"
+  },
+  "Americash Loans": {
+   "url": "https://americashloans.net/",
+   "source": "name_guess",
+   "registry_name": "americashloans.net",
+   "how": "home page names Americash Loans"
   },
   "Amherst Specialty Insurance": {
    "url": "https://amherstspecialty.com/",
@@ -188,6 +206,12 @@
    "registry_name": "annaly.com",
    "how": "home page names Annaly"
   },
+  "Antai Global": {
+   "url": "https://www.antai.us/",
+   "source": "name_guess",
+   "registry_name": "antai.us",
+   "how": "home page names Antai Global"
+  },
   "Anti Fund Investment Fund": {
    "url": "https://www.antifund.com/",
    "source": "name_guess",
@@ -205,6 +229,12 @@
    "source": "name_guess",
    "registry_name": "applieddatafinance.com",
    "how": "home page names Applied Data Finance"
+  },
+  "ArcLight Capital Holdings": {
+   "url": "https://www.arclight.capital/",
+   "source": "name_guess",
+   "registry_name": "arclight.capital",
+   "how": "home page names ArcLight Capital Holdings"
   },
   "Argo Venture Management": {
    "url": "https://www.argoventure.com/",
@@ -241,6 +271,12 @@
    "source": "name_guess",
    "registry_name": "atentocapital.com",
    "how": "home page names Atento Capital"
+  },
+  "Atlantic Blue Ventures": {
+   "url": "https://atlanticblue.co/",
+   "source": "name_guess",
+   "registry_name": "atlanticblue.co",
+   "how": "home page names Atlantic Blue Ventures"
   },
   "Auchel World": {
    "url": "https://www.gpfis.com/",
@@ -302,6 +338,12 @@
    "registry_name": "azimutalternative.com",
    "how": "home page names Azimut Alternative Capital Partners"
   },
+  "B Capital Group U.S": {
+   "url": "https://bcapital.partners/",
+   "source": "name_guess",
+   "registry_name": "bcapital.partners",
+   "how": "home page names B Capital Group U.S., LLC"
+  },
   "BDA Partners": {
    "url": "https://www.bdapartners.com/",
    "source": "name_guess",
@@ -325,6 +367,12 @@
    "source": "name_guess",
    "registry_name": "bspcredit.com",
    "how": "home page names Benefit Street Partners"
+  },
+  "Birch Grove Capital": {
+   "url": "https://birchgrove.io/",
+   "source": "name_guess",
+   "registry_name": "birchgrove.io",
+   "how": "home page names Birch Grove Capital"
   },
   "Birkoa Capital Management": {
    "url": "https://birkoa.com/",
@@ -350,11 +398,41 @@
    "registry_name": "blue-gem.com",
    "how": "home page names Blue Gem"
   },
+  "Blue Ridge Capital Ventures": {
+   "url": "https://oneblueridge.com/",
+   "source": "name_guess",
+   "registry_name": "oneblueridge.com",
+   "how": "home page names Blue Ridge Capital Ventures"
+  },
+  "Blue Water Financial Technologies": {
+   "url": "https://www.bluewater.llc/",
+   "source": "name_guess",
+   "registry_name": "bluewater.llc",
+   "how": "home page names Blue Water Financial Technologies"
+  },
+  "Bluesnap": {
+   "url": "https://bluesnap.io/",
+   "source": "name_guess",
+   "registry_name": "bluesnap.io",
+   "how": "home page names Bluesnap"
+  },
   "Bluesphere Advisors": {
    "url": "https://bluesphereadvisors.com/",
    "source": "name_guess",
    "registry_name": "bluesphereadvisors.com",
    "how": "home page names Bluesphere Advisors"
+  },
+  "Bolt Solutions": {
+   "url": "https://www.boltsolutions.io/",
+   "source": "name_guess",
+   "registry_name": "boltsolutions.io",
+   "how": "home page names Bolt Solutions"
+  },
+  "Boreal Capital Management": {
+   "url": "https://boreal.capital/",
+   "source": "name_guess",
+   "registry_name": "boreal.capital",
+   "how": "home page names Boreal Capital Management"
   },
   "Bravia Capital Partners": {
    "url": "https://www.braviacapital.com/",
@@ -391,6 +469,18 @@
    "source": "name_guess",
    "registry_name": "ca-advisors.com",
    "how": "home page names CA Advisors"
+  },
+  "CA Consulting": {
+   "url": "https://www.ca-consulting.net/",
+   "source": "name_guess",
+   "registry_name": "ca-consulting.net",
+   "how": "home page names CA Consulting"
+  },
+  "CBC Group": {
+   "url": "https://www.cbc-group.net/",
+   "source": "name_guess",
+   "registry_name": "cbc-group.net",
+   "how": "home page names CBC Group"
   },
   "CC Capital Partners": {
    "url": "https://cc.capital/",
@@ -446,6 +536,12 @@
    "registry_name": "centos-group.com",
    "how": "home page names Centos Group"
   },
+  "Chai 18 Holdings": {
+   "url": "https://chai18.net/",
+   "source": "name_guess",
+   "registry_name": "chai18.net",
+   "how": "home page names Chai 18 Holdings"
+  },
   "Chai Trust": {
    "url": "https://chaitrust.com/",
    "source": "name_guess",
@@ -488,6 +584,12 @@
    "registry_name": "cleatstreet.com",
    "how": "home page names Cleat Street Technologies"
   },
+  "Cleo AI": {
+   "url": "https://cleoai.io/",
+   "source": "name_guess",
+   "registry_name": "cleoai.io",
+   "how": "home page names Cleo AI"
+  },
   "Cleveland Clinic": {
    "url": "https://my.clevelandclinic.org/",
    "source": "name_guess",
@@ -511,6 +613,12 @@
    "source": "name_guess",
    "registry_name": "colchesterpartners.com",
    "how": "home page names Colchester Partners"
+  },
+  "Comun": {
+   "url": "https://comun.co/",
+   "source": "name_guess",
+   "registry_name": "comun.co",
+   "how": "home page names Comun"
   },
   "Concertiv": {
    "url": "https://www.concertiv.com/",
@@ -590,6 +698,18 @@
    "registry_name": "darwinwealth.com",
    "how": "home page names Darwin Wealth Management"
   },
+  "Dash.fi Technologies": {
+   "url": "https://dash.fi/",
+   "source": "name_guess",
+   "registry_name": "dash.fi",
+   "how": "home page names Dash.fi Technologies"
+  },
+  "Dc Capital Partners Management": {
+   "url": "https://dccapital.io/",
+   "source": "name_guess",
+   "registry_name": "dccapital.io",
+   "how": "home page names Dc Capital Partners Management"
+  },
   "Diversis Capital Management": {
    "url": "https://www.diversis.com/",
    "source": "name_guess",
@@ -661,6 +781,12 @@
    "source": "name_guess",
    "registry_name": "euclidprograms.com",
    "how": "home page names Euclid Insurance Services"
+  },
+  "EuroConsult": {
+   "url": "https://www.euroconsult.net/",
+   "source": "name_guess",
+   "registry_name": "euroconsult.net",
+   "how": "home page names EuroConsult"
   },
   "FJ Capital Management": {
    "url": "https://www.fjcapital.com/",
@@ -788,6 +914,12 @@
    "registry_name": "foxrun.com",
    "how": "home page names Fox Run Management"
   },
+  "Franklin Square Holdings": {
+   "url": "https://franklinsquaregroup.com/",
+   "source": "name_guess",
+   "registry_name": "franklinsquaregroup.com",
+   "how": "home page names Franklin Square Holdings"
+  },
   "Galapagos Advisory": {
    "url": "https://galapagoscapital.us:443/",
    "source": "name_guess",
@@ -872,6 +1004,12 @@
    "registry_name": "hannover-re.com:443",
    "how": "home page names Hannover Re"
   },
+  "Harbor.ai": {
+   "url": "https://www.harborai.net/",
+   "source": "name_guess",
+   "registry_name": "harborai.net",
+   "how": "home page names Harbor.ai"
+  },
   "Health Advocate Solutions": {
    "url": "https://www.healthadvocate.com/site/",
    "source": "name_guess",
@@ -901,6 +1039,12 @@
    "source": "name_guess",
    "registry_name": "hodesweill.com",
    "how": "home page names Hodes Weill & Associates"
+  },
+  "Horizon Bridge": {
+   "url": "https://horizonbridge.net/",
+   "source": "name_guess",
+   "registry_name": "horizonbridge.net",
+   "how": "home page names Horizon Bridge"
   },
   "Horsman Holdings": {
    "url": "https://www.horsmanholdings.com/",
@@ -998,6 +1142,12 @@
    "registry_name": "intact-services.com",
    "how": "home page names Intact Services"
   },
+  "International Services": {
+   "url": "https://www.international-services.net/",
+   "source": "name_guess",
+   "registry_name": "international-services.net",
+   "how": "home page names International Services"
+  },
   "Invenomic Capital Management": {
    "url": "https://www.invenomic.com/",
    "source": "name_guess",
@@ -1009,6 +1159,12 @@
    "source": "name_guess",
    "registry_name": "iotekconsulting.com",
    "how": "home page names Iotek Consulting"
+  },
+  "Ivy Hill Asset Management": {
+   "url": "https://ivyhill.net/",
+   "source": "name_guess",
+   "registry_name": "ivyhill.net",
+   "how": "home page names Ivy Hill Asset Management"
   },
   "JD Capital Advisors": {
    "url": "https://www.jdcapitaladvisors.com/",
@@ -1034,6 +1190,12 @@
    "registry_name": "jeglobal.com",
    "how": "home page names Je Global"
   },
+  "Jerry Services": {
+   "url": "https://www.jerryservices.net/",
+   "source": "name_guess",
+   "registry_name": "jerryservices.net",
+   "how": "home page names Jerry Services"
+  },
   "Jlj Capital": {
    "url": "https://www.jljcapital.com/",
    "source": "name_guess",
@@ -1052,11 +1214,23 @@
    "registry_name": "kaloncapital.com",
    "how": "home page names Kalon Capital"
   },
+  "Kavanagh Consulting": {
+   "url": "https://kavanaghconsulting.net/",
+   "source": "name_guess",
+   "registry_name": "kavanaghconsulting.net",
+   "how": "home page names Kavanagh Consulting"
+  },
   "Kensington Capital Management": {
    "url": "https://www.kensingtoncapital.com/",
    "source": "name_guess",
    "registry_name": "kensingtoncapital.com",
    "how": "home page names Kensington Capital Management"
+  },
+  "Khawk": {
+   "url": "https://khawk.io/",
+   "source": "name_guess",
+   "registry_name": "khawk.io",
+   "how": "home page names Khawk"
   },
   "KingsRock Advisors": {
    "url": "https://www.kingsrock.com/",
@@ -1106,6 +1280,12 @@
    "registry_name": "lmcapital.com",
    "how": "home page names LM Capital Group"
   },
+  "Ledger Capital Markets": {
+   "url": "https://www.ledger.capital/",
+   "source": "name_guess",
+   "registry_name": "ledger.capital",
+   "how": "home page names Ledger Capital Markets"
+  },
   "LendingUSA": {
    "url": "https://lendingusa.com/",
    "source": "name_guess",
@@ -1123,6 +1303,12 @@
    "source": "name_guess",
    "registry_name": "llcp.com",
    "how": "home page names Levine Leichtman Capital Partners"
+  },
+  "Lewis & Clark Equity Partners": {
+   "url": "https://www.lewisclark.net/",
+   "source": "name_guess",
+   "registry_name": "lewisclark.net",
+   "how": "home page names Lewis & Clark Equity Partners"
   },
   "Leyline Renewable Capital": {
    "url": "https://www.leylinecapital.com/",
@@ -1153,6 +1339,12 @@
    "source": "name_guess",
    "registry_name": "littleengine.com",
    "how": "home page names Little Engine"
+  },
+  "Livermore Capital": {
+   "url": "https://livermorecapital.co/",
+   "source": "name_guess",
+   "registry_name": "livermorecapital.co",
+   "how": "home page names Livermore Capital"
   },
   "Lmcg Investments": {
    "url": "https://lmcg.com/",
@@ -1207,6 +1399,12 @@
    "source": "name_guess",
    "registry_name": "lyraclientsolutions.com",
    "how": "home page names Lyra Client Solutions"
+  },
+  "MC Capital Group": {
+   "url": "https://mccapital.us/",
+   "source": "name_guess",
+   "registry_name": "mccapital.us",
+   "how": "home page names MC Capital Group"
   },
   "Malkin Holdings": {
    "url": "https://www.malkinholdings.com/",
@@ -1273,6 +1471,12 @@
    "source": "name_guess",
    "registry_name": "moffettnathanson.com",
    "how": "home page names MoffettNathanson"
+  },
+  "MonCap Holdings": {
+   "url": "https://www.moncap.vc/",
+   "source": "name_guess",
+   "registry_name": "moncap.vc",
+   "how": "home page names MonCap Holdings"
   },
   "Monarch Private Capital": {
    "url": "https://www.monarchprivate.com/",
@@ -1346,6 +1550,12 @@
    "registry_name": "ntcapitalmanagement.com",
    "how": "home page names NT Capital Management"
   },
+  "National Financial Services": {
+   "url": "https://www.nationalfinancialservices.us/",
+   "source": "name_guess",
+   "registry_name": "nationalfinancialservices.us",
+   "how": "home page names National Financial Services"
+  },
   "Navigator Principal Investors": {
    "url": "https://www.navigatorprincipalinvestors.com/",
    "source": "name_guess",
@@ -1411,12 +1621,6 @@
    "source": "name_guess",
    "registry_name": "npv.vc",
    "how": "home page names Northpond Ventures"
-  },
-  "Northwest Investment Consulting": {
-   "url": "https://www.northwest.bank/",
-   "source": "name_guess",
-   "registry_name": "northwest.bank",
-   "how": "home page names Northwest Investment Consulting"
   },
   "Nova Prospect": {
    "url": "https://novaprospect.com/",
@@ -1496,11 +1700,23 @@
    "registry_name": "payhelpa.com",
    "how": "home page names PayHelpa"
   },
+  "Peak Tech Solutions": {
+   "url": "https://www.peaktech.io/home",
+   "source": "name_guess",
+   "registry_name": "peaktech.io",
+   "how": "home page names Peak Tech Solutions"
+  },
   "Peak XV Partners": {
    "url": "https://www.peakxv.com/",
    "source": "name_guess",
    "registry_name": "peakxv.com",
    "how": "home page names Peak XV Partners"
+  },
+  "Photon Fund": {
+   "url": "https://www.photonfund.vc/",
+   "source": "name_guess",
+   "registry_name": "photonfund.vc",
+   "how": "home page names Photon Fund"
   },
   "Pine River Capital Management": {
    "url": "https://www.pineriver.com/",
@@ -1622,6 +1838,12 @@
    "registry_name": "quantumlends.com:443",
    "how": "home page names Quantum Lending Solutions"
   },
+  "Quantumvest": {
+   "url": "https://quantumvest.net/",
+   "source": "name_guess",
+   "registry_name": "quantumvest.net",
+   "how": "home page names Quantumvest"
+  },
   "Quent Capital": {
    "url": "https://quentcapital.com/",
    "source": "name_guess",
@@ -1633,6 +1855,18 @@
    "source": "name_guess",
    "registry_name": "rbiadvisors.com",
    "how": "home page names RBI Advisors"
+  },
+  "REVL Capital Group": {
+   "url": "https://revl.net/",
+   "source": "name_guess",
+   "registry_name": "revl.net",
+   "how": "home page names REVL Capital Group"
+  },
+  "Ramirez Asset Management": {
+   "url": "https://www.ramirezam.com/",
+   "source": "name_guess",
+   "registry_name": "ramirezam.com",
+   "how": "home page names Ramirez Asset Management"
   },
   "Rapyd": {
    "url": "https://www.rapyd.net/",
@@ -1675,6 +1909,18 @@
    "source": "name_guess",
    "registry_name": "riocapital.com",
    "how": "home page names Rio Capital Investments"
+  },
+  "Rock Springs Capital Management": {
+   "url": "https://www.rocksprings.us/",
+   "source": "name_guess",
+   "registry_name": "rocksprings.us",
+   "how": "home page names Rock Springs Capital Management"
+  },
+  "Rosewood Investment": {
+   "url": "https://rosewood.nl/",
+   "source": "name_guess",
+   "registry_name": "rosewood.nl",
+   "how": "home page names Rosewood Investment"
   },
   "Royalty Pharma": {
    "url": "https://www.royaltypharma.com/",
@@ -1730,6 +1976,12 @@
    "registry_name": "satoricapital.com",
    "how": "home page names Satori Capital"
   },
+  "Saturn V Capital Management": {
+   "url": "https://www.saturnv.net/",
+   "source": "name_guess",
+   "registry_name": "saturnv.net",
+   "how": "home page names Saturn V Capital Management"
+  },
   "Savant Growth": {
    "url": "https://www.savantgrowth.com/",
    "source": "name_guess",
@@ -1754,6 +2006,18 @@
    "registry_name": "schoonercapital.com",
    "how": "home page names Schooner Capital"
   },
+  "Searchlight Capital Partners": {
+   "url": "https://searchlightcap.com/",
+   "source": "name_guess",
+   "registry_name": "searchlightcap.com",
+   "how": "home page names Searchlight Capital Partners"
+  },
+  "Seashine": {
+   "url": "https://seashine.net/",
+   "source": "name_guess",
+   "registry_name": "seashine.net",
+   "how": "home page names Seashine"
+  },
   "Seaview Investment Managers": {
    "url": "https://www.seaviewim.com/",
    "source": "name_guess",
@@ -1772,11 +2036,29 @@
    "registry_name": "senahill.com",
    "how": "home page names Senahill Partners"
   },
+  "Seven Eight Capital": {
+   "url": "https://seveneight.io/",
+   "source": "name_guess",
+   "registry_name": "seveneight.io",
+   "how": "home page names Seven Eight Capital"
+  },
   "Shaw Insurance Agency": {
    "url": "https://www.shawinsuranceagency.com/",
    "source": "name_guess",
    "registry_name": "shawinsuranceagency.com",
    "how": "home page names Shaw Insurance Agency"
+  },
+  "Shore Capital Partners": {
+   "url": "https://www.shorecp.com/",
+   "source": "name_guess",
+   "registry_name": "shorecp.com",
+   "how": "home page names Shore Capital Partners"
+  },
+  "Shore Capital Partners Management": {
+   "url": "https://www.shorecp.com/",
+   "source": "name_guess",
+   "registry_name": "shorecp.com",
+   "how": "home page names Shore Capital Partners Management"
   },
   "Siguler Guff &": {
    "url": "https://www.sigulerguff.com/",
@@ -1807,6 +2089,12 @@
    "source": "name_guess",
    "registry_name": "sireniacapital.com",
    "how": "home page names Sirenia Capital Management"
+  },
+  "Snowy Leopard Ventures": {
+   "url": "https://www.snowyleopard.vc/",
+   "source": "name_guess",
+   "registry_name": "snowyleopard.vc",
+   "how": "home page names Snowy Leopard Ventures"
   },
   "Sofer Advisors": {
    "url": "https://soferadvisors.com/",
@@ -1867,6 +2155,12 @@
    "source": "name_guess",
    "registry_name": "storm-logistics.com",
    "how": "home page names Storm Logistics"
+  },
+  "Strat Ventures": {
+   "url": "https://www.stratventures.co/",
+   "source": "name_guess",
+   "registry_name": "stratventures.co",
+   "how": "home page names Strat Ventures"
   },
   "Strategic Alpha": {
    "url": "https://www.strategic-alpha.com/",
@@ -1976,6 +2270,12 @@
    "registry_name": "thomabravo.com",
    "how": "home page names Thoma Bravo"
   },
+  "Three Lions Capital Management": {
+   "url": "https://threelions.io/",
+   "source": "name_guess",
+   "registry_name": "threelions.io",
+   "how": "home page names Three Lions Capital Management"
+  },
   "Three Ocean Partners": {
    "url": "https://threeoceanpartners.com/",
    "source": "name_guess",
@@ -1988,6 +2288,18 @@
    "registry_name": "portal.tickrsclearing.com",
    "how": "home page names Tickrs Clearing"
   },
+  "Tidal Point & Associates": {
+   "url": "https://tidalpoint.io/",
+   "source": "name_guess",
+   "registry_name": "tidalpoint.io",
+   "how": "home page names Tidal Point & Associates"
+  },
+  "Tobias & Associates": {
+   "url": "https://www.tobias.co/",
+   "source": "name_guess",
+   "registry_name": "tobias.co",
+   "how": "home page names Tobias & Associates"
+  },
   "Toorak Capital Partners": {
    "url": "https://www.toorakcapital.com/",
    "source": "name_guess",
@@ -1999,6 +2311,18 @@
    "source": "name_guess",
    "registry_name": "townhallventures.com",
    "how": "home page names Town Hall Ventures"
+  },
+  "Traction Fund": {
+   "url": "https://traction.fund/",
+   "source": "name_guess",
+   "registry_name": "traction.fund",
+   "how": "home page names Traction Fund"
+  },
+  "Tradable": {
+   "url": "https://www.tradable.net/",
+   "source": "name_guess",
+   "registry_name": "tradable.net",
+   "how": "home page names Tradable"
   },
   "TradeSun": {
    "url": "https://www.tradesun.ai/",
@@ -2120,11 +2444,29 @@
    "registry_name": "vanreuselventures.com",
    "how": "home page names Vanreusel Ventures"
   },
+  "Vaughan Nelson Investment Management": {
+   "url": "https://www.flickr.com/people/nelsva/",
+   "source": "name_guess",
+   "registry_name": "flickr.com",
+   "how": "home page names Vaughan Nelson Investment Management"
+  },
+  "Vero Finance Technologies": {
+   "url": "https://vero.finance/",
+   "source": "name_guess",
+   "registry_name": "vero.finance",
+   "how": "home page names Vero Finance Technologies"
+  },
   "Versailles Group": {
    "url": "https://www.versaillesgroup.com/",
    "source": "name_guess",
    "registry_name": "versaillesgroup.com",
    "how": "home page names Versailles Group"
+  },
+  "Victory Park Capital Advisors": {
+   "url": "https://victorypark.net/",
+   "source": "name_guess",
+   "registry_name": "victorypark.net",
+   "how": "home page names Victory Park Capital Advisors"
   },
   "Vidrio Financial": {
    "url": "https://www.vidrio.com/",
@@ -2149,6 +2491,12 @@
    "source": "name_guess",
    "registry_name": "voltaglobal.com",
    "how": "home page names Volta Global"
+  },
+  "Vr Advisory Services": {
+   "url": "https://vradvisory.co/",
+   "source": "name_guess",
+   "registry_name": "vradvisory.co",
+   "how": "home page names Vr Advisory Services"
   },
   "WallachBeth Capital": {
    "url": "https://wallachbeth.com/",

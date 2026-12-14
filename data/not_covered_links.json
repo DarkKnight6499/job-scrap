@@ -1,6 +1,6 @@
 {
  "note": "Link shown for each Not covered employer on docs/not_covered.html (careers_links.py). kind: careers = careers page, site = home page with no careers page found. Employers missing here get a marked web search instead.",
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "links": {
   "10T Holdings": {
    "url": "https://1rtfund.com/",
@@ -82,11 +82,6 @@
    "kind": "site",
    "from": "name_guess"
   },
-  "AB CarVal Investors": {
-   "url": "https://www.abcarval.com/us/en-us/investors/careers.html",
-   "kind": "careers",
-   "from": "name_guess"
-  },
   "ABD Insurance and Financial Services": {
    "url": "https://newfront.com/",
    "kind": "site",
@@ -98,19 +93,14 @@
    "from": "name_guess"
   },
   "ACC Capital": {
-   "url": "https://acccapital.com/",
-   "kind": "site",
+   "url": "https://acccapital.com/careers/",
+   "kind": "careers",
    "from": "lca_email"
   },
   "ADM Investor Services": {
    "url": "https://www.adm.com/en-us/culture-and-careers/",
    "kind": "careers",
    "from": "lca_email"
-  },
-  "AG Quant Labs": {
-   "url": "https://www.agquantlabs.com/careers",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "AH Capital Management": {
    "url": "https://jobs.a16z.com/jobs",
@@ -125,11 +115,6 @@
   "AI23-Labs": {
    "url": "https://ai23-labs.com/",
    "kind": "site",
-   "from": "lca_email"
-  },
-  "AMA Capital Partners": {
-   "url": "https://www.yearout.com/careers",
-   "kind": "careers",
    "from": "lca_email"
   },
   "APG Asset Management": {
@@ -167,20 +152,10 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Abacus Planning Group": {
-   "url": "https://abacusplanninggroup.com/careers",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "Abrams Bison Investment": {
    "url": "https://abramsbison.com/",
    "kind": "site",
    "from": "lca_email"
-  },
-  "Ac Sunshine Securities": {
-   "url": "https://www.acsunshine.com/careers.html",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "Access Point Financial": {
    "url": "https://accesspointfinancial.com/",
@@ -207,18 +182,18 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Actico": {
-   "url": "https://www.actico.com/company/careers/",
-   "kind": "careers",
-   "from": "unsupported"
-  },
   "Acumen Financial Advantage": {
    "url": "https://acumenfa.com/careers",
    "kind": "careers",
    "from": "lca_email"
   },
+  "Advaita Capital": {
+   "url": "https://www.advaita.capital/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Advanced Portfolio Management": {
-   "url": "https://www.apmcap.com/",
+   "url": "https://apmcap.com/",
    "kind": "site",
    "from": "sec_ia"
   },
@@ -283,7 +258,7 @@
    "from": "unsupported"
   },
   "Agam Capital Management": {
-   "url": "https://agamcapital.com/",
+   "url": "https://www.agamcapital.com/",
    "kind": "site",
    "from": "lca_email"
   },
@@ -427,9 +402,9 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Altop Energy": {
-   "url": "https://altopenergy.com/career/",
-   "kind": "careers",
+  "Altos Ventures Management": {
+   "url": "https://altos.vc/",
+   "kind": "site",
    "from": "name_guess"
   },
   "Altrinsic Global Advisors": {
@@ -482,15 +457,15 @@
    "kind": "careers",
    "from": "unsupported"
   },
-  "American Secure Living": {
-   "url": "https://www.truehold.com/work-with-us",
-   "kind": "careers",
-   "from": "name_guess"
-  },
   "American Securities": {
    "url": "https://www.american-securities.com/",
    "kind": "site",
    "from": "lca_email"
+  },
+  "Americash Loans": {
+   "url": "https://americashloans.net/careers/",
+   "kind": "careers",
+   "from": "name_guess"
   },
   "Amherst Services": {
    "url": "https://www.ibamherst.com/",
@@ -532,11 +507,6 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Andalusian Sports Advisors": {
-   "url": "https://www.andalusiansportsmanagement.com/careers",
-   "kind": "careers",
-   "from": "name_guess"
-  },
   "Andrew Davidson & Co.": {
    "url": "https://www.ad-co.com/join-our-team",
    "kind": "careers",
@@ -557,6 +527,11 @@
    "kind": "site",
    "from": "sec_ia"
   },
+  "Antai Global": {
+   "url": "https://www.antai.us/careers",
+   "kind": "careers",
+   "from": "name_guess"
+  },
   "Antalpha Technologies": {
    "url": "https://nsdigital.io/",
    "kind": "site",
@@ -567,25 +542,10 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Anti Fund Investment Fund": {
-   "url": "https://www.antifund.com/job",
-   "kind": "careers",
-   "from": "name_guess"
-  },
   "Apex Investments Management": {
    "url": "https://apexcapitalpe.com/",
    "kind": "site",
    "from": "sec_ia"
-  },
-  "Apexus Tech": {
-   "url": "https://www.apexus-tech.com/career",
-   "kind": "careers",
-   "from": "lca_email"
-  },
-  "Appian Way Energy Partners": {
-   "url": "https://www.appianwayenergy.com/careers",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "Applied Academics": {
    "url": "https://www.appliedacademics.com/",
@@ -611,6 +571,11 @@
    "url": "https://www.arbourlanecapital.com/",
    "kind": "site",
    "from": "sec_ia"
+  },
+  "ArcLight Capital Holdings": {
+   "url": "https://www.arclight.capital/",
+   "kind": "site",
+   "from": "name_guess"
   },
   "Archerman Capital Management": {
    "url": "https://www.archermancap.com/",
@@ -657,11 +622,6 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Arizona State Retirement System": {
-   "url": "https://www.azstatejobs.gov/jobs/search",
-   "kind": "careers",
-   "from": "unsupported"
-  },
   "Armed Forces Benefit Association": {
    "url": "https://career.afba.com/jobseekers/",
    "kind": "careers",
@@ -670,11 +630,6 @@
   "Armistice Capital": {
    "url": "https://www.armisticecapital.com/",
    "kind": "site",
-   "from": "sec_ia"
-  },
-  "Arroyo Energy Investment Partners": {
-   "url": "https://arroyoinvestors.com/careers/",
-   "kind": "careers",
    "from": "sec_ia"
   },
   "Arthur Ventures Management": {
@@ -752,6 +707,11 @@
    "kind": "site",
    "from": "sec_ia"
   },
+  "Atlantic Blue Ventures": {
+   "url": "https://atlanticblue.co/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Atlantic Ridge Capital": {
    "url": "https://atlanticridgecapital.com/",
    "kind": "site",
@@ -761,11 +721,6 @@
    "url": "https://atlasventure.com/careers/",
    "kind": "careers",
    "from": "sec_ia"
-  },
-  "Auchel World": {
-   "url": "https://www.gpfis.com/join-us/",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "Audion Management": {
    "url": "https://ridge.vc/",
@@ -817,11 +772,6 @@
    "kind": "careers",
    "from": "sec_ia"
   },
-  "Avivar Capital": {
-   "url": "https://www.avivarcapital.com/careers",
-   "kind": "careers",
-   "from": "name_guess"
-  },
   "Axa Investment Managers U.S": {
    "url": "https://www.bnpparibas-am.com/en/why-join-us/",
    "kind": "careers",
@@ -856,6 +806,11 @@
    "url": "https://www.azura.com/",
    "kind": "site",
    "from": "sec_ia"
+  },
+  "B Capital Group U.S": {
+   "url": "https://bcapital.partners/",
+   "kind": "site",
+   "from": "name_guess"
   },
   "B Flexion Services": {
    "url": "https://www.kedgecapital.com/",
@@ -947,11 +902,6 @@
    "kind": "site",
    "from": "fdic"
   },
-  "Bank of Stockton": {
-   "url": "https://www.bankofstockton.com/careers",
-   "kind": "careers",
-   "from": "unsupported"
-  },
   "Banneker Partners": {
    "url": "https://www.bannekerpartners.com/",
    "kind": "site",
@@ -1022,9 +972,9 @@
    "kind": "site",
    "from": "lca_email"
   },
-  "Birkoa Capital Management": {
-   "url": "https://birkoa.com/careers",
-   "kind": "careers",
+  "Birch Grove Capital": {
+   "url": "https://birchgrove.io/",
+   "kind": "site",
    "from": "name_guess"
   },
   "Birnam Oak Advisors": {
@@ -1052,6 +1002,11 @@
    "kind": "site",
    "from": "name_guess"
   },
+  "Blue Ridge Capital Ventures": {
+   "url": "https://oneblueridge.com/careers/",
+   "kind": "careers",
+   "from": "name_guess"
+  },
   "Blue Road Management": {
    "url": "https://www.blueroad.com/",
    "kind": "site",
@@ -1061,6 +1016,11 @@
    "url": "https://bwalp.com/",
    "kind": "site",
    "from": "sec_ia"
+  },
+  "Blue Water Financial Technologies": {
+   "url": "https://www.bluewater.llc/about/careers",
+   "kind": "careers",
+   "from": "name_guess"
   },
   "Bluefin Capital Management": {
    "url": "https://bfcm.com/careers/",
@@ -1072,9 +1032,19 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Bluesphere Advisors": {
-   "url": "https://bluesphereadvisors.com/careers/",
-   "kind": "careers",
+  "Bluesnap": {
+   "url": "https://bluesnap.io/",
+   "kind": "site",
+   "from": "name_guess"
+  },
+  "Bolt Solutions": {
+   "url": "https://www.boltsolutions.io/",
+   "kind": "site",
+   "from": "name_guess"
+  },
+  "Boreal Capital Management": {
+   "url": "https://boreal.capital/",
+   "kind": "site",
    "from": "name_guess"
   },
   "Boston Trust Walden": {
@@ -1087,20 +1057,10 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Bradesco Bank": {
-   "url": "https://bradescobank.com/en/careers/",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "Brainvest Wealth Management": {
    "url": "https://brainvest.com/work-with-us/",
    "kind": "careers",
    "from": "sec_ia"
-  },
-  "Brandes Investment Partners": {
-   "url": "https://www.brandes.com/careers",
-   "kind": "careers",
-   "from": "unsupported"
   },
   "Brasa Capital Management": {
    "url": "https://www.brasacap.com/",
@@ -1131,11 +1091,6 @@
    "url": "https://www.bridgerinvestment.com/",
    "kind": "site",
    "from": "name_guess"
-  },
-  "Brigade Capital Management": {
-   "url": "https://www.brigadecapital.com/careers",
-   "kind": "careers",
-   "from": "sec_ia"
   },
   "Bright Beacon Capital Management": {
    "url": "https://brightbeacon.com/",
@@ -1189,6 +1144,16 @@
   },
   "CA Advisors": {
    "url": "https://www.ca-advisors.com/",
+   "kind": "site",
+   "from": "name_guess"
+  },
+  "CA Consulting": {
+   "url": "https://www.ca-consulting.net/",
+   "kind": "site",
+   "from": "name_guess"
+  },
+  "CBC Group": {
+   "url": "https://www.cbc-group.net/",
    "kind": "site",
    "from": "name_guess"
   },
@@ -1252,11 +1217,6 @@
    "kind": "careers",
    "from": "lca_email"
   },
-  "CVF Capital Partners": {
-   "url": "https://www.cvfcapitalpartners.com/careers",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "Caerus Commodities Trading": {
    "url": "https://www.caeruscommodities.com/careers",
    "kind": "careers",
@@ -1302,11 +1262,6 @@
    "kind": "careers",
    "from": "unsupported"
   },
-  "CapShift": {
-   "url": "https://capshift.com/about-us/join-us/",
-   "kind": "careers",
-   "from": "sec_ia"
-  },
   "Cape Cod 5": {
    "url": "https://www.capecodfive.com/about-us/careers",
    "kind": "careers",
@@ -1319,11 +1274,6 @@
   },
   "Capital Dynamics": {
    "url": "https://www.capdyn.com/about-us/careers/",
-   "kind": "careers",
-   "from": "sec_ia"
-  },
-  "Capital Impact Advisors": {
-   "url": "https://entrepreneurshares.com/careers/",
    "kind": "careers",
    "from": "sec_ia"
   },
@@ -1356,11 +1306,6 @@
    "url": "https://www.carterbank.com/career",
    "kind": "careers",
    "from": "unsupported"
-  },
-  "Casdin Capital": {
-   "url": "https://casdincapital.com/careers/",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "Castle Hook Partners": {
    "url": "https://castlehook.com/",
@@ -1417,15 +1362,15 @@
    "kind": "site",
    "from": "name_guess"
   },
+  "Chai 18 Holdings": {
+   "url": "https://chai18.net/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Chai Trust": {
    "url": "https://chaitrust.com/",
    "kind": "site",
    "from": "name_guess"
-  },
-  "Chain Bridge Bank": {
-   "url": "https://www.chainbridgebank.com/connect-with-us/contact/careers",
-   "kind": "careers",
-   "from": "fdic"
   },
   "Chantico Global": {
    "url": "https://www.chanticoglobal.com/",
@@ -1453,7 +1398,7 @@
    "from": "name_guess"
   },
   "Churchill Finance": {
-   "url": "https://www.churchillfa.com/",
+   "url": "https://churchillfa.com/",
    "kind": "site",
    "from": "sec_ia"
   },
@@ -1517,9 +1462,9 @@
    "kind": "careers",
    "from": "name_guess"
   },
-  "Cleveland Clinic": {
-   "url": "https://jobs.clevelandclinic.org/",
-   "kind": "careers",
+  "Cleo AI": {
+   "url": "https://cleoai.io/",
+   "kind": "site",
    "from": "name_guess"
   },
   "Clew Partners": {
@@ -1551,11 +1496,6 @@
    "url": "https://www.colchesterpartners.com/careers/",
    "kind": "careers",
    "from": "name_guess"
-  },
-  "College Ave Student Loans": {
-   "url": "https://www.collegeave.com/careers/",
-   "kind": "careers",
-   "from": "unsupported"
   },
   "Collide Capital": {
    "url": "https://jobs.collidecap.com/companies",
@@ -1597,6 +1537,11 @@
    "kind": "careers",
    "from": "lca_email"
   },
+  "Comun": {
+   "url": "https://comun.co/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Concertiv": {
    "url": "https://www.concertiv.com/",
    "kind": "site",
@@ -1611,11 +1556,6 @@
    "url": "https://concoracredit.myfinanceservice.com/careers",
    "kind": "careers",
    "from": "lca_email"
-  },
-  "Concord Servicing": {
-   "url": "https://concordfinance.com/jobs",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "Conductive Ventures Management": {
    "url": "https://conductive.vc/",
@@ -1652,20 +1592,10 @@
    "kind": "careers",
    "from": "sec_ia"
   },
-  "Conventus": {
-   "url": "https://www.cvlending.com/careers/",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "Cook & Bynum Capital Management": {
    "url": "https://www.cookandbynum.com/",
    "kind": "site",
    "from": "sec_ia"
-  },
-  "Copenhagen Infrastructure Partners": {
-   "url": "https://www.cip.com/careers/",
-   "kind": "careers",
-   "from": "lca_email"
   },
   "Coppermine Capital": {
    "url": "https://www.copperminecapital.com/",
@@ -1696,11 +1626,6 @@
    "url": "https://www.cotacapital.com/",
    "kind": "site",
    "from": "name_guess"
-  },
-  "Cotton States Mutual Insurance": {
-   "url": "https://www.countryfinancial.com/en/about-us/careers.html",
-   "kind": "careers",
-   "from": "unsupported"
   },
   "Cottonwood Management": {
    "url": "https://cottonwoodmgmt.com/careers/",
@@ -1737,20 +1662,10 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Credit Benchmark": {
-   "url": "https://www.creditbenchmark.com/careers/",
-   "kind": "careers",
-   "from": "unsupported"
-  },
   "CreditSights": {
    "url": "https://www.creditsights.com/",
    "kind": "site",
    "from": "name_guess"
-  },
-  "Crescent Grove Advisors": {
-   "url": "https://crescentgroveadvisors.com/careers",
-   "kind": "careers",
-   "from": "sec_ia"
   },
   "Crosspoint Capital Partners": {
    "url": "https://www.crosspointfp.com/",
@@ -1777,11 +1692,6 @@
    "kind": "site",
    "from": "name_guess"
   },
-  "Cumberland": {
-   "url": "https://cumberland.applicantstack.com/x/openings",
-   "kind": "careers",
-   "from": "name_guess"
-  },
   "Curo Management": {
    "url": "https://attainfinance.com/",
    "kind": "site",
@@ -1798,8 +1708,8 @@
    "from": "lca_email"
   },
   "Cyndx Advisors": {
-   "url": "https://www.cdxadvisors.com/news/2021/04/23/jobcase-acquires-upward-net-to-further-expand-reach-to-connect-workers-and-bolster-hiring",
-   "kind": "careers",
+   "url": "https://www.cdxadvisors.com/",
+   "kind": "site",
    "from": "lca_email"
   },
   "D1 Capital Partners": {
@@ -1819,11 +1729,6 @@
   },
   "DMG Investments": {
    "url": "https://dmginvestments.com/careers/",
-   "kind": "careers",
-   "from": "lca_email"
-  },
-  "DV Group": {
-   "url": "https://dvtrading.co/join-dv/",
    "kind": "careers",
    "from": "lca_email"
   },
@@ -1857,6 +1762,11 @@
    "kind": "careers",
    "from": "lca_email"
   },
+  "Dash.fi Technologies": {
+   "url": "https://dash.fi/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Dayah Capital": {
    "url": "https://dayahcapital.com/",
    "kind": "site",
@@ -1866,6 +1776,11 @@
    "url": "https://www.pelicanenergypartners.com/who-we-are",
    "kind": "careers",
    "from": "sec_ia"
+  },
+  "Dc Capital Partners Management": {
+   "url": "https://dccapital.io/",
+   "kind": "site",
+   "from": "name_guess"
   },
   "Dcvc Management": {
    "url": "https://www.dcvc.com/careers/",
@@ -1906,11 +1821,6 @@
    "url": "https://www.denaliadvisors.com/",
    "kind": "site",
    "from": "sec_ia"
-  },
-  "Denham Capital Management": {
-   "url": "https://www.denhamcapital.com/careers/",
-   "kind": "careers",
-   "from": "lca_email"
   },
   "Deviation Capital": {
    "url": "https://deviation.com/careers",
@@ -1972,14 +1882,9 @@
    "kind": "careers",
    "from": "lca_email"
   },
-  "Driehaus Capital Management": {
-   "url": "https://www.driehaus.com/about/culture/careers",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "Dualitas Capital Management": {
-   "url": "https://www.dualitascapital.com/",
-   "kind": "site",
+   "url": "https://www.dualitascapital.co/careers.html",
+   "kind": "careers",
    "from": "sec_ia"
   },
   "Dunn Capital Management": {
@@ -2026,11 +1931,6 @@
    "url": "https://eastalliance.us/",
    "kind": "site",
    "from": "lca_email"
-  },
-  "Eazzy Consulting": {
-   "url": "https://eazzyconsulting.com/career",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "Ecesis Investments": {
    "url": "https://www.ecesis.ai/",
@@ -2087,11 +1987,6 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Elementum Advisors": {
-   "url": "https://www.elementum.ai/careers",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "Elephant Financial": {
    "url": "https://www.elephantvc.com/",
    "kind": "site",
@@ -2138,8 +2033,8 @@
    "from": "lca_email"
   },
   "Ember Infrastructure Management": {
-   "url": "https://ember-infra.com/",
-   "kind": "site",
+   "url": "https://ember-infra.com/careers",
+   "kind": "careers",
    "from": "sec_ia"
   },
   "Emergence Equity Management": {
@@ -2227,20 +2122,10 @@
    "kind": "site",
    "from": "lca_email"
   },
-  "Equiteq": {
-   "url": "https://www.equiteq.com/careers",
-   "kind": "careers",
-   "from": "name_guess"
-  },
   "Esquire": {
    "url": "https://esquirebank.com/",
    "kind": "site",
    "from": "fdic"
-  },
-  "Estancia Capital Management": {
-   "url": "https://estanciapartners.com/careers/",
-   "kind": "careers",
-   "from": "sec_ia"
   },
   "Eternal Bloom": {
    "url": "https://eternal-bloom.com/",
@@ -2256,6 +2141,11 @@
    "url": "https://www.eudemian.vc/",
    "kind": "site",
    "from": "lca_email"
+  },
+  "EuroConsult": {
+   "url": "https://www.euroconsult.net/",
+   "kind": "site",
+   "from": "name_guess"
   },
   "Eversafe Insurance Agency": {
    "url": "https://eversafeins.com/",
@@ -2283,7 +2173,7 @@
    "from": "lca_email"
   },
   "Export-Import Bank of the United States": {
-   "url": "https://login.usajobs.gov/Account/Login?ReturnUrl=%2Fwsfed%3Fwtrealm%3Dhttps%253A%252F%252Fwww.usajobs.gov%252F%26wa%3Dwsignin1.0%26wreply%3Dhttps%253A%252F%252Fwww.usajobs.gov%252Fsignin-wsfed%26wctx%3DCfDJ8CyDy9_n6FBKpllCM5C-s8UijA6Qaw4DuehQSN2GXL7rYHg2aBSuisKabJNuLmZupyaP66sTT0XE_0YY7C0DPZiwUqTuIPlTIhTZQr5Mcss7qgLq01ceDHmAw-ZFR5aTRdkVuMjFdkc3LzANq4LRuTOYPdlEZy6AQbmG_TiIAH7I1C0OQF9UlOOTToLzlupv7FuVYVJetYCQnKuYQK3DYR3-wDhrk3EAjXzUl4d8yuyhysOca7xTiMUOoSlwXFEOusM1fTb9SHsM14yMMpBDZh4",
+   "url": "https://login.usajobs.gov/Account/Login?ReturnUrl=%2Fwsfed%3Fwtrealm%3Dhttps%253A%252F%252Fwww.usajobs.gov%252F%26wa%3Dwsignin1.0%26wreply%3Dhttps%253A%252F%252Fwww.usajobs.gov%252Fsignin-wsfed%26wctx%3DCfDJ8CyDy9_n6FBKpllCM5C-s8W_-Lm4FocVU4LDR67B7pVo87CI7n2BwQnbodflSkcjqrI3aFAGZKFeKs6cLQKsjD7__JJ1p-LzWhrYKqwEXaVmO6YA4Rf5sEEM7feooHtEd64y2oceZ9lm7-Zm8qGB5tOy_02ATKAXmdzlhP8qNtBJtfk2RKgjmiL3JHPVaGQv6co8BFcTKtmPkh0CuIG8M5DMzFdbUqLw_8P5-mP3aS9uZqCsqGwSOKYMVE8H5ZJUcxJ6GhgsSMDMlw-lonhxy-M",
    "kind": "careers",
    "from": "unsupported"
   },
@@ -2296,11 +2186,6 @@
    "url": "https://www.fglife.com/about/careers",
    "kind": "careers",
    "from": "unsupported"
-  },
-  "FJ Capital Management": {
-   "url": "https://www.fjcapital.com/careers",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "FTI Venture Partners": {
    "url": "https://fasttrackinitiative.com/",
@@ -2326,11 +2211,6 @@
    "url": "https://anchorrecapital.com/",
    "kind": "site",
    "from": "lca_email"
-  },
-  "Farallon Capital Management": {
-   "url": "https://www.faralloncapital.com/careers",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "Farm Credit System Insurance Corporation": {
    "url": "https://www.fcsic.gov/about-us/careers",
@@ -2387,11 +2267,6 @@
    "kind": "careers",
    "from": "lca_email"
   },
-  "Fenimore Asset Management": {
-   "url": "https://fenimoreasset.com/about-us/careers/",
-   "kind": "careers",
-   "from": "name_guess"
-  },
   "Field Elevate Management": {
    "url": "https://www.fieldelevate.com/",
    "kind": "site",
@@ -2428,7 +2303,7 @@
    "from": "unsupported"
   },
   "Finzly, Inc. (fka SwapsTech Inc.)": {
-   "url": "https://finzly.com/careers",
+   "url": "https://finzly.com/careers/",
    "kind": "careers",
    "from": "lca_email"
   },
@@ -2457,11 +2332,6 @@
    "kind": "careers",
    "from": "unsupported"
   },
-  "First Security Bank": {
-   "url": "https://www.fsbank.com/about-us/join-us/",
-   "kind": "careers",
-   "from": "unsupported"
-  },
   "First Sentier Investors (US)": {
    "url": "https://www.firstsentierfunds.com/",
    "kind": "site",
@@ -2477,19 +2347,9 @@
    "kind": "careers",
    "from": "unsupported"
   },
-  "FirstWave Capital Management": {
-   "url": "https://www.firstwavefund.com/careers",
-   "kind": "careers",
-   "from": "sec_ia"
-  },
   "FitzWalter Capital (US)": {
    "url": "https://www.fwcap.com/",
    "kind": "site",
-   "from": "sec_ia"
-  },
-  "Five Arrows Managers": {
-   "url": "https://www.rothschildandco.com/en/careers/",
-   "kind": "careers",
    "from": "sec_ia"
   },
   "Five Dimensions Energy": {
@@ -2587,11 +2447,6 @@
    "kind": "site",
    "from": "name_guess"
   },
-  "Forward Lending": {
-   "url": "https://methodfi.com/company/careers",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "Founders Impact": {
    "url": "https://foundersimpact.com/",
    "kind": "site",
@@ -2612,6 +2467,11 @@
    "kind": "site",
    "from": "lca_email"
   },
+  "Franklin Square Holdings": {
+   "url": "https://franklinsquaregroup.com/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Freestone Grove Partners": {
    "url": "https://fgrovep.com/",
    "kind": "site",
@@ -2621,11 +2481,6 @@
    "url": "https://www.fmfarmcredit.com/careers",
    "kind": "careers",
    "from": "unsupported"
-  },
-  "Frontier Capital Partners": {
-   "url": "https://a4l.com/careers-at-appliances-4-less/",
-   "kind": "careers",
-   "from": "lca_email"
   },
   "Fttny": {
    "url": "https://www.flowtraders.com/careers/",
@@ -2667,11 +2522,6 @@
    "kind": "careers",
    "from": "lca_email"
   },
-  "GQG Partners": {
-   "url": "https://gqg.com/careers/",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "Gainline Capital Partners": {
    "url": "https://www.gainlinecapital.com/",
    "kind": "site",
@@ -2706,11 +2556,6 @@
    "url": "https://gtttravel.com/",
    "kind": "site",
    "from": "lca_email"
-  },
-  "Gatewood Wealth Solutions": {
-   "url": "https://www.gatewoodwealth.com/careers",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "Gemspring Capital Management": {
    "url": "https://www.gemspring.com/",
@@ -2832,11 +2677,6 @@
    "kind": "careers",
    "from": "name_guess"
   },
-  "Great Lakes Advisors": {
-   "url": "https://www.wintrustwealth.com/join-our-team.html",
-   "kind": "careers",
-   "from": "sec_ia"
-  },
   "Great Wall Securities": {
    "url": "https://mandylicollection.com/",
    "kind": "site",
@@ -2897,11 +2737,6 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "GuarantR, Inc. d/b/a TheGuarantors": {
-   "url": "https://www.theguarantors.com:443/careers",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "Guy Carpenter": {
    "url": "https://careers.marsh.com/global/en",
    "kind": "careers",
@@ -2942,16 +2777,6 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "HOF Capital Management": {
-   "url": "https://hofcapital.com/careers/",
-   "kind": "careers",
-   "from": "lca_email"
-  },
-  "HTAA Holdings": {
-   "url": "https://www.hulltactical.com/careers/",
-   "kind": "careers",
-   "from": "sec_ia"
-  },
   "HY Financial": {
    "url": "https://hyfinancial.com/",
    "kind": "site",
@@ -2987,6 +2812,11 @@
    "kind": "careers",
    "from": "name_guess"
   },
+  "Harbor.ai": {
+   "url": "https://www.harborai.net/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Hard Eight Trading": {
    "url": "https://www.hard8trading.com/careers.html",
    "kind": "careers",
@@ -2996,11 +2826,6 @@
    "url": "https://recruit.hirebridge.com/v3/ilearn/w/default.aspx?cid=7729",
    "kind": "careers",
    "from": "unsupported"
-  },
-  "Hardman Johnston Global Advisors": {
-   "url": "https://www.hardmanjohnston.com/careers",
-   "kind": "careers",
-   "from": "sec_ia"
   },
   "Harmonia Capital": {
    "url": "https://hhredstone.com/careers/",
@@ -3122,6 +2947,11 @@
    "kind": "site",
    "from": "sec_ia"
   },
+  "Horizon Bridge": {
+   "url": "https://horizonbridge.net/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Horizon Technology Finance": {
    "url": "https://horizontechfinance.com/",
    "kind": "site",
@@ -3138,7 +2968,7 @@
    "from": "name_guess"
   },
   "Hudson Americas": {
-   "url": "https://www.hudsonadvisors.com/",
+   "url": "https://hudsonadvisors.com/",
    "kind": "site",
    "from": "sec_ia"
   },
@@ -3182,11 +3012,6 @@
    "kind": "site",
    "from": "lca_email"
   },
-  "I5growth": {
-   "url": "https://www.i5growth.com/",
-   "kind": "site",
-   "from": "name_guess"
-  },
   "ICBC Standard Resources (America)": {
    "url": "https://icbcstandard.com/",
    "kind": "site",
@@ -3207,19 +3032,9 @@
    "kind": "site",
    "from": "name_guess"
   },
-  "Illinois Housing Development Authority": {
-   "url": "https://www.ihda.org/about-ihda/join-the-team-careers/",
-   "kind": "careers",
-   "from": "unsupported"
-  },
   "Illyapa": {
    "url": "https://www.illyapa.com/",
    "kind": "site",
-   "from": "name_guess"
-  },
-  "ImpactAssets": {
-   "url": "https://impactassets.org/careers/",
-   "kind": "careers",
    "from": "name_guess"
   },
   "ImpactAssets Services PB": {
@@ -3307,11 +3122,6 @@
    "kind": "careers",
    "from": "sec_ia"
   },
-  "Intact Services": {
-   "url": "https://intact-services.com/careers/",
-   "kind": "careers",
-   "from": "name_guess"
-  },
   "Integrated Mortgage Solutions": {
    "url": "https://www.imstx.com",
    "kind": "site",
@@ -3327,10 +3137,10 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "International Investing Group": {
-   "url": "https://www.iig.capital/career",
-   "kind": "careers",
-   "from": "lca_email"
+  "International Services": {
+   "url": "https://www.international-services.net/",
+   "kind": "site",
+   "from": "name_guess"
   },
   "Intervest Capital Partners": {
    "url": "https://www.intervestltd.com/",
@@ -3387,6 +3197,11 @@
    "kind": "site",
    "from": "lca_email"
   },
+  "Ivy Hill Asset Management": {
+   "url": "https://ivyhill.net/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "J. Aron &": {
    "url": "https://www.goldmansachs.com/careers",
    "kind": "careers",
@@ -3434,6 +3249,11 @@
   },
   "Je Global": {
    "url": "https://www.jeglobal.com/",
+   "kind": "site",
+   "from": "name_guess"
+  },
+  "Jerry Services": {
+   "url": "https://www.jerryservices.net/",
    "kind": "site",
    "from": "name_guess"
   },
@@ -3507,6 +3327,11 @@
    "kind": "careers",
    "from": "unsupported"
   },
+  "Kavanagh Consulting": {
+   "url": "https://kavanaghconsulting.net/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Keidan Management": {
    "url": "https://torchcapital.vc/",
    "kind": "careers",
@@ -3536,6 +3361,11 @@
    "url": "https://kerneltradingtech.com/careers.html",
    "kind": "careers",
    "from": "lca_email"
+  },
+  "Khawk": {
+   "url": "https://khawk.io/",
+   "kind": "site",
+   "from": "name_guess"
   },
   "Khrom Capital Management": {
    "url": "https://www.khromcapital.com/",
@@ -3592,11 +3422,6 @@
    "kind": "site",
    "from": "name_guess"
   },
-  "KopenTech": {
-   "url": "https://kopentech.com/careers",
-   "kind": "careers",
-   "from": "name_guess"
-  },
   "Korea Investment Partners": {
    "url": "https://kipvcus.com/",
    "kind": "site",
@@ -3621,11 +3446,6 @@
    "url": "https://kuramocapital.com/",
    "kind": "site",
    "from": "lca_email"
-  },
-  "Kymatic Advisors": {
-   "url": "https://kymatic.investments/careers",
-   "kind": "careers",
-   "from": "sec_ia"
   },
   "L&B Realty Advisors": {
    "url": "https://lbrealty.com/",
@@ -3687,11 +3507,6 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Lakeview Loan Servicing": {
-   "url": "https://careers.bayview.com/lls",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "Larch Capital Partners": {
    "url": "https://www.larchcapitalpartners.com/",
    "kind": "site",
@@ -3706,6 +3521,11 @@
    "url": "https://www.laurioncap.com/",
    "kind": "site",
    "from": "lca_email"
+  },
+  "Ledger Capital Markets": {
+   "url": "https://www.ledger.capital/",
+   "kind": "site",
+   "from": "name_guess"
   },
   "Lendica": {
    "url": "https://www.daylit.com/our-team-story",
@@ -3722,13 +3542,13 @@
    "kind": "site",
    "from": "name_guess"
   },
-  "LeverEdge Association": {
-   "url": "https://job-boards.greenhouse.io/juno",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "Levine Leichtman Capital Partners": {
    "url": "https://www.llcp.com/",
+   "kind": "site",
+   "from": "name_guess"
+  },
+  "Lewis & Clark Equity Partners": {
+   "url": "https://www.lewisclark.net/",
    "kind": "site",
    "from": "name_guess"
   },
@@ -3807,6 +3627,11 @@
    "kind": "site",
    "from": "name_guess"
   },
+  "Livermore Capital": {
+   "url": "https://livermorecapital.co/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Lmcg Investments": {
    "url": "https://lmcg.com/",
    "kind": "site",
@@ -3816,11 +3641,6 @@
    "url": "https://hudson-advisors.com/careers/",
    "kind": "careers",
    "from": "lca_email"
-  },
-  "Long Run Partners": {
-   "url": "https://longrun.com/careers",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "Longaeva Partners": {
    "url": "https://www.longaeva.com/careers",
@@ -3912,6 +3732,11 @@
    "kind": "careers",
    "from": "sec_ia"
   },
+  "MC Capital Group": {
+   "url": "https://mccapital.us/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "MEFA": {
    "url": "https://www.mefa.org/careers",
    "kind": "careers",
@@ -3932,11 +3757,6 @@
    "kind": "careers",
    "from": "unsupported"
   },
-  "MITIMCo": {
-   "url": "https://mitimco.org/job-opening/investor/",
-   "kind": "careers",
-   "from": "unsupported"
-  },
   "MOHELA": {
    "url": "https://www.mohela.com/careers",
    "kind": "careers",
@@ -3946,11 +3766,6 @@
    "url": "https://online.adp.com/olp/olplanding.html?APPID=WFNPORTAL",
    "kind": "site",
    "from": "unsupported"
-  },
-  "Madison Avenue Partners": {
-   "url": "https://www.madisonavenuepartners.com/careers",
-   "kind": "careers",
-   "from": "sec_ia"
   },
   "Madison International Realty": {
    "url": "https://vimeo.com/careers",
@@ -4012,11 +3827,6 @@
    "kind": "careers",
    "from": "name_guess"
   },
-  "Martingale Asset Management": {
-   "url": "https://www.martingale.com/contact/form/careers/",
-   "kind": "careers",
-   "from": "sec_ia"
-  },
   "Massachusetts PRIM Board": {
    "url": "https://www.mapension.com/careers/",
    "kind": "careers",
@@ -4035,11 +3845,6 @@
   "Mazzmar": {
    "url": "http://www.mazzmar.com/",
    "kind": "site",
-   "from": "name_guess"
-  },
-  "McLarens": {
-   "url": "https://www.mclarens.com/careers/",
-   "kind": "careers",
    "from": "name_guess"
   },
   "Mega Branch": {
@@ -4092,11 +3897,6 @@
    "kind": "site",
    "from": "name_guess"
   },
-  "Miami International Holdings": {
-   "url": "https://www.miaxglobal.com/company/about/careers",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "MidCap Financial": {
    "url": "https://www.midcapfinancial.com/careers/",
    "kind": "careers",
@@ -4124,11 +3924,6 @@
   },
   "MineralTree": {
    "url": "https://www.mineraltree.com/about/careers/",
-   "kind": "careers",
-   "from": "unsupported"
-  },
-  "Minneapolis Grain Exchange": {
-   "url": "https://www.miaxglobal.com/company/about/careers",
    "kind": "careers",
    "from": "unsupported"
   },
@@ -4167,6 +3962,11 @@
    "kind": "site",
    "from": "name_guess"
   },
+  "MonCap Holdings": {
+   "url": "https://www.moncap.vc/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Monarch Alternative Capital": {
    "url": "https://www.monarchlp.com/culture-and-careers",
    "kind": "careers",
@@ -4187,11 +3987,6 @@
    "kind": "careers",
    "from": "name_guess"
   },
-  "MoneyLion Technologies": {
-   "url": "https://www.moneylion.com/careers",
-   "kind": "careers",
-   "from": "name_guess"
-  },
   "Moore Capital Management": {
    "url": "https://www.mooreadvisors.com/about-you/mid-careers-professionals/",
    "kind": "careers",
@@ -4203,7 +3998,7 @@
    "from": "name_guess"
   },
   "Mora Capital Management": {
-   "url": "https://www.moracm.com/",
+   "url": "https://www.moracapitalgroup.com/en/home",
    "kind": "site",
    "from": "sec_ia"
   },
@@ -4257,11 +4052,6 @@
    "kind": "careers",
    "from": "name_guess"
   },
-  "MyCIO Wealth Partners": {
-   "url": "https://myciowp.com/careers/",
-   "kind": "careers",
-   "from": "sec_ia"
-  },
   "MyPlanAdvocate Insurance Solutions": {
    "url": "https://myplanadvocate.com/careers/",
    "kind": "careers",
@@ -4271,11 +4061,6 @@
    "url": "https://www.nepc.com/about/careers",
    "kind": "careers",
    "from": "unsupported"
-  },
-  "NICE Actimize": {
-   "url": "https://www.nice.com/careers",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "NMS Capital Services": {
    "url": "https://nmscapital.com/",
@@ -4291,6 +4076,11 @@
    "url": "https://nx1.com/",
    "kind": "site",
    "from": "lca_email"
+  },
+  "National Financial Services": {
+   "url": "https://www.nationalfinancialservices.us/",
+   "kind": "site",
+   "from": "name_guess"
   },
   "National Futures Association": {
    "url": "https://www.nfa.futures.org/careers/search-jobs.html",
@@ -4362,16 +4152,6 @@
    "kind": "site",
    "from": "name_guess"
   },
-  "New York City Retirement Systems": {
-   "url": "https://cityjobs.nyc.gov/",
-   "kind": "careers",
-   "from": "unsupported"
-  },
-  "New York Mortgage Trust": {
-   "url": "https://www.adamasreit.com/careers",
-   "kind": "careers",
-   "from": "unsupported"
-  },
   "New York State Common Retirement Fund": {
    "url": "https://www.statejobsny.com/public/search.cfm",
    "kind": "careers",
@@ -4406,11 +4186,6 @@
    "url": "https://newtyn.com/careers-2/",
    "kind": "careers",
    "from": "sec_ia"
-  },
-  "Next Steps IT Services": {
-   "url": "https://nxt-steps.com/career.php",
-   "kind": "careers",
-   "from": "lca_email"
   },
   "Nexus Financial Advisory": {
    "url": "https://www.nexuslp.com/",
@@ -4457,18 +4232,8 @@
    "kind": "careers",
    "from": "name_guess"
   },
-  "Nordic Capital Investment Advisory": {
-   "url": "https://career.nordiccapital.com/",
-   "kind": "careers",
-   "from": "name_guess"
-  },
-  "North Carolina Housing Finance Agency": {
-   "url": "https://www.nchfa.com/careers",
-   "kind": "careers",
-   "from": "unsupported"
-  },
   "North Side Bank and Trust": {
-   "url": "https://www.nsbt.net/careers",
+   "url": "https://nsbt.net/employment/",
    "kind": "careers",
    "from": "fdic"
   },
@@ -4491,11 +4256,6 @@
    "url": "https://jobs.northwell.edu/?utm_source=corp&amp%3Butm_medium=website&amp%3Butm_campaign=topnav",
    "kind": "careers",
    "from": "lca_email"
-  },
-  "Northwest Investment Consulting": {
-   "url": "https://www.northwest.bank/careers/",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "Northwestern University": {
    "url": "https://hr.northwestern.edu/careers/",
@@ -4567,16 +4327,6 @@
    "kind": "site",
    "from": "unsupported"
   },
-  "Ohio State University": {
-   "url": "https://osu.edu/",
-   "kind": "site",
-   "from": "lca_email"
-  },
-  "Olive Asset Management": {
-   "url": "https://olivepartners.co/careers",
-   "kind": "careers",
-   "from": "sec_ia"
-  },
   "Olympus Capital Partners": {
    "url": "https://olympuspartners.com/",
    "kind": "site",
@@ -4585,11 +4335,6 @@
   "Omnimarkets": {
    "url": "https://www.omnimarkets.com/",
    "kind": "site",
-   "from": "lca_email"
-  },
-  "One River Asset Management": {
-   "url": "https://oneriveram.com/careers",
-   "kind": "careers",
    "from": "lca_email"
   },
   "One Rock Capital Partners": {
@@ -4601,11 +4346,6 @@
    "url": "https://www.onewilliamstreet.com/careers.html",
    "kind": "careers",
    "from": "name_guess"
-  },
-  "OnePrime Capital": {
-   "url": "https://www.oneprimecapital.com/careers",
-   "kind": "careers",
-   "from": "sec_ia"
   },
   "OnyxPoint Global Management": {
    "url": "https://www.onyxpointglobal.com/careers",
@@ -4626,11 +4366,6 @@
    "url": "https://opportunity.org/who-we-are/careers-internships/",
    "kind": "careers",
    "from": "lca_email"
-  },
-  "Oracle Global Supplynet": {
-   "url": "https://www.oracleglobalsupplynet.com/career",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "Orange Sparkle Ball": {
    "url": "https://www.orangesparkleball.com/",
@@ -4692,11 +4427,6 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "P C Insurance Agency": {
-   "url": "https://www.pcinsuranceus.com/join-us/",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "PAAMCO Prisma": {
    "url": "https://paamcoprisma.com/careers",
    "kind": "careers",
@@ -4732,13 +4462,8 @@
    "kind": "site",
    "from": "lca_email"
   },
-  "PMC Treasury": {
-   "url": "https://www.pmctreasury.com/careers/",
-   "kind": "careers",
-   "from": "name_guess"
-  },
   "POLC Advisors": {
-   "url": "https://forteraig.com/",
+   "url": "https://www.forteraig.com/",
    "kind": "site",
    "from": "lca_email"
   },
@@ -4756,11 +4481,6 @@
    "url": "https://www.prspctv.com/",
    "kind": "site",
    "from": "sec_ia"
-  },
-  "Pace University": {
-   "url": "https://www.pace.edu/pace-difference/career-services-your-partner",
-   "kind": "careers",
-   "from": "lca_email"
   },
   "Pacific Financial Management": {
    "url": "https://pacificfp.com/",
@@ -4787,11 +4507,6 @@
    "kind": "site",
    "from": "lca_email"
   },
-  "Parametric Portfolio Associates": {
-   "url": "https://www.parametricportfolio.com/careers",
-   "kind": "careers",
-   "from": "sec_ia"
-  },
   "Paramount Fund": {
    "url": "https://paramountbank.com/careers/",
    "kind": "careers",
@@ -4800,11 +4515,6 @@
   "Park West Asset Management": {
    "url": "https://www.parkwestllc.com/",
    "kind": "site",
-   "from": "sec_ia"
-  },
-  "Patient Capital Management": {
-   "url": "https://patientcapitalmanagement.com/careers",
-   "kind": "careers",
    "from": "sec_ia"
   },
   "Patient Square Capital": {
@@ -4817,18 +4527,8 @@
    "kind": "site",
    "from": "name_guess"
   },
-  "Payden & Rygel": {
-   "url": "https://www.payden.com/careers",
-   "kind": "careers",
-   "from": "unsupported"
-  },
-  "Paymo": {
-   "url": "https://www.icontrading.com/careers",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "Payroc WorldAccess": {
-   "url": "https://payroc.com/careers",
+   "url": "https://payroc.com/about-us/careers/",
    "kind": "careers",
    "from": "lca_email"
   },
@@ -4836,6 +4536,11 @@
    "url": "https://jobs.paysafe.com/job/",
    "kind": "careers",
    "from": "unsupported"
+  },
+  "Peak Tech Solutions": {
+   "url": "https://www.peaktech.io/home",
+   "kind": "careers",
+   "from": "name_guess"
   },
   "Peak XV Partners": {
    "url": "https://careers.peakxv.com/jobs",
@@ -4901,6 +4606,11 @@
    "url": "https://philosmith.com/",
    "kind": "site",
    "from": "sec_ia"
+  },
+  "Photon Fund": {
+   "url": "https://www.photonfund.vc/",
+   "kind": "site",
+   "from": "name_guess"
   },
   "Pickering Energy Partners": {
    "url": "https://www.pickeringenergypartners.com/careers",
@@ -4978,19 +4688,14 @@
    "from": "name_guess"
   },
   "Porta Management": {
-   "url": "https://lspower.com/",
-   "kind": "site",
+   "url": "https://www.lspower.com/culture-and-careers/",
+   "kind": "careers",
    "from": "lca_email"
   },
   "Portage Bank": {
    "url": "https://www.portage.bank/career",
    "kind": "careers",
    "from": "fdic"
-  },
-  "Portfolio Advisors": {
-   "url": "https://www.futurestandard.com/careers",
-   "kind": "careers",
-   "from": "sec_ia"
   },
   "Ppm": {
    "url": "https://www.davidonindustries.com/",
@@ -5162,6 +4867,11 @@
    "kind": "site",
    "from": "name_guess"
   },
+  "Quantumvest": {
+   "url": "https://quantumvest.net/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Queens Capital": {
    "url": "https://www.napyork.com/",
    "kind": "site",
@@ -5202,6 +4912,11 @@
    "kind": "site",
    "from": "lca_email"
   },
+  "REVL Capital Group": {
+   "url": "https://revl.net/careers/",
+   "kind": "careers",
+   "from": "name_guess"
+  },
   "RRG Operations": {
    "url": "https://rrgcapitalmanagement.com/",
    "kind": "site",
@@ -5222,10 +4937,10 @@
    "kind": "careers",
    "from": "sec_ia"
   },
-  "Ramapo College of New Jersey": {
-   "url": "https://www.ramapo.edu/careercenter/",
+  "Ramirez Asset Management": {
+   "url": "https://www.ramirezam.com/Careers",
    "kind": "careers",
-   "from": "lca_email"
+   "from": "name_guess"
   },
   "Ramsey Quantitative Systems": {
    "url": "https://www.rqsi.com/careers",
@@ -5251,11 +4966,6 @@
    "url": "https://www.realtymogul.com/careers",
    "kind": "careers",
    "from": "name_guess"
-  },
-  "Recharge Capital Advisors": {
-   "url": "https://getrecharge.com/careers/",
-   "kind": "careers",
-   "from": "lca_email"
   },
   "RedBird Capital Partners Management": {
    "url": "https://www.redbirdcap.com/",
@@ -5357,6 +5067,11 @@
    "kind": "careers",
    "from": "unsupported"
   },
+  "Rock Springs Capital Management": {
+   "url": "https://www.rocksprings.us/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Rockefeller University": {
    "url": "https://rockefeller.edu/",
    "kind": "site",
@@ -5387,6 +5102,11 @@
    "kind": "careers",
    "from": "unsupported"
   },
+  "Rosewood Investment": {
+   "url": "https://rosewood.nl/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Roundtable Strategy": {
    "url": "https://roundtablesa.com/careers/",
    "kind": "careers",
@@ -5401,11 +5121,6 @@
    "url": "https://pathview.com/careers/",
    "kind": "careers",
    "from": "sec_ia"
-  },
-  "Royal Business Bank": {
-   "url": "https://royalbusinessbankusa.com/careers/",
-   "kind": "careers",
-   "from": "fdic"
   },
   "Royalty Pharma": {
    "url": "https://www.royaltypharma.com/",
@@ -5527,11 +5242,6 @@
    "kind": "careers",
    "from": "sec_ia"
   },
-  "Safehold": {
-   "url": "https://www.safeholdinc.com/about-us/our-careers/",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "Safra National Bank of New York": {
    "url": "https://www.safra.com/company/careers",
    "kind": "careers",
@@ -5578,7 +5288,12 @@
    "from": "sec_ia"
   },
   "Satori Capital": {
-   "url": "https://www.satoricapital.com/",
+   "url": "https://www.satoricapital.com/careers/",
+   "kind": "careers",
+   "from": "name_guess"
+  },
+  "Saturn V Capital Management": {
+   "url": "https://www.saturnv.net/",
    "kind": "site",
    "from": "name_guess"
   },
@@ -5627,6 +5342,16 @@
    "kind": "site",
    "from": "unsupported"
   },
+  "Searchlight Capital Partners": {
+   "url": "https://searchlightcap.com/careers/",
+   "kind": "careers",
+   "from": "name_guess"
+  },
+  "Seashine": {
+   "url": "https://seashine.net/?doing_wp_cron=1797211096.0767700672149658203125",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Seaview Investment Managers": {
    "url": "https://www.seaviewim.com/",
    "kind": "site",
@@ -5641,11 +5366,6 @@
    "url": "https://www.securitybenefit.com/careers",
    "kind": "careers",
    "from": "unsupported"
-  },
-  "Seen Finance": {
-   "url": "https://snapfinance.com/careers",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "Segall Bryant & Hamill": {
    "url": "https://www.cisbh.com/careers",
@@ -5682,6 +5402,11 @@
    "kind": "site",
    "from": "sec_ia"
   },
+  "Seven Eight Capital": {
+   "url": "https://seveneight.io/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Seven Grand Managers": {
    "url": "https://www.sevengrand.io/careers",
    "kind": "careers",
@@ -5702,14 +5427,19 @@
    "kind": "site",
    "from": "fdic"
   },
+  "Shore Capital Partners": {
+   "url": "https://www.shorecp.com/careers",
+   "kind": "careers",
+   "from": "name_guess"
+  },
+  "Shore Capital Partners Management": {
+   "url": "https://www.shorecp.com/careers",
+   "kind": "careers",
+   "from": "name_guess"
+  },
   "Shorecliff Services": {
    "url": "https://shorecliffam.com/",
    "kind": "site",
-   "from": "sec_ia"
-  },
-  "Short Cliffs Capital": {
-   "url": "https://www.shortcliffs.com/careers/",
-   "kind": "careers",
    "from": "sec_ia"
   },
   "Siguler Guff &": {
@@ -5727,30 +5457,15 @@
    "kind": "site",
    "from": "name_guess"
   },
-  "Silver Point Capital": {
-   "url": "https://www.silverpointcapital.com/careers/",
-   "kind": "careers",
-   "from": "name_guess"
-  },
   "Silver Rock Capital Partners": {
    "url": "https://sr-capitalpartners.com/",
    "kind": "site",
-   "from": "sec_ia"
-  },
-  "Simplify Asset Management": {
-   "url": "https://www.simplify.us/careers",
-   "kind": "careers",
    "from": "sec_ia"
   },
   "Singpoli Capital": {
    "url": "https://www.singpoli.com/about/careers",
    "kind": "careers",
    "from": "lca_email"
-  },
-  "Sio Capital Management": {
-   "url": "https://www.siocapital.com/job-opportun",
-   "kind": "careers",
-   "from": "name_guess"
   },
   "Sirenia Capital Management": {
    "url": "https://www.sireniacapital.com/",
@@ -5772,9 +5487,9 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Sofer Advisors": {
-   "url": "https://soferadvisors.com/about-us/careers/",
-   "kind": "careers",
+  "Snowy Leopard Ventures": {
+   "url": "https://www.snowyleopard.vc/",
+   "kind": "site",
    "from": "name_guess"
   },
   "Sofinnova Investments": {
@@ -5803,7 +5518,7 @@
    "from": "name_guess"
   },
   "Sona Asset Management": {
-   "url": "https://www.sona-am.com/",
+   "url": "https://sona-am.com/",
    "kind": "site",
    "from": "sec_ia"
   },
@@ -5821,11 +5536,6 @@
    "url": "https://sourcerocklp.com/",
    "kind": "site",
    "from": "sec_ia"
-  },
-  "Southern Farm Bureau Life Insurance": {
-   "url": "https://www.sfbli.com/Careers",
-   "kind": "careers",
-   "from": "unsupported"
   },
   "Southern Ridges Capital": {
    "url": "https://www.southernridgescapital.com/contact",
@@ -5852,20 +5562,10 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Spider Management": {
-   "url": "https://hr.richmond.edu/careers/index.html",
-   "kind": "careers",
-   "from": "sec_ia"
-  },
   "Spline Data": {
    "url": "https://www.splinedata.com/",
    "kind": "site",
    "from": "name_guess"
-  },
-  "St. John's University": {
-   "url": "https://www.stjohns.edu/my-st-johns/career-development",
-   "kind": "careers",
-   "from": "lca_email"
   },
   "Stanford Management Company": {
    "url": "https://careersearch.stanford.edu/hcmUI/CandidateExperience/en/sites/Stanford/jobs?mode=location",
@@ -5938,7 +5638,7 @@
    "from": "name_guess"
   },
   "Stonebriar Commercial Finance": {
-   "url": "https://www.stonebriarcf.com",
+   "url": "https://www.eldridge.com/",
    "kind": "site",
    "from": "unsupported"
   },
@@ -5949,6 +5649,11 @@
   },
   "Storm Logistics": {
    "url": "https://www.storm-logistics.com/",
+   "kind": "site",
+   "from": "name_guess"
+  },
+  "Strat Ventures": {
+   "url": "https://www.stratventures.co/",
    "kind": "site",
    "from": "name_guess"
   },
@@ -6057,11 +5762,6 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Syncarpha Capital": {
-   "url": "https://syncarpha.com/careers/",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "Synergy Asset Management": {
    "url": "https://synergy-am.com/",
    "kind": "site",
@@ -6092,20 +5792,10 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "TDK Ventures": {
-   "url": "https://tdk-ventures.com/careers/",
-   "kind": "careers",
-   "from": "lca_email"
-  },
   "TKC Wealth Management": {
    "url": "https://www.tkcadvisors.com/advisor-opportunities6",
    "kind": "careers",
    "from": "sec_ia"
-  },
-  "TMNA Services": {
-   "url": "https://tmnas.com/careers-at-tmnas.aspx",
-   "kind": "careers",
-   "from": "lca_email"
   },
   "TOF Manager": {
    "url": "https://www.theohiofund.com/",
@@ -6143,7 +5833,7 @@
    "from": "sec_ia"
   },
   "Taurus Financial": {
-   "url": "https://taurusfunds.com.au/",
+   "url": "https://www.taurusfunds.com.au/",
    "kind": "site",
    "from": "sec_ia"
   },
@@ -6302,6 +5992,11 @@
    "kind": "careers",
    "from": "name_guess"
   },
+  "Three Lions Capital Management": {
+   "url": "https://threelions.io/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Three Ocean Partners": {
    "url": "https://threeoceanpartners.com/",
    "kind": "site",
@@ -6309,6 +6004,11 @@
   },
   "Tickrs Clearing": {
    "url": "https://portal.tickrsclearing.com/",
+   "kind": "site",
+   "from": "name_guess"
+  },
+  "Tidal Point & Associates": {
+   "url": "https://tidalpoint.io/",
    "kind": "site",
    "from": "name_guess"
   },
@@ -6337,10 +6037,10 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Tios Capital": {
-   "url": "https://tioscapital.com/careers-lead-quant-analyst.html",
-   "kind": "careers",
-   "from": "lca_email"
+  "Tobias & Associates": {
+   "url": "https://www.tobias.co/",
+   "kind": "site",
+   "from": "name_guess"
   },
   "Toorak Capital Partners": {
    "url": "https://www.toorakcapital.com/careers/",
@@ -6372,6 +6072,16 @@
    "kind": "careers",
    "from": "sec_ia"
   },
+  "Traction Fund": {
+   "url": "https://traction.fund/",
+   "kind": "site",
+   "from": "name_guess"
+  },
+  "Tradable": {
+   "url": "https://www.tradable.net/careers",
+   "kind": "careers",
+   "from": "name_guess"
+  },
   "TradeStation": {
    "url": "https://www.tradestation.com/careers/overview/",
    "kind": "careers",
@@ -6388,12 +6098,7 @@
    "from": "unsupported"
   },
   "TransGlobal Insurance Agency": {
-   "url": "https://transglobalus.com/careers",
-   "kind": "careers",
-   "from": "lca_email"
-  },
-  "Transatlantic Reinsurance": {
-   "url": "https://www.transre.com/careers/",
+   "url": "https://www.transglobalus.com/careers/",
    "kind": "careers",
    "from": "lca_email"
   },
@@ -6407,11 +6112,6 @@
    "kind": "careers",
    "from": "name_guess"
   },
-  "Traxys North": {
-   "url": "https://www.traxys.com/careers",
-   "kind": "careers",
-   "from": "name_guess"
-  },
   "Tremblant Capital": {
    "url": "https://www.tremblantcapital.com/",
    "kind": "site",
@@ -6422,19 +6122,9 @@
    "kind": "site",
    "from": "lca_email"
   },
-  "TriLinc Capital Management Services": {
-   "url": "https://www.trilincglobal.com/careers/",
-   "kind": "careers",
-   "from": "sec_ia"
-  },
   "Tribune Investment Group": {
    "url": "https://tribunelp.com/",
    "kind": "site",
-   "from": "sec_ia"
-  },
-  "Trill Impact Advisory": {
-   "url": "https://www.trillimpact.com/career",
-   "kind": "careers",
    "from": "sec_ia"
   },
   "Trillium Square Advisors": {
@@ -6508,12 +6198,7 @@
    "from": "sec_ia"
   },
   "U.S. International Development Finance Corporation": {
-   "url": "https://login.usajobs.gov/Account/Login?ReturnUrl=%2Fwsfed%3Fwtrealm%3Dhttps%253A%252F%252Fwww.usajobs.gov%252F%26wa%3Dwsignin1.0%26wreply%3Dhttps%253A%252F%252Fwww.usajobs.gov%252Fsignin-wsfed%26wctx%3DCfDJ8CyDy9_n6FBKpllCM5C-s8UR9g7YVmJBOllFvvClOUBNhyeg8jD_F9LQDP4s_ytPmmyAU5CXIvJ0c8qfBEqeq6SupMc1SA2eHLhtQn4KHqPVNvtJcTcUxJDBv6thIQbnGrwTF7kOMeJgMvpKBL0sXYsaRuhOE3fDTPxlqhOGCAhxFzU7UN8mP1LEBtSIDZPQA7jZVFo5-0fV8fbH5SPJI9sFVdGJNaWhMOdVp8gOr71c1Gg2xq-eWCTBvMWWxkytXPw-ba12gIRGL1bHG7tBEl0",
-   "kind": "careers",
-   "from": "unsupported"
-  },
-  "UC Investments": {
-   "url": "https://jobs.ucop.edu/",
+   "url": "https://login.usajobs.gov/Account/Login?ReturnUrl=%2Fwsfed%3Fwtrealm%3Dhttps%253A%252F%252Fwww.usajobs.gov%252F%26wa%3Dwsignin1.0%26wreply%3Dhttps%253A%252F%252Fwww.usajobs.gov%252Fsignin-wsfed%26wctx%3DCfDJ8CyDy9_n6FBKpllCM5C-s8XkSwMdmlLhBoCaBwq8p7LgBc_gyrU1Rgq7kP-sjhVHh6-TkcVEvepmfQBG4sT42erJfCN1RFE1lMgZKh2y8UpxkUyODLCWQTb8jRq49n4VAJ78F1Pa54ImFab_RWFDibkpJyeJngPWSWSVuT8RS4dhzRIQ7kNvh6Q7OCCvRiOR-oPrh_dDzFzrdJAz_vmi3_B9TPE8dHI9mwSxVoJI6hBKX6AOvPARy47M4RMep_fU91MZOrSMrQY0TpvN_rZu0VQ",
    "kind": "careers",
    "from": "unsupported"
   },
@@ -6677,6 +6362,11 @@
    "kind": "careers",
    "from": "unsupported"
   },
+  "Vaughan Nelson Investment Management": {
+   "url": "https://www.flickr.com/people/nelsva/",
+   "kind": "careers",
+   "from": "name_guess"
+  },
   "Vector Capital": {
    "url": "https://jobs.vector.com/us?r=1",
    "kind": "careers",
@@ -6707,6 +6397,11 @@
    "kind": "site",
    "from": "sec_ia"
   },
+  "Vero Finance Technologies": {
+   "url": "https://vero.finance/",
+   "kind": "site",
+   "from": "name_guess"
+  },
   "Versailles Group": {
    "url": "https://www.versaillesgroup.com/about/careers",
    "kind": "careers",
@@ -6722,9 +6417,9 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Vidrio Financial": {
-   "url": "https://www.vidrio.com/careers",
-   "kind": "careers",
+  "Victory Park Capital Advisors": {
+   "url": "https://victorypark.net/",
+   "kind": "site",
    "from": "name_guess"
   },
   "Vine Advisors": {
@@ -6756,6 +6451,11 @@
    "url": "https://voxelcap.com/",
    "kind": "site",
    "from": "sec_ia"
+  },
+  "Vr Advisory Services": {
+   "url": "https://vradvisory.co/",
+   "kind": "site",
+   "from": "name_guess"
   },
   "WH Trading": {
    "url": "https://whtrading.com/",
@@ -6862,11 +6562,6 @@
    "kind": "site",
    "from": "sec_ia"
   },
-  "Wilary Winn": {
-   "url": "https://wilwinn.com/careers/",
-   "kind": "careers",
-   "from": "unsupported"
-  },
   "William Paterson University": {
    "url": "https://www.wpunj.edu:443/human-resources/jobs-careers-comp/employment-opportunities",
    "kind": "careers",
@@ -6890,11 +6585,6 @@
   "Wingman Growth Partners": {
    "url": "https://www.wingmangrowth.com/",
    "kind": "site",
-   "from": "sec_ia"
-  },
-  "Winthrop Capital Management": {
-   "url": "https://winthropcm.com/careers.php",
-   "kind": "careers",
    "from": "sec_ia"
   },
   "Woodline Partners": {
@@ -6951,11 +6641,6 @@
    "url": "https://york.ie/careers/",
    "kind": "careers",
    "from": "sec_ia"
-  },
-  "Yosemite Farm Credit": {
-   "url": "https://yosemitefarmcredit.com/about-yfc/careers-with-yosemite-farm-credit/",
-   "kind": "careers",
-   "from": "unsupported"
   },
   "Youhe Invest": {
    "url": "https://www.youheinvest.com/post/kcy-wealth-symposium-join-us-for-an-evening-discussion-on-wealth-transfer",
