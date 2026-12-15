@@ -13,14 +13,14 @@ jobs:
       - run: |
           python - <<'PY'
           import json, re, job_scout
-          def raw(u, h):
-              return job_scout.http(u, raw=True, timeout=40, headers=h).decode("utf-8", "ignore")
-          t = raw("https://careers-content.clearcompany.com/js/v1/career-site.js?hosted=true", {"Accept": "*/*"})
-          for m in re.finditer(r"fetch|XMLHttpRequest|\.ajax|https?://|api/|Url|url", t):
-              pass
-          print("CCJS", re.sub(r"\s+", " ", t)[:6000])
-          b = raw("https://opco.hrmdirect.com/employment/job-openings.php?search=true&nohd=&dept=-1&office=-1&cust_sort1=-1", {"Accept": "text/html, */*"})
-          for i in re.findall(r"<script(?![^>]*src)[^>]*>(.*?)</script>", b, re.S): print("INL", re.sub(r"\s+", " ", i)[:1500])
-          print("DATA", re.findall(r'data-[a-z-]+="[^"]*"', b)[:20])
+          for name, cfg in [("Oppenheimer", {"ats": "clearcompany", "site": "opco"}), ("Marshall Wace Graduate Programmes", {"ats": "greenhouse", "slug": "mw-tech-grad"})]:
+              try:
+                  jobs, ok = job_scout.FETCH[cfg["ats"]]({"name": name, **cfg})
+                  print("PROVE", name, ok, len(jobs), [(j["title"], j["location"], j["posted"]) for j in jobs[:12]])
+              except Exception as e:
+                  print("PROVEERR", name, repr(e)[:200])
+          t = job_scout.http("https://www.marketaxess.com/_astro/JobsListing.astro_astro_type_script_index_0_lang.Cd6B9BYR.js", raw=True, timeout=40, headers={"Accept": "*/*"}).decode("utf-8", "ignore")
+          i = t.find("/jobs/")
+          print("MKTXJS", len(t), t[max(0, i-1200):i+400])
           PY_END = 1
           PY
