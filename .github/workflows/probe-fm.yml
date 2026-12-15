@@ -12,13 +12,10 @@ jobs:
           python-version: "3.12"
       - run: |
           python - <<'PY'
-          import re, urllib.request, job_scout
-          for u in ["https://recruiting.ultipro.com/FIR1024FRME", "https://recruiting.ultipro.com/FIR1024FRME/JobBoard"]:
-              try:
-                  r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": job_scout.BROWSER_UA}), timeout=30)
-                  body = r.read().decode("utf-8", "ignore")
-                  print("FINAL", u, "->", r.geturl())
-                  print("BOARDS", sorted(set(re.findall(r"[A-Za-z0-9./:_-]*JobBoard/[0-9a-f-]{36}", body)))[:10])
-              except Exception as e:
-                  print("ERR", u, e)
+          import job_scout
+          jobs, _ = job_scout.FETCH["ukg"]({"name": "First Merchants", "ats": "ukg", "board": "https://recruiting.ultipro.com/FIR1024FRME/JobBoard/d8ba2a8e-910f-42cf-9614-28c6f0ccdee4"})
+          print("UKG", len(jobs), [(j["title"], j.get("location")) for j in jobs if "treasury" in j["title"].lower()][:5], [j["title"] for j in jobs[:5]])
+          for u in ["https://www.fintools.com/about/careers/"]:
+              jobs, complete = job_scout.careers_page({"pages": [u], "location": "Cinnaminson, NJ"})
+              print("CP", u, complete, [(j["title"], j["url"]) for j in jobs][:10])
           PY
