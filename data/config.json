@@ -204,7 +204,8 @@
    "development program",
    "analyst",
    "credit risk model",
-   "credit risk models"
+   "credit risk models",
+   "structurer"
   ],
   "title_exclude": [
    "litigation",
@@ -380,7 +381,6 @@
    "managing director",
    "senior director",
    "recruiter",
-   "software",
    "summer",
    "hr",
    "human resources",
@@ -2910,6 +2910,14 @@
     "unless": [
      "derivative",
      "derivatives"
+    ]
+   },
+   {
+    "terms": [
+     "software"
+    ],
+    "unless": [
+     "quantitative analyst"
     ]
    }
   ]
@@ -17704,40 +17712,8 @@
   },
   {
    "name": "First Merchants",
-   "ats": "workday",
-   "host": "fmc.wd12.myworkdayjobs.com",
-   "tenant": "fmc",
-   "site": "FMC",
-   "search": [
-    "treasury",
-    "liquidity",
-    "asset liability",
-    "model risk",
-    "market risk",
-    "counterparty",
-    "fixed income",
-    "capital",
-    "model validation",
-    "stress",
-    "ccar",
-    "balance sheet",
-    "regulatory reporting",
-    "quantitative",
-    "derivatives",
-    "collateral",
-    "spring 2027",
-    "financial analyst",
-    "fp&a",
-    "credit risk",
-    "risk analyst",
-    "equity research",
-    "investor relations",
-    "corporate development",
-    "finance manager",
-    "valuation",
-    "loss forecasting"
-   ],
-   "max_per_term": 100
+   "ats": "ukg",
+   "board": "https://recruiting.ultipro.com/FIR1024FRME/JobBoard/d8ba2a8e-910f-42cf-9614-28c6f0ccdee4"
   },
   {
    "name": "SiriusPoint",
@@ -40067,6 +40043,14 @@
     "https://variantinvestments.com/jobs/"
    ],
    "location": "Portland, OR"
+  },
+  {
+   "name": "Montgomery Investment Technology",
+   "ats": "careers_page",
+   "pages": [
+    "https://www.fintools.com/about/careers/"
+   ],
+   "location": "Cinnaminson, NJ"
   }
  ],
  "keywords": [
