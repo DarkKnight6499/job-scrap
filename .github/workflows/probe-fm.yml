@@ -13,30 +13,20 @@ jobs:
       - run: |
           python - <<'PY'
           import json, re, job_scout
-          H = {"Accept": "text/html,*/*", "User-Agent": job_scout.BROWSER_UA}
-          def raw(u, h=H):
+          def raw(u, h):
               return job_scout.http(u, raw=True, timeout=40, headers=h).decode("utf-8", "ignore")
-          try:
-              b = raw("https://opco.hrmdirect.com/employment/job-openings.php?search=true&nohd=&dept=-1&office=-1&cust_sort1=-1", {"Accept": "text/html, */*"})
-              print("OPCO", len(b), b.count("job-opening.php"), re.findall(r"<a[^>]*job-opening[^>]*>[^<]*</a>", b)[:5])
-              print("OPCOSNIP", re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<style.*?</style>", "", b[b.find("<body"):], flags=re.S))[:1500])
-          except Exception as e:
-              print("OPCOERR", repr(e)[:200])
-          for u in ["https://www.marketaxess.com/harvest.php?path=/job_posts/"]:
+          b = raw("https://opco.hrmdirect.com/employment/job-openings.php?search=true&nohd=&dept=-1&office=-1&cust_sort1=-1", {"Accept": "text/html, */*"})
+          head = b[:b.find("<body")]
+          print("OPCOHEAD", re.sub(r"\s+", " ", head)[:3000])
+          for js in re.findall(r'<script[^>]+src="([^"]+)"', b):
+              u = js if js.startswith("http") else "https://opco.hrmdirect.com" + (js if js.startswith("/") else "/employment/" + js)
               try:
-                  b = raw(u, {"Accept": "application/json"})
-                  print("MKTX", u, len(b), b[:300])
+                  t = raw(u, {"Accept": "*/*"})
+                  hits = sorted(set(re.findall(r"[\"'`]((?:https?:)?/[^\"'`\s]*(?:api|json|jobs|openings|widget|feed)[^\"'`\s]*)[\"'`]", t)))
+                  print("OPCOJS", u, len(t), hits[:25])
               except Exception as e:
-                  print("MKTXERR", u, repr(e)[:200])
-          try:
-              b = raw("https://www.marketaxess.com/careers/current-openings")
-              print("MKTXPAGE", len(b), sorted(set(re.findall(r"[\"'](/[^\"']*(?:astro|api|harvest|json|jobs)[^\"']*)", b)))[:30])
-              print("MKTXDET", sorted(set(re.findall(r"/careers/current-openings/detail/[^\"'<> ]+", b)))[:10])
-              for js in sorted(set(re.findall(r"[\"'](/_astro/[^\"']+\.js)", b)))[:12]:
-                  t = raw("https://www.marketaxess.com" + js, {"Accept": "*/*"})
-                  hits = sorted(set(re.findall(r"[\"'`](https?://[^\"'`]+|/[a-z_\-/]*(?:api|harvest|jobs|greenhouse)[^\"'`]*)[\"'`]", t)))
-                  if hits: print("MKTXJS", js, hits[:15])
-          except Exception as e:
-              print("MKTXPAGEERR", repr(e)[:200])
+                  print("OPCOJSERR", u, repr(e)[:150])
+          inline = re.findall(r"<script(?![^>]*src)[^>]*>(.*?)</script>", b, re.S)
+          for i in inline: print("OPCOINLINE", re.sub(r"\s+", " ", i)[:800])
           PY_END = 1
           PY
