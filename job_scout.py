@@ -3534,6 +3534,10 @@ def hrmdirect(c):
     base = f"https://{c['host']}/employment"
     raw = http(f"{base}/job-openings.php?search=true&nohd=&dept=-1&office=-1&cust_sort1=-1", raw=True, timeout=40,
                headers={"Accept": "text/html, */*"}).decode("utf-8", "ignore")
+    if "job-opening.php?req=" not in raw and re.search(r"data-site-id|cc-widget", raw):
+        # Oppenheimer's board read empty from Oct 22 to Dec 15 2026: HRM Direct now serves a ClearCompany widget
+        # shell with no reqs in it, so say so loudly instead of passing for an empty board.
+        raise ValueError(f"{c['host']} moved to a ClearCompany widget; use ats clearcompany with its apply.clearcompany.com site")
     out, seen = [], set()
     for req, title in re.findall(r"""<a href="job-opening\.php\?req=(\d+)[^"]*">([^<]+)</a>""", raw):
         if req in seen:
