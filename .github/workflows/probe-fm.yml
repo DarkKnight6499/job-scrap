@@ -1,0 +1,24 @@
+name: probe-first-merchants
+on:
+  push:
+    branches: ["claude/probe-first-merchants"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python - <<'PY'
+          import re, urllib.request, job_scout
+          for u in ["https://recruiting.ultipro.com/FIR1024FRME", "https://recruiting.ultipro.com/FIR1024FRME/JobBoard"]:
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": job_scout.BROWSER_UA}), timeout=30)
+                  body = r.read().decode("utf-8", "ignore")
+                  print("FINAL", u, "->", r.geturl())
+                  print("BOARDS", sorted(set(re.findall(r"[A-Za-z0-9./:_-]*JobBoard/[0-9a-f-]{36}", body)))[:10])
+              except Exception as e:
+                  print("ERR", u, e)
+          PY
