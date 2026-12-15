@@ -41,6 +41,18 @@ def test_hrmdirect_parses_list_and_detail():
     assert jobs[0]["id"] == "11" and jobs[0]["location"] == "New York, NY" and jobs[0]["posted"] == ""
 
 
+def test_hrmdirect_widget_shell_fails_loudly():
+    shell = '<div class="cc-wrap cc-widget" id="cc-widget"></div><script data-site-id="55552453-5136-4ac7-ae4a-3c45549fefa3"></script>'
+    with mock.patch.object(js, "http", fake_http({"job-openings.php": shell})):
+        with pytest.raises(ValueError, match="clearcompany"):
+            js.hrmdirect(dict(host="opco.hrmdirect.com"))
+
+
+def test_oppenheimer_reads_clearcompany():
+    cfg = json.load(open("data/config.json", encoding="utf-8"))
+    assert next(c for c in cfg["companies"] if c["name"] == "Oppenheimer") == {"name": "Oppenheimer", "ats": "clearcompany", "site": "opco"}
+
+
 def test_commerzbank_paging():
     item = lambda i: {"MatchedObjectId": str(i), "MatchedObjectDescriptor": {
         "ID": str(i), "PositionTitle": f"Job {i}", "PositionURI": f"u{i}", "PublicationStartDate": "2026-10-02",
