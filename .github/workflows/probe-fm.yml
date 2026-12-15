@@ -16,19 +16,19 @@ jobs:
           def get(u, ua=job_scout.BROWSER_UA):
               r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": ua, "Accept": "text/html,*/*"}), timeout=40)
               return r.geturl(), r.read().decode("utf-8", "ignore")
-          for jid in ["4208164", "4162822", "4142037", "4109607", "3984345"]:
+          for jid in ["4120333"]:
               u = f"https://recruiting.paylocity.com/Recruiting/Jobs/Details/{jid}"
               try:
                   f, b = get(u)
                   print("PTC", jid, f, len(b), sorted(set(re.findall(r"[Jj]obs/All/[0-9a-fA-F-]{36}[^\"'<> ]*", b)))[:3])
               except Exception as e:
                   print("PTCERR", jid, e)
-          try:
-              f, b = get("https://careers-treliant.icims.com/jobs/search?ss=1&in_iframe=1&pr=0")
+          for tu in ["https://careers-treliant.icims.com/jobs/search?ss=1&in_iframe=1&pr=0", "https://careers-treliant.icims.com/jobs/search?ss=1", "https://capitalmarkets-treliant.icims.com/jobs/search?ss=1&in_iframe=1&pr=0", "https://careers-msci.icims.com/jobs/search?ss=1&in_iframe=1&pr=0", "https://careers-fult.icims.com/jobs/search?ss=1&in_iframe=1&pr=0"]:
+           try:
+              f, b = get(tu)
               print("TRL", f, len(b), b.count("iCIMS_JobCardItem"), b.count("/jobs/"))
-              print("TRLSNIP", re.sub(r"\s+", " ", b)[:1500])
-          except Exception as e:
-              print("TRLERR", e)
+           except Exception as e:
+              print("TRLERR", tu, e)
           for u in ["https://whitecapsearch.com/search-jobs/", "https://www.whitecapsearch.com/search-jobs/", "https://www.whitecapsearch.com/"]:
               try:
                   f, b = get(u)
