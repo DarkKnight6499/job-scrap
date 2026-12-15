@@ -12,26 +12,12 @@ jobs:
           python-version: "3.12"
       - run: |
           python - <<'PY'
-          import re, job_scout
-          def get(u):
-              return job_scout.http(u, raw=True, timeout=40, headers={"Accept": "text/html, */*"}).decode("utf-8", "ignore")
-          for tu in ["https://careers-treliant.icims.com/jobs/search?ss=1&in_iframe=1&pr=0", "https://capitalmarkets-treliant.icims.com/jobs/search?ss=1&in_iframe=1&pr=0"]:
+          import job_scout
+          for name, cfg in [("Performance Trust Capital Partners", {"ats": "paylocity", "board": "https://recruiting.paylocity.com/recruiting/jobs/All/ce0fec70-68dc-4649-bf49-6ff58bb58dc4/Performance-Trust-Capital-Partners-LLC"}),
+                            ("Treliant", {"ats": "icims", "hosts": ["careers-treliant.icims.com", "capitalmarkets-treliant.icims.com"]})]:
               try:
-                  b = get(tu)
-                  print("TRL", tu, len(b), b.count("iCIMS_JobCardItem"), len(re.findall(r"/jobs/\d+/", b)))
-                  body = b[b.find("<body"):]; print("TRLBODY", re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", "", body, flags=re.S)))[:800])
+                  jobs, ok = job_scout.FETCH[cfg["ats"]]({"name": name, **cfg})
+                  print("PROVE", name, ok, len(jobs), [(j["title"], j["location"], j["posted"]) for j in jobs[:15]])
               except Exception as e:
-                  print("TRLERR", tu, e)
-          for u in ["https://recruiting.paylocity.com/recruiting/jobs/Details/%s" % x for x in ("4423030","4350169","4272753","4142055")]:
-              try:
-                  b = get(u)
-                  print("PTC", u[-20:], len(b), "JobNotFound" in b, re.findall(r"<title>(.*?)</title>", b)[:1], sorted(set(re.findall(r"[Jj]obs/All/[0-9a-fA-F-]{36}[^\"'<> ]*", b)))[:3])
-              except Exception as e:
-                  print("PTCERR", u, e)
-          for u in ["https://whitecapsearch.com/search-jobs/"]:
-              try:
-                  b = get(u)
-                  print("WC", len(b), sorted(set(re.findall(r"[^\"' ]*(?:jobdiva|iframe|portal|feed|rss|wp-json)[^\"' ]*", b, re.I)))[:25])
-              except Exception as e:
-                  print("WCERR", u, e)
+                  print("PROVEERR", name, repr(e)[:200])
           PY
