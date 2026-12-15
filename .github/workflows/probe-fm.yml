@@ -19,13 +19,13 @@ jobs:
               try:
                   b = get(tu)
                   print("TRL", tu, len(b), b.count("iCIMS_JobCardItem"), len(re.findall(r"/jobs/\d+/", b)))
-                  print("TRLSNIP", re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<style.*?</style>", "", b, flags=re.S))[:1200])
+                  body = b[b.find("<body"):]; print("TRLBODY", re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", "", body, flags=re.S)))[:800])
               except Exception as e:
                   print("TRLERR", tu, e)
-          for u in ["https://recruiting.paylocity.com/Recruiting/Jobs/Details/4120333", "https://recruiting.paylocity.com/recruiting/jobs/Details/3984345/Performance-Trust-Capital-Partners-LLC/Associate-Business-and-Strategic-Modeling"]:
+          for u in ["https://recruiting.paylocity.com/recruiting/jobs/Details/%s" % x for x in ("4423030","4350169","4272753","4142055")]:
               try:
                   b = get(u)
-                  print("PTC", u[-40:], len(b), "NotFound" in b, sorted(set(re.findall(r"[Jj]obs/All/[0-9a-fA-F-]{36}[^\"'<> ]*", b)))[:3])
+                  print("PTC", u[-20:], len(b), "JobNotFound" in b, re.findall(r"<title>(.*?)</title>", b)[:1], sorted(set(re.findall(r"[Jj]obs/All/[0-9a-fA-F-]{36}[^\"'<> ]*", b)))[:3])
               except Exception as e:
                   print("PTCERR", u, e)
           for u in ["https://whitecapsearch.com/search-jobs/"]:
