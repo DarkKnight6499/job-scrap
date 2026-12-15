@@ -12,12 +12,27 @@ jobs:
           python-version: "3.12"
       - run: |
           python - <<'PY'
-          import job_scout
-          for name, cfg in [("Performance Trust Capital Partners", {"ats": "paylocity", "board": "https://recruiting.paylocity.com/recruiting/jobs/All/ce0fec70-68dc-4649-bf49-6ff58bb58dc4/Performance-Trust-Capital-Partners-LLC"}),
-                            ("Treliant", {"ats": "icims", "hosts": ["careers-treliant.icims.com", "capitalmarkets-treliant.icims.com"]})]:
+          import json, re, job_scout
+          cfg = {c["name"]: c for c in json.load(open("data/config.json"))["companies"]}
+          for n in ["Oppenheimer", "Marshall Wace", "Trumid", "MarketAxess", "BTIG", "KPMG", "Bayview", "Sound Point Capital", "Lone Pine Capital"]:
+              c = cfg[n]
               try:
-                  jobs, ok = job_scout.FETCH[cfg["ats"]]({"name": name, **cfg})
-                  print("PROVE", name, ok, len(jobs), [(j["title"], j["location"], j["posted"]) for j in jobs[:15]])
+                  jobs, ok = job_scout.FETCH[c["ats"]](c)
+                  print("CUR", n, ok, len(jobs), [j["title"] for j in jobs[:5]])
               except Exception as e:
-                  print("PROVEERR", name, repr(e)[:200])
+                  print("CURERR", n, repr(e)[:300])
+          for slug in ["marshallwace", "mw-tech-grad", "mwnaintern", "mwinternshipprogram", "mwamevents", "mwexperienced", "btig27", "btig", "trumid", "soundpointcapital"]:
+              try:
+                  d = json.loads(job_scout.http(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs", timeout=30))
+                  js = d.get("jobs", [])
+                  print("GH", slug, len(js), [(j["title"], (j.get("location") or {}).get("name")) for j in js[:6]])
+              except Exception as e:
+                  print("GHERR", slug, repr(e)[:150])
+          for u in ["https://www.oppenheimer.com/careers/experienced-hires.aspx", "https://www.mwam.com/careers", "https://www.trumid.com/about-us/careers"]:
+              try:
+                  b = job_scout.http(u, raw=True, timeout=40, headers={"Accept": "text/html,*/*", "User-Agent": job_scout.BROWSER_UA}).decode("utf-8", "ignore")
+                  links = sorted(set(re.findall(r"https?://[^\"'<> ]*(?:greenhouse|lever|workday|icims|hrmdirect|ashby|smartrecruiters|ultipro|paylocity|adp|taleo|successfactors|oraclecloud|jobvite|bamboohr|workable)[^\"'<> ]*", b, re.I)))
+                  print("PAGE", u, len(b), links[:12])
+              except Exception as e:
+                  print("PAGEERR", u, repr(e)[:150])
           PY
