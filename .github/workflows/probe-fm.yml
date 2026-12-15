@@ -13,23 +13,26 @@ jobs:
       - run: |
           python - <<'PY'
           import re, urllib.request, job_scout
-          def get(u):
-              r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": job_scout.BROWSER_UA}), timeout=40)
+          def get(u, ua=job_scout.BROWSER_UA):
+              r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": ua, "Accept": "text/html,*/*"}), timeout=40)
               return r.geturl(), r.read().decode("utf-8", "ignore")
-          for u in ["https://recruiting.paylocity.com/Recruiting/Jobs/Details/2289579", "https://whitecapsearch.com/search-jobs/"]:
+          for jid in ["4208164", "4162822", "4142037", "4109607", "3984345"]:
+              u = f"https://recruiting.paylocity.com/Recruiting/Jobs/Details/{jid}"
               try:
                   f, b = get(u)
-                  print("FINAL", u, "->", f, len(b))
-                  print("GUID", sorted(set(re.findall(r"jobs/All/[0-9a-f-]{36}/[A-Za-z0-9-]*", b)))[:5])
-                  print("JD", sorted(set(re.findall(r"[^\"' ]*jobdiva[^\"' ]*", b)))[:15])
-                  print("IFR", re.findall(r"<iframe[^>]*>", b)[:5])
+                  print("PTC", jid, f, len(b), sorted(set(re.findall(r"[Jj]obs/All/[0-9a-fA-F-]{36}[^\"'<> ]*", b)))[:3])
               except Exception as e:
-                  print("ERR", u, e)
-          for name, cfg in [("Treliant", {"ats": "icims", "hosts": ["careers-treliant.icims.com", "capitalmarkets-treliant.icims.com"]}),
-                            ("Happen Bank", {"ats": "workday", "host": "happen.wd1.myworkdayjobs.com", "tenant": "happen", "site": "External"})]:
+                  print("PTCERR", jid, e)
+          try:
+              f, b = get("https://careers-treliant.icims.com/jobs/search?ss=1&in_iframe=1&pr=0")
+              print("TRL", f, len(b), b.count("iCIMS_JobCardItem"), b.count("/jobs/"))
+              print("TRLSNIP", re.sub(r"\s+", " ", b)[:1500])
+          except Exception as e:
+              print("TRLERR", e)
+          for u in ["https://whitecapsearch.com/search-jobs/", "https://www.whitecapsearch.com/search-jobs/", "https://www.whitecapsearch.com/"]:
               try:
-                  jobs, _ = job_scout.FETCH[cfg["ats"]]({"name": name, **cfg})
-                  print("PROVE", name, len(jobs), [j["title"] for j in jobs[:8]])
+                  f, b = get(u)
+                  print("WC", u, f, len(b), sorted(set(re.findall(r"[^\"' ]*(?:jobdiva|iframe|portal|feed|rss|api)[^\"' ]*", b, re.I)))[:20])
               except Exception as e:
-                  print("PROVEERR", name, repr(e)[:200])
+                  print("WCERR", u, e)
           PY
