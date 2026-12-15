@@ -13,19 +13,30 @@ jobs:
       - run: |
           python - <<'PY'
           import json, re, job_scout
-          for slug in ["marshallwace", "mw-tech-grad", "mwnaintern", "mwinternshipprogram", "mwamevents", "btig27", "trumid", "soundpointcapital", "lonepinecapital"]:
+          H = {"Accept": "text/html,*/*", "User-Agent": job_scout.BROWSER_UA}
+          def raw(u, h=H):
+              return job_scout.http(u, raw=True, timeout=40, headers=h).decode("utf-8", "ignore")
+          try:
+              b = raw("https://opco.hrmdirect.com/employment/job-openings.php?search=true&nohd=&dept=-1&office=-1&cust_sort1=-1", {"Accept": "text/html, */*"})
+              print("OPCO", len(b), b.count("job-opening.php"), re.findall(r"<a[^>]*job-opening[^>]*>[^<]*</a>", b)[:5])
+              print("OPCOSNIP", re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<style.*?</style>", "", b[b.find("<body"):], flags=re.S))[:1500])
+          except Exception as e:
+              print("OPCOERR", repr(e)[:200])
+          for u in ["https://www.marketaxess.com/harvest.php?path=/job_posts/"]:
               try:
-                  d = job_scout.http(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs", timeout=30)
-                  js = d.get("jobs", [])
-                  print("GH", slug, len(js), [(j["title"], (j.get("location") or {}).get("name")) for j in js[:8]])
+                  b = raw(u, {"Accept": "application/json"})
+                  print("MKTX", u, len(b), b[:300])
               except Exception as e:
-                  print("GHERR", slug, repr(e)[:150])
-          for u in ["https://www.oppenheimer.com/careers/experienced-hires.aspx", "https://www.trumid.com/about-us/careers", "https://www.marketaxess.com/careers"]:
-              try:
-                  b = job_scout.http(u, raw=True, timeout=40, headers={"Accept": "text/html,*/*", "User-Agent": job_scout.BROWSER_UA}).decode("utf-8", "ignore")
-                  links = sorted(set(re.findall(r"(?:href|src)=[\"']([^\"']+)", b)))
-                  keep = [l for l in links if re.search(r"job|career|apply|position|opening|req", l, re.I)]
-                  print("PAGE", u, len(b), keep[:40])
-              except Exception as e:
-                  print("PAGEERR", u, repr(e)[:150])
+                  print("MKTXERR", u, repr(e)[:200])
+          try:
+              b = raw("https://www.marketaxess.com/careers/current-openings")
+              print("MKTXPAGE", len(b), sorted(set(re.findall(r"[\"'](/[^\"']*(?:astro|api|harvest|json|jobs)[^\"']*)", b)))[:30])
+              print("MKTXDET", sorted(set(re.findall(r"/careers/current-openings/detail/[^\"'<> ]+", b)))[:10])
+              for js in sorted(set(re.findall(r"[\"'](/_astro/[^\"']+\.js)", b)))[:12]:
+                  t = raw("https://www.marketaxess.com" + js, {"Accept": "*/*"})
+                  hits = sorted(set(re.findall(r"[\"'`](https?://[^\"'`]+|/[a-z_\-/]*(?:api|harvest|jobs|greenhouse)[^\"'`]*)[\"'`]", t)))
+                  if hits: print("MKTXJS", js, hits[:15])
+          except Exception as e:
+              print("MKTXPAGEERR", repr(e)[:200])
+          PY_END = 1
           PY
