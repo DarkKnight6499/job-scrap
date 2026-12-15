@@ -13,26 +13,19 @@ jobs:
       - run: |
           python - <<'PY'
           import json, re, job_scout
-          cfg = {c["name"]: c for c in json.load(open("data/config.json"))["companies"]}
-          for n in ["Oppenheimer", "Marshall Wace", "Trumid", "MarketAxess", "BTIG", "KPMG", "Bayview", "Sound Point Capital", "Lone Pine Capital"]:
-              c = cfg[n]
+          for slug in ["marshallwace", "mw-tech-grad", "mwnaintern", "mwinternshipprogram", "mwamevents", "btig27", "trumid", "soundpointcapital", "lonepinecapital"]:
               try:
-                  jobs, ok = job_scout.FETCH[c["ats"]](c)
-                  print("CUR", n, ok, len(jobs), [j["title"] for j in jobs[:5]])
-              except Exception as e:
-                  print("CURERR", n, repr(e)[:300])
-          for slug in ["marshallwace", "mw-tech-grad", "mwnaintern", "mwinternshipprogram", "mwamevents", "mwexperienced", "btig27", "btig", "trumid", "soundpointcapital"]:
-              try:
-                  d = json.loads(job_scout.http(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs", timeout=30))
+                  d = job_scout.http(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs", timeout=30)
                   js = d.get("jobs", [])
-                  print("GH", slug, len(js), [(j["title"], (j.get("location") or {}).get("name")) for j in js[:6]])
+                  print("GH", slug, len(js), [(j["title"], (j.get("location") or {}).get("name")) for j in js[:8]])
               except Exception as e:
                   print("GHERR", slug, repr(e)[:150])
-          for u in ["https://www.oppenheimer.com/careers/experienced-hires.aspx", "https://www.mwam.com/careers", "https://www.trumid.com/about-us/careers"]:
+          for u in ["https://www.oppenheimer.com/careers/experienced-hires.aspx", "https://www.trumid.com/about-us/careers", "https://www.marketaxess.com/careers"]:
               try:
                   b = job_scout.http(u, raw=True, timeout=40, headers={"Accept": "text/html,*/*", "User-Agent": job_scout.BROWSER_UA}).decode("utf-8", "ignore")
-                  links = sorted(set(re.findall(r"https?://[^\"'<> ]*(?:greenhouse|lever|workday|icims|hrmdirect|ashby|smartrecruiters|ultipro|paylocity|adp|taleo|successfactors|oraclecloud|jobvite|bamboohr|workable)[^\"'<> ]*", b, re.I)))
-                  print("PAGE", u, len(b), links[:12])
+                  links = sorted(set(re.findall(r"(?:href|src)=[\"']([^\"']+)", b)))
+                  keep = [l for l in links if re.search(r"job|career|apply|position|opening|req", l, re.I)]
+                  print("PAGE", u, len(b), keep[:40])
               except Exception as e:
                   print("PAGEERR", u, repr(e)[:150])
           PY
