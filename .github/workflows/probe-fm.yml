@@ -15,18 +15,12 @@ jobs:
           import json, re, job_scout
           def raw(u, h):
               return job_scout.http(u, raw=True, timeout=40, headers=h).decode("utf-8", "ignore")
+          t = raw("https://careers-content.clearcompany.com/js/v1/career-site.js?hosted=true", {"Accept": "*/*"})
+          for m in re.finditer(r"fetch|XMLHttpRequest|\.ajax|https?://|api/|Url|url", t):
+              pass
+          print("CCJS", re.sub(r"\s+", " ", t)[:6000])
           b = raw("https://opco.hrmdirect.com/employment/job-openings.php?search=true&nohd=&dept=-1&office=-1&cust_sort1=-1", {"Accept": "text/html, */*"})
-          head = b[:b.find("<body")]
-          print("OPCOHEAD", re.sub(r"\s+", " ", head)[:3000])
-          for js in re.findall(r'<script[^>]+src="([^"]+)"', b):
-              u = js if js.startswith("http") else "https://opco.hrmdirect.com" + (js if js.startswith("/") else "/employment/" + js)
-              try:
-                  t = raw(u, {"Accept": "*/*"})
-                  hits = sorted(set(re.findall(r"[\"'`]((?:https?:)?/[^\"'`\s]*(?:api|json|jobs|openings|widget|feed)[^\"'`\s]*)[\"'`]", t)))
-                  print("OPCOJS", u, len(t), hits[:25])
-              except Exception as e:
-                  print("OPCOJSERR", u, repr(e)[:150])
-          inline = re.findall(r"<script(?![^>]*src)[^>]*>(.*?)</script>", b, re.S)
-          for i in inline: print("OPCOINLINE", re.sub(r"\s+", " ", i)[:800])
+          for i in re.findall(r"<script(?![^>]*src)[^>]*>(.*?)</script>", b, re.S): print("INL", re.sub(r"\s+", " ", i)[:1500])
+          print("DATA", re.findall(r'data-[a-z-]+="[^"]*"', b)[:20])
           PY_END = 1
           PY
