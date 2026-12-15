@@ -38523,7 +38523,7 @@
   "state": "dismissed",
   "first_run": true,
   "last_seen_live": "2026-12-15",
-  "miss_count": 11,
+  "miss_count": 12,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -145291,7 +145291,7 @@
   "state": "dismissed",
   "first_run": false,
   "last_seen_live": "2026-12-15",
-  "miss_count": 11,
+  "miss_count": 12,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -171361,7 +171361,7 @@
   "state": "dismissed",
   "first_run": false,
   "last_seen_live": "2026-12-15",
-  "miss_count": 11,
+  "miss_count": 12,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -177103,7 +177103,7 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-15",
-  "miss_count": 11,
+  "miss_count": 12,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -235090,7 +235090,7 @@
   "state": "dismissed",
   "first_run": false,
   "last_seen_live": "2026-12-15",
-  "miss_count": 11,
+  "miss_count": 12,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1001663,7 +1001663,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-15",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1012811,7 +1012811,7 @@
   "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2026-12-15",
-  "miss_count": 3,
+  "miss_count": 4,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1016236,17 +1016236,21 @@
   "posted": "2026-10-13",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Rialto",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 1,
+  "experience_evidence": ", Economics, or related business field. 1+ years of relevant experience in commercial re",
   "salary": "Unclear",
   "salary_evidence": "",
-  "kw_hits": [],
+  "kw_hits": [
+   "capital",
+   "equity",
+   "collateral"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-15",
@@ -1016659,7 +1016663,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-15",
-  "miss_count": 2,
+  "miss_count": 3,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1016748,19 +1016752,19 @@
   "id": "Hilb Group:/job/Canton-MA/Stop-Loss-Analyst_JR100760",
   "company": "Hilb Group",
   "role": "Benefit Analyst",
-  "location": "2 Locations (Canton MA)",
+  "location": "Canton MA; Cranston RI",
   "link": "https://hilbgroup.wd5.myworkdayjobs.com/HG-Careers/job/Canton-MA/Stop-Loss-Analyst_JR100760",
   "posted": "2026-10-30",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "HG-Careers",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 1,
+  "experience_evidence": "or a related field preferred. undefined 1+ year of experience in employee benefits anal",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [],
@@ -1019959,7 +1019963,7 @@
   "link": "https://csl.wd1.myworkdayjobs.com/CSL_External/job/Americas-US-Remote-CSL-Behring/Associate-Director--Regional-Project-Controls_R-297331",
   "posted": "2026-12-09",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "CSL_External",
   "source": "job-scout",
@@ -1020038,7 +1020042,7 @@
   "link": "https://csl.wd1.myworkdayjobs.com/CSL_External/job/Americas-US-PA-King-of-Prussia-CSL-Behring/PO-Global-Plasma-Payments_R-293015",
   "posted": "2026-12-03",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "CSL_External",
   "source": "job-scout",
@@ -1020102,8 +1020106,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "CSL:/job/Americas-US-PA-King-of-Prussia-CSL-Behring/Associate-Director--Competitive-Intelligence_R-296083",
@@ -1020113,7 +1020117,7 @@
   "link": "https://csl.wd1.myworkdayjobs.com/CSL_External/job/Americas-US-PA-King-of-Prussia-CSL-Behring/Associate-Director--Competitive-Intelligence_R-296083",
   "posted": "2026-11-23",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "CSL_External",
   "source": "job-scout",
@@ -1020138,8 +1020142,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "CSL:/job/Americas-CA-Ottawa-CSL-Behring/Sr-Manager-Insights---Analytics_R-295706",
@@ -1020149,7 +1020153,7 @@
   "link": "https://csl.wd1.myworkdayjobs.com/CSL_External/job/Americas-CA-Ottawa-CSL-Behring/Sr-Manager-Insights---Analytics_R-295706",
   "posted": "2026-11-18",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "CSL_External",
   "source": "job-scout",
@@ -1020174,8 +1020178,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "CSL:/job/Americas-US-PA-King-of-Prussia-CSL-Behring/Associate-Director--Forecasting---Performance-Analytics_R-293818",
@@ -1020185,7 +1020189,7 @@
   "link": "https://csl.wd1.myworkdayjobs.com/CSL_External/job/Americas-US-PA-King-of-Prussia-CSL-Behring/Associate-Director--Forecasting---Performance-Analytics_R-293818",
   "posted": "2026-11-17",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "CSL_External",
   "source": "job-scout",
@@ -1020210,8 +1020214,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "CSL:/job/Americas-US-PA-King-of-Prussia-CSL-Behring/Senior-Facilities-Manager-KOP---Vendor-Contract-Management-US_R-275308",
@@ -1020219,9 +1020223,9 @@
   "role": "Associate Director, Regional Integrated Facilities Management & Vendor Contract Management, USA",
   "location": "4 Locations (Americas US PA King of Prussia CSL Behring)",
   "link": "https://csl.wd1.myworkdayjobs.com/CSL_External/job/Americas-US-PA-King-of-Prussia-CSL-Behring/Senior-Facilities-Manager-KOP---Vendor-Contract-Management-US_R-275308",
-  "posted": "",
-  "posted_source": "",
-  "posted_reverified": false,
+  "posted": "2026-11-11",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "CSL_External",
   "source": "job-scout",
@@ -1020247,8 +1020251,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-13",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "CSL:/job/Americas-US-IL-Kankakee-CSL-Behring/Associate-Director--Project-Quality--Vendor-Qualification_R-295079",
@@ -1020256,9 +1020260,9 @@
   "role": "Associate Director, Project Quality, Vendor Qualification",
   "location": "Americas, US-IL, Kankakee, CSL Behring",
   "link": "https://csl.wd1.myworkdayjobs.com/CSL_External/job/Americas-US-IL-Kankakee-CSL-Behring/Associate-Director--Project-Quality--Vendor-Qualification_R-295079",
-  "posted": "",
-  "posted_source": "",
-  "posted_reverified": false,
+  "posted": "2026-11-05",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "CSL_External",
   "source": "job-scout",
@@ -1020284,8 +1020288,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-13",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "CSL:/job/Americas-US-PA-King-of-Prussia-CSL-Behring/Associate-Director--Strategic-Forecasting-and-Portfolio-Analytics_R-289861",
@@ -1020321,8 +1020325,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "CSL:/job/Americas-US-PA-King-of-Prussia-CSL-Behring/Associate-Director--Technology-Sourcing_R-286615",
@@ -1020359,8 +1020363,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-13",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Premera Blue Cross:/job/Telecommuter/Manager--Claims-Workforce-Analytics---Planning_R29309",
@@ -1021023,8 +1021027,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---Mesa-AZ/Test-Program-Integrator--Associate---Experienced-_JR2026527192-1",
@@ -1021059,8 +1021063,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---North-Charleston-SC/Associate-Fire-Protection-Specialist_JR2026530454",
@@ -1021095,8 +1021099,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---Albuquerque-NM/Staff-Analyst--Dept-Admin-Coordination-_JR2026516079-1",
@@ -1021131,8 +1021135,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---Tukwila-WA/Entry-Level-or-Associate-Procurement-Agent_JR2026530934-1",
@@ -1021167,8 +1021171,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---Hazelwood-MO/Procurement-Financial-Analyst-Manager_JR2026531133",
@@ -1021203,8 +1021207,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---Hazelwood-MO/Associate-Government-Accountant_JR2026527664-1",
@@ -1021239,8 +1021243,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---Hazelwood-MO/Procurement-Agent--Associate-or-Experienced-_JR2026531308-1",
@@ -1021275,8 +1021279,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---Herndon-VA/Audio-Visual-Programmer--Associate--Mid-Level-or-Senior-_JR2026513869",
@@ -1021311,8 +1021315,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---Long-Beach-CA/System-Engineers--Associate-and-Mid-level-_JR2026528152-2",
@@ -1021347,8 +1021351,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---Hazelwood-MO/Customer-Facilities-Specialist--Associate-or-Mid-Level-_JR2026528127-1",
@@ -1021383,8 +1021387,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---Seattle-WA/Contract-Management-Specialist--Associate-or-Experienced-_JR2026528227-1",
@@ -1021455,8 +1021459,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---North-Charleston-SC/Associate-or-Mid-Level-Technical-Analyst--Structural-Analysis-_JR2026529577-1",
@@ -1021491,8 +1021495,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---Tukwila-WA/Entry-Level-or-Associate-Procurement-Agent-2_JR2026527348",
@@ -1021564,8 +1021568,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---El-Segundo-CA/Associate-or-Experienced-Procurement-Agent_JR2026526549-1",
@@ -1021600,8 +1021604,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---Seal-Beach-CA/Mission-Systems-Engineers--Associate-or-Experienced-_JR2026526246-1",
@@ -1021636,8 +1021640,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---El-Segundo-CA/Command-and-Data-Handling-Networking-Subsystem-Engineers---Space-Autonomy-Systems----Associate--Experienced--or-Lead-_JR2026519724-1",
@@ -1021672,8 +1021676,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---El-Segundo-CA/Command-and-Data-Handling-Subsystem-Engineers---Space-Autonomy-Systems----Associate--Experienced--or-Lead-_JR2026527529-1",
@@ -1021708,8 +1021712,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---Hazelwood-MO/Senior-Procurement-Financial-Analyst_JR2026528545-1",
@@ -1021744,8 +1021748,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---Kirtland-AFB-NM/Entry-Level-or-Associate-Facilities-Plant-Maintenance-Specialist_JR2026529370-1",
@@ -1021817,8 +1021821,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Boeing:/job/USA---El-Segundo-CA/Data-Platform---Analytics-Manager---Millennium-Space-Systems_JR2026523972-1",
@@ -1021854,8 +1021858,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Alcoa:/job/US-PSB-Pittsburgh-Pennsylvania/Manager---Corporate-Development_Req-40132",
@@ -1021890,8 +1021894,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Air Products:/job/Allentown-Pennsylvania/Spring-Intern-Accounting--Internal-Audit----FY-2027_JR-2026-21957",
@@ -1021979,19 +1021983,23 @@
   "location": "Northbrook,Il",
   "link": "https://cfindustries.wd1.myworkdayjobs.com/careers/job/NorthbrookIl/Data-Analytics-Scientist_R0008360",
   "posted": "2026-11-16",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "careers",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "formation Technology, or related field. At least 3 years of data visualization experience (Table",
+  "salary": "$75,400 - $99,600",
+  "salary_evidence": "y for the position is typically between $75,400 - $99,600 The actual base pay for the position may",
+  "kw_hits": [
+   "capital",
+   "python",
+   "sql"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-15",
@@ -1022006,8 +1022014,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16",
+  "posted_estimate": "2026-11-16"
  },
  {
   "id": "Curtiss-Wright:/job/US-VA-Chesapeake-Fleet/Program-Control-Analyst_JR14439",
@@ -1022094,17 +1022103,19 @@
   "posted": "2026-10-29",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "CW_External_Career_Site",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 2,
+  "experience_evidence": "mer base is desired, but not mandatory. 2-4 years of related experience preferably in a m",
+  "salary": "$83,800 - $111,800",
+  "salary_evidence": "Santa Clarita, CA- Onsite Salary Range: $ 83,800 - 111,800 annual per year plus bonus Please note t",
+  "kw_hits": [
+   "rates"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-15",
@@ -1022120,28 +1022131,28 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-13",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Curtiss-Wright:/job/US-PA-Cheswick-EMD/Rotor-Dynamics---Bearings-Analyst_JR12867",
   "company": "Curtiss-Wright",
   "role": "Rotor Dynamics / Bearings Analyst",
-  "location": "2 Locations (US PA Cheswick EMD)",
+  "location": "US-PA-Cheswick (EMD); US-PA-Pittsburgh",
   "link": "https://curtisswright.wd1.myworkdayjobs.com/CW_External_Career_Site/job/US-PA-Cheswick-EMD/Rotor-Dynamics---Bearings-Analyst_JR12867",
   "posted": "2026-10-22",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "CW_External_Career_Site",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "salary": "$99,000 - $143,000",
+  "salary_evidence": "rs, and new product development Salary: $99,000 - $143,000 per year Please note that the salary ran",
   "kw_hits": [],
   "state": "new",
   "first_run": true,
@@ -1022158,8 +1022169,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-13",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-16"
  },
  {
   "id": "Curtiss-Wright:/job/US-PA-Cheswick-EMD/Dynamics-Analyst_JR12410",
@@ -1065057,7 +1065068,7 @@
   "link": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---University-Park-Campus/Degree-Progress-Analyst_REQ20183595",
   "posted": "2026-12-09",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "ExternalUSCCareers",
   "source": "job-scout",
@@ -1065280,7 +1065291,7 @@
   "link": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA/Associate-Director--Food-Safety--Quality-Assurance-and-Compliance_REQ20182083",
   "posted": "2026-11-18",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "ExternalUSCCareers",
   "source": "job-scout",
@@ -1065429,7 +1065440,7 @@
   "link": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---University-Park-Campus/Associate-Director--MS-GSCM_REQ20182395",
   "posted": "2026-11-02",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "ExternalUSCCareers",
   "source": "job-scout",
@@ -1065501,9 +1065512,9 @@
   "role": "Computer Services Associate",
   "location": "Los Angeles, CA - University Park Campus",
   "link": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---University-Park-Campus/Computer-Services-Associate_REQ20182218",
-  "posted": "",
-  "posted_source": "",
-  "posted_reverified": false,
+  "posted": "2026-10-28",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "ExternalUSCCareers",
   "source": "job-scout",
@@ -1065540,7 +1065551,7 @@
   "link": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---University-Park-Campus/IAM-Directory-and-IGA-Senior-Analyst_REQ20181214",
   "posted": "2026-10-09",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "ExternalUSCCareers",
   "source": "job-scout",
@@ -1065575,9 +1065586,9 @@
   "role": "IAM PAM & SSO Senior\u00a0Analyst",
   "location": "Los Angeles, CA - University Park Campus",
   "link": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---University-Park-Campus/IAM-PAM---SSO-Senior-Analyst_REQ20181215-1",
-  "posted": "",
-  "posted_source": "",
-  "posted_reverified": false,
+  "posted": "2026-10-08",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "ExternalUSCCareers",
   "source": "job-scout",
@@ -1065612,9 +1065623,9 @@
   "role": "Research Associate",
   "location": "Los Angeles, CA - Health Sciences Campus",
   "link": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---Health-Sciences-Campus/Research-Associate_REQ20181625-1",
-  "posted": "",
-  "posted_source": "",
-  "posted_reverified": false,
+  "posted": "2026-10-05",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "ExternalUSCCareers",
   "source": "job-scout",
@@ -1065649,9 +1065660,9 @@
   "role": "Research Associate",
   "location": "Los Angeles, CA - Health Sciences Campus",
   "link": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---Health-Sciences-Campus/Research-Associate_REQ20179013-1",
-  "posted": "",
-  "posted_source": "",
-  "posted_reverified": false,
+  "posted": "2026-09-03",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "ExternalUSCCareers",
   "source": "job-scout",
@@ -1118135,14 +1118146,14 @@
   "location": "Houston, Texas, United States of America",
   "link": "https://chevron.wd5.myworkdayjobs.com/jobs/job/Houston-Texas-United-States-of-America/BPF-Portfolio-Lead--Corporate-Organizations_R000075419",
   "posted": "2026-12-14",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "jobs",
   "source": "job-scout",
   "first_seen": "2026-12-14",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
   "salary": "Unclear",
@@ -1118162,7 +1118173,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 2,
-  "enrich_next": "2026-12-16"
+  "enrich_next": "2026-12-16",
+  "posted_estimate": "2026-12-14"
  },
  {
   "id": "Iron Mountain:/job/COL--Bogot--Av-Cra-45/Financial-Planning---Analysis-Manager--Data-Center-Capital_J0109341",
@@ -1119361,7 +1119373,7 @@
   "link": "https://archgroup.wd1.myworkdayjobs.com/Careers/job/Alpharetta-GA-United-States-of-America/Associate-Underwriter--South_R26_1379",
   "posted": "2026-12-14",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "Careers",
   "source": "job-scout",
@@ -1122061,22 +1122073,25 @@
   "id": "Health Care Service Corporation:/job/IL---Chicago/Advanced-Analytics-Consultant_R0056719-1",
   "company": "Health Care Service Corporation",
   "role": "Advanced Analytics Consultant",
-  "location": "5 Locations (IL   Chicago)",
+  "location": "IL - Chicago; MT - Helena; NM - Albuquerque; OK - Tulsa; TX - Richardson",
   "link": "https://hcsc.wd1.myworkdayjobs.com/HCSC_External/job/IL---Chicago/Advanced-Analytics-Consultant_R0056719-1",
   "posted": "2026-12-14",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "HCSC_External",
   "source": "job-scout",
   "first_seen": "2026-12-14",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 5,
+  "experience_evidence": "b Qualifications: Bachelor's degree and 5 years of experience in health care services,",
+  "salary": "$76,600 - $138,500",
+  "salary_evidence": "nce with applicable law. Base Pay Range $76,600.00 - $138,500.00 Exact compensation may vary based on ski",
+  "kw_hits": [
+   "python",
+   "sql"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-15",
@@ -1122091,7 +1122106,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 2,
-  "enrich_next": "2026-12-16"
+  "enrich_next": "2026-12-16",
+  "posted_estimate": "2026-12-14"
  },
  {
   "id": "Health Care Service Corporation:/job/IL---Chicago/Analytics-Consultant_R0056721-1",
@@ -1132828,7 +1132844,7 @@
   "link": "https://texascapitalbank.wd12.myworkdayjobs.com/Careers/job/Austin-TX/Data---Analytics-Manager_JR106481",
   "posted": "2026-12-14",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Careers",
   "source": "job-scout",
@@ -1132869,7 +1132885,7 @@
   "link": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Indiana---Indianapolis/Manager--Financial-Planning---Analysis_JR370575",
   "posted": "2026-12-14",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "External_Career_Site",
   "source": "job-scout",
