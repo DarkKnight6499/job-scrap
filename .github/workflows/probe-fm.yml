@@ -12,10 +12,24 @@ jobs:
           python-version: "3.12"
       - run: |
           python - <<'PY'
-          import job_scout
-          jobs, _ = job_scout.FETCH["ukg"]({"name": "First Merchants", "ats": "ukg", "board": "https://recruiting.ultipro.com/FIR1024FRME/JobBoard/d8ba2a8e-910f-42cf-9614-28c6f0ccdee4"})
-          print("UKG", len(jobs), [(j["title"], j.get("location")) for j in jobs if "treasury" in j["title"].lower()][:5], [j["title"] for j in jobs[:5]])
-          for u in ["https://www.fintools.com/about/careers/"]:
-              jobs, complete = job_scout.careers_page({"pages": [u], "location": "Cinnaminson, NJ"})
-              print("CP", u, complete, [(j["title"], j["url"]) for j in jobs][:10])
+          import re, urllib.request, job_scout
+          def get(u):
+              r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": job_scout.BROWSER_UA}), timeout=40)
+              return r.geturl(), r.read().decode("utf-8", "ignore")
+          for u in ["https://recruiting.paylocity.com/Recruiting/Jobs/Details/2289579", "https://whitecapsearch.com/search-jobs/"]:
+              try:
+                  f, b = get(u)
+                  print("FINAL", u, "->", f, len(b))
+                  print("GUID", sorted(set(re.findall(r"jobs/All/[0-9a-f-]{36}/[A-Za-z0-9-]*", b)))[:5])
+                  print("JD", sorted(set(re.findall(r"[^\"' ]*jobdiva[^\"' ]*", b)))[:15])
+                  print("IFR", re.findall(r"<iframe[^>]*>", b)[:5])
+              except Exception as e:
+                  print("ERR", u, e)
+          for name, cfg in [("Treliant", {"ats": "icims", "hosts": ["careers-treliant.icims.com", "capitalmarkets-treliant.icims.com"]}),
+                            ("Happen Bank", {"ats": "workday", "host": "happen.wd1.myworkdayjobs.com", "tenant": "happen", "site": "External"})]:
+              try:
+                  jobs, _ = job_scout.FETCH[cfg["ats"]]({"name": name, **cfg})
+                  print("PROVE", name, len(jobs), [j["title"] for j in jobs[:8]])
+              except Exception as e:
+                  print("PROVEERR", name, repr(e)[:200])
           PY
