@@ -7,13 +7,13 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - name: Probe
         env:
           HIREBASE_API_KEY: ${{ secrets.HIREBASE_API_KEY }}
-        run: python3 -u hirebase_probe.py --offset 0 --count 40
+        run: python3 -u hirebase_probe.py --max-hits 500
       - uses: actions/upload-artifact@v4
         if: always()
         with:

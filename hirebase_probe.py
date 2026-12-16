@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One Hirebase job per Not covered employer, to learn which job board each one posts on. One unit per hit, none per miss.
 
-    python hirebase_probe.py --offset 0 --count 40
+    python hirebase_probe.py --max-hits 500
 """
 import argparse
 import json
@@ -16,7 +16,8 @@ OUT = "hirebase_probe.jsonl"
 
 
 def one_job(key, name):
-    body = {"company_name": name, "geo_locations": [{"country": "United States"}], "limit": 1, "page": 1}
+    body = {"company_name": name, "geo_locations": [{"country": "United States"}], "limit": 1, "page": 1,
+            "exclude_job_board": ["linkedin"], "hide_recruiting_agencies": True}
     req = urllib.request.Request(API, data=json.dumps(body).encode(), method="POST",
                                  headers={"x-api-key": key, "Content-Type": "application/json", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=40) as r:
@@ -33,14 +34,16 @@ def one_job(key, name):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--offset", type=int, required=True)
-    ap.add_argument("--count", type=int, required=True)
+    ap.add_argument("--max-hits", type=int, required=True, help="stop after this many jobs returned (one credit each)")
     a = ap.parse_args()
     key = os.environ["HIREBASE_API_KEY"]
     names = [c["name"] for c in json.load(open("data/unsupported.json", encoding="utf-8"))["companies"]]
+    skip = set(json.load(open("hirebase_probe_skip.json", encoding="utf-8")))
+    names = [x for x in names if x not in skip]
+    print(f"{len(names)} companies to ask", flush=True)
     hits = 0
     with open(OUT, "w", encoding="utf-8") as out:
-        for n, name in enumerate(names[a.offset:a.offset + a.count], 1):
+        for n, name in enumerate(names, 1):
             row, stop = None, False
             for attempt in range(2):
                 try:
@@ -65,6 +68,11 @@ def main():
             if stop:
                 print("stopped: plan limit or key refused", flush=True)
                 break
+            if hits >= a.max_hits:
+                print(f"stopped: credit cap {a.max_hits} reached after {n} companies", flush=True)
+                break
+            if n % 50 == 0:
+                print(f"progress: {n}/{len(names)} asked, {hits} hits", flush=True)
             time.sleep(PAUSE_SECONDS)
     print(f"done: {hits} hits")
 
