@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Hirebase Jobs API as a daily lead feed (2026-12-16): risk, ALM, treasury and quant roles in the US that Hirebase
-marks as visa sponsored, posted in the last day.
+marks as visa sponsored, posted in the last week.
 
 Hirebase (hirebase.org) indexes jobs from company career sites and ATS boards, including many employers on the Not
 covered list. Its search API is POST https://api.hirebase.org/v2/jobs/search with the key in the x-api-key header.
@@ -16,7 +16,7 @@ queue.json (_merge_hirebase). Each row keeps Hirebase's visa flag and the sponso
 from the job description, but not the description itself. Links are the employer's own apply pages.
 data/hirebase_state.json: when it last read, and the units used this month.
 
-    python hirebase_feed.py [--limit 30] [--days 1] [--dry-run]
+    python hirebase_feed.py [--limit 30] [--days 7] [--dry-run]
     python hirebase_feed.py --show-query       # print the request body and exit (no key needed)
 """
 import argparse
@@ -44,6 +44,7 @@ STATE = DATA / "hirebase_state.json"
 API = "https://api.hirebase.org/v2/jobs/search"
 KEY_ENV = "HIREBASE_API_KEY"
 DAILY_CAP = 30          # jobs asked for per run; one unit each
+DAYS = 7                # low daily volume; a job re-read on later days costs a unit again
 MONTH_CAP = 950         # stop below the free plan's 1,000 jobs a month
 KEEP_DAYS = 45
 # Hirebase ORs these; quoted entries match the exact phrase, a leading "-" excludes.
@@ -52,6 +53,9 @@ TITLES = ['"market risk"', '"model risk"', '"model validation"', '"liquidity ris
           '"quantitative risk"', '"quantitative analyst"', '"quant analyst"', '"asset liability"', '"ALM"',
           '"treasury"', '"capital planning"', '"stress testing"', '"balance sheet"', '"funds transfer pricing"',
           '"valuation"', '"derivatives"', '"fixed income"', '"risk modeling"',
+          '"risk management"', '"risk analytics"', '"risk associate"', '"financial risk"', '"investment risk"',
+          '"portfolio risk"', '"liquidity"', '"quantitative research"', '"quantitative researcher"',
+          '"quantitative finance"', '"portfolio analyst"', '"structured finance"', '"capital markets"',
           "-intern", "-internship", "-sales", "-software engineer"]
 # --- end config ---
 
@@ -192,7 +196,7 @@ def run(a):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--limit", type=int, default=DAILY_CAP, help="jobs to ask for (each costs one unit)")
-    ap.add_argument("--days", type=int, default=1, help="posted in the last N days")
+    ap.add_argument("--days", type=int, default=DAYS, help="posted in the last N days")
     ap.add_argument("--dry-run", action="store_true", help="read and print, write nothing")
     ap.add_argument("--show-query", action="store_true", help="print the request body and exit")
     return run(ap.parse_args(argv))

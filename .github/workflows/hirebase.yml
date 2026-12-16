@@ -1,7 +1,7 @@
 name: hirebase
 
 # One daily search of the Hirebase Jobs API (hirebase_feed.py): US risk, ALM, treasury and quant roles posted in the
-# last day that Hirebase marks as visa sponsored, capped at 30 jobs a run and 950 a month to stay inside the free
+# last week that Hirebase marks as visa sponsored, capped at 30 jobs a run and 950 a month to stay inside the free
 # plan's 1,000. Needs the HIREBASE_API_KEY repository secret; without it the run logs one line and stops.
 # Rows that pass the scout's filters and are not already queued go to data/hirebase_jobs.json, which the scout merges.
 # Each call spends plan units, so only main calls the API; a manual run on another branch prints the query only.
