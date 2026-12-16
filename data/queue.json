@@ -997058,7 +997058,7 @@
   "link": "https://danaher.wd1.myworkdayjobs.com/DanaherJobs/job/Fargo-North-Dakota-United-States/Analyst-I-Method-Validation_R1321820",
   "posted": "2026-11-19",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "DanaherJobs",
   "source": "job-scout",
@@ -1002434,7 +1002434,7 @@
   "link": "https://pultegroup.wd1.myworkdayjobs.com/PGI/job/Tempe-AZ/Senior-Analyst--Dynamics-365-_JR9747",
   "posted": "2026-10-19",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "PGI",
   "source": "job-scout",
@@ -1002794,22 +1002794,24 @@
   "id": "C.H. Robinson:/job/Kansas-City-MO-United-States-of-America/Intern---Less-Than-Truckload--LTL--Pricing-Analyst_R49991-1",
   "company": "C.H. Robinson",
   "role": "Intern - Less-Than-Truckload (LTL) Pricing Analyst",
-  "location": "2 Locations (Kansas City MO United States of America)",
+  "location": "Kansas City, MO United States of America; Eden Prairie, MN United States of America",
   "link": "https://chrobinson.wd5.myworkdayjobs.com/CHRobinson/job/Kansas-City-MO-United-States-of-America/Intern---Less-Than-Truckload--LTL--Pricing-Analyst_R49991-1",
   "posted": "2026-10-27",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "CHRobinson",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "salary": "$15 - $30/hr (~$31.2k - $62.4k/yr)",
+  "salary_evidence": "[converted from hourly pay] arliest convenience. Compensation Range $15 - $30 per hour The base pay range displayed on",
+  "kw_hits": [
+   "rates"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-16",
@@ -1002836,12 +1002838,12 @@
   "posted": "2026-10-29",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "global",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
   "salary": "Unclear",
@@ -1013094,7 +1013096,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-16",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1013128,7 +1013130,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-16",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1013149,19 +1013151,22 @@
   "location": "Remote",
   "link": "https://caresource.wd1.myworkdayjobs.com/CareSource/job/Remote/AI-Analyst-IV_R14265",
   "posted": "2026-12-04",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "CareSource",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 7,
+  "experience_evidence": "onal reporting analyst role. Must-haves 7+ years in software development, automation, an",
+  "salary": "$94,100 - $164,800",
+  "salary_evidence": "typically required Compensation Range: $94,100.00 - $164,800.00 CareSource takes into consideration a co",
+  "kw_hits": [
+   "python",
+   "sql"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-16",
@@ -1013176,7 +1013181,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 3,
-  "enrich_next": "2026-12-16"
+  "enrich_next": "2026-12-16",
+  "posted_estimate": "2026-12-04"
  },
  {
   "id": "CareSource:/job/Ohio-WFH/LTSS-Provider-Network-Operations-Analyst-II_R14664",
@@ -1013221,18 +1013227,18 @@
   "location": "Remote",
   "link": "https://caresource.wd1.myworkdayjobs.com/CareSource/job/Remote/Operations-Business-Analyst-IV---Claims-adjudication-and-or-Facets-claims-adjudication--preferred-_R14014",
   "posted": "2026-11-30",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "CareSource",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 7,
+  "experience_evidence": "of relevant work experience is required Seven (7) years of health care operations experience in",
+  "salary": "$94,100 - $164,800",
+  "salary_evidence": "ded periods of time Compensation Range: $94,100.00 - $164,800.00 CareSource takes into consideration a co",
   "kw_hits": [
    "business analyst"
   ],
@@ -1013250,7 +1013256,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 3,
-  "enrich_next": "2026-12-16"
+  "enrich_next": "2026-12-16",
+  "posted_estimate": "2026-11-30"
  },
  {
   "id": "CareSource:/job/Remote/AI-Compliance-Analyst-II---Healthcare-preferred_R14425",
@@ -1013259,18 +1013266,18 @@
   "location": "Remote",
   "link": "https://caresource.wd1.myworkdayjobs.com/CareSource/job/Remote/AI-Compliance-Analyst-II---Healthcare-preferred_R14425",
   "posted": "2026-11-25",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "CareSource",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "accepted in lieu of required education Three (3) years of experience in healthcare operations,",
+  "salary": "$72,200 - $115,500",
+  "salary_evidence": "typically required Compensation Range: $72,200.00 - $115,500.00 CareSource takes into consideration a co",
   "kw_hits": [],
   "state": "new",
   "first_run": true,
@@ -1013286,7 +1013293,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 3,
-  "enrich_next": "2026-12-16"
+  "enrich_next": "2026-12-16",
+  "posted_estimate": "2026-11-25"
  },
  {
   "id": "CareSource:/job/Remote/Business-Analyst-IV_R13622",
@@ -1013295,18 +1013303,18 @@
   "location": "Remote",
   "link": "https://caresource.wd1.myworkdayjobs.com/CareSource/job/Remote/Business-Analyst-IV_R13622",
   "posted": "2026-11-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "CareSource",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "salary": "$94,100 - $164,800",
+  "salary_evidence": "typically required Compensation Range: $94,100.00 - $164,800.00 CareSource takes into consideration a co",
   "kw_hits": [
    "business analyst"
   ],
@@ -1013324,7 +1013332,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 3,
-  "enrich_next": "2026-12-16"
+  "enrich_next": "2026-12-16",
+  "posted_estimate": "2026-11-18"
  },
  {
   "id": "CareSource:/job/Ohio-WFH/Voice-of-the-Customer-Insights-Analyst_R14351",
@@ -1013332,9 +1013341,9 @@
   "role": "Voice of the Customer Insights Analyst",
   "location": "Ohio WFH",
   "link": "https://caresource.wd1.myworkdayjobs.com/CareSource/job/Ohio-WFH/Voice-of-the-Customer-Insights-Analyst_R14351",
-  "posted": "",
-  "posted_source": "",
-  "posted_reverified": false,
+  "posted": "2026-11-05",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "CareSource",
   "source": "job-scout",
@@ -1042611,9 +1042620,9 @@
   "role": "Risk Services Consultant (California Telecommuter)",
   "location": "Telecommuter CA",
   "link": "https://sedgwick.wd1.myworkdayjobs.com/Sedgwick/job/Telecommuter-CA/Risk-Services-Consultant--California-Telecommuter-_R78942",
-  "posted": "",
-  "posted_source": "",
-  "posted_reverified": false,
+  "posted": "2026-12-14",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "Sedgwick",
   "source": "job-scout",
@@ -1065974,8 +1065983,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Crash Champions:24378",
@@ -1066010,8 +1066019,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Crash Champions:24377",
@@ -1066046,8 +1066055,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Crash Champions:24375",
@@ -1066082,8 +1066091,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Crash Champions:24324",
@@ -1066118,8 +1066127,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Crash Champions:24104",
@@ -1091367,9 +1091376,9 @@
   "role": "Data Analytics Science Analyst 2 - Psychiatry",
   "location": "Columbus Campus",
   "link": "https://osu.wd1.myworkdayjobs.com/OSUCareers/job/Columbus-Campus/Data-Analytics-Science-Analyst-2---Psychiatry_R163668",
-  "posted": "2026-12-05",
-  "posted_source": "approx",
-  "posted_reverified": false,
+  "posted": "2026-12-04",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "OSUCareers",
   "source": "job-scout",
@@ -1091403,9 +1091412,9 @@
   "role": "Assistant to Associate Dean for Graduate Students",
   "location": "Columbus Campus",
   "link": "https://osu.wd1.myworkdayjobs.com/OSUCareers/job/Columbus-Campus/Asst-to-Assoc-Dn-for-Grad-Stu_R163393-1",
-  "posted": "2026-12-03",
-  "posted_source": "approx",
-  "posted_reverified": false,
+  "posted": "2026-12-02",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "OSUCareers",
   "source": "job-scout",
@@ -1097619,7 +1097628,7 @@
   "link": "https://bankatfirst.wd1.myworkdayjobs.com/FFB/job/OH---Cincinnati---5th-St/Commercial-Credit-Analytics-Officer_R9497-1",
   "posted": "2026-12-14",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "FFB",
   "source": "job-scout",
@@ -1099102,7 +1099111,7 @@
   "link": "https://highmarkhealth.wd1.myworkdayjobs.com/highmark/job/PA-Working-at-Home---Pennsylvania/Senior-Product-Manager---Digital-Shopping-and-Enrollment-Portfolio_J292829",
   "posted": "2026-12-14",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "highmark",
   "source": "job-scout",
@@ -1116715,7 +1116724,7 @@
   "link": "https://regeneron.wd1.myworkdayjobs.com/Careers/job/SLEEPY-HOLLOW/Associate-Director--Threat---Exposure-Management_R53442",
   "posted": "2026-12-14",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Careers",
   "source": "job-scout",
@@ -1118282,7 +1118291,7 @@
   "link": "https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Sr-Financial-Analyst---Merchandising-Finance_Req201319",
   "posted": "2026-12-14",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "CareerDepot",
   "source": "job-scout",
@@ -1125217,7 +1125226,7 @@
   "link": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Risk-Analytics-Specialist-I_R0122599",
   "posted": "2026-12-14",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Careers",
   "career_link": "https://careers.truist.com/us/en/job/TBJTBFUSR0122599EXTERNALENUS/Risk-Analytics-Specialist-I",
@@ -1143063,7 +1143072,7 @@
   "link": "https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/New-York/Credit-Underwriter-I-Global-Infrastructure-Credit_26046010",
   "posted": "2026-12-15",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "Lateral-US",
   "source": "job-scout",
@@ -1154286,7 +1154295,7 @@
   "link": "https://firstnational.wd12.myworkdayjobs.com/fnbocareers/job/Kansas-City-MO---1-Ward-Parkway/Director--Investment-Strategist_R-20262208",
   "posted": "2026-12-15",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "fnbocareers",
   "source": "job-scout",
@@ -1154540,8 +1154549,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "DaVita:/job/05555---Casa-del-Mundo-Office-Denver-HQ/Hospital-Services-Strategy-and-Operations-Analyst_R0490033",
@@ -1154693,8 +1154702,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Marsh McLennan:MAMCGLOBALR375963EXTERNALENGLOBAL",
@@ -1155316,8 +1155325,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Guidehouse:/job/US---VA-Springfield/TSA-Risk-Analyst_47359",
@@ -1155352,8 +1155361,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Guidehouse:/job/US---VA-Arlington/Senior-Data-Governance-Analyst---Public-Sector_47077",
@@ -1155458,8 +1155467,8 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Guidehouse:/job/US---VA-Arlington/Senior-Management-Analyst--Off-Hours-Support-_47275-1",
@@ -1155494,8 +1155503,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Guidehouse:/job/US---VA-Arlington/Data-Analytics-and-Visualization-Consultant_47061",
@@ -1155530,8 +1155539,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Guidehouse:/job/US---VA-Arlington/Senior-Business-Analyst_47426",
@@ -1155568,8 +1155577,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Ally Financial:/job/Detroit-MI/Product-Support-Analyst_R2601450-1",
@@ -1155640,8 +1155649,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Analog Devices:/job/US-MA-Wilmington/Senior-Business-Solutions---AI-Analyst_R269819-1",
@@ -1155676,8 +1155685,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "MUFG:/job/New-York-NY/Vice-President--Credit-Trading-Market-Risk-Manager_10080044-WD",
@@ -1155919,8 +1155928,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Cantor Fitzgerald:250928",
@@ -1156078,7 +1156087,7 @@
   "link": "https://tmhcc.wd108.myworkdayjobs.com/External/job/Texas---Houston-Corporate-Office/Enterprise-Risk-Analyst_2026-1188-1",
   "posted": "2026-12-15",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "External",
   "source": "job-scout",
@@ -1156296,8 +1156305,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Newrez:/job/TX-Coppell/First-Line-Defense-Analyst-II--On-site-_R10769",
@@ -1156661,8 +1156670,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Snap Finance:/job/Metro-9---West-Valley-City/Sr-Analyst--Revenue-Optimization_R-3029-1",
@@ -1156928,8 +1156937,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Blackstone:/job/New-York/Government-Relations--Associate_46800",
@@ -1156964,8 +1156973,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Raymond James:/job/Saint-Petersburg-Florida---United-States/Asset-Management-Senior-Trading-Associate---UMA-Trading_R-0014242",
@@ -1157040,8 +1157049,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "PayPal:/job/San-Jose-California-United-States-of-America/Sr-Analyst--Business-Operations_R0139515-1",
@@ -1157076,8 +1157085,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Bain Capital (Private):/job/Boston/Analyst--ABF_REQ_108459-1",
@@ -1157112,8 +1157121,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Bain Capital (Private):/job/Boston/Vice-President---Structurer--Credit-_REQ_108409",
@@ -1157150,8 +1157159,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-15",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Bain Capital (Public):/job/Boston/Analyst--ABF_REQ_108459",
@@ -1157186,8 +1157195,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Bain Capital (Public):/job/Boston/Vice-President---Structurer--Credit-_REQ_108409-2",
@@ -1157224,8 +1157233,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-15",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Brookfield:/job/New-York-New-York/Analyst-Associate--Global-Client-Group---Diligence-Management--Private-Equity-_R2054148",
@@ -1157337,29 +1157346,35 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Bristol Myers Squibb:/job/Princeton---NJ---US/Associate-Director---Artificial-Intelligence--Policy-and-Channel--AIPC-_R1609616",
   "company": "Bristol Myers Squibb",
   "role": "Associate Director \u2013 Artificial Intelligence, Policy and Channel (AIPC)",
-  "location": "2 Locations (Princeton   NJ   US)",
+  "location": "Princeton - NJ - US; Madison - Giralda - NJ - US",
   "link": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/BMS/job/Princeton---NJ---US/Associate-Director---Artificial-Intelligence--Policy-and-Channel--AIPC-_R1609616",
   "posted": "2026-12-15",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "BMS",
   "source": "job-scout",
   "first_seen": "2026-12-15",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 5,
+  "experience_evidence": "osely related field. Experience Minimum 5\u20137 years of hands-on experience developing and d",
+  "salary": "$167,540 - $203,013",
+  "salary_evidence": "Overview: Madison - Giralda - NJ - US: $167,540 - $203,013 Princeton - NJ - US: $167,540 - $203,013",
+  "kw_hits": [
+   "monte carlo",
+   "python",
+   "quantitative",
+   "equity",
+   "time series"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-15",
@@ -1157373,8 +1157388,9 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17",
+  "posted_estimate": "2026-12-15"
  },
  {
   "id": "Bristol Myers Squibb:/job/Tampa---FL---US/Associate-Director--Onboarding-Product-and-Process-Design_R1609525",
@@ -1157409,8 +1157425,8 @@
   "lineage_first_seen": "2026-10-05",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Avis Budget Group:/job/379-Interpace-Pkwy-Parsippany-07054/FP-A-Manager_R0191073",
@@ -1157445,8 +1157461,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "RLI Corp:/job/Seattle-WA/Underwriting-Operations-Assistant---General-Liability--Seattle-or-Lynnwood--WA-_R1927",
@@ -1157590,8 +1157606,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "M&T Bank:/job/Buffalo-NY/Financial-Analyst-III---Data-Governance--Hybrid--Buffalo-_R92944-1",
@@ -1157626,8 +1157642,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Citizens Financial Group:48699",
@@ -1157702,8 +1157718,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "CIBC Capital Markets:/job/New-York-NY/Director--Global-Markets--Commodities-Trading_2624221",
@@ -1157738,8 +1157754,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "RGA:/job/Remote-Indiana-United-States-of-America/Senior-Analyst--Investment-Data-Management-Operations--open-to-remote-_J29469",
@@ -1158077,8 +1158093,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Centene:/job/Remote-MO/Finance-Analyst-IV_1671173-1",
@@ -1158114,8 +1158130,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Ryder:/job/USA---Coral-Gables-FL-33134/Senior-Finance-Manager_R191877",
@@ -1158150,8 +1158166,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Berkeley Research Group:/job/Houston-TX/Associate---Corporate-Finance---Transaction-Advisory_JR100851",
@@ -1158186,8 +1158202,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "Goldman Sachs:191129_GS_MID_CAREER",
@@ -1158403,8 +1158419,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-17"
  },
  {
   "id": "CrossCountry Mortgage:/job/JP10029---Coppell-TX/Operational-Risk-Management-Analyst_JR03952",
