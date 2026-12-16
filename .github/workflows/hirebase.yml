@@ -1,0 +1,69 @@
+name: hirebase
+
+# One daily search of the Hirebase Jobs API (hirebase_feed.py): US risk, ALM, treasury and quant roles posted in the
+# last day that Hirebase marks as visa sponsored, capped at 30 jobs a run and 950 a month to stay inside the free
+# plan's 1,000. Needs the HIREBASE_API_KEY repository secret; without it the run logs one line and stops.
+# Rows that pass the scout's filters and are not already queued go to data/hirebase_jobs.json, which the scout merges.
+# Each call spends plan units, so only main calls the API; a manual run on another branch prints the query only.
+on:
+  schedule:
+    - cron: "17 12 * * *"
+  # GitHub cron rarely fires here, so each finished job-scout run also starts this one; the first step stops it when
+  # the last read was under a day ago.
+  workflow_run:
+    workflows: [job-scout]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hirebase-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skip when the last read was under a day ago
+        id: due
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import calendar, json, time
+          try:
+              at = json.load(open("data/hirebase_state.json")).get("read_at", "")
+              age = time.time() - calendar.timegm(time.strptime(at, "%Y-%m-%dT%H:%M:%SZ"))
+          except (OSError, ValueError):
+              age = float("inf")
+          print("go=" + str(age >= 23 * 3600).lower())
+          PY
+          cat "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.due.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Search Hirebase
+        if: steps.due.outputs.go == 'true'
+        env:
+          HIREBASE_API_KEY: ${{ secrets.HIREBASE_API_KEY }}
+        run: |
+          set -o pipefail
+          if [ "${{ github.ref }}" != "refs/heads/main" ]; then python -u hirebase_feed.py --show-query; exit 0; fi
+          python -u hirebase_feed.py 2>&1 | tee hirebase.log
+          grep -E "^(hirebase|!)" hirebase.log >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Commit
+        if: always() && steps.due.outputs.go == 'true' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add data/hirebase_jobs.json data/hirebase_state.json 2>/dev/null || true
+          git commit -m "Hirebase job feed [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
+          exit 1

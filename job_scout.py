@@ -7047,7 +7047,7 @@ WORKDAY_NOTICE = ("Workday coverage is compromised since 2 December 2026: Workda
 
 # the Platform filter's entries, as on the dedup page; every other source counts as Other
 PF_ORDER = ["Workday", "Oracle HCM", "Greenhouse", "Lever / Ashby", "Amazon", "iCIMS", "KPMG", "SuccessFactors", "Jibe",
-            "Eightfold", "SmartRecruiters", "Handshake", "Recruiter",
+            "Eightfold", "SmartRecruiters", "Handshake", "Recruiter", "Hirebase",
             "Other / custom"]
 PF_BY_ATS = {"workday": "Workday", "oracle": "Oracle HCM", "greenhouse": "Greenhouse", "lever": "Lever / Ashby",
              "ashby": "Lever / Ashby", "amazon": "Amazon", "icims": "iCIMS", "kpmg": "KPMG",
@@ -7064,6 +7064,8 @@ def platform_of(e, ats_by_company):
         return "Handshake"
     if e.get("source") == RECRUITER_SOURCE:
         return "Recruiter"
+    if e.get("source") == HIREBASE_SOURCE:
+        return "Hirebase"
     ats = ats_by_company.get(e.get("company"))
     if ats:
         return PF_BY_ATS.get(ats, "Other / custom")
@@ -8406,6 +8408,7 @@ def run(args):
         _fill_dates_from_id(queue, cfg)
     _merge_handshake(queue, cfg, counts)  # after the boards, so a board row wins over a lead for the same role
     _merge_recruiter(queue, cfg, counts)
+    _merge_hirebase(queue, cfg, counts)
     _classify_ghosts(queue)  # queue-wide, so it must run after every company's entries exist
     if not args.dry_run:
         _prune_stale(queue, counts, unverified, configured={c["name"] for c in cfg["companies"]})
@@ -8460,11 +8463,12 @@ def hidden_handshake(e):
 
 
 RECRUITER_SOURCE = "recruiter-feed"  # leads from recruiter_feeds.py: no board behind them either
+HIREBASE_SOURCE = "hirebase-feed"  # leads from hirebase_feed.py (Hirebase Jobs API): no polled board behind them
 LOCATION_UNKNOWN = "location unknown"  # a recruiter row with no place is filtered on its title alone
 
 
 def _is_lead(e):
-    return e.get("source") in (HANDSHAKE_SOURCE, RECRUITER_SOURCE)
+    return e.get("source") in (HANDSHAKE_SOURCE, RECRUITER_SOURCE, HIREBASE_SOURCE)
 
 
 def _known_place(location):
@@ -8658,6 +8662,54 @@ def _merge_recruiter(queue, cfg, counts):
     counts["recruiter_added"] = added
     if added or counts["recruiter_filtered"]:
         print(f"recruiters: {added} leads queued, {counts['recruiter_filtered']} dropped by the filters")
+
+
+def _merge_hirebase(queue, cfg, counts):
+    """Adds data/hirebase_jobs.json leads (hirebase_feed.py) not already queued by id, link, or company and title, and
+    removes an untouched one once the filters no longer pass it. Hirebase gives the posting date and the employer, and
+    the feed has already read the sponsorship from the description. No alerts."""
+    def passes(title, location, link):
+        return matches(dict(title=title, location=_known_place(location), link=link), cfg.get("filters", {}))
+
+    def key(company, title):
+        return re.sub(r"[^a-z0-9]", "", str(company or "").lower()) + "|" + re.sub(r"[^a-z0-9]", "", str(title or "").lower())
+
+    untouched = len(queue)
+    queue[:] = [e for e in queue if not (e.get("source") == HIREBASE_SOURCE and e.get("state") in HANDSHAKE_OPEN
+                                         and not passes(e["role"], e.get("location", ""), e.get("link", "")))]
+    counts["hirebase_filtered"] = untouched - len(queue)
+    ids = {e["id"] for e in queue}
+    links = {identity_lib.normalize_link(e.get("link")) for e in queue if e.get("link")}
+    roles = {key(e.get("company"), e.get("role")) for e in queue}
+    today = date.today().isoformat()
+    cutoff = (date.today() - timedelta(days=PRUNE_AFTER_DAYS)).isoformat()
+    added = 0
+    for r in load_json(HOME / "hirebase_jobs.json", []):
+        eid = f"hirebase:{r['id']}"
+        link = identity_lib.normalize_link(r.get("link"))
+        if eid in ids or (link and link in links) or key(r.get("company"), r.get("title")) in roles:
+            continue
+        if (r.get("posted") or r.get("first_seen") or today)[:10] < cutoff:
+            continue
+        if not passes(r["title"], r.get("location", ""), r.get("link", "")):
+            continue
+        spons = r.get("sponsorship_status") or "Unclear"
+        queue.append(dict(
+            id=eid, company=r["company"], role=r["title"], location=r.get("location", ""), link=r.get("link", ""),
+            posted=r.get("posted", ""), posted_source="exact" if r.get("posted") else "", posted_reverified=False,
+            description_status="failed", site=None, source=HIREBASE_SOURCE, first_seen=today,
+            sponsorship_status=spons, sponsorship_evidence=r.get("sponsorship_evidence", ""), experience=None,
+            experience_evidence="", salary=r.get("salary") or "Unclear", salary_evidence="", kw_hits=[],
+            state={"Blocked": "auto_blocked", "OPT Only": "opt_only"}.get(spons, "new"), first_run=False,
+            last_seen_live=None, miss_count=0, closed_on=None, closed_reason=None, repost_count=0, repost_of=None,
+            reposted_on=None, lineage_root=eid, lineage_first_seen=today, ghost_status="Unclear", ghost_evidence=""))
+        ids.add(eid)
+        links.add(link)
+        roles.add(key(r.get("company"), r.get("title")))
+        added += 1
+    counts["hirebase_added"] = added
+    if added or counts["hirebase_filtered"]:
+        print(f"hirebase: {added} leads queued, {counts['hirebase_filtered']} dropped by the filters")
 
 
 def _drop_location_filtered(queue, filters, counts):
