@@ -1583,6 +1583,49 @@ def paycor(c):
     return jobs, True  # the page lists the whole board in one table
 
 
+APPONE_RSS = "https://client.hrservicesinc.com/downloads/rss/portals/{portal}.xml"
+
+
+def _appone_location(raw):
+    parts = [p.strip() for p in raw.split(",") if p.strip()]
+    if len(parts) == 2 and re.fullmatch(r"[A-Z]{2}", parts[0]):  # AppOne writes "PA, Pittsburgh"
+        return f"{parts[1]}, {parts[0]}"
+    return ", ".join(parts)
+
+
+def appone(c):
+    """Paychex AppOne: each employer portal publishes an RSS feed of its open jobs with the full description. Needs
+    'portal' (the SearchScreenID in any AppOne job link). Read with regex because the feed does not escape & in names."""
+    raw = http(APPONE_RSS.format(portal=c["portal"]), raw=True, timeout=40,
+               headers={"Accept": "application/rss+xml, */*", "User-Agent": BROWSER_UA}).decode("iso-8859-1")
+    if "<rss" not in raw:
+        raise ValueError("AppOne portal returned no RSS feed (wrong portal id)")
+
+    def tag(item, name):
+        m = re.search(rf"<{name}>(.*?)</{name}>", item, re.S)
+        v = m.group(1).strip() if m else ""
+        return v[9:-3] if v.startswith("<![CDATA[") and v.endswith("]]>") else html.unescape(v)
+
+    jobs, seen = [], set()
+    for item in re.findall(r"<item>(.*?)</item>", raw, re.S):
+        link = tag(item, "link")
+        m = re.search(r"[?&]R_ID=(\d+)", link, re.I)
+        if not m or m.group(1) in seen:
+            continue
+        seen.add(m.group(1))
+        title, location = html.unescape(tag(item, "title")).strip(), ""
+        t = re.fullmatch(r"(.+?)\s*\(([^()]*)\)", title, re.S)
+        if t:
+            title, location = t.group(1), _appone_location(t.group(2))
+        try:
+            posted = datetime.strptime(tag(item, "pubDate")[5:16], "%d %b %Y").date().isoformat()
+        except ValueError:
+            posted = ""
+        jobs.append(dict(id=m.group(1), title=title, location=location, url=link.split("&ssbgcolor")[0],
+                         posted=posted, desc=strip_html(html.unescape(tag(item, "description")))[:30000]))
+    return jobs, True  # the feed is the whole portal
+
+
 def _gem_row(slug, j):
     places = [(j.get("location") or {}).get("name") or ""]
     places += [((o.get("location") or {}).get("name") or "") for o in j.get("offices") or []]
@@ -4435,7 +4478,7 @@ FETCH = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=sm
              balyasny=balyasny, tal=tal, amazon=amazon, bofa_campus=bofa_campus,
              dayforce=dayforce, rippling=rippling, careerpuck=careerpuck, sitecore_search=sitecore_search, bamboohr=bamboohr,
              jazzhr=jazzhr, workable=workable, nas_recruitment=nas_recruitment,
-             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, recruitee=recruitee, hiringthing=hiringthing, paycom=paycom, pageup=pageup, zoho_recruit=zoho_recruit, clearcompany=clearcompany, sitemap=sitemap, jsonld_page=jsonld_page, careers_page=careers_page, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, yc=yc, peopleadmin=peopleadmin,
+             teamtailor=teamtailor, comeet=comeet, kula=kula, breezy=breezy, neogov=neogov, pinpoint=pinpoint, trakstar=trakstar, recruitee=recruitee, hiringthing=hiringthing, paycom=paycom, pageup=pageup, zoho_recruit=zoho_recruit, clearcompany=clearcompany, sitemap=sitemap, jsonld_page=jsonld_page, careers_page=careers_page, jobvite=jobvite, isolvedhire=isolvedhire, silkroad=silkroad, jobaps=jobaps, applicantstack=applicantstack, paycor=paycor, appone=appone, yc=yc, peopleadmin=peopleadmin,
              gem=gem, hibob=hibob, usajobs=usajobs)
 STALE_ALERT_HOURS = 10  # page shows a red banner when the last scout run is older than this
 FETCH_WORKERS = 12  # fetches are I/O-bound (network wait); parallelizing across companies cuts wall-clock a lot
