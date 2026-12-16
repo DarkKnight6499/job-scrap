@@ -146,3 +146,10 @@ def test_employer_of_record_for_immigration_is_blocked():
             "sponsorship or otherwise serving as an employer of record for immigration employment purposes. At this time, this "
             "role is not eligible for immigration-related employment authorization sponsorship.")
     assert js.classify_sponsorship(text)[0] == "Blocked"
+
+
+def test_passive_sponsorship_of_new_applicants_not_available_is_opt_only():
+    text = ("Please note that sponsorship of new applicants for employment authorization, or any other immigration-related support, "
+            "is not available for this position at this time.")
+    assert js.classify_sponsorship(text)[0] == "OPT Only"
+    assert js.classify_sponsorship("Sponsorship of work visas is available for this position.")[0] != "OPT Only"

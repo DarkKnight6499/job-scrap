@@ -171,6 +171,8 @@ BLOCK_PATTERNS = [
     r"\bsponsorship(?:\s+(?:and/or|or|and)\s+assistance)?(?:\s*:)?\s+(?:(?:is|are|will)\s+)?not\s+(?:be\s+)?(?:available|offered|provided)",
     r"\bno\s+h-?1-?b\s+(?:visa\s+)?sponsorship\s+(?:(?:is|will\s+be)\s+)?(?:available|offered|provided)",  # CoreWeave 2026-12-02
 ]
+# EnergyHub 2026-12-16: passive wording, "sponsorship of new applicants for employment authorization ... is not available"
+BLOCK_PATTERNS.append(r"\bsponsorship\s+of[^.]{0,120}\b(?:employment\s+authori[sz]ation|work\s+(?:visas?|authori[sz]ation)|visas?)[^.]{0,160}\b(?:is|are)\s+(?:not\s+(?:available|offered|provided)|unavailable)")
 BLOCK_RES = [re.compile(p, re.I) for p in BLOCK_PATTERNS]
 
 # Wording that rules out OPT/STEM OPT too (citizenship, clearance, permanent work authorization, or an
