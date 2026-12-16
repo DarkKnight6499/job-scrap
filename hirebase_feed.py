@@ -97,7 +97,7 @@ def to_row(job, today):
     title = (job.get("job_title_raw") or job.get("job_title") or "").strip()
     spons, evidence = job_scout.classify_sponsorship(job.get("description") or "", title)
     if spons == "Unclear" and job.get("visa_sponsored"):
-        spons, evidence = "Allowed", "Hirebase marks this job as visa sponsored (the description does not say)"
+        evidence = "Hirebase marks this job as visa sponsored (the description does not say)"  # their tag never sets the status
     return dict(id="hirebase-" + str(job.get("_id") or job.get("md5_hash") or ""), company=(job.get("company_name") or "").strip(),
                 title=title, location=_place(job), link=job.get("application_link") or job.get("job_board_link") or "",
                 posted=(job.get("date_posted") or "")[:10], salary=_salary(job),

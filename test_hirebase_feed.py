@@ -29,13 +29,20 @@ def test_row_from_job():
     assert r["id"] == "hirebase-abc123" and r["company"] == "Example Bank" and r["title"] == "Market Risk Analyst"
     assert r["location"] == "New York, NY" and r["posted"] == TODAY
     assert r["salary"] == "$120,000-$150,000 per year"
-    assert r["sponsorship_status"] == "Allowed" and "Hirebase" in r["sponsorship_evidence"]
+    assert r["sponsorship_status"] == "Unclear" and "Hirebase" in r["sponsorship_evidence"]
+    assert r["visa_sponsored"] is True
     assert "description" not in r
 
 
 def test_description_language_beats_the_visa_flag():
     job = dict(JOB, description="Applicants must be authorized to work in the US without sponsorship now or in the future.")
     assert hf.to_row(job, TODAY)["sponsorship_status"] in ("OPT Only", "Blocked")
+
+
+def test_status_is_the_scout_classifiers_whatever_the_visa_flag(monkeypatch):
+    for status in ("Allowed", "Unclear", "OPT Only", "Blocked"):
+        monkeypatch.setattr(job_scout, "classify_sponsorship", lambda text, title, s=status: (s, ""))
+        assert hf.to_row(JOB, TODAY)["sponsorship_status"] == status
 
 
 def test_month_cap():
