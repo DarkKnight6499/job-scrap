@@ -153,3 +153,12 @@ def test_actuary_and_representative_excluded(title):
 @pytest.mark.parametrize("title", ["Treasury Analyst"])
 def test_actuary_term_keeps_neighbours(title):
     assert js.matches(_job(title), dict(FILTERS, title_include=[]))
+
+
+@pytest.mark.parametrize("title", [
+    "Finance Sr Manager",
+    "Finance Senior Manager",
+    "Senior Manager, Exposure Optimization",
+])
+def test_linkedin_alert_titles_kept(title):
+    assert js.matches(_job(title), FILTERS)
