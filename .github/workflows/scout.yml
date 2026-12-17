@@ -175,34 +175,8 @@ jobs:
           path: health.json
           retention-days: 7
 
-      - name: Restore JD cache
-        uses: actions/cache/restore@v4
-        with:
-          path: docs/jd
-          key: jd-cache-${{ github.run_id }}
-          restore-keys: jd-cache-
-
-      - name: Cache job descriptions for Copy JD
-        continue-on-error: true
-        run: python jd_cache.py --budget 600 --workers 12
-
-      - name: Generate shared HTML view
-        run: |
-          mkdir -p docs
-          python job_scout.py --queue --all --html docs/index.html --closed-json docs/closed.json --filtered-json docs/filtered.json
-          python not_covered_page.py docs/not_covered.html
-
-      - name: Save JD cache
-        uses: actions/cache/save@v4
-        with:
-          path: docs/jd
-          key: jd-cache-${{ github.run_id }}
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-
+      # Commit the queue before the slow JD step and the page build, so a failure or timeout there cannot lose this hour's
+      # queue changes, and the laptop sync sees them about 10 minutes sooner. Those steps only write docs/, never data/.
       - name: Commit updated state/queue
         run: |
           git config user.name "job-scout-bot"
@@ -231,6 +205,34 @@ jobs:
             sleep $((RANDOM % 10 + 1))
           done
           exit 1
+
+      - name: Restore JD cache
+        uses: actions/cache/restore@v4
+        with:
+          path: docs/jd
+          key: jd-cache-${{ github.run_id }}
+          restore-keys: jd-cache-
+
+      - name: Cache job descriptions for Copy JD
+        continue-on-error: true
+        run: python jd_cache.py --budget 600 --workers 12
+
+      - name: Generate shared HTML view
+        run: |
+          mkdir -p docs
+          python job_scout.py --queue --all --html docs/index.html --closed-json docs/closed.json --filtered-json docs/filtered.json
+          python not_covered_page.py docs/not_covered.html
+
+      - name: Save JD cache
+        uses: actions/cache/save@v4
+        with:
+          path: docs/jd
+          key: jd-cache-${{ github.run_id }}
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
 
   deploy:
     needs: scout
