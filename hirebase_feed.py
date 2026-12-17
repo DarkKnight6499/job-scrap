@@ -86,6 +86,10 @@ def _place(job):
     return job.get("location_raw") or job_scout.LOCATION_UNKNOWN
 
 
+PERIODS = {"yearly": "year", "annual": "year", "annually": "year", "monthly": "month", "weekly": "week",
+           "daily": "day", "hourly": "hour"}  # Hirebase sends adjectives
+
+
 def _salary(job):
     s = job.get("salary_range") or {}
     lo, hi = s.get("min"), s.get("max")
@@ -93,7 +97,8 @@ def _salary(job):
         return ""
     cur = "$" if (s.get("currency") or "USD") == "USD" else (s.get("currency") or "") + " "
     span = f"{cur}{int(lo):,}" + (f"-{cur}{int(hi):,}" if hi and hi != lo else "") if lo else f"up to {cur}{int(hi):,}"
-    return f"{span} per {s['period']}" if s.get("period") else span
+    period = PERIODS.get(str(s.get("period") or "").lower(), s.get("period"))
+    return f"{span} per {period}" if period else span
 
 
 def to_row(job, today):

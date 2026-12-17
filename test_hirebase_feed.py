@@ -120,3 +120,10 @@ def test_scout_skips_a_role_already_on_a_board(monkeypatch, tmp_path):
     counts = {}
     job_scout._merge_hirebase(queue, {"filters": FILTERS}, counts)
     assert counts["hirebase_added"] == 0 and len(queue) == 1
+
+
+def test_salary_period_reads_as_a_noun():
+    job = {"salary_range": {"min": 300000, "max": 500000, "currency": "USD", "period": "yearly"}}
+    assert hf._salary(job) == "$300,000-$500,000 per year"
+    job["salary_range"]["period"] = "hourly"
+    assert hf._salary(job) == "$300,000-$500,000 per hour"
