@@ -2,12 +2,15 @@
 
 Reads every open new/opt_only queue row, fetches its description through job_scout.describe() (one code
 path for every ATS) and writes docs/jd/<key>.txt, so the page can copy a JD without a live ATS call.
-Files for rows no longer shown are deleted. Time-boxed so a scheduled run never stalls.
+Files for rows no longer shown are deleted. Time-boxed so a scheduled run never stalls. A row whose fetch failed is
+asked again only after RETRY_HOURS (docs/jd/_failures.json, kept in the same Actions cache), unless the laptop loop
+has since read it, which costs no request.
 
     python jd_cache.py [--budget 420] [--workers 12] [--probe N]
 """
 import argparse
 import concurrent.futures as cf
+import json
 import sys
 import time
 from pathlib import Path
@@ -17,6 +20,8 @@ import job_scout
 OUT_DIR = Path(__file__).resolve().parent / "docs" / "jd"
 MIN_CHARS = 120  # shorter than this is an empty or stub description, not a JD
 SHOWN_STATES = ("new", "opt_only")
+FAIL_FILE = OUT_DIR / "_failures.json"  # {jd key: {"n": failed runs, "last": epoch seconds}}; not *.txt, so pruning skips it
+RETRY_HOURS = 22  # once a day, with slack for the hourly schedule drifting
 
 
 jd_key = job_scout.jd_key
@@ -42,10 +47,27 @@ def fetch_text(entry, c, board_cache):
                                                    "career_url": entry.get("career_link")})
             if text:
                 return text
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as ex:  # noqa: BLE001
+            if job_scout.BOT_CHALLENGE in str(ex):  # the host is refused for the rest of this run; retrying cannot pass it
+                return ""
         time.sleep(1.5)
     return ""
+
+
+def load_failures():
+    try:
+        data = json.loads(FAIL_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def due(e, failures, now):
+    """True when the row has no recent failure, or the laptop loop has read it since (that costs no request)."""
+    f = failures.get(jd_key(e["id"]))
+    if not f or now - f.get("last", 0) >= RETRY_HOURS * 3600:
+        return True
+    return job_scout._local_detail(e["id"]) is not None
 
 
 def shown_rows():
@@ -93,9 +115,12 @@ def main():
     for f in OUT_DIR.glob("*.txt"):
         if f.stem not in keep:
             f.unlink()
+    now = time.time()
+    failures = {k: v for k, v in load_failures().items() if k in keep and not (OUT_DIR / f"{k}.txt").exists()}
     cfgs = _company_cfgs()
-    todo = [e for e in rows if not (OUT_DIR / f"{jd_key(e['id'])}.txt").exists() and e["company"] in cfgs]
-    print(f"{len(rows)} shown rows, {len(todo)} without a cached JD")
+    missing = [e for e in rows if not (OUT_DIR / f"{jd_key(e['id'])}.txt").exists() and e["company"] in cfgs]
+    todo = [e for e in missing if due(e, failures, now)]
+    print(f"{len(rows)} shown rows, {len(missing)} without a cached JD, {len(missing) - len(todo)} failed in the last {RETRY_HOURS}h")
     todo.sort(key=lambda e: job_scout._local_detail(e["id"]) is None)  # laptop-read ones cost nothing, so they go first
     deadline = time.time() + args.budget
     cache, done, failed = {}, 0, 0
@@ -103,25 +128,27 @@ def main():
     def one(e):
         if time.time() > deadline:
             return e, None
-        return e, fetch_text(e, cfgs[e["company"]], cache)
+        try:
+            return e, fetch_text(e, cfgs[e["company"]], cache)
+        except Exception:  # noqa: BLE001  counted as a failure below
+            return e, ""
 
     with cf.ThreadPoolExecutor(args.workers) as ex:
         for fut in cf.as_completed([ex.submit(one, e) for e in todo]):  # write as each finishes, not in queue order
-            try:
-                e, text = fut.result()
-            except Exception:  # noqa: BLE001
-                failed += 1
-                continue
+            e, text = fut.result()
             if text is None:
                 continue
+            key = jd_key(e["id"])
             if len(text) >= MIN_CHARS:
-                (OUT_DIR / f"{jd_key(e['id'])}.txt").write_text(render(e, text), encoding="utf-8")
+                (OUT_DIR / f"{key}.txt").write_text(render(e, text), encoding="utf-8")
+                failures.pop(key, None)
                 done += 1
             else:
+                failures[key] = {"n": failures.get(key, {}).get("n", 0) + 1, "last": int(time.time())}
                 failed += 1
+    FAIL_FILE.write_text(json.dumps(failures, sort_keys=True), encoding="utf-8")
     print(f"cached {done}, empty {failed}, deferred {len(todo) - done - failed}")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
