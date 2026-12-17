@@ -7922,6 +7922,16 @@
   {
    "name": "UPMC",
    "reason": "H-1B cap-exempt employer (likely (university-affiliated hospital or medical center)); no job board the scout can read was found on its careers pages"
+  },
+  {
+   "name": "Skechers",
+   "reason": "Phenom career site; the scout needs the site's refNum and pageId, which could not be read from a scripted session (LinkedIn alert, 2026-12-17)",
+   "url": "https://careers.skechers.com/us/en/corporate-careers"
+  },
+  {
+   "name": "QTS Data Centers",
+   "reason": "Phenom career site; the scout needs the site's refNum and pageId, which could not be read from a scripted session (LinkedIn alert, 2026-12-17)",
+   "url": "https://careers.qtsdatacenters.com/us/search-results"
   }
  ]
 }
