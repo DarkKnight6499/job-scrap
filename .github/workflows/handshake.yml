@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # merge_feeds_now.sh starts a merge-only job-scout run
 
 concurrency:
   group: handshake-${{ github.ref }}
@@ -70,6 +71,7 @@ jobs:
           path: handshake.log
 
       - name: Commit
+        id: commit
         if: always() && steps.due.outputs.go == 'true'
         run: |
           git config user.name "github-actions[bot]"
@@ -81,6 +83,13 @@ jobs:
             git add -f handshake.log
             msg="Handshake dry-run log [skip ci]"
           fi
+          if ! git diff --cached --quiet -- data/handshake_jobs.json; then echo "merge=true" >> "$GITHUB_OUTPUT"; fi
           git commit -m "$msg" || exit 0
           for i in 1 2 3; do git pull --rebase --autostash -q && git push && exit 0; sleep 10; done
           exit 1
+
+      - name: Merge the new rows into the queue now
+        if: always() && steps.commit.outcome == 'success' && steps.commit.outputs.merge == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/merge_feeds_now.sh
