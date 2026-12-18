@@ -218,7 +218,18 @@
    "structurer",
    "finance sr manager",
    "finance senior manager",
-   "exposure optimization"
+   "exposure optimization",
+   "net interest income",
+   "funds transfer pricing",
+   "cash management",
+   "foreign exchange",
+   "model analyst",
+   "deposit strategy",
+   "asset allocation",
+   "examiner",
+   "swaps",
+   "derivative",
+   "securitisation"
   ],
   "title_exclude": [
    "accounts payable",
@@ -396,7 +407,6 @@
    "senior director",
    "recruiter",
    "summer",
-   "hr",
    "human resources",
    "legal associate",
    "paralegal",
@@ -405,7 +415,6 @@
    "home equity",
    "equity compensation",
    "fund accounting",
-   "tax",
    "starbucks",
    "barista",
    "dashmart",
@@ -621,9 +630,7 @@
    "structural engineering",
    "design engineering",
    "project engineering",
-   "project manager",
    "project management",
-   "program manager",
    "validation engineering",
    "hardware engineering",
    "silicon engineer",
@@ -1375,7 +1382,6 @@
    "Quality Associate I — Quality Compliance",
    "Quality Control Raw Materials Sampling Associate",
    "Qualys Reporting & Risk Visibility Analyst - Hybrid (Houston or Dallas TX)",
-   "Quantitative Developer (C++) - Central Liquidity Strategies",
    "RPS Registered Wealth Investment Services Associate",
    "Real World Evidence Associate Director",
    "Regional Treasury Solutions Officer",
@@ -1526,7 +1532,6 @@
    "Vice President, Capital Formation",
    "eCommerce Product & Industry-Based Solutions-Payments-Associate",
    "relationship manager",
-   "quantitative developer",
    "technology risk",
    "tech risk",
    "cyber",
@@ -2987,6 +2992,37 @@
     ],
     "unless": [
      "quantitative analyst"
+    ]
+   },
+   {
+    "terms": [
+     "tax"
+    ],
+    "unless": [
+     "treasury",
+     "regulatory reporting"
+    ]
+   },
+   {
+    "terms": [
+     "hr"
+    ],
+    "unless": [
+     "fp&a",
+     "treasury"
+    ]
+   },
+   {
+    "terms": [
+     "project manager",
+     "program manager"
+    ],
+    "unless": [
+     "treasury",
+     "ccar",
+     "liquidity",
+     "regulatory reporting",
+     "capital allocation"
     ]
    }
   ]
