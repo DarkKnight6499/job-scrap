@@ -1553,7 +1553,6 @@
    "paid media",
    "paid social",
    "collections support",
-   "actuary",
    "representative",
    "builders risk",
    "inland marine",
@@ -1700,7 +1699,6 @@
    "civil design",
    "roadway design",
    "hospital billing",
-   "actuarial",
    "coordinator",
    "doctoral",
    "relationship management",
@@ -2938,6 +2936,18 @@
     ],
     "unless": [
      "quantitative analyst"
+    ]
+   },
+   {
+    "terms": [
+     "actuary",
+     "actuarial"
+    ],
+    "unless": [
+     "asset liability",
+     "alm",
+     "investment",
+     "quantitative"
     ]
    }
   ]
@@ -40481,6 +40491,18 @@
    "name": "Pennington Partners &",
    "ats": "appone",
    "portal": "29160"
+  },
+  {
+   "name": "Caxton Associates",
+   "ats": "workable",
+   "slug": "caxton"
+  },
+  {
+   "name": "Murex",
+   "ats": "workday",
+   "host": "murex.wd3.myworkdayjobs.com",
+   "tenant": "murex",
+   "site": "MurexCareerPage1"
   }
  ],
  "keywords": [

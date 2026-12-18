@@ -900,8 +900,9 @@
  },
  "murex": {
   "name": "Murex",
-  "date": "2026-11-10",
-  "found": "workday MurexCareerPage1"
+  "date": "2026-12-18",
+  "found": "workday MurexCareerPage1",
+  "note": "Link from murex.com careers page; added to config"
  },
  "axioma": {
   "name": "Axioma",
@@ -1422,8 +1423,8 @@
  },
  "caxtonassociates": {
   "name": "Caxton Associates",
-  "date": "2026-11-10",
-  "found": null
+  "date": "2026-12-18",
+  "found": "workable caxton"
  },
  "paulsonco": {
   "name": "Paulson & Co",
@@ -33581,5 +33582,11 @@
   "date": "2026-12-16",
   "found": "workday wd1.myworkdaysite.com",
   "note": "found through a Hirebase job link, live fetch and company identity checked 2026-12-16"
+ },
+ "longridgepartners": {
+  "name": "Long Ridge Partners",
+  "date": "2026-12-18",
+  "found": null,
+  "note": "Recruiter, no public board; added to unsupported.json"
  }
 }
