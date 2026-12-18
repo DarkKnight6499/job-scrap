@@ -5715,6 +5715,9 @@ def _stated_experience_years(text):
     return None
 
 
+_NOT_EXPERIENCE_AFTER_RE = re.compile(r"\s*(?:\+\s*)?(?:years?\s*)?(?:old\b|of age|heritage|history|legacy|tradition|anniversary|of service)", re.I)
+
+
 def classify_experience(title, text):
     """Best-effort years-of-experience, keyed off the LOWER bound stated (e.g. "5+ years" or "3-5
     years" both key off 3/5, not an average or the upper end) since that's the number that actually
@@ -5727,9 +5730,10 @@ def classify_experience(title, text):
     if m:
         s, e = max(0, m.start() - 40), min(len(hay), m.end() + 40)
         return 0, hay[s:e].strip()
-    m = _EXPERIENCE_YEARS_RE.search(hay)
-    if m:
+    for m in _EXPERIENCE_YEARS_RE.finditer(hay):
         min_years = min(int(g) for g in m.groups() if g)
+        if min_years > 20 or _NOT_EXPERIENCE_AFTER_RE.match(hay[m.end():m.end() + 40]):
+            continue  # "50+ year heritage", "18 years old": a firm's age or a person's age is not a requirement
         s, e = max(0, m.start() - 40), min(len(hay), m.end() + 40)
         return min_years, hay[s:e].strip()
     stated = _stated_experience_years(hay)
