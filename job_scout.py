@@ -8308,7 +8308,7 @@ def cmd_mark(args):
     print(f"{args.id} -> {args.state}")
 
 
-FILTERED_ROW_CAP = 400  # per company; the true count is kept beside the rows
+FILTERED_ROW_CAP = 1500  # per company; the true count is kept beside the rows
 
 
 def _filtered_rows(jobs, hits, filters):
