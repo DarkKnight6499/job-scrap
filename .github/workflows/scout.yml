@@ -189,6 +189,7 @@ jobs:
           git add data/state.json data/queue.json data/fetch_times.json data/board_freshness.json data/multisite_cache.json health.json
           git add data/societegenerale_cache.json 2>/dev/null || true
           git add data/workday_local_used.json 2>/dev/null || true
+          git add data/gateway_down.json 2>/dev/null || true
           git add data/mirror_pages 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Update job-scout state [skip ci]"
@@ -199,6 +200,8 @@ jobs:
               # generated files: keep this run's version, the next run regenerates them
               git checkout --theirs data/filtered.json data/fetch_times.json data/multisite_cache.json health.json 2>/dev/null || true
               git add data/filtered.json data/fetch_times.json data/board_freshness.json data/multisite_cache.json health.json
+              git checkout --theirs data/gateway_down.json 2>/dev/null || true
+              git add data/gateway_down.json 2>/dev/null || true
               git checkout --theirs data/societegenerale_cache.json 2>/dev/null || true
               git add data/societegenerale_cache.json 2>/dev/null || true
               git checkout --theirs data/mirror_pages 2>/dev/null || true

@@ -410,6 +410,58 @@ def _note_gateway_failure(family, url):
         _GATEWAY_FAILED.setdefault(family, set()).add(urllib.parse.urlsplit(url).netloc.lower())
 
 
+GATEWAY_DOWN_SHARE = 0.8  # a family whose boards mostly ended in gateway errors last run starts the next run with no retries
+GATEWAY_DOWN_MIN_BOARDS = 3
+_GATEWAY_LAST_RUN = "(down in the last run)"  # stands in for a failed host, so one real failure trips the family
+
+
+def _gateway_error(err):
+    e = str(err or "")
+    return ("Gateway" in e or "gateway errors on" in e or "timed out" in e
+            or any(f"HTTP Error {c}" in e for c in GATEWAY_CODES))
+
+
+def update_gateway_down(shards_dir, companies, path=None, today=None):
+    """Records in data/gateway_down.json each family (iCIMS, Jibe) whose boards this run mostly ended in gateway errors
+    or timeouts, read from the runner's own shard files (rows the laptop filled have secs None and are left out). The
+    breaker above is per shard process and its boards start at once, so with one or two such boards per shard it never
+    tripped and each spent about 9 minutes on retries: 30 Jibe boards cost 13,657 s on 2026-12-19. A family recorded
+    here starts the next run's shards already half tripped (seed_gateway_down)."""
+    path = Path(path or HOME / "gateway_down.json")
+    today = today or date.today().isoformat()
+    ats = {c["name"]: c.get("ats") for c in companies}
+    tried, failed = {}, {}
+    for p in sorted(Path(shards_dir).glob("*.json")):
+        if p.name == "workday_local.json":
+            continue
+        for name, row in json.loads(p.read_text(encoding="utf-8")).items():
+            fam = ats.get(name)
+            if fam not in GATEWAY_FAMILY_ATS or row.get("err") == ROTATION_SKIP_ERROR or row.get("secs") is None:
+                continue
+            tried[fam] = tried.get(fam, 0) + 1
+            if _gateway_error(row.get("err")):
+                failed[fam] = failed.get(fam, 0) + 1
+    old = load_json(path, {})
+    out = {}
+    for fam in sorted(GATEWAY_FAMILY_ATS):
+        n, bad = tried.get(fam, 0), failed.get(fam, 0)
+        if n >= GATEWAY_DOWN_MIN_BOARDS and bad / n >= GATEWAY_DOWN_SHARE:
+            out[fam] = dict(since=(old.get(fam) or {}).get("since", today), failed=bad, of=n)
+    atomic_json.write(str(path), out)
+    return out
+
+
+def seed_gateway_down(path=None):
+    """Starts this process with each family that was down last run marked as failed once: its requests get no retries,
+    and the first real gateway failure skips the family's other boards. A family that answers again runs normally,
+    only without retries, and the next scout clears it."""
+    down = load_json(Path(path or HOME / "gateway_down.json"), {})
+    for fam in down:
+        if fam in GATEWAY_FAMILY_ATS:
+            _GATEWAY_FAILED.setdefault(fam, set()).add(_GATEWAY_LAST_RUN)
+    return sorted(f for f in down if f in GATEWAY_FAMILY_ATS)
+
+
 def _gateway_down(family):
     return bool(family) and len(_GATEWAY_FAILED.get(family, ())) >= GATEWAY_BREAK_BOARDS
 
@@ -435,7 +487,9 @@ def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
         if key in _CHALLENGED:  # same status as the challenge, so callers still read it as unread, never as gone
             raise urllib.error.HTTPError(url, _CHALLENGED[key], BOT_CHALLENGE, {}, None)
         if _gateway_down(family):  # an error, never an empty board, so nothing is closed
-            raise urllib.error.HTTPError(url, 504, GATEWAY_SKIPPED.format(n=len(_GATEWAY_FAILED[family])), {}, None)
+            hosts = _GATEWAY_FAILED[family]
+            why = GATEWAY_SKIPPED.format(n=len(hosts - {_GATEWAY_LAST_RUN}))
+            raise urllib.error.HTTPError(url, 504, why + (" (also down last run)" if _GATEWAY_LAST_RUN in hosts else ""), {}, None)
         if gate:
             gate.wait()
         try:
@@ -4848,6 +4902,9 @@ def cmd_fetch_shard(args):
     _load_title_terms(cfg)
     _load_rate_limits(cfg)
     index, total = (int(x) for x in args.fetch_shard.split("/"))
+    down = seed_gateway_down()
+    if down:
+        print(f"down in the last run, read once with no retries: {', '.join(down)}")
     active, skipped = rotation_split(cfg["companies"], _rotation_slot())
     mine = shard_companies(active, index, total, load_json(FETCH_TIMES_PATH, {}))
     report = load_json(HEALTH_PATH, {})
@@ -8729,6 +8786,10 @@ def run(args):
         if not args.dry_run:
             update_fetch_times(args.from_fetched)
             update_board_freshness(fetched, live=load_live(args.from_fetched))
+            down = update_gateway_down(args.from_fetched, cfg["companies"])
+            if down:
+                print("gateway down this run: " + ", ".join(f"{k} ({v['failed']} of {v['of']} boards, since {v['since']})"
+                                                         for k, v in down.items()))
     else:
         fetched, _ = fetch_all(cfg["companies"])
 
