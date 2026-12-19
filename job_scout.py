@@ -258,7 +258,8 @@ def _terms(c):
     if c.get("search") is True and not TITLE_TERMS:  # a tool that fetches a board without the scout's startup
         _load_title_terms(load_json(HOME / "config.json", {}))
     if c.get("search") and TITLE_TERMS:
-        return list(TITLE_TERMS)
+        extra = [t for t in c.get("title_also") or [] if t not in TITLE_TERMS]
+        return list(TITLE_TERMS) + extra  # a board's own title_also codes are searched there too
     return c["search"] if isinstance(c.get("search"), (list, str)) and c["search"] else [""]
 
 
@@ -5461,6 +5462,13 @@ def _off_cycle_area_terms(inc):
     return [x for x in _area_terms(inc) if x.lower().strip() not in _GENERIC_AREA_TERMS]
 
 
+def company_filters(c, filters):
+    """The filters for one board: its optional title_also list adds title_include terms for that board only, for an
+    employer whose titles use its own group codes (EY's "FSO QAS - MLR - Staff"). Excludes still apply."""
+    extra = c.get("title_also") if c else None
+    return dict(filters, title_include=list(filters.get("title_include", [])) + list(extra)) if extra else filters
+
+
 def company_title_ok(c, title):
     """A company's optional title_require list narrows the global filters for a board whose broad matches are mostly noise."""
     required = c.get("title_require")
@@ -8635,7 +8643,9 @@ def run(args):
     jd_texts = {}  # queue id -> description read this run
     counts = dict(companies=0, errors=0, matched=0, blocked=0, queued=0, alerted=0,
                   closed=0, reopened=0, reposts=0, pruned=0, rotation_skipped=0)
-    filters_sig = _filters_signature(filters)
+    # per-board title_also lists count as filters too: adding one recalls that board's roles it now matches
+    title_also = {c["name"]: c["title_also"] for c in cfg["companies"] if c.get("title_also")}
+    filters_sig = _filters_signature(dict(filters, _title_also=title_also) if title_also else filters)
     sig_file = load_json(HOME / "filters_sig.json", {})
     # boards already recalled under today's filters; the global sig needs a run with no errors at all, which has not
     # happened since 2026-10-24, so without this every run recalled (and re-described) the same roles again
@@ -8676,7 +8686,7 @@ def run(args):
                 continue
             counts["companies"] += 1
             jobs = list({j["id"]: j for j in jobs}.values())  # a fetcher that repeats an id must not double-queue it
-            hits = [j for j in jobs if matches(j, filters)]
+            hits = [j for j in jobs if matches(j, company_filters(c, filters))]
             if not args.check:
                 hits += _rescue_multi_site(c, jobs, hits, filters)
             hits = [j for j in hits if company_title_ok(c, j["title"])]
@@ -8750,7 +8760,7 @@ def run(args):
         _drop_location_filtered(queue, cfg.get("filters", {}), counts)
         _drop_company_title_filtered(queue, cfg["companies"], counts)
         _drop_recall_filtered(queue, cfg.get("filters", {}), counts)
-        _drop_title_filtered(queue, cfg.get("filters", {}), counts)
+        _drop_title_filtered(queue, cfg.get("filters", {}), counts, cfg["companies"])
         counts["pwc_reclassified"] = sum(heal_pwc(e) for e in queue)
         HOME.mkdir(parents=True, exist_ok=True)
         # queue first: a crash between the writes must never leave a job marked seen without its queue row
@@ -9080,15 +9090,17 @@ def _drop_recall_filtered(queue, filters, counts):
     queue[:] = keep
 
 
-def _drop_title_filtered(queue, filters, counts):
+def _drop_title_filtered(queue, filters, counts, companies=()):
     """Removes open board rows (new or No H1B) that today's title lists reject, whatever their age or origin, so a
     term added to title_exclude also clears the rows it would have stopped. Board rows only: Handshake and recruiter
     leads keep their own rules. Not tombstoned, like the location pass: loosen the term and the row comes back on
     the next fetch."""
     titles = dict(filters, locations_include=[], locations_exclude=[])
+    by_name = {c["name"]: c for c in companies if c.get("title_also")}
     keep = [e for e in queue if e.get("state") not in ("new", "opt_only") or e.get("closed_on")
             or e.get("source") != "job-scout"
-            or matches({"title": e.get("role", ""), "location": "", "link": ""}, titles)]
+            or matches({"title": e.get("role", ""), "location": "", "link": ""},
+                       company_filters(by_name.get(e.get("company")), titles))]
     counts["title_dropped"] = len(queue) - len(keep)
     queue[:] = keep
 

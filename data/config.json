@@ -8121,12 +8121,24 @@
    "host": "careers.ey.com",
    "locale": "en_US",
    "search": true,
-   "max_per_term": 100
+   "max_per_term": 100,
+   "title_also": [
+    "QAS",
+    "FSRM",
+    "Quantitative Advisory",
+    "Quant Advisory"
+   ]
   },
   {
    "name": "EY Early Careers",
    "ats": "talentbrew",
-   "host": "usearlycareers.ey.com"
+   "host": "usearlycareers.ey.com",
+   "title_also": [
+    "QAS",
+    "FSRM",
+    "Quantitative Advisory",
+    "Quant Advisory"
+   ]
   },
   {
    "name": "KPMG",
