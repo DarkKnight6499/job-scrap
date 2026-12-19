@@ -5281,7 +5281,7 @@ _MEXICO_RE = re.compile(r"(?<!new )(?<![a-z0-9])mexico(?![a-z0-9])")
 # "Dublin" collides with two real US instances (Cardinal Health's "OH-Dublin-Cardinal Place" and
 # Fifth Third Bank's "Dublin, OH") among otherwise-all-Ireland hits, so it needs the same
 # negative-lookaround treatment as Mexico rather than a plain locations_exclude entry.
-_DUBLIN_RE = re.compile(r"(?<!oh-)(?<![a-z0-9])dublin(?![a-z0-9])(?!, oh\b)")
+_DUBLIN_RE = re.compile(r"(?<!\boh-)(?<!\boh )(?<![a-z0-9])dublin(?![a-z0-9])(?!, oh\b)")  # "oh ": a blank-location slug has its dashes spaced
 
 # Same story for "Athens": bare "Athens" (PwC's Greece office listings) vs. Gopuff's "Athens, OH"/
 # "Athens, GA" (real US college towns) - the state suffix is what disambiguates, not the word itself.
@@ -5492,7 +5492,7 @@ _US_STATE_NAMES = frozenset((
     "vermont", "virginia", "washington", "west virginia", "wisconsin", "wyoming", "district of columbia"))
 # Unambiguous US cities that count as a US site inside a multi-site string.
 _US_CITIES = frozenset(("new york", "new york city", "nyc", "chicago", "boston", "houston", "charlotte",
-                        "san francisco", "jersey city", "los angeles", "dallas", "atlanta"))
+                        "san francisco", "jersey city", "los angeles", "dallas", "atlanta", "baltimore"))
 # US towns named like a foreign place, whose state code also means a country: (town, code, state name).
 _US_TOWN_PAIRS = (("vienna", "va", "virginia"), ("geneva", "il", "illinois"), ("london", "ky", "kentucky"),
                   ("rome", "ga", "georgia"), ("moscow", "id", "idaho"), ("paris", "tx", "texas"),
