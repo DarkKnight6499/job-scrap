@@ -120,6 +120,16 @@ python job_scout.py --queue      # show the triage queue
 python job_scout.py --queue --all --html queue.html   # write the same page written to docs/index.html
 ```
 
+## Laptop checks
+
+Checks the GitHub runner cannot make (it is refused by Workday, iCIMS, Jibe and some career sites) run from the laptop in one
+command. It writes `laptop_report/REPORT.md`; a stopped run resumes at the next unfinished step the same day.
+
+```
+py -3 -X utf8 laptop_checks.py           # every step, report in laptop_report/REPORT.md
+py -3 -X utf8 laptop_checks.py --push    # also push the report to branch laptop-report-<date>
+```
+
 ## Dedup against your own application tracker (optional, local only)
 
 The scheduled scraper itself has no application-tracker integration (see above) - it doesn't
