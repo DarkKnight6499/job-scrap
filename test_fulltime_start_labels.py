@@ -4,7 +4,6 @@ import json
 import job_scout as js
 
 CFG = json.loads((js.REPO_DIR / "data" / "config.json").read_text(encoding="utf-8"))
-js._load_title_terms(CFG)
 F = CFG["filters"]
 
 
