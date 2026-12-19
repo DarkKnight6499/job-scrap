@@ -32,6 +32,7 @@ import discover_boards as db
 HERE = Path(__file__).resolve().parent
 UNSUPPORTED = HERE / "data" / "unsupported.json"
 CONFIG = HERE / "data" / "config.json"
+LINKS = HERE / "data" / "not_covered_links.json"
 DOH = "https://dns.google/resolve?name={host}&type=CNAME"
 TIMEOUT_S = 15
 HOPS = 6  # 'openings' links followed from each careers page
@@ -220,14 +221,28 @@ def prove(name, fields, fetchers):
     return len(jobs), [j.get("title") for j in jobs[:3]]
 
 
+def with_links(companies, use_links, links_file=LINKS):
+    """Employers to read: those with a url, plus (with use_links) the rest that have a careers page or home page in
+    not_covered_links.json, careers pages first."""
+    rows = [c for c in companies if c.get("url")]
+    if use_links and links_file.exists():
+        links = json.load(open(links_file, encoding="utf-8")).get("links", {})
+        extra = [{**c, "url": links[c["name"]]["url"]} for c in companies
+                 if not c.get("url") and links.get(c["name"], {}).get("url", "").startswith("http")]
+        rows += sorted(extra, key=lambda c: links[c["name"]].get("kind") != "careers")
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--names", nargs="*", help="only these unsupported employers")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--out", default="resolve_report.json")
+    ap.add_argument("--links", action="store_true",
+                    help="also read employers with no url, from the careers page or home page in data/not_covered_links.json")
     a = ap.parse_args()
     import job_scout  # imported here so the pure helpers above load without the scout
-    rows = [c for c in json.load(open(UNSUPPORTED, encoding="utf-8"))["companies"] if c.get("url")]
+    rows = with_links(json.load(open(UNSUPPORTED, encoding="utf-8"))["companies"], a.links)
     if a.names:
         rows = [c for c in rows if c["name"] in set(a.names)]
     polled = json.load(open(CONFIG, encoding="utf-8"))["companies"]

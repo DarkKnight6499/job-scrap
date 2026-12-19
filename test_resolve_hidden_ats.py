@@ -72,3 +72,12 @@ def test_more_ats_links_found_on_custom_pages():
               {"ats": "rippling", "slug": "acme"}):
         assert c in found
     assert {"ats": "recruitee", "slug": "www"} not in found
+
+
+def test_with_links_adds_employers_without_url(tmp_path):
+    links = tmp_path / "links.json"
+    links.write_text('{"links": {"B": {"url": "https://b.com/", "kind": "site"}, "C": {"url": "https://c.com/careers", "kind": "careers"}}}')
+    companies = [{"name": "A", "url": "https://a.com/careers"}, {"name": "B"}, {"name": "C"}, {"name": "D"}]
+    assert [c["name"] for c in r.with_links(companies, False, links)] == ["A"]
+    rows = r.with_links(companies, True, links)
+    assert [(c["name"], c["url"]) for c in rows] == [("A", "https://a.com/careers"), ("C", "https://c.com/careers"), ("B", "https://b.com/")]
