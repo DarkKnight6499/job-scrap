@@ -6440,11 +6440,30 @@ def cmd_init():
           f"it is deliberately not stored in config.json since this repo is public.")
 
 
+def heal_posted(e, today=None):
+    """A stored posted value the page can sort: non-ISO text ('Nov 19, 20' at PenFed) becomes ISO, and a date after
+    today (a start or closing date, such as Deloitte's 2027-02-23) is dropped, since it sat above every real row of the
+    newest-first page. Returns 1 when the row changed."""
+    today = today or date.today().isoformat()
+    posted = e.get("posted")
+    if not posted:
+        return 0
+    fixed = posted if re.match(r"^\d{4}-\d{2}-\d{2}$", posted) else iso_date(posted, (e.get("first_seen") or "")[:4])
+    if fixed > today:
+        e["posted_dropped"] = posted  # kept so the change can be traced
+        fixed = ""
+    if fixed == posted:
+        return 0
+    e["posted"] = fixed
+    if not fixed:
+        e["posted_source"] = ""
+    return 1
+
+
 def cmd_queue(args):
     q = load_json(HOME / "queue.json", [])
-    for e in q:  # heal stored non-ISO dates (4 PenFed rows 'Nov 19, 20') that sorted above today's rows
-        if e.get("posted") and not re.match(r"^\d{4}-\d{2}-\d{2}$", e["posted"]):
-            e["posted"] = iso_date(e["posted"], (e.get("first_seen") or "")[:4])
+    for e in q:  # heal stored non-ISO and future dates that sorted above today's rows
+        heal_posted(e)
     if not args.all:
         q = [e for e in q if e["state"] == "new" and not e.get("closed_on")]
     if args.days is not None:
@@ -8464,6 +8483,7 @@ def run(args):
         _drop_company_title_filtered(queue, cfg["companies"], counts)
         _drop_recall_filtered(queue, cfg.get("filters", {}), counts)
         _drop_title_filtered(queue, cfg.get("filters", {}), counts)
+        counts["dates_healed"] = sum(heal_posted(e) for e in queue)
         HOME.mkdir(parents=True, exist_ok=True)
         # queue first: a crash between the writes must never leave a job marked seen without its queue row
         atomic_json.write(str(HOME / "queue.json"), queue)
@@ -8865,6 +8885,8 @@ def _process_company(c, name, fresh, descriptions, first_run, jobs, complete, se
                 prior["closed_on"], prior["closed_reason"] = today, "reposted"
 
         posted = j.get("posted") or ""
+        if posted[:10] > today:  # a start or closing date, not when it was posted (Deloitte listed 2027-02-23)
+            posted, j["posted_source"] = "", ""
         # provenance for the date, surfaced on the tracker page so a date never looks more certain
         # than it is: every non-Workday ATS returns an exact native timestamp from its list call
         # (see the per-fetcher functions above), so a posted value there is always "exact". Workday
@@ -9014,6 +9036,9 @@ def _still_listed(c, e):
         if ats == "smartrecruiters":
             http(f"https://api.smartrecruiters.com/v1/companies/{c['slug']}/postings/{pid}")
             return True
+        if ats == "amazon" and (e.get("link") or "").startswith("https://www.amazon.jobs/"):
+            http(e["link"], raw=True, headers={"Accept": "text/html"})  # a removed posting answers 404
+            return True
     except urllib.error.HTTPError as ex:
         return ex.code not in (404, 410)
     except Exception:
@@ -9042,6 +9067,30 @@ def _workday_still_listed(c, e):
 
 
 LIVENESS_WORKERS = 8
+PROBE_ATS = ("workday", "oracle", "eightfold", "smartrecruiters", "amazon")  # _still_listed can say "gone" for these
+INCOMPLETE_PROBE_DAYS = 14  # an incomplete board's row unseen this long is asked about directly
+INCOMPLETE_PROBE_MAX = 20   # rows asked about per board and run, oldest sighting first
+
+
+def _probe_unseen(c, missing, counts, now=None):
+    """Closes rows of an incomplete listing that went unseen for INCOMPLETE_PROBE_DAYS when the posting's own page
+    says it is gone (404/410); a live answer marks the row seen today. At most INCOMPLETE_PROBE_MAX a run."""
+    today = (now or date.today()).isoformat()
+    cut = ((now or date.today()) - timedelta(days=INCOMPLETE_PROBE_DAYS)).isoformat()
+    old = sorted((e for e in missing if (e.get("last_seen_live") or e.get("first_seen") or today) < cut),
+                 key=lambda e: e.get("last_seen_live") or e.get("first_seen") or "")[:INCOMPLETE_PROBE_MAX]
+    if not old:
+        return
+    with ThreadPoolExecutor(LIVENESS_WORKERS) as ex:
+        verdicts = list(ex.map(lambda e: _still_listed_budgeted(c, e), old))
+    for e, live in zip(old, verdicts):
+        if live is None:  # probe budget spent: next run
+            continue
+        if live:
+            e["last_seen_live"], e["miss_count"] = today, 0
+        else:
+            e["closed_on"], e["closed_reason"] = today, "removed"
+            counts["closed"] += 1
 LIVENESS_BUDGET_SECONDS = 420
 _liveness_started = []
 
@@ -9110,9 +9159,14 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
         print(f"! {name}: {len(missing)}/{len(open_mine)} open queue entries vanished at once, "
               f"requiring stronger evidence before closing (possible broken fetch)", file=sys.stderr)
     if not complete:
-        return  # a truncated/capped listing can't prove absence - a job outside the window isn't closed
+        # a truncated/capped listing can't prove absence - a job outside the window isn't closed - but a row unseen for
+        # INCOMPLETE_PROBE_DAYS on a board whose posting page can say "gone" is asked directly (Amazon, Microsoft and
+        # Turner & Townsend held 68 such rows open for 14 days or more on 2026-12-19)
+        if c and c.get("ats") in PROBE_ATS and not mass_vanish:
+            _probe_unseen(c, missing, counts)
+        return
     close_after = CLOSE_AFTER_MISSES * 3 if mass_vanish else CLOSE_AFTER_MISSES
-    checkable = bool(c and c.get("ats") in ("workday", "oracle", "eightfold", "smartrecruiters"))
+    checkable = bool(c and c.get("ats") in PROBE_ATS)
     due = [e for e in missing if e.get("miss_count", 0) + 1 >= close_after and (e.get("last_seen_live") or "") < today]
     listed = {}
     if checkable and due:
