@@ -122,7 +122,7 @@ def post(url, body, opener=None):
             if e.code in MISSING_CODES:
                 return None
             if e.code == 429 and attempt == 0:
-                time.sleep(float(e.headers.get("Retry-After") or 10) if e.headers else 10)
+                time.sleep(min(float(e.headers.get("Retry-After") or 10) if e.headers else 10, js.MAX_RETRY_AFTER))
                 continue
             raise
     return None
