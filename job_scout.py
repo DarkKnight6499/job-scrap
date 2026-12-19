@@ -249,12 +249,17 @@ TITLE_TERMS = []  # filters.title_include, set from config at startup; every sea
 
 
 def _terms(c):
-    """Search terms for a search-capable fetcher. A company whose config has a `search` value is searched with the
-    one global title list (filters.title_include), never a per-company list, so every site is queried for every
-    title the user asked for. No `search` key means the fetcher pulls the whole board."""
+    """Search terms for a search-capable fetcher. A company whose config has `"search": true` is searched with the
+    one global title list (filters.title_include), so every site is queried for every title the user asked for; the
+    per-company lists that config.json used to carry were never read (removed 2026-12-19). No `search` key means
+    the fetcher pulls the whole board. A list is still honoured when no title list is loaded (tests)."""
     if c.get("_terms"):  # a chunk handed down by _parallel_terms
         return list(c["_terms"])
-    return list(TITLE_TERMS) if (c.get("search") and TITLE_TERMS) else (c.get("search") or [""])
+    if c.get("search") is True and not TITLE_TERMS:  # a tool that fetches a board without the scout's startup
+        _load_title_terms(load_json(HOME / "config.json", {}))
+    if c.get("search") and TITLE_TERMS:
+        return list(TITLE_TERMS)
+    return c["search"] if isinstance(c.get("search"), (list, str)) and c["search"] else [""]
 
 
 def _pool_map(fn, items, workers):
