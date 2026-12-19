@@ -15,7 +15,8 @@ def test_non_visa_assistance_is_not_an_offer():
     for text in ("Relocation assistance is available!", "Education assistance is available through tuition reimbursement.",
                  "Training and support will be provided.", "Training and licensing support are provided."):
         assert js.classify_sponsorship(text, "Analyst")[0] == "Unclear", text
-    for text in ("Visa sponsorship is available for this role.", "Immigration support is provided.", "Sponsorship is provided."):
+    for text in ("Visa sponsorship is available for this role.", "Immigration support is provided.", "Sponsorship is provided.",
+                 "Visa sponsorship support is available.", "Sponsorship assistance is available.", "H-1B support is available."):
         assert js.classify_sponsorship(text, "Analyst")[0] == "Allowed", text
 
 
