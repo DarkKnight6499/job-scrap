@@ -223,10 +223,14 @@ OPT_WINDOW_CHARS = 400 # an OPT/STEM/F-1 mention this close to a no-sponsorship 
 
 # 2026-11-22 (Yazad): explicit offers of sponsorship classify as Allowed; checked only after every block pattern missed.
 ALLOW_PATTERNS = [
-    r"\b(?:visa|immigration|work\s+visa|employment[- ]based)?\s*(?:sponsorship|support|assistance)\s+(?:is|are|may\s+be|might\s+be|can\s+be|could\s+be|will\s+be)\s+(?:available|offered|provided)\b",
+    # "support" and "assistance" count only with a visa word: "Relocation assistance is available" is not an offer (2026-12-19)
+    r"\b(?:(?:visa|immigration|work\s+visa|employment[- ]based|h-?1b)\s+(?:sponsorship|support|assistance)|sponsorship)(?:\s+(?:support|assistance))?\s+(?:is|are|may\s+be|might\s+be|can\s+be|could\s+be|will\s+be)\s+(?:available|offered|provided)\b",
     r"\b(?:we|company|firm|employer|bank)\s+(?:will|do|does|can|may|could|might)?\s*(?:offer|provide|sponsor)s?\s+(?:visa|h-?1b|immigration|work\s+visa|employment\s+visa|employment[- ]based)",
     r"\bvisa\s+sponsorship\s+(?:available|offered|provided)\b",
 ]
+# Capital One 2026-12-19: "Capital One will consider sponsoring a new qualified applicant for employment authorization
+# for this position" is how its sponsoring roles say so (its careers FAQ: roles without the line do not sponsor).
+ALLOW_PATTERNS.append(r"\bwill\s+consider\s+sponsor(?:ing|ship)\b")
 ALLOW_RES = [re.compile(p, re.I) for p in ALLOW_PATTERNS]
 _ALLOW_NEGATED_RE = re.compile(r"\b(?:not|no|never|cannot|can't|won't|unable|without|neither|nor)\b|n't\b", re.I)
 
@@ -6272,6 +6276,44 @@ def _apply_sponsor_policies(queue, policies=None):
     return changed
 
 
+SPONSORSHIP_RULES_VERSION = "2026-12-19"  # bump when classify_sponsorship changes, so silent rows are read again
+
+
+def _recheck_unclear_sponsorship(queue):
+    """Open rows that are Unclear with "No sponsorship language", or Allowed, are read again once per
+    SPONSORSHIP_RULES_VERSION, so a rule change reaches rows queued before it: Capital One's "will consider
+    sponsoring" now counts as an offer, and "Relocation assistance is available" no longer does. The saved
+    description (docs/jd) is used when there is one; an Allowed row without one is re-read from its quote, and a
+    silent row without one waits until a description is saved. Returns the count changed."""
+    jd_dir = HOME.parent / "docs" / "jd"
+    silent = "No sponsorship language in the description."
+    changed = 0
+    for e in queue:
+        status, ev = e.get("sponsorship_status"), e.get("sponsorship_evidence") or ""
+        if (e.get("state") not in ("new", "opt_only") or e.get("closed_on") or e.get("spons_rules") == SPONSORSHIP_RULES_VERSION
+                or not (status == "Allowed" or (status == "Unclear" and ev == silent))):
+            continue
+        f = jd_dir / f"{jd_key(e['id'])}.txt"
+        if f.exists():
+            new_status, found = classify_sponsorship(f.read_text(encoding="utf-8", errors="replace"), e["role"])
+        elif status == "Allowed" and not ev.startswith("["):  # tagged rows come from other rules; leave them
+            new_status, found = classify_sponsorship(ev, e["role"])
+            if new_status == "Unclear":
+                found = silent
+        else:
+            continue
+        e["spons_rules"] = SPONSORSHIP_RULES_VERSION
+        if new_status == status:
+            continue
+        status = new_status
+        e["sponsorship_status"], e["sponsorship_evidence"] = status, found
+        e["state"] = {"Blocked": "auto_blocked", "OPT Only": "opt_only"}.get(status, "new")
+        changed += 1
+    if changed:
+        print(f"sponsorship recheck: {changed} rows reclassified under the current rules")
+    return changed
+
+
 def _classify_ghosts(queue):
     """Flags evergreen/repeat-posting ("ghost") lineages: a role classified as "Likely" here has
     appeared GHOST_MIN_COUNT+ times under the same company+fingerprint, spanning GHOST_MIN_SPAN_DAYS+
@@ -8763,6 +8805,7 @@ def run(args):
     _merge_recruiter(queue, cfg, counts)
     _merge_hirebase(queue, cfg, counts)
     _classify_ghosts(queue)  # queue-wide, so it must run after every company's entries exist
+    _recheck_unclear_sponsorship(queue)  # silent and Allowed rows re-read once per sponsorship rules version
     _apply_sponsor_policies(queue)  # employer-wide sponsorship policies (data/sponsor_policies.json)
     if not args.dry_run:
         _close_unconfigured(queue, {c["name"] for c in cfg["companies"]}, counts)
