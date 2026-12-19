@@ -5643,7 +5643,11 @@ _PWC_EXCEPTION_TITLE_RE = re.compile(
     r"\bcyber\b|risk (?:&|and) reg|strategy\s?&|financial analytics|\bFAD\b|diligence analytics|tech(?:nology)? (?:and|&) data|"
     r"\bDDV\b|digital products?\b|commercial technology|app(?:lication)?s? (?:&|and) emerging|cloud computing|"
     r"licens\w+ management|contract compliance|risk architect|financial engineering|insurance structured finance|"
-    r"products? (?:&|and) technology|PwC intelligence|insights factory", re.I)
+    r"products? (?:&|and) technology|PwC intelligence|insights factory|"
+    # team names not on the policy page that usually sit in Cyber Risk & Reg or Deals Tech and Data
+    r"deal data technology|deals tech strategy|financial risk management|regulatory risk (?:&|and) compliance|"
+    r"cyber\s?security|cyber defen[cs]e|security (?:&|and) risk engineering|security risk (?:&|and) engineering|"
+    r"enterprise (?:&|and) cloud security|identity (?:&|and) access|privileged access management|financial crimes", re.I)
 
 
 def classify_sponsorship(text, title=None):
@@ -5710,10 +5714,14 @@ def heal_pwc(e):
     """Applies the PwC policy rule to a stored row from its saved evidence (no fetch). Returns 1 when the row changed.
     Dismissed and applied rows keep their state."""
     found = e.get("sponsorship_evidence") or ""
-    if e.get("sponsorship_status") not in ("OPT Only", "Unclear") or found.startswith("[PwC") or not _PWC_REFUSAL_RE.search(found):
+    blocked_by_policy = found.startswith("[PwC H-1B policy]")  # re-read when the exception list grows
+    if not (e.get("sponsorship_status") in ("OPT Only", "Unclear") and not found.startswith("[PwC") or blocked_by_policy):
         return 0
-    status, evidence = classify_sponsorship(found, e.get("role") or "")
-    if (status, evidence) == (e.get("sponsorship_status"), found):
+    base = found.removeprefix("[PwC H-1B policy] ")
+    if not _PWC_REFUSAL_RE.search(base):
+        return 0
+    status, evidence = classify_sponsorship(base, e.get("role") or "")
+    if (status == e.get("sponsorship_status") and blocked_by_policy) or (status, evidence) == (e.get("sponsorship_status"), found):
         return 0
     e["sponsorship_status"], e["sponsorship_evidence"] = status, evidence
     if e.get("state") in ("new", "opt_only", "auto_blocked"):

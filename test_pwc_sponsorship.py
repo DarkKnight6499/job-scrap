@@ -34,6 +34,13 @@ def test_a_stored_row_is_reclassified_once_and_dismissed_rows_keep_their_state()
     assert js.heal_pwc(row) == 1 and (row["sponsorship_status"], row["state"]) == ("Unclear", "dismissed")
 
 
+def test_a_row_blocked_before_its_team_was_listed_comes_back():
+    row = {"role": "Financial Risk Management - Senior Manager", "state": "auto_blocked", "sponsorship_status": "Blocked",
+           "sponsorship_evidence": "[PwC H-1B policy] ..." + CLAUSE[:200] + "..."}
+    assert js.heal_pwc(row) == 1 and (row["sponsorship_status"], row["state"]) == ("Unclear", "new")
+    assert js.heal_pwc(row) == 0
+
+
 def test_other_employers_are_unchanged():
     assert js.classify_sponsorship("We will not sponsor visas now or in the future.", "Treasury Analyst")[0] == "OPT Only"
     row = {"role": "Analyst", "state": "opt_only", "sponsorship_status": "OPT Only", "sponsorship_evidence": "no sponsorship"}
