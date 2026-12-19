@@ -1,0 +1,15 @@
+{
+ "note": "Roles added by hand at employers whose own board the scout cannot read (job_scout._merge_manual). Each needs id, company, title, location, link (the employer's own page, no tracking query) and posted (YYYY-MM-DD); salary and found_on are optional. A role already in the queue under the same id, link, or employer and title is skipped.",
+ "leads": [
+  {
+   "id": "bnpparibas-hedge-fund-associate-fi-investors-2026-12",
+   "company": "BNP Paribas",
+   "title": "Hedge Fund Associate Financial Institutions Investors Coverage",
+   "location": "New York, NY",
+   "link": "https://group.bnpparibas/en/careers/job-offer/hedge-fund-associate-financial-institutions-investors-coverage",
+   "posted": "2026-12-18",
+   "salary": "$150,000 - $200,000 a year",
+   "found_on": "ZipRecruiter search, 2026-12-19"
+  }
+ ]
+}
