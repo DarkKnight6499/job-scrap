@@ -4931,7 +4931,7 @@ def describe(c, job):
     Ashby already carry the description from the list call."""
     ats = c["ats"]
     if ats in LOCAL_EXTRA_ATS:
-        hit = _local_detail(f"{c['name']}:{job['id']}")
+        hit = _local_detail(f"{c.get('name')}:{job.get('id')}")
         if hit:  # read from the laptop: the runner is refused on these hosts
             return hit["text"], hit.get("posted", ""), hit.get("posted_source", "")
     if ats == "adp_rm":  # the list call carries the text, but only this endpoint has the posting date
