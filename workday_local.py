@@ -4,6 +4,8 @@ Cloudflare challenges GitHub runner IPs on most Workday requests since 2026-12-0
 pace. The loop reads one board at 1 request a second, keeps each good read for 6 hours in one snapshot, and force-pushes
 that file to the workday-local branch every 10 minutes; scout.yml uses it to fill boards the run itself could not read.
 It also reads the descriptions of new matches (and of queue rows added since the break) and ships them in the snapshot.
+Boards of the ATS types in job_scout.LOCAL_EXTRA_ATS (iCIMS, Jibe, Rippling: refused on the runner since 2026-12-17) are
+read the same way every EXTRA_EVERY_HOURS, between Workday boards, and the hourly run fills them from the snapshot too.
 
   pythonw workday_local.py            run until stopped (updates itself to origin/main before each pass)
   py -3 workday_local.py --stop       ask a running loop to stop after the current board
@@ -36,6 +38,7 @@ KEEP_HOURS = 6              # job_scout.LOCAL_WORKDAY_MAX_AGE_HOURS
 DETAIL_MAX = 60             # description reads per board visit
 BACKFILL_SINCE = "2026-12-01"  # the runner has been refused since then; older rows were cached before
 SENT_DAYS = 7
+EXTRA_EVERY_HOURS = 4        # each LOCAL_EXTRA_ATS board is read this often; under KEEP_HOURS, so the run always has one
 FULL_EVERY_HOURS = 24       # an unchanged board is still read whole this often, which is when postings can close
 # The slowest boards (37% of a pass, Dec 2026 log) are read once a day; pinned boards never belong here.
 DAILY_BOARDS = ("Accenture", "Walmart", "Lowe's", "Target", "PwC", "JLL", "RTX", "DaVita", "Thermo Fisher Scientific",
@@ -203,13 +206,17 @@ def write_pages(pages):
     os.replace(tmp, PAGES)
 
 
-def next_board(queue, pinned, times, now=None, retries=None):
-    """The pinned board that has gone unread longest past PINNED_EVERY_HOURS, else a refused board whose retry is due,
-    else the next board of the pass."""
+def next_board(queue, pinned, times, now=None, retries=None, extra=()):
+    """The pinned board that has gone unread longest past PINNED_EVERY_HOURS, else the non-Workday board (`extra`)
+    tried longest ago past EXTRA_EVERY_HOURS, else a refused board whose retry is due, else the next board of the pass."""
     cut = stamp((now or datetime.now(timezone.utc)) - timedelta(hours=PINNED_EVERY_HOURS))
     due = sorted((c for c in pinned if times.get(c["name"], "") < cut), key=lambda c: times.get(c["name"], ""))
     if due:
         queue[:] = [c for c in queue if c["name"] != due[0]["name"]]
+        return due[0]
+    cut = stamp((now or datetime.now(timezone.utc)) - timedelta(hours=EXTRA_EVERY_HOURS))
+    due = sorted((c for c in extra if times.get(c["name"], "") < cut), key=lambda c: (times.get(c["name"], ""), c["name"]))
+    if due:
         return due[0]
     ready = sorted((due_at, n) for n, (due_at, _) in (retries or {}).items() if due_at <= stamp(now))
     if ready:
@@ -365,6 +372,7 @@ def one_pass(max_boards, push):
     js._RateGate.wait, js._RateGate.pause = wait, pause
 
     workday = [c for c in cfg["companies"] if c.get("ats") == "workday"]
+    extra = [c for c in cfg["companies"] if c.get("ats") in js.LOCAL_EXTRA_ATS]
     report = js.load_json(js.HEALTH_PATH, {})
     times = read_json(TIMES, {})
     read_ok = read_json(DAILY, {})
@@ -386,15 +394,17 @@ def one_pass(max_boards, push):
     seed = random.randrange(10000)
     queue = drop_read_today(queue, read_ok)
     queue = pass_order(queue, set(boards), recently_checked(mirrored, read_ok), pinned_names, {n for n, t in times.items() if t >= recent}, seed)
-    say(f"pass start: {len(queue)} Workday boards at {RATE} requests a second, start seed {seed}")
+    say(f"pass start: {len(queue)} Workday boards at {RATE} requests a second, start seed {seed};"
+        f" {len(extra)} iCIMS, Jibe and Rippling boards every {EXTRA_EVERY_HOURS} h")
     while not STOP.exists() and (max_boards is None or done < max_boards):
         ready = any(due_at <= stamp() for due_at, _ in retries.values())
         if not queue and not ready:  # retries not yet due are left to the next pass
             break
-        c = next_board(queue, pinned, times, retries=retries)
+        c = next_board(queue, pinned, times, retries=retries, extra=extra)
+        is_workday = c.get("ats") == "workday"
         js.clear_challenged()
         guard.start()
-        started, mark = time.monotonic(), first_pages(js, c)
+        started, mark = time.monotonic(), first_pages(js, c) if is_workday else None
         kept = pages.get(c["name"])
         reused = unchanged(kept, mark)
         if reused:  # incomplete on purpose: a reused listing may add postings and never closes one
@@ -442,13 +452,13 @@ def one_pass(max_boards, push):
             for j in new[:8]:
                 say(f"   NEW {name} | {j['title']} | {j.get('location', '')}")
             if cut:
-                wait_hours = schedule_retry(retries, tries, c, refused, pinned_names)
+                wait_hours = schedule_retry(retries, tries, c, refused, pinned_names) if is_workday else None
                 say(f"CUT SHORT {name}: bot challenge after {len(jobs)} rows"
                     f"{', kept the earlier complete read' if kept_old else ''}"
                     f"{f', retry in {wait_hours} h' if wait_hours else ''}")
         else:
             note_failure(failures, name, err)
-            wait_hours = schedule_retry(retries, tries, c, err, pinned_names)
+            wait_hours = schedule_retry(retries, tries, c, err, pinned_names) if is_workday else None  # extras: next round
             say(f"FAIL {name}: {str(err)[:120]} [{done}, {len(queue)} left]"
                 f"{f', retry in {wait_hours} h' if wait_hours else ''}")
         boards = prune(boards)
@@ -464,7 +474,7 @@ def one_pass(max_boards, push):
                 except subprocess.SubprocessError as e:
                     say(f"publish failed, will retry: {str(getattr(e, 'stderr', e))[:200]}")
             published = time.time()
-        if guard.finish(refused, c["name"] in pinned_names):
+        if is_workday and guard.finish(refused, c["name"] in pinned_names):  # rests are for Workday's refusals
             rest, read = guard.rest_seconds(), guard.since
             say(f"{REFUSED_BOARDS} boards in a row refused after {read} read: resting {rest // 60} min")
             if dirty and push:  # nothing read waits out the rest
