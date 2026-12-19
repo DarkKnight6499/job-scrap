@@ -5642,16 +5642,18 @@ def load_sponsor_policies(path=None):
         return []
     out = []
     for p in (data.get("policies") or []) if isinstance(data, dict) else []:
-        if not isinstance(p, dict) or not p.get("employer") or not p.get("refusal"):
+        if not isinstance(p, dict) or not p.get("employer") or not (p.get("refusal") or p.get("default_status")):
             continue
         try:
-            refusal = re.compile(p["refusal"], re.I)
+            refusal = re.compile(p["refusal"], re.I) if p.get("refusal") else None
         except re.error:
             continue
         exceptions = [x for x in p.get("exceptions") or [] if isinstance(x, dict) and x.get("group") and x.get("title_any")]
         names = {n.strip().lower() for n in [p["employer"], *(p.get("aliases") or [])] if isinstance(n, str) and n.strip()}
+        default = p.get("default_status") if p.get("default_status") in ("OPT Only", "Blocked") else None
         out.append(dict(employer=p["employer"], names=names, refusal=refusal, source=p.get("source", ""), exceptions=exceptions,
-                        marker=(p.get("evidence_marker") or "").strip().lower()))
+                        marker=(p.get("evidence_marker") or "").strip().lower(), default=default,
+                        default_note=p.get("default_note") or "employer policy"))
     return out
 
 
@@ -5700,7 +5702,7 @@ def classify_sponsorship(text, title=None):
         s, e = max(0, m.start() - 50), min(len(text), m.end() + 50)
         return "..." + text[s:e].strip() + "..."
     for policy in sponsor_policies() if title else ():
-        hit = policy["refusal"].search(text)
+        hit = policy["refusal"] and policy["refusal"].search(text)
         x = hit and policy_exception_group(policy, title)
         if x:  # blank out only the policy sentence: any other refusal in the posting still decides
             rest = text[:hit.start()] + " " * (hit.end() - hit.start()) + text[hit.end():]
@@ -6177,7 +6179,9 @@ def _apply_sponsor_policies(queue, policies=None):
     re-read too. Only open rows (state new or opt_only) at a listed employer are touched. Each is reclassified
     from its saved description (docs/jd) when there is one, else from its evidence quote: a row whose quote is
     the policy's refusal and whose title names an exception group becomes Allowed (state new); a row tagged as
-    an exception that no longer matches goes back to OPT Only (state opt_only). Returns the count changed."""
+    an exception that no longer matches goes back to OPT Only (state opt_only). An employer-wide policy (no refusal
+    sentence, a default_status) decides the rows whose postings say nothing: exception titles Allowed, the rest the
+    default. Returns the count changed."""
     policies = sponsor_policies() if policies is None else policies
     if not policies:
         return 0
@@ -6190,21 +6194,33 @@ def _apply_sponsor_policies(queue, policies=None):
             continue
         status, ev = e.get("sponsorship_status"), e.get("sponsorship_evidence") or ""
         tagged = ev.startswith(f'[{p["employer"]} {POLICY_TAG}')
-        if status not in ("OPT Only", "Allowed") or (status == "Allowed" and not tagged):
-            continue
-        f = jd_dir / f"{jd_key(e['id'])}.txt"
-        text = f.read_text(encoding="utf-8", errors="replace") if f.exists() else ""
-        if text and p["refusal"].search(text):
-            new_status, new_ev = classify_sponsorship(text, e["role"])
-        else:  # no saved description: decide from the quote kept at intake
-            base = re.sub(r"^\[[^\]]*\]\s*", "", ev) if tagged else ev
-            x = policy_exception_group(p, e["role"])
-            if x and p["marker"] and p["marker"] in base.lower():
-                new_status, new_ev = "Allowed", f"[{policy_label(p, x)}] " + base
-            elif tagged:
-                new_status, new_ev = "OPT Only", base
-            else:
+        if p["refusal"] is None:  # employer-wide policy, postings say nothing: it decides rows the postings left Unclear
+            default_tag = f'[{p["employer"]} {p["default_note"]}] '
+            if not (status == "Unclear" or tagged or ev.startswith(default_tag)):
                 continue
+            x = policy_exception_group(p, e["role"])
+            if x:
+                new_status, new_ev = "Allowed", f"[{policy_label(p, x)}] {p['source']}"
+            elif p["default"]:
+                new_status, new_ev = p["default"], default_tag + p["source"]
+            else:
+                new_status, new_ev = "Unclear", "No sponsorship language in the description."
+        elif status not in ("OPT Only", "Allowed") or (status == "Allowed" and not tagged):
+            continue
+        else:
+            f = jd_dir / f"{jd_key(e['id'])}.txt"
+            text = f.read_text(encoding="utf-8", errors="replace") if f.exists() else ""
+            if text and p["refusal"].search(text):
+                new_status, new_ev = classify_sponsorship(text, e["role"])
+            else:  # no saved description: decide from the quote kept at intake
+                base = re.sub(r"^\[[^\]]*\]\s*", "", ev) if tagged else ev
+                x = policy_exception_group(p, e["role"])
+                if x and p["marker"] and p["marker"] in base.lower():
+                    new_status, new_ev = "Allowed", f"[{policy_label(p, x)}] " + base
+                elif tagged:
+                    new_status, new_ev = "OPT Only", base
+                else:
+                    continue
         if (new_status, new_ev) == (status, ev):
             continue
         e["sponsorship_status"], e["sponsorship_evidence"] = new_status, new_ev
@@ -6214,6 +6230,8 @@ def _apply_sponsor_policies(queue, policies=None):
             e["state"] = "opt_only"
         elif new_status == "Blocked" and e["state"] == "new":
             e["state"] = "auto_blocked"
+        elif new_status == "Unclear" and e["state"] == "opt_only":
+            e["state"] = "new"
         changed += 1
     if changed:
         print(f"sponsor policies: reclassified {changed} rows")

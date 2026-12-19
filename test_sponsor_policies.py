@@ -22,7 +22,7 @@ def _policies(tmp_path, monkeypatch, data=None):
 def test_real_file_loads(tmp_path, monkeypatch):
     _policies(tmp_path, monkeypatch)
     pols = js.sponsor_policies()
-    assert [p["employer"] for p in pols] == ["PwC"]
+    assert [p["employer"] for p in pols][0] == "PwC"
     assert pols[0]["refusal"].search(PWC_SENTENCE)
     assert pols[0]["marker"] == "pwc does not intend to hire"
 
@@ -129,3 +129,39 @@ def test_page_shows_green_tag(tmp_path, monkeypatch):
     page = out.read_text(encoding="utf-8")
     assert page.count('class="polexc"') == 1 and "H1B group exception" in page
     assert page.count('class="optbadge"') == 1
+
+
+def _ey(**kw):
+    row = dict(id="EY Early Careers:1", company="EY Early Careers", state="new", sponsorship_status="Unclear",
+               role="USA - Consulting - Financial Services - Quantitative Advisory Services - Staff",
+               sponsorship_evidence="No sponsorship language in the description.", link="https://example.com/ey/1",
+               location="New York, New York")
+    row.update(kw)
+    return row
+
+
+def test_real_file_has_ey_early_careers(tmp_path, monkeypatch):
+    _policies(tmp_path, monkeypatch)
+    ey = [p for p in js.sponsor_policies() if p["employer"] == "EY Early Careers"][0]
+    assert ey["refusal"] is None and ey["default"] == "OPT Only"
+
+
+def test_employer_wide_policy_decides_silent_postings(tmp_path, monkeypatch):
+    _policies(tmp_path, monkeypatch)
+    q = [_ey(), _ey(id="EY Early Careers:2", role="USA - EY-Parthenon - Corporate Finance - Quantitative Finance and Economics - Associate"),
+         _ey(id="EY Early Careers:3", role="USA - Assurance - Audit - Staff - Winter 2027"),
+         _ey(id="EY Early Careers:4", role="USA - Assurance - Audit - Senior", sponsorship_status="Blocked", state="auto_blocked"),
+         _ey(id="EY:5", company="EY")]
+    assert js._apply_sponsor_policies(q) == 3
+    assert q[0]["sponsorship_status"] == "Allowed" and "Quantitative Advisory Services" in q[0]["sponsorship_evidence"]
+    assert q[1]["sponsorship_status"] == "Allowed" and q[1]["state"] == "new"
+    assert (q[2]["sponsorship_status"], q[2]["state"]) == ("OPT Only", "opt_only")
+    assert q[2]["sponsorship_evidence"].startswith("[EY Early Careers early careers policy")
+    assert q[3]["state"] == "auto_blocked" and q[4]["sponsorship_status"] == "Unclear"
+    assert js._apply_sponsor_policies(q) == 0
+
+
+def test_posting_language_beats_an_employer_wide_policy(tmp_path, monkeypatch):
+    _policies(tmp_path, monkeypatch)
+    q = [_ey(sponsorship_status="OPT Only", state="opt_only", sponsorship_evidence="...will not sponsor...")]
+    assert js._apply_sponsor_policies(q) == 0 and q[0]["state"] == "opt_only"

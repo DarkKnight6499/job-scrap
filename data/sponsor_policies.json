@@ -1,5 +1,5 @@
 {
- "_how_to_add": "One entry per employer whose postings refuse H-1B sponsorship by pointing to a published policy that lists exception groups. refusal is a regex for that boilerplate sentence; evidence_marker is a plain phrase from its start, used for rows whose saved description is gone. Each exception lists title_any: words that, found in a job title (ignoring case), place the posting in that group. match 'named' means the title names the group; 'likely' means the title names a team that sits in that group by its usual name, so the tag asks you to confirm with the recruiter. condition is shown in the tag. A posting whose title matches is reclassified from OPT Only to Allowed and gets a green H1B group exception tag; any other no-sponsorship wording in the same posting still wins. Only put public employer policy text here: this repo is public.",
+ "_how_to_add": "One entry per employer whose postings refuse H-1B sponsorship by pointing to a published policy that lists exception groups. refusal is a regex for that boilerplate sentence; evidence_marker is a plain phrase from its start, used for rows whose saved description is gone. Each exception lists title_any: words that, found in a job title (ignoring case), place the posting in that group. match 'named' means the title names the group; 'likely' means the title names a team that sits in that group by its usual name, so the tag asks you to confirm with the recruiter. condition is shown in the tag. A posting whose title matches is reclassified from OPT Only to Allowed and gets a green H1B group exception tag; any other no-sponsorship wording in the same posting still wins. Only put public employer policy text here: this repo is public. An employer-wide policy (the postings themselves say nothing) has no refusal; it has default_status (OPT Only or Blocked) and default_note instead, and it decides only rows whose postings left sponsorship Unclear.",
  "policies": [
   {
    "employer": "PwC",
@@ -45,6 +45,66 @@
     "Advisory MBA Senior Associate Intern (entry level, STEM OPT): campus roles are not on the boards job-scrap reads",
     "Audit - Actuarial Services as a whole: the policy line reads as one group (Actuarial Services, Financial Engineering - Insurance Structured Finance), so plain actuarial titles are left as OPT Only"
    ]
+  },
+  {
+   "employer": "EY Early Careers",
+   "aliases": [],
+   "source": "https://www.ey.com/en_us/careers/early-careers-application-timelines-and-guidance",
+   "checked": "2026-12-19",
+   "default_status": "OPT Only",
+   "default_note": "early careers policy: most roles need US work authorization now and later without sponsorship",
+   "exceptions": [
+    {
+     "group": "Consulting - Quantitative Advisory Services (Master's or PhD candidates only)",
+     "match": "named",
+     "title_any": [
+      "Quantitative Advisory Services",
+      "QAS"
+     ]
+    },
+    {
+     "group": "EY-Parthenon - Quantitative Finance and Economics",
+     "match": "named",
+     "title_any": [
+      "Quantitative Finance and Economics",
+      "Quantitative Fin and Economics",
+      "Quant Finance and Economics"
+     ]
+    },
+    {
+     "group": "Consulting - Supply Chain / Transformation Architecture & Delivery (MBA candidates only)",
+     "match": "named",
+     "title_any": [
+      "Transformation Architecture",
+      "Supply Chain"
+     ]
+    },
+    {
+     "group": "Tax - Tax Technology Finance Transformation",
+     "match": "named",
+     "title_any": [
+      "Tax Technology",
+      "Finance Transformation"
+     ]
+    },
+    {
+     "group": "Tax - International Tax and Transaction Services (JD or LLM candidates)",
+     "match": "named",
+     "title_any": [
+      "International Tax and Transaction"
+     ]
+    },
+    {
+     "group": "Japanese Business Services, Korean Business Network or China Overseas Investment Network",
+     "match": "named",
+     "title_any": [
+      "Japanese Business",
+      "Korean Business",
+      "China Overseas Investment"
+     ]
+    }
+   ],
+   "_note": "EY says sponsorship eligibility is set role by role; these are the early careers groups its page lists as possibly eligible. Experienced EY roles (careers.ey.com) are not covered by this policy."
   }
  ]
 }
