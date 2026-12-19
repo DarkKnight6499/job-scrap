@@ -42,8 +42,8 @@ def test_policy_decides_silent_postings(tmp_path, monkeypatch):
          _ey(id="EY Early Careers:4", sponsorship_status="Blocked", state="auto_blocked"),
          _ey(id="EY:5", company="EY")]
     assert js._apply_sponsor_policies(q) == 3
-    assert q[0]["sponsorship_status"] == "Allowed" and "Quantitative Advisory Services" in q[0]["sponsorship_evidence"]
-    assert (q[1]["sponsorship_status"], q[1]["state"]) == ("Allowed", "new")
+    assert q[0]["sponsorship_status"] == "Unclear" and "Quantitative Advisory Services" in q[0]["sponsorship_evidence"]
+    assert (q[1]["sponsorship_status"], q[1]["state"]) == ("Unclear", "new")
     assert (q[2]["sponsorship_status"], q[2]["state"]) == ("OPT Only", "opt_only")
     assert q[2]["sponsorship_evidence"].startswith("[EY Early Careers early careers policy")
     assert q[3]["state"] == "auto_blocked" and q[4]["sponsorship_status"] == "Unclear"

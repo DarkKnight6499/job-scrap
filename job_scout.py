@@ -6223,7 +6223,7 @@ def role_fingerprint(title, location):
 def _apply_sponsor_policies(queue, policies=None):
     """Queue-wide pass for data/sponsor_policies.json, run every run so rows queued before a policy (or a policy edit)
     follow it too. Only open rows (state new or opt_only) at a listed board whose posting left sponsorship Unclear, or
-    that an earlier pass tagged, are touched: an exception title becomes Allowed (state new), any other title the
+    that an earlier pass tagged, are touched: an exception title becomes Unclear (state new, since the page only says the group may sponsor), any other title the
     policy's default (OPT Only -> opt_only). Returns the count changed."""
     policies = sponsor_policies() if policies is None else policies
     by_name = {n: p for p in policies for n in p["names"]}
@@ -6238,7 +6238,7 @@ def _apply_sponsor_policies(queue, policies=None):
             continue
         x = policy_exception_group(p, e["role"])
         if x:
-            new_status, new_ev = "Allowed", f"[{policy_label(p, x)}] {p['source']}"
+            new_status, new_ev = "Unclear", f"[{policy_label(p, x)}] {p['source']}"
         elif p["default"]:
             new_status, new_ev = p["default"], default_tag + p["source"]
         else:
@@ -7994,7 +7994,7 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
         if e.get("sponsorship_status") == "OPT Only":
             _ev = html.escape(e.get("sponsorship_evidence") or "")
             role = f'<span class="optbadge" title="{_ev}">No H1B</span>' + role
-        if e.get("sponsorship_status") == "Allowed" and POLICY_TAG in (e.get("sponsorship_evidence") or "")[:200]:
+        if e.get("sponsorship_status") == "Unclear" and POLICY_TAG in (e.get("sponsorship_evidence") or "")[:200]:
             role = f'<span class="polexc" title="{html.escape(e["sponsorship_evidence"])}">H1B group exception</span>' + role
         if low:
             role = f'<span class="lowodds" title="{html.escape(low_odds_title(low))}">Low odds</span>' + role

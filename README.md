@@ -68,7 +68,7 @@ EY-Parthenon Quantitative Finance and Economics, and others).
 
 `data/sponsor_policies.json` holds each such policy per board: the default for postings
 that say nothing (`default_status`), and per exception group the title words that place
-a posting in it. Exception titles become **Allowed** with a green **H1B group exception**
+a posting in it. Exception titles become **Unclear** with a green **H1B group exception**
 tag (hover for the group); other silent postings take the default. A posting's own
 wording always wins, and every run re-checks open rows, so editing the file updates rows
 already in the queue. Only public policy text goes in this file: the repo is public.
