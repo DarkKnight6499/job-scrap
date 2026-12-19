@@ -8,6 +8,7 @@ WF = pathlib.Path(__file__).parent / ".github" / "workflows"
 def test_watchdog_checks_the_laptop_snapshot_branch():
     text = (WF / "watchdog.yml").read_text()
     assert "branches/workday-local" in text and '-ge 360' in text and "laptop loop stopped" in text
+    assert "job-scrap/_local/workday-loop only" in text  # the loop force-checks-out whatever folder it runs in
 
 
 def test_hirebase_skips_without_its_key():

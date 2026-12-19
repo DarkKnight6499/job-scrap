@@ -66,7 +66,7 @@ jobs:
             echo "::warning::the laptop loop (workday_local.py) has not published for $((age / 60)) hours"
             if [ -n "$NTFY_TOPIC" ] && [ $(( (age - 360) % 720 )) -lt 60 ]; then
               curl -s -H "Title: laptop loop stopped" -H "Priority: default" \
-                -d "workday_local.py has not published for $((age / 60)) hours, so big Workday boards are not being read. Start it on the laptop: pythonw workday_local.py" \
+                -d "workday_local.py has not published for $((age / 60)) hours, so big Workday boards are not being read. Start it on the laptop from the folder job-scrap/_local/workday-loop only (it discards uncommitted changes where it runs): pythonw workday_local.py" \
                 "https://ntfy.sh/$NTFY_TOPIC"
             fi
           fi
