@@ -30,7 +30,7 @@ jobs:
     steps:
       # main's newest commit, not the trigger's: a workflow_run or queued run starts from an older commit, misses the
       # read_at an overlapping run just pushed, reads again and then cannot push over it
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ github.ref == 'refs/heads/main' && 'main' || '' }}
 
@@ -48,7 +48,7 @@ jobs:
           PY
           cat "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: steps.due.outputs.go == 'true'
         with:
           python-version: "3.12"
