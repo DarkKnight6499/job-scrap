@@ -4545,6 +4545,9 @@ def rotation_split(companies, slot, per_run=WORKDAY_BIG_PER_RUN):
 
 
 LOCAL_WORKDAY_MAX_AGE_HOURS = 6  # an older laptop read is not used
+# Read by the laptop loop as well (workday_local.py), because the runner is refused on them: every iCIMS host answers
+# HTTP 504 and the Jibe sites fail from 2026-12-17, Rippling bot-checks the runner. merge_local_workday fills any board.
+LOCAL_EXTRA_ATS = ("icims", "jibe", "rippling")
 
 
 def write_skip_shards(directory, companies=None):
@@ -4927,6 +4930,10 @@ def describe(c, job):
     per-fetcher functions above). Lever/
     Ashby already carry the description from the list call."""
     ats = c["ats"]
+    if ats in LOCAL_EXTRA_ATS:
+        hit = _local_detail(f"{c['name']}:{job['id']}")
+        if hit:  # read from the laptop: the runner is refused on these hosts
+            return hit["text"], hit.get("posted", ""), hit.get("posted_source", "")
     if ats == "adp_rm":  # the list call carries the text, but only this endpoint has the posting date
         text, posted = _adp_rm_detail(c, job["id"])
         return job.get("desc") or strip_html(text), posted, "exact" if posted else ""
