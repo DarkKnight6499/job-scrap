@@ -58,6 +58,21 @@ in `data/not_covered_links.json`; refresh them with the careers-links workflow (
 `data/careers_links_trigger.txt` on a `claude/careers-links*` branch, or run it by hand). Locally:
 `python not_covered_page.py docs/not_covered.html`.
 
+## Employer-wide sponsorship policies
+
+Some employers publish a sponsorship policy that their postings never repeat. EY's
+[early careers guidance](https://www.ey.com/en_us/careers/early-careers-application-timelines-and-guidance)
+says most campus roles need US work authorization now and later without sponsorship,
+and lists the groups that may sponsor (Quantitative Advisory Services,
+EY-Parthenon Quantitative Finance and Economics, and others).
+
+`data/sponsor_policies.json` holds each such policy per board: the default for postings
+that say nothing (`default_status`), and per exception group the title words that place
+a posting in it. Exception titles become **Unclear** with a green **H1B group exception**
+tag (hover for the group); other silent postings take the default. A posting's own
+wording always wins, and every run re-checks open rows, so editing the file updates rows
+already in the queue. Only public policy text goes in this file: the repo is public.
+
 ## Low-odds companies
 
 `data/low_odds.json` lists companies where an application is unlikely to go
