@@ -4,7 +4,8 @@
 GitHub's runners are refused by Workday, iCIMS, Jibe and several career sites, so these checks are run here:
 
   1. loop       the laptop loop: is it running, when did it last publish, and did it read iCIMS, Jibe and Rippling
-                boards (PR 136)? Also reads up to 3 boards of each of those three types live, right now.
+                boards (PR 136)? Also reads up to 3 boards of each of those three types live, right now,
+                and the RECHECK boards (Aon), showing what a failing Jibe list URL answers.
   2. domains    probe_career_domains.py for the employers whose career sites may stand in for Workday (PR 33).
   3. req_text   probe_career_domains.py for the employers whose career pages carry the Workday requisition id only in
                 page text; confirms which page field holds it (docs/career_req_mapping.md, "Rule for the laptop probe").
@@ -48,6 +49,9 @@ REQ_TEXT_EMPLOYERS = ["Fidelity Investments", "Home Depot", "PwC", "Humana", "Ap
                       "Colliers", "Protiviti", "Wells Fargo", "Cushman & Wakefield"]
 EXTRA_ATS = ("icims", "jibe", "rippling")
 LIVE_SAMPLE = 3          # boards of each extra type read live in the loop step
+# Boards the runner reads with an unexplained error; the loop step reads each live and shows what its list URL answers.
+# Aon: its Jibe /api/jobs answered with something that is not JSON from 2026-12-19 ("Expecting value").
+RECHECK = ("Aon",)
 BOARDS_CHUNK = 40        # names per probe_boards.py call (Windows caps a command line at 8,191 characters)
 TAIL_LINES = 25          # lines of each step's output quoted in REPORT.md
 STEP_TIMEOUT = {"loop": 600, "domains": 1800, "req_text": 2400, "dates": 1800, "boards": 3600, "campus": 7200}
@@ -169,6 +173,48 @@ def live_sample(fetch=None, per_ats=LIVE_SAMPLE):
     return rows
 
 
+def raw_answer(url, opener=None, timeout=30):
+    """Status, final URL, content type and the first 300 characters of a GET, for a board whose answer will not parse."""
+    import urllib.error
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "job-scout/1.0", "Accept": "application/json"})
+    try:
+        with (opener.open if opener else urllib.request.urlopen)(req, timeout=timeout) as r:
+            body = r.read(300).decode("utf-8", "replace")
+            return f"HTTP {r.status} {r.geturl()} [{r.headers.get('Content-Type', '?')}] {body!r}"
+    except urllib.error.HTTPError as e:
+        return f"HTTP {e.code} {url} [{e.headers.get('Content-Type', '?') if e.headers else '?'}]"
+    except Exception as e:
+        return f"{type(e).__name__}: {e}"[:300]
+
+
+def recheck(fetch=None, answer=raw_answer):
+    """Reads each RECHECK board live; for a Jibe board that fails, also shows what its list URL answers."""
+    sys.path.insert(0, str(REPO))
+    if fetch is None:
+        import job_scout as js
+        js._load_title_terms(read_json(REPO / "data" / "config.json", {}))
+        fetch = js.fetch_company
+    rows = []
+    by_name = {c["name"]: c for c in config()}
+    for name in RECHECK:
+        c = by_name.get(name)
+        if not c:
+            rows.append(f"SKIP {name}: not in config")
+            continue
+        try:
+            _, jobs, complete, err = fetch(c)
+        except Exception as e:
+            jobs, complete, err = None, False, e
+        ok = jobs is not None and not err
+        rows.append(f"{'OK  ' if ok else 'FAIL'} {c.get('ats', '?'):8} {name}: jobs={None if jobs is None else len(jobs)}"
+                    f" complete={complete}{'' if ok else ' err=' + str(err)[:120]}")
+        if not ok and c.get("ats") == "jibe" and c.get("host"):
+            url = "https://" + c["host"] + "/api/jobs?page=1&limit=1"
+            rows.append(f"     list URL answers: {answer(url)}")
+    return rows
+
+
 def step_loop(log):
     s = loop_summary()
     lines = [f"loop running (lock held): {s['running']}",
@@ -180,6 +226,7 @@ def step_loop(log):
         lines.append(f"{a}: {v['boards']} boards in config; latest loop result {v['ok']} OK, {v['fail']} FAIL")
     lines += ["loop FAIL samples:"] + [f"  {x}" for x in s["extra_fail_samples"]]
     lines += ["live read now:"] + [f"  {x}" for x in live_sample()]
+    lines += ["boards to recheck:"] + [f"  {x}" for x in recheck()]
     with open(log, "a", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     write_json(OUT / "loop.json", s)
