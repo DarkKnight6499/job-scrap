@@ -28,7 +28,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # main's newest commit, not the trigger's: a workflow_run or queued run starts from an older commit, misses the
+      # read_at an overlapping run just pushed, reads again and then cannot push over it
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || '' }}
 
       - name: Skip when the last read was under a day ago
         id: due
@@ -68,7 +72,11 @@ jobs:
           git add data/hirebase_jobs.json data/hirebase_state.json 2>/dev/null || true
           if ! git diff --cached --quiet -- data/hirebase_jobs.json; then echo "merge=true" >> "$GITHUB_OUTPUT"; fi
           git commit -m "Hirebase job feed [skip ci]" || exit 0
-          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
+          # only this workflow writes these files: on a clash keep this run's newer read (-X theirs = the replayed commit)
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs -q; then git push && exit 0; else git rebase --abort 2>/dev/null || true; fi
+            sleep 10
+          done
           exit 1
 
       - name: Merge the new rows into the queue now

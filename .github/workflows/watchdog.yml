@@ -6,7 +6,7 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  actions: read
+  actions: write  # starts a job-scout run when the hourly trigger missed one
   contents: read
 
 jobs:
@@ -14,6 +14,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Start a job-scout run when none has started for 75 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # job-scout has no GitHub cron (scout.yml); this covers a missed or broken Cloudflare trigger
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/scout.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at')
+          if [ -z "$last" ] || [ "$last" = "null" ]; then age=9999; else age=$(( ( $(date +%s) - $(date -d "$last" +%s) ) / 60 )); fi
+          echo "minutes since the last job-scout run started: $age"
+          if [ "$age" -ge 75 ]; then
+            gh workflow run scout.yml --repo "$GITHUB_REPOSITORY" --ref main
+            echo "::warning::no job-scout run for $age minutes, started one"
+          fi
+
       - name: Alert when job-scout runs keep failing or timing out
         env:
           GH_TOKEN: ${{ github.token }}
