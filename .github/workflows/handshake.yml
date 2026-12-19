@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Skip when the last read was under 4 hours ago
         id: due
@@ -48,7 +48,7 @@ jobs:
           PY
           cat "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: steps.due.outputs.go == 'true'
         with:
           python-version: "3.12"
@@ -64,7 +64,7 @@ jobs:
           echo "page errors: $(grep -c '^!' handshake_errors.log || true)" | tee -a handshake.log
           grep -E "^(sitemap|read|sponsors seen|catch-up)" handshake.log >> "$GITHUB_STEP_SUMMARY" || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always() && steps.due.outputs.go == 'true'
         with:
           name: handshake-log
