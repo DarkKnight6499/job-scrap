@@ -1,18 +1,8 @@
-"""Future and non-ISO posted dates are healed, and rows of incomplete boards unseen for weeks are asked about."""
+"""Rows of incomplete boards unseen for weeks are asked about."""
 import urllib.error
 from datetime import date
 
 import job_scout as js
-
-
-def test_future_and_text_dates_are_healed():
-    future = dict(id="Deloitte:378273", posted="2027-02-23", posted_source="exact", first_seen="2026-12-10")
-    text = dict(id="PenFed Credit Union:11685", posted="Nov 07, 20", posted_source="exact", first_seen="2026-11-08")
-    fine = dict(id="X:1", posted="2026-12-18", posted_source="exact", first_seen="2026-12-18")
-    assert js.heal_posted(future, "2026-12-19") == 1 and future["posted"] == "" and future["posted_source"] == ""
-    assert future["posted_dropped"] == "2027-02-23"
-    assert js.heal_posted(text, "2026-12-19") == 1 and text["posted"] == "2026-11-07"
-    assert js.heal_posted(fine, "2026-12-19") == 0 and fine["posted"] == "2026-12-18"
 
 
 def _row(i, seen):

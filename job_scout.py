@@ -6534,30 +6534,11 @@ def cmd_init():
           f"it is deliberately not stored in config.json since this repo is public.")
 
 
-def heal_posted(e, today=None):
-    """A stored posted value the page can sort: non-ISO text ('Nov 19, 20' at PenFed) becomes ISO, and a date after
-    today (a start or closing date, such as Deloitte's 2027-02-23) is dropped, since it sat above every real row of the
-    newest-first page. Returns 1 when the row changed."""
-    today = today or date.today().isoformat()
-    posted = e.get("posted")
-    if not posted:
-        return 0
-    fixed = posted if re.match(r"^\d{4}-\d{2}-\d{2}$", posted) else iso_date(posted, (e.get("first_seen") or "")[:4])
-    if fixed > today:
-        e["posted_dropped"] = posted  # kept so the change can be traced
-        fixed = ""
-    if fixed == posted:
-        return 0
-    e["posted"] = fixed
-    if not fixed:
-        e["posted_source"] = ""
-    return 1
-
-
 def cmd_queue(args):
     q = load_json(HOME / "queue.json", [])
-    for e in q:  # heal stored non-ISO and future dates that sorted above today's rows
-        heal_posted(e)
+    for e in q:  # heal stored non-ISO dates (4 PenFed rows 'Nov 19, 20') that sorted above today's rows
+        if e.get("posted") and not re.match(r"^\d{4}-\d{2}-\d{2}$", e["posted"]):
+            e["posted"] = iso_date(e["posted"], (e.get("first_seen") or "")[:4])
     if not args.all:
         q = [e for e in q if e["state"] == "new" and not e.get("closed_on")]
     if args.days is not None:
@@ -8584,7 +8565,6 @@ def run(args):
         _drop_company_title_filtered(queue, cfg["companies"], counts)
         _drop_recall_filtered(queue, cfg.get("filters", {}), counts)
         _drop_title_filtered(queue, cfg.get("filters", {}), counts)
-        counts["dates_healed"] = sum(heal_posted(e) for e in queue)
         HOME.mkdir(parents=True, exist_ok=True)
         # queue first: a crash between the writes must never leave a job marked seen without its queue row
         atomic_json.write(str(HOME / "queue.json"), queue)
@@ -8995,8 +8975,6 @@ def _process_company(c, name, fresh, descriptions, first_run, jobs, complete, se
                 prior["closed_on"], prior["closed_reason"] = today, "reposted"
 
         posted = j.get("posted") or ""
-        if posted[:10] > today:  # a start or closing date, not when it was posted (Deloitte listed 2027-02-23)
-            posted, j["posted_source"] = "", ""
         # provenance for the date, surfaced on the tracker page so a date never looks more certain
         # than it is: every non-Workday ATS returns an exact native timestamp from its list call
         # (see the per-fetcher functions above), so a posted value there is always "exact". Workday
