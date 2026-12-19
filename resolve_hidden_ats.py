@@ -51,7 +51,20 @@ EXTRA_LINKS = {
     "neogov": r"governmentjobs\.com/careers/([A-Za-z0-9_-]+)",
     "jazzhr": r"([a-z0-9-]+\.applytojob\.com)",
     "successfactors": r"rmkcdn\.successfactors\.com",
+    # added 2026-12-19: boards found by hand on custom sites that this list did not know
+    "csod": r"([a-z0-9-]+)\.csod\.com/ux/ats/careersite/(\d+)",
+    "tal": r"([a-z0-9-]+\.tal\.net)/vx/[^\"'\s]*?/candidate/(?:jobboard/vacancy|so/pm/\d+/pl)/(\d+)",
+    "oracle": r"([a-z0-9-]+\.fa\.[a-z0-9-]+\.oraclecloud\.com)/hcmUI/CandidateExperience/[a-z]{2}(?:-[A-Z]{2})?/sites/([A-Za-z0-9_]+)",
+    "paycor": r"recruitingbypaycor\.com/career/[A-Za-z]+\.action\?clientId=([0-9a-f]{32})",
+    "paycom": r"paycomonline\.net/v4/ats/web\.php/(?:portal|jobs)/([0-9A-Fa-f]{32})",
+    "appone": r"appone\.com/[^\"'\s]*?[?&]SearchScreenID=(\d+)",
+    "hiringthing": r"([a-z0-9-]+\.hiringthing\.com)",
+    "rippling": r"ats\.rippling\.com/([a-z0-9-]+)/jobs",
+    "pinpoint": r"([a-z0-9-]+)\.pinpointhq\.com",
+    "recruitee": r"([a-z0-9-]+)\.recruitee\.com",
+    "teamtailor": r"([a-z0-9-]+\.teamtailor\.com)",
 }
+SKIP_SLUGS = {"www", "app", "api", "static", "assets", "cdn", "careers", "jobs"}
 OPENINGS_TEXT = re.compile(r"open(?:ings|\s+positions|\s+roles)|current\s+(?:openings|opportunities|jobs|vacancies)|"
                            r"(?:view|see|search|browse|explore|find)\s+(?:all\s+|our\s+)?(?:jobs|openings|opportunities|positions|roles|careers)|"
                            r"job\s+(?:openings|opportunities|search|board|postings)|apply\s+(?:now|today|online)|career\s+opportunities", re.I)
@@ -126,6 +139,22 @@ def from_page(page_url, page):
                 out.append({"ats": ats, "host": m.group(1)})
             elif ats == "successfactors" and host:
                 out.append({"ats": ats, "host": host, "locale": "en_US"})
+            elif ats == "csod":
+                out.append({"ats": ats, "corp": m.group(1), "site": int(m.group(2))})
+            elif ats == "tal":
+                out.append({"ats": ats, "host": m.group(1), "vacancies": [int(m.group(2))]})
+            elif ats == "oracle":
+                out.append({"ats": ats, "host": m.group(1), "site": m.group(2)})
+            elif ats == "paycor":
+                out.append({"ats": ats, "client_id": m.group(1)})
+            elif ats in ("paycom", "appone"):
+                out.append({"ats": ats, "portal": m.group(1).lower()})
+            elif ats in ("hiringthing", "teamtailor"):
+                if m.group(1).split(".")[0] not in SKIP_SLUGS:
+                    out.append({"ats": ats, "host": m.group(1)})
+            elif ats in ("rippling", "pinpoint", "recruitee"):
+                if m.group(1) not in SKIP_SLUGS:
+                    out.append({"ats": ats, "slug": m.group(1)})
     seen, uniq = set(), []
     for c in out:
         k = json.dumps(c, sort_keys=True)
