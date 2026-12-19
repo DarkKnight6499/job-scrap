@@ -73,6 +73,25 @@ tag (hover for the group); other silent postings take the default. A posting's o
 wording always wins, and every run re-checks open rows, so editing the file updates rows
 already in the queue. Only public policy text goes in this file: the repo is public.
 
+## Campus boards on Workday (laptop)
+
+Many banks and insurers post campus and early-careers roles on a second Workday site
+under the same tenant (`Campus`, `EarlyCareers`, `MUFG-EarlyCareers`, ...). GitHub
+runners can't test Workday (Cloudflare), so `campus_probe_local.py` runs on the laptop:
+for each finance employer on Workday in `config.json` it tries the usual campus site
+names, at 1 request a second, and writes `campus_probe_report.md` (sites that answer
+with jobs, and how many of their titles pass the filters).
+
+```
+py -3 -X utf8 campus_probe_local.py            # report only (about 2 hours; stop and rerun to resume)
+py -3 -X utf8 campus_probe_local.py --apply    # also add hits as "<Company> Campus" on a pushed branch
+```
+
+`--apply` works in a separate git worktree on `origin/main`, so the working copy and the
+Workday loop are untouched; it adds only sites with at least one matching title,
+validates the config and pushes `campus-boards-<date>` for a PR. `--names "TD Bank"`
+probes named employers, `--all` every Workday employer, `--max N` a batch.
+
 ## Low-odds companies
 
 `data/low_odds.json` lists companies where an application is unlikely to go
