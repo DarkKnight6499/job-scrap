@@ -5630,6 +5630,17 @@ _ENTRY_ONLY_REFUSAL_RE = re.compile(r"does not intend to hire entry[\s-]*level c
 _ABOVE_ENTRY_TITLE_RE = re.compile(r"\b(?:senior|sr|experienced|manager|director|supervisor|lead|principal)\b", re.I)
 
 
+# PwC H-1B lottery policy (pwc.com/us/en/careers/H-1B_lottery_policy.html, read 2026-12-19): no hire of anyone needing
+# H-1B sponsorship now or later, except listed groups. The language-network, JD/LLM and intern exceptions are left out.
+_PWC_REFUSAL_RE = re.compile(r"PwC does not intend to hire experienced or entry[\s-]*level job seekers who will need", re.I)
+_PWC_CLAUSE_CHARS = 400  # the refusal sentence and its "except as set forth" link; role-specific lines sit outside it
+_PWC_EXCEPTION_TITLE_RE = re.compile(
+    r"\bcyber\b|risk (?:&|and) reg|strategy\s?&|financial analytics|\bFAD\b|diligence analytics|tech(?:nology)? (?:and|&) data|"
+    r"\bDDV\b|digital products?\b|commercial technology|app(?:lication)?s? (?:&|and) emerging|cloud computing|"
+    r"licens\w+ management|contract compliance|risk architect|financial engineering|insurance structured finance|"
+    r"products? (?:&|and) technology|PwC intelligence|insights factory", re.I)
+
+
 def classify_sponsorship(text, title=None):
     """Blocked on language that rules out OPT too (citizenship, clearance, permanent authorization, OPT
     exclusion), "OPT Only" on plain no-sponsorship language, "Allowed" on an explicit offer of sponsorship
@@ -5641,6 +5652,14 @@ def classify_sponsorship(text, title=None):
     def evidence(m):
         s, e = max(0, m.start() - 50), min(len(text), m.end() + 50)
         return "..." + text[s:e].strip() + "..."
+    pwc = _PWC_REFUSAL_RE.search(text)
+    if pwc and title is not None:
+        if not _PWC_EXCEPTION_TITLE_RE.search(title):
+            return "Blocked", "[PwC H-1B policy] " + evidence(pwc)
+        end = min(len(text), pwc.start() + _PWC_CLAUSE_CHARS)
+        rest = text[:pwc.start()] + " " * (end - pwc.start()) + text[end:]
+        status, found = classify_sponsorship(rest, title)  # a role's own "Sponsorship? No" still counts
+        return (status, found) if status != "Unclear" else ("Unclear", "[PwC exception group] " + evidence(pwc))
     entry_only = _ENTRY_ONLY_REFUSAL_RE.search(text)
     if entry_only and (title is None or _ABOVE_ENTRY_TITLE_RE.search(title)):
         rest = text[:entry_only.start()] + " " * (entry_only.end() - entry_only.start()) + text[entry_only.end():]
@@ -5680,6 +5699,21 @@ def classify_sponsorship(text, title=None):
                 continue  # "no immigration support is available", "Sponsorship available: No"
             return "Allowed", evidence(m)
     return "Unclear", "No sponsorship language in the description."
+
+
+def heal_pwc(e):
+    """Applies the PwC policy rule to a stored row from its saved evidence (no fetch). Returns 1 when the row changed.
+    Dismissed and applied rows keep their state."""
+    found = e.get("sponsorship_evidence") or ""
+    if e.get("sponsorship_status") not in ("OPT Only", "Unclear") or found.startswith("[PwC") or not _PWC_REFUSAL_RE.search(found):
+        return 0
+    status, evidence = classify_sponsorship(found, e.get("role") or "")
+    if (status, evidence) == (e.get("sponsorship_status"), found):
+        return 0
+    e["sponsorship_status"], e["sponsorship_evidence"] = status, evidence
+    if e.get("state") in ("new", "opt_only", "auto_blocked"):
+        e["state"] = {"Blocked": "auto_blocked", "OPT Only": "opt_only"}.get(status, "new")
+    return 1
 
 
 _EXPERIENCE_YEARS_RE = re.compile(
@@ -8558,6 +8592,7 @@ def run(args):
         _drop_company_title_filtered(queue, cfg["companies"], counts)
         _drop_recall_filtered(queue, cfg.get("filters", {}), counts)
         _drop_title_filtered(queue, cfg.get("filters", {}), counts)
+        counts["pwc_reclassified"] = sum(heal_pwc(e) for e in queue)
         HOME.mkdir(parents=True, exist_ok=True)
         # queue first: a crash between the writes must never leave a job marked seen without its queue row
         atomic_json.write(str(HOME / "queue.json"), queue)
