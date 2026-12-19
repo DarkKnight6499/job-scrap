@@ -1,4 +1,6 @@
 name: job-scout
+# Merge-only runs are named apart so the watchdog does not count them as a board read.
+run-name: ${{ inputs.local_only && 'job-scout merge only' || 'job-scout' }}
 
 # Started every hour at :07 by the Cloudflare cron trigger (worker-trigger/), and by the feeds' merge-only dispatches.
 # No GitHub cron: it fired late on top of the hourly dispatch (4 times on Dec 18-19), adding a full run or replacing the

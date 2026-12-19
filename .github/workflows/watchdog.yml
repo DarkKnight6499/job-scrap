@@ -19,7 +19,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # job-scout has no GitHub cron (scout.yml); this covers a missed or broken Cloudflare trigger
-          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/scout.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at')
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/scout.yml/runs?per_page=100" --jq '[.workflow_runs[] | select(.display_title != "job-scout merge only")][0].created_at')
           if [ -z "$last" ] || [ "$last" = "null" ]; then age=9999; else age=$(( ( $(date +%s) - $(date -d "$last" +%s) ) / 60 )); fi
           echo "minutes since the last job-scout run started: $age"
           if [ "$age" -ge 75 ]; then
