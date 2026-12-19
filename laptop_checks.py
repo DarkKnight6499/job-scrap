@@ -255,7 +255,7 @@ def push_report(day):
         dest = wt / "laptop_report"
         dest.mkdir(exist_ok=True)
         for p in OUT.iterdir():
-            if p.is_file() and p.name != "state.json":
+            if p.is_file() and p.name not in ("state.json", ".gitignore"):
                 shutil.copy2(p, dest / p.name)
         for name in ("campus_probe_report.md", "campus_probe_report.json"):
             if (REPO / name).exists():
@@ -279,6 +279,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     OUT.mkdir(exist_ok=True)
+    (OUT / ".gitignore").write_text("*\n", encoding="utf-8")  # the report stays out of commits unless --push
     day = date.today().isoformat()
     state = read_json(STATE, {})
     if args.fresh or state.get("day") != day:

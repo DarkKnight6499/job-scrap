@@ -80,7 +80,7 @@ def test_a_second_run_the_same_day_skips_finished_steps_and_fresh_reruns_them(tm
     state = json.loads((out / "state.json").read_text())["steps"]
     assert state["loop"]["status"] == "done" and state["domains"]["status"] == "done"
     assert state["dates"]["status"].startswith("finished with errors") and state["campus"]["status"].startswith("skipped")
-    assert "fine" in (out / "domains.log").read_text()
+    assert "fine" in (out / "domains.log").read_text() and (out / ".gitignore").read_text() == "*\n"
     report = (out / "REPORT.md").read_text()
     assert "## Domains (domains): done" in report and "## Dates (dates): finished with errors" in report
     ran.clear()
@@ -110,9 +110,11 @@ def test_push_commits_the_report_on_its_own_branch_without_touching_the_checkout
     (repo / "laptop_report").mkdir()
     (repo / "laptop_report" / "REPORT.md").write_text("# report")
     (repo / "laptop_report" / "state.json").write_text("{}")
+    (repo / "laptop_report" / ".gitignore").write_text("*\n")
     assert lc.push_report("2026-12-19") == "laptop-report-2026-12-19"
     files = git("ls-tree", "-r", "--name-only", "laptop-report-2026-12-19", cwd=origin).splitlines()
     assert "laptop_report/REPORT.md" in files and "laptop_report/state.json" not in files
+    assert "laptop_report/.gitignore" not in files
     assert git("rev-parse", "--abbrev-ref", "HEAD", cwd=repo) == "work"
     assert (repo / "local.txt").read_text() == "uncommitted work"
     assert not Path(git("worktree", "list", cwd=repo).splitlines()[-1].split()[0]).name.startswith("wt")
