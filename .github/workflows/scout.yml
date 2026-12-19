@@ -1,8 +1,9 @@
 name: job-scout
 
+# Started every hour at :07 by the Cloudflare cron trigger (worker-trigger/), and by the feeds' merge-only dispatches.
+# No GitHub cron: it fired late on top of the hourly dispatch (4 times on Dec 18-19), adding a full run or replacing the
+# one waiting in the concurrency queue. scout-watchdog starts a run when none has started for 75 minutes.
 on:
-  schedule:
-    - cron: "37 * * * *"
   workflow_dispatch:
     inputs:
       local_only:

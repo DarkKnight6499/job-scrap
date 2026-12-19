@@ -7,8 +7,8 @@ name: handshake
 on:
   schedule:
     - cron: "17 */4 * * *"  # every 4 hours; a run reads only the jobs listed since the last one
-  # GitHub has not fired the cron above once since it was added (Dec 12-13), while job-scout runs every hour. So each
-  # finished job-scout run also starts this one, and the first step stops it when the last read was under 4 hours ago.
+  # GitHub fires the cron above only now and then, so each finished job-scout run also starts this one. The first
+  # step stops a cron or job-scout start when the last read was under 4 hours ago; only a manual run always reads.
   workflow_run:
     workflows: [job-scout]
     types: [completed]
@@ -31,12 +31,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
+      # main's newest commit, not the trigger's: a workflow_run or queued run starts from an older commit, misses the
+      # read_at an overlapping run just pushed, reads again and then cannot push over it
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || '' }}
 
       - name: Skip when the last read was under 4 hours ago
         id: due
         run: |
-          if [ "${{ github.event_name }}" != "workflow_run" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
           import calendar, json, time
           try:
@@ -85,7 +89,12 @@ jobs:
           fi
           if ! git diff --cached --quiet -- data/handshake_jobs.json; then echo "merge=true" >> "$GITHUB_OUTPUT"; fi
           git commit -m "$msg" || exit 0
-          for i in 1 2 3; do git pull --rebase --autostash -q && git push && exit 0; sleep 10; done
+          # Only this workflow writes these files, so a clash means an overlapping run pushed first: keep this run's
+          # newer read (-X theirs is the commit being replayed, ours). A failed pull leaves no half-done rebase behind.
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs --autostash -q; then git push && exit 0; else git rebase --abort 2>/dev/null || true; fi
+            sleep 10
+          done
           exit 1
 
       - name: Merge the new rows into the queue now
