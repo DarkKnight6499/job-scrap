@@ -40,3 +40,11 @@ def test_every_title_also_is_a_list_of_strings():
     for c in CFG["companies"]:
         if "title_also" in c:
             assert isinstance(c["title_also"], list) and all(isinstance(t, str) and t.strip() for t in c["title_also"]), c["name"]
+
+
+def test_a_recalled_group_code_row_survives_the_recall_cleanup():
+    row = dict(company="EY", role="USA - Consulting - FSO QAS - MLR - Staff - S/F 2027", state="new", origin="recall",
+               first_seen="2026-12-19", source="job-scout")
+    q = [dict(row), dict(row, company="Other")]
+    js._drop_recall_filtered(q, F, {}, CFG["companies"])
+    assert [r["company"] for r in q] == ["EY"]

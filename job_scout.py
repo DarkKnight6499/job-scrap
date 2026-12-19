@@ -4964,6 +4964,7 @@ def _rescue_multi_site(c, jobs, hits, filters):
     response and re-run matches() per site (one acceptable site is enough). Returns the rescued jobs (location replaced)."""
     if c.get("ats") != "workday":
         return []
+    filters = company_filters(c, filters)
     in_hits = {j["id"] for j in hits}
     title_only = dict(filters, locations_include=[], locations_exclude=[])
     cand = [j for j in jobs if j["id"] not in in_hits and _MULTI_LOC_RE.match((j.get("location") or "").split(" (")[0])
@@ -8769,7 +8770,7 @@ def run(args):
         _write_tombstones(counts.get("pruned_ids", []), "pruned")
         _drop_location_filtered(queue, cfg.get("filters", {}), counts)
         _drop_company_title_filtered(queue, cfg["companies"], counts)
-        _drop_recall_filtered(queue, cfg.get("filters", {}), counts)
+        _drop_recall_filtered(queue, cfg.get("filters", {}), counts, cfg["companies"])
         _drop_title_filtered(queue, cfg.get("filters", {}), counts, cfg["companies"])
         counts["pwc_reclassified"] = sum(heal_pwc(e) for e in queue)
         HOME.mkdir(parents=True, exist_ok=True)
@@ -9090,12 +9091,14 @@ def _drop_location_filtered(queue, filters, counts):
 RECALL_CLEAN_SINCE = "2026-12-12"  # older rows were already in front of the reader, so they stay
 
 
-def _drop_recall_filtered(queue, filters, counts):
+def _drop_recall_filtered(queue, filters, counts, companies=()):
     """Removes still-new recalled rows that a newer exclude term rejects. A recall pulls back old roles in bulk, so
     the excludes added after seeing them must clean them too. Titles only; location has its own pass."""
     titles = dict(filters, locations_include=[], locations_exclude=[])
+    by_name = {c["name"]: c for c in companies if c.get("title_also")}  # without this a recalled group-code title is dropped
     keep = [e for e in queue if e.get("state") != "new" or e.get("origin") != "recall"
-            or e.get("first_seen", "") < RECALL_CLEAN_SINCE or matches({"title": e.get("role", ""), "location": "", "link": ""}, titles)]
+            or e.get("first_seen", "") < RECALL_CLEAN_SINCE
+            or matches({"title": e.get("role", ""), "location": "", "link": ""}, company_filters(by_name.get(e.get("company")), titles))]
     counts["recall_dropped"] = len(queue) - len(keep)
     queue[:] = keep
 
