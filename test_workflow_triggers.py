@@ -22,6 +22,13 @@ def test_job_scout_has_no_github_cron_and_the_watchdog_starts_a_missed_run():
     assert "gh workflow run scout.yml" in text and '-ge 75' in text
 
 
+def test_watchdog_ignores_merge_only_runs():
+    _, _, scout = _load("scout.yml")
+    assert "inputs.local_only && 'job-scout merge only'" in scout["run-name"]
+    text, _, _ = _load("watchdog.yml")
+    assert 'select(.display_title != "job-scout merge only")' in text
+
+
 def test_feeds_check_out_main_and_only_a_manual_run_skips_the_due_check():
     for name in ("handshake.yml", "recruiters.yml", "hirebase.yml"):
         text, on, data = _load(name)

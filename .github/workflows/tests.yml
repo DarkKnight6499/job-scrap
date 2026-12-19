@@ -1,0 +1,35 @@
+name: tests
+
+# The whole offline test suite and the config check on every pull request, so a change is tested before it is merged.
+# The hourly job-scout run tests only a short list (scout.yml, validate step) to stay fast. No secrets and no network:
+# every test reads fixtures or monkeypatches the HTTP layer.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install test tools
+        run: python -m pip install pytest pyyaml
+
+      - name: Validate company config
+        run: python validate_config.py
+
+      - name: Run the whole test suite
+        run: python -m pytest -q

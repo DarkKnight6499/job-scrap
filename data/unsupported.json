@@ -6,6 +6,24 @@
    "reason": "Akamai blocks the group job list (403 to scripts). The applicant system bwelcome.hr.bnpparibas serves single jobs but has no list, job sitemap or open search; about 60 US roles exist but finding them means probing about 9000 job ids per run"
   },
   {
+   "name": "xAI",
+   "reason": "Greenhouse board API (slug xai) answered HTTP 404 on every run since 2026-12-01; search results still show job-boards.greenhouse.io/xai job pages, so check the board by hand and re-add it if it reads",
+   "url": "https://job-boards.greenhouse.io/xai"
+  },
+  {
+   "name": "DriveWealth",
+   "reason": "Greenhouse board API (slug drivewealth) answered HTTP 404 on every run since 2026-12-11; check its careers page by hand and re-add the board if it reads",
+   "url": "https://drivewealth.com/careers/"
+  },
+  {
+   "name": "Payabli",
+   "reason": "Ashby board (slug payabli) answered HTTP 404 on every run since 2026-12-10; its openings now show on Welcome to the Jungle and Built In"
+  },
+  {
+   "name": "DZ Bank",
+   "reason": "Its job search answered HTTP 403 to the scout on every run since 2026-11-18; check its careers site by hand"
+  },
+  {
    "name": "Citadel",
    "reason": "Cloudflare Turnstile challenge on citadel.com, also in a real browser; no public ATS board found (Greenhouse, Lever, Ashby and The Muse have none)"
   },
@@ -7932,6 +7950,14 @@
    "name": "QTS Data Centers",
    "reason": "Phenom career site; the scout needs the site's refNum and pageId, which could not be read from a scripted session (LinkedIn alert, 2026-12-17)",
    "url": "https://careers.qtsdatacenters.com/us/search-results"
+  },
+  {
+   "name": "Long Ridge Partners",
+   "reason": "Finance recruiter with no public job board of its own (its Factorial careers page returns 404); roles appear on LinkedIn and job aggregators only (checked 2026-12-18). Not the same firm as Long Ridge Equity Partners."
+  },
+  {
+   "name": "Meta",
+   "reason": "Posts on its own careers site (metacareers.com), which loads openings by script; no adapter reads it. Seen: Treasury Manager, Capital & Performance, Menlo Park (checked 2026-12-19)"
   }
  ]
 }

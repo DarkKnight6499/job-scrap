@@ -19,6 +19,7 @@ import atomic_json
 
 ROOT = Path(__file__).resolve().parent
 UNREAD_DAYS = 3  # a board with no error-free read this long is listed with its age
+EMPTY_DAYS = 7  # a board that has returned no posting at all for this long is listed with its age: likely moved
 WORKDAY_FRESH_HOURS = 6  # job_scout.LOCAL_WORKDAY_MAX_AGE_HOURS: a complete Workday read this recent counts as covered
 LOCAL_FILL_FILE = "workday_local.json"  # job_scout.merge_local_workday writes the laptop's fills here, beside the shards
 
@@ -65,7 +66,7 @@ def parse_scout_log(text):
 
 def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
                   scout_log=None, stale_hours=24, input_errors=(), run_id=None,
-                  alert_max_attempts=3, workday=None, laptop_failures=None):
+                  alert_max_attempts=3, workday=None, laptop_failures=None, freshness=None):
     """Summarize one run without mutating inputs or guessing unavailable facts.
 
     fetched_ok means a well-formed, error-free response, including empty and
@@ -164,6 +165,19 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
     unread = sorted((_timestamp(last_fetch_ok[name]), name) for name in names if last_fetch_ok[name] is not None
                     and _timestamp(last_fetch_ok[name]) <= now - timedelta(days=UNREAD_DAYS))
     unread_days = [f"{name} ({(now - read).days} days)" for read, name in unread]  # longest unread first
+    # data/board_freshness.json "changed" is the day the board's posting set last changed, so for an empty board it is
+    # the day it went empty (or was first read empty)
+    empty_long = []
+    for name in zero:
+        rec = (freshness or {}).get(name) or {}
+        try:
+            went = datetime.fromisoformat(rec["changed"]).replace(tzinfo=timezone.utc)
+        except (KeyError, TypeError, ValueError):
+            continue
+        if rec.get("n") == 0 and (now - went).days >= EMPTY_DAYS:
+            empty_long.append(((now - went).days, name))
+    empty_days = [f"{name} ({days} days)" for days, name in sorted(empty_long, key=lambda x: (-x[0], x[1]))]
+    never_seeded = sorted(name for name in names if name not in state)
     workday_names = sorted(set(workday or ()) & set(names))
     fresh_cut = now - timedelta(hours=WORKDAY_FRESH_HOURS)
     uncovered = sorted(((_timestamp(last_success[n]) or datetime.min.replace(tzinfo=timezone.utc)), n)
@@ -199,6 +213,7 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
         "no_fetch_lately": len(fetch_stale) + len(fetch_unknown), "fetch_history_unknown": len(fetch_unknown),
         "companies_without_seeded_state": sum(name not in state for name in names),
         "unread_for_days": len(unread_days),
+        "empty_for_days": len(empty_days),
         "workday_boards": len(workday_names),
         "workday_complete_recently": len(workday_names) - len(uncovered) if workday is not None else None,
     }
@@ -209,6 +224,7 @@ def build_summary(queue, state, fetched, *, now, companies=None, previous=None,
         "companies": {"missing": missing, "failed": failed, "incomplete": incomplete,
                       "zero_results": zero, "stale_success": stale, "unknown_success": unknown,
                       "stale_fetch": fetch_stale, "unknown_fetch": fetch_unknown, "unread_days": unread_days,
+                      "empty_days": empty_days, "never_seeded": never_seeded,
                       "workday_not_recent": workday_uncovered},
         "description_failures": observed["description_failures"],
         "input_errors": sorted(set(errors)), "last_success": last_success,
@@ -258,6 +274,7 @@ def render_markdown(summary, limit=20):
         ("No successful fetch of any kind lately (the real stale list)", "no_fetch_lately"),
         ("Fetch history unknown", "fetch_history_unknown"),
         (f"Not read for {UNREAD_DAYS} days or more", "unread_for_days"),
+        (f"No postings for {EMPTY_DAYS} days or more (board likely moved)", "empty_for_days"),
         ("Workday boards", "workday_boards"),
         (f"Workday boards with a complete read in the last {WORKDAY_FRESH_HOURS} hours (hosted or laptop)",
          "workday_complete_recently"),
@@ -272,6 +289,9 @@ def render_markdown(summary, limit=20):
                   "Descriptions omitted from a bulk listing are unknown, not failed. Observed missing descriptions count distinct company/title pairs from explicit empty descriptions and logged detail failures. Queue description_status flags report unresolved failures when present; legacy rows have unknown status. Description bodies are not stored.", "",
                   f"Freshness window: {summary['stale_hours']} hours. Legacy state IDs and queue sighting dates do not prove a successful complete fetch. Unknown history is shown separately. Closed/reopened counters come from the final scout log, not daily date fields."])
     groups = [(f"Not read for {UNREAD_DAYS} days or more, longest first", summary["companies"]["unread_days"]),
+              (f"No postings for {EMPTY_DAYS} days or more, longest first (check the careers site)",
+               summary["companies"].get("empty_days", [])),
+              ("Never returned a posting (no seen state yet)", summary["companies"].get("never_seeded", [])),
               (f"Workday boards with no complete read in the last {WORKDAY_FRESH_HOURS} hours, oldest first",
                summary["companies"].get("workday_not_recent", [])),
               ("Missing fetches", summary["companies"]["missing"]),
@@ -308,6 +328,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--queue", type=Path, default=ROOT / "data/queue.json")
     parser.add_argument("--state", type=Path, default=ROOT / "data/state.json")
+    parser.add_argument("--freshness", type=Path, default=ROOT / "data/board_freshness.json")
     parser.add_argument("--config", type=Path, default=ROOT / "data/config.json")
     parser.add_argument("--shards", type=Path, required=True)
     parser.add_argument("--scout-log", type=Path)
@@ -367,7 +388,8 @@ def main(argv=None):
     summary = build_summary(queue, state, fetched, now=datetime.now(timezone.utc),
                             companies=companies, previous=previous, scout_log=log,
                             stale_hours=args.stale_hours, input_errors=errors, run_id=args.run_id,
-                            workday=workday, laptop_failures=laptop_failures)
+                            workday=workday, laptop_failures=laptop_failures,
+                            freshness=read(args.freshness, {}, optional=True))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     atomic_json.write(str(args.output), summary)
     markdown = render_markdown(summary)

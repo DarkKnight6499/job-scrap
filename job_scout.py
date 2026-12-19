@@ -368,6 +368,38 @@ def _challenge_key(url):
 def clear_challenged():
     """The laptop loop runs for hours, so each board visit asks again."""
     _CHALLENGED.clear()
+    _GATEWAY_FAILED.clear()
+
+
+# iCIMS answered every GitHub runner request with HTTP 504 from 2026-12-17 (133 boards), and its Jibe career sites failed
+# the same day. Each board spent its 4 retries with backoff, which pushed 15 of 20 shards to the time budget and failed
+# about 26 other boards a run. A family whose requests keep ending in gateway errors is skipped for the rest of the run
+# once GATEWAY_BREAK_BOARDS of its hosts have failed; the first failure already drops the retries for that family.
+GATEWAY_CODES = (502, 503, 504, 522, 524)
+GATEWAY_FAMILY_ATS = frozenset({"icims", "jibe"})  # ATS types whose hosts sit behind one vendor's front end
+GATEWAY_BREAK_BOARDS = 2
+GATEWAY_SKIPPED = "gateway errors on {n} of this vendor's boards, skipped for this run"
+_GATEWAY_FAILED = {}  # family -> set of hosts whose request ended in a gateway error or timeout after its retries
+_FETCH_CTX = threading.local()  # .ats of the board this thread is fetching
+
+
+def _gateway_family(url):
+    """'icims' for any *.icims.com host, else the ATS of the board this thread is fetching when it is one of
+    GATEWAY_FAMILY_ATS (Jibe sites run on each employer's own domain); None otherwise."""
+    host = urllib.parse.urlsplit(url).netloc.lower()
+    if host == "icims.com" or host.endswith(".icims.com"):
+        return "icims"
+    ats = getattr(_FETCH_CTX, "ats", None)
+    return ats if ats in GATEWAY_FAMILY_ATS else None
+
+
+def _note_gateway_failure(family, url):
+    if family:
+        _GATEWAY_FAILED.setdefault(family, set()).add(urllib.parse.urlsplit(url).netloc.lower())
+
+
+def _gateway_down(family):
+    return bool(family) and len(_GATEWAY_FAILED.get(family, ())) >= GATEWAY_BREAK_BOARDS
 
 
 def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
@@ -385,9 +417,13 @@ def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
         h.setdefault("Accept-Language", "en-US")  # bare "en" gets HTTP 500 from some tenants (Truist, Regions)
     req = urllib.request.Request(url, data=body, headers=h)
     key = _challenge_key(url)
-    for attempt in range(RETRY_429_MAX + 1):
+    family = _gateway_family(url)
+    retries = 0 if family in _GATEWAY_FAILED else RETRY_429_MAX  # one board's exhausted retries are enough proof
+    for attempt in range(retries + 1):
         if key in _CHALLENGED:  # same status as the challenge, so callers still read it as unread, never as gone
             raise urllib.error.HTTPError(url, _CHALLENGED[key], BOT_CHALLENGE, {}, None)
+        if _gateway_down(family):  # an error, never an empty board, so nothing is closed
+            raise urllib.error.HTTPError(url, 504, GATEWAY_SKIPPED.format(n=len(_GATEWAY_FAILED[family])), {}, None)
         if gate:
             gate.wait()
         try:
@@ -401,7 +437,9 @@ def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
                 if gate:
                     gate.pause(0)  # no wait; workday_local.py counts refusals here
                 raise
-            if e.code not in (429, 502, 503, 504) or attempt == RETRY_429_MAX:
+            if e.code in GATEWAY_CODES and attempt == retries:
+                _note_gateway_failure(family, url)
+            if e.code not in (429,) + GATEWAY_CODES or attempt == retries:
                 raise
             try:
                 delay = float(e.headers.get("Retry-After"))
@@ -411,10 +449,36 @@ def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
                 gate.pause(delay)  # every thread on this host family backs off, not just this one
             time.sleep(delay + random.random())
         except (urllib.error.URLError, ConnectionError, TimeoutError):
-            if attempt == RETRY_429_MAX:  # connection resets mid-pagination must not lose a whole deep fetch
+            if attempt == retries:  # connection resets mid-pagination must not lose a whole deep fetch
+                _note_gateway_failure(family, url)
                 raise
             time.sleep(2 ** (attempt + 1) + random.random())
     return payload if raw else json.loads(payload)
+
+
+def post_following(url, data, timeout=20, headers=None, hops=3):
+    """http() for a POST whose endpoint has moved: urllib follows 307/308 only for GET and raises them for a POST, so
+    the same body is sent again to the new https address (Natixis answered 308 from 2026-12-17)."""
+    for _ in range(hops):
+        try:
+            return http(url, data=data, timeout=timeout, headers=headers)
+        except urllib.error.HTTPError as e:
+            target = _post_redirect(url, data, e)
+            if not target:
+                raise
+            print(f"! POST to {url} moved ({e.code}) to {target}; update the board's config", file=sys.stderr)
+            url = target
+    return http(url, data=data, timeout=timeout, headers=headers)
+
+
+def _post_redirect(url, body, err):
+    """The https address a 307/308 answer to a POST points to, or None: urllib raises these instead of following them,
+    because only these two codes promise the same method and body at the new address."""
+    if body is None or err.code not in (307, 308) or not err.headers:
+        return None
+    loc = err.headers.get("Location")
+    target = urllib.parse.urljoin(url, loc) if loc else ""
+    return target if target.startswith("https://") and target != url else None
 
 
 _PAY_UNITS = {"year": "per year", "hour": "per hour", "month": "per month", "week": "per week"}
@@ -2514,19 +2578,38 @@ def _icims_description(job):
     return strip_html(data.get("description", "")), approx, "approx" if approx else ""
 
 
+_EIGHTFOLD_PCSX = set()  # hosts found on PCSX this run although their config has no "pcsx" flag
+
+
+def _is_pcsx(c):
+    return bool(c.get("pcsx")) or c.get("host") in _EIGHTFOLD_PCSX
+
+
 def _eightfold_page(c, term, start):
     q = urllib.parse.urlencode({"domain": c["domain"], "start": start, "num": 10, "query": term})
     if c.get("request_gap"):
         time.sleep(float(c["request_gap"]))  # spaces requests for hosts that 429 on bursts (Microsoft)
-    if c.get("pcsx"):  # PCSX tenants (Qualcomm) reject /api/apply/v2 with 403 "Not authorized for PCSX"
-        return http(f"https://{c['host']}/api/pcsx/search?{q}", headers={"Accept": "application/json"}).get("data") or {}
-    return http(f"https://{c['host']}/api/apply/v2/jobs?{q}", headers={"Accept": "application/json"})
+    pcsx = lambda: http(f"https://{c['host']}/api/pcsx/search?{q}", headers={"Accept": "application/json"}).get("data") or {}  # noqa: E731
+    if _is_pcsx(c):  # PCSX tenants (Qualcomm) reject /api/apply/v2 with 403 "Not authorized for PCSX"
+        return pcsx()
+    try:
+        return http(f"https://{c['host']}/api/apply/v2/jobs?{q}", headers={"Accept": "application/json"})
+    except urllib.error.HTTPError as e:
+        if e.code != 403:
+            raise
+        try:  # a tenant moved to PCSX refuses the old endpoint (New York Life, 403 every run from 2026-12-15)
+            d = pcsx()
+        except Exception:  # noqa: BLE001  not PCSX either: report the original refusal
+            raise e from None
+        _EIGHTFOLD_PCSX.add(c.get("host"))
+        print(f"! {c.get('name')} (eightfold): /api/apply/v2 refused, read through PCSX; set \"pcsx\": true in config", file=sys.stderr)
+        return d
 
 
 def _eightfold_detail(c, job_id):
     """Description HTML of one position; PCSX serves it from /api/pcsx/position_details."""
     hdr = {"Accept": "application/json"}
-    if c.get("pcsx"):
+    if _is_pcsx(c):
         d = http(f"https://{c['host']}/api/pcsx/position_details?position_id={job_id}&domain={c['domain']}&hl=en", headers=hdr).get("data") or {}
         return d.get("jobDescription", "")
     return http(f"https://{c['host']}/api/apply/v2/jobs/{job_id}?domain={c['domain']}", headers=hdr).get("job_description", "")
@@ -2563,7 +2646,7 @@ def _eightfold_board(c):
     _eightfold_rows(c, first.get("positions") or [], seen, out)
     for d in _pool_map(lambda st: _eightfold_page(c, "", st), range(10, total, 10), c.get("page_workers", 3)):
         _eightfold_rows(c, d.get("positions") or [], seen, out)  # a failed page raises: caller falls back to the term search
-    return out, len(seen) >= total or bool(c.get("pcsx"))  # PCSX pages overlap (Qualcomm 2082 listed, 2054 distinct), so every page read is complete
+    return out, len(seen) >= total or _is_pcsx(c)  # PCSX pages overlap (Qualcomm 2082 listed, 2054 distinct), so every page read is complete
 
 
 @_parallel_terms(board=_eightfold_board)
@@ -3273,7 +3356,7 @@ def bpce(c):
     body = {"lang": "en", "keyword": "", "tax_sector": "", "tax_contract": "", "tax_place": "", "tax_job": "", "tax_experience": "",
             "tax_degree": "", "tax_brands": "", "tax_department": "", "tax_city": "", "tax_country": "", "tax_channel": "",
             "jobcode": "", "tax_community_job": "", "external": False, "userID": "", "from": 0, "size": int(c.get("max_jobs", 1000))}
-    d = (http(f"{base}/app/wp-json/bpce/v1/search/jobs", data=body, timeout=60, headers={"User-Agent": BROWSER_UA}) or {}).get("data") or {}
+    d = (post_following(f"{base}/app/wp-json/bpce/v1/search/jobs", body, timeout=60, headers={"User-Agent": BROWSER_UA}) or {}).get("data") or {}
     items = d.get("items") or []
     out = []
     for it in items:
@@ -4508,7 +4591,11 @@ def fetch_company(c):
 
 def _timed_fetch(c):
     start = time.time()
-    name, jobs, complete, err = fetch_company(c)
+    _FETCH_CTX.ats = c.get("ats")
+    try:
+        name, jobs, complete, err = fetch_company(c)
+    finally:
+        _FETCH_CTX.ats = None
     return name, jobs, complete, err, time.time() - start
 
 
@@ -4545,6 +4632,9 @@ def rotation_split(companies, slot, per_run=WORKDAY_BIG_PER_RUN):
 
 
 LOCAL_WORKDAY_MAX_AGE_HOURS = 6  # an older laptop read is not used
+# Read by the laptop loop as well (workday_local.py), because the runner is refused on them: every iCIMS host answers
+# HTTP 504 and the Jibe sites fail from 2026-12-17, Rippling bot-checks the runner. merge_local_workday fills any board.
+LOCAL_EXTRA_ATS = ("icims", "jibe", "rippling")
 
 
 def write_skip_shards(directory, companies=None):
@@ -4927,6 +5017,10 @@ def describe(c, job):
     per-fetcher functions above). Lever/
     Ashby already carry the description from the list call."""
     ats = c["ats"]
+    if ats in LOCAL_EXTRA_ATS:
+        hit = _local_detail(f"{c.get('name')}:{job.get('id')}")
+        if hit:  # read from the laptop: the runner is refused on these hosts
+            return hit["text"], hit.get("posted", ""), hit.get("posted_source", "")
     if ats == "adp_rm":  # the list call carries the text, but only this endpoint has the posting date
         text, posted = _adp_rm_detail(c, job["id"])
         return job.get("desc") or strip_html(text), posted, "exact" if posted else ""
@@ -5187,7 +5281,7 @@ _MEXICO_RE = re.compile(r"(?<!new )(?<![a-z0-9])mexico(?![a-z0-9])")
 # "Dublin" collides with two real US instances (Cardinal Health's "OH-Dublin-Cardinal Place" and
 # Fifth Third Bank's "Dublin, OH") among otherwise-all-Ireland hits, so it needs the same
 # negative-lookaround treatment as Mexico rather than a plain locations_exclude entry.
-_DUBLIN_RE = re.compile(r"(?<!oh-)(?<![a-z0-9])dublin(?![a-z0-9])(?!, oh\b)")
+_DUBLIN_RE = re.compile(r"(?<!\boh-)(?<!\boh )(?<![a-z0-9])dublin(?![a-z0-9])(?!, oh\b)")  # "oh ": a blank-location slug has its dashes spaced
 
 # Same story for "Athens": bare "Athens" (PwC's Greece office listings) vs. Gopuff's "Athens, OH"/
 # "Athens, GA" (real US college towns) - the state suffix is what disambiguates, not the word itself.
@@ -5398,7 +5492,7 @@ _US_STATE_NAMES = frozenset((
     "vermont", "virginia", "washington", "west virginia", "wisconsin", "wyoming", "district of columbia"))
 # Unambiguous US cities that count as a US site inside a multi-site string.
 _US_CITIES = frozenset(("new york", "new york city", "nyc", "chicago", "boston", "houston", "charlotte",
-                        "san francisco", "jersey city", "los angeles", "dallas", "atlanta"))
+                        "san francisco", "jersey city", "los angeles", "dallas", "atlanta", "baltimore"))
 # US towns named like a foreign place, whose state code also means a country: (town, code, state name).
 _US_TOWN_PAIRS = (("vienna", "va", "virginia"), ("geneva", "il", "illinois"), ("london", "ky", "kentucky"),
                   ("rome", "ga", "georgia"), ("moscow", "id", "idaho"), ("paris", "tx", "texas"),
@@ -8359,9 +8453,14 @@ def run(args):
     counts = dict(companies=0, errors=0, matched=0, blocked=0, queued=0, alerted=0,
                   closed=0, reopened=0, reposts=0, pruned=0, rotation_skipped=0)
     filters_sig = _filters_signature(filters)
-    if not args.dry_run and not args.check and not getattr(args, "recall", False)             and (HOME / "filters_sig.json").exists()             and load_json(HOME / "filters_sig.json", {}).get("sig") != filters_sig:
+    sig_file = load_json(HOME / "filters_sig.json", {})
+    # boards already recalled under today's filters; the global sig needs a run with no errors at all, which has not
+    # happened since 2026-10-24, so without this every run recalled (and re-described) the same roles again
+    recalled_boards = {n: s for n, s in (sig_file.get("boards") or {}).items() if s == filters_sig}
+    if not args.dry_run and not args.check and not getattr(args, "recall", False)             and (HOME / "filters_sig.json").exists()             and sig_file.get("sig") != filters_sig:
         args.recall = True  # filters changed since the last clean run: roles seen under the old filters may match now
-        print("filters changed since the last clean run: recalling previously seen roles that match now")
+        print(f"filters changed since the last clean run: recalling previously seen roles that match now"
+              f" ({len(recalled_boards)} boards already done under these filters)")
 
     if args.from_fetched:
         fetched = load_fetched(args.from_fetched, cfg["companies"])
@@ -8433,8 +8532,10 @@ def run(args):
                 floods.append((name, len(fresh)))
             _process_company(c, name, fresh, descriptions, first_run, jobs, complete, seen, state, queue, queued_ids,
                               keywords, cfg, args, counts, silent=flood)
-            if getattr(args, "recall", False) and not first_run:
-                _recall_company(c, name, hits, seen, queued_ids, tombstones, describe_pool, queue, keywords, cfg, args, counts)
+            if getattr(args, "recall", False) and not first_run and name not in recalled_boards:
+                whole = _recall_company(c, name, hits, seen, queued_ids, tombstones, describe_pool, queue, keywords, cfg, args, counts)
+                if whole and complete:  # a capped recall or a partial listing comes back next run for the rest
+                    recalled_boards[name] = filters_sig
             if not args.dry_run:
                 _update_liveness(name, jobs, complete, queue, counts, c)
     finally:
@@ -8469,9 +8570,18 @@ def run(args):
         atomic_json.write(str(HOME / "queue.json"), queue)
         atomic_json.write(str(HOME / "state.json"), state)
         _write_filtered(filtered_fresh, unverified)
-        # sig only after a clean, uncapped recall; otherwise the next run retries the leftovers
-        if getattr(args, "recall", False) and counts["errors"] == 0 and not counts["rotation_skipped"] and counts.get("recalled", 0) < RECALL_MAX:
+        # global sig only after a clean, uncapped recall of every board; each board read cleanly is recorded on its own
+        configured = {c["name"] for c in cfg["companies"]}
+        all_done = configured <= set(recalled_boards)
+        if getattr(args, "recall", False) and ((counts["errors"] == 0 and not counts["rotation_skipped"]
+                                                and counts.get("recalled", 0) < RECALL_MAX) or all_done):
             atomic_json.write(str(HOME / "filters_sig.json"), dict(sig=filters_sig, on=date.today().isoformat()))
+        elif getattr(args, "recall", False):
+            atomic_json.write(str(HOME / "filters_sig.json"), dict(sig_file, boards={n: s for n, s in recalled_boards.items() if n in configured}))
+        cleaned = {k: counts.get(k, 0) for k in ("location_dropped", "company_title_dropped", "recall_dropped", "title_dropped", "pruned")}
+        if any(cleaned.values()) or counts.get("recalled"):
+            kept = sum(1 for e in queue if e.get("origin") == "recall" and e.get("first_seen") == date.today().isoformat())
+            print(f"queue cleanup: {cleaned}; recalled rows from today still queued: {kept}")
     print(f"done: {counts['companies']} companies ({counts['errors']} errors), {counts['matched']} new matches, "
           f"{counts['blocked']} auto-blocked on sponsorship, {counts['queued']} queued, {counts['alerted']} alerts, "
           f"{counts['closed']} closed, {counts['reopened']} reopened, {counts['reposts']} reposts, "
@@ -8914,8 +9024,10 @@ def _process_company(c, name, fresh, descriptions, first_run, jobs, complete, se
     if not args.dry_run and (jobs or not first_run):
         # a first fetch that returned nothing must not seed state: once the config is fixed, every match would alert
         state[name] = seen.encode(name, (j["id"] for j in jobs))  # union: a capped search must not re-alert on drift
-    elif first_run:
+    elif first_run and args.dry_run:
         print(f"[dry-run] {name}: first run, would queue {len(fresh)} current matches silently")
+    elif first_run and not jobs and not silent:  # a recall passes no listing and is silent: nothing to say
+        print(f"{name}: empty first read, nothing seeded yet (the board's first jobs will queue silently)")
 
 
 def _alert_cap_reached(counts):
@@ -8953,13 +9065,14 @@ def _recall_company(c, name, hits, seen, queued_ids, tombstones, pool, queue, ke
             continue
         todo.append(j)  # hits are on the employer's board today, so an old posting is live; the prune keeps live entries
     room = RECALL_MAX - counts.get("recalled", 0)
+    whole = len(todo) <= max(room, 0)
     todo = todo[:max(room, 0)]
     if not todo:
-        return
+        return whole
     counts["recalled"] = counts.get("recalled", 0) + len(todo)
     print(f"[recall{' dry-run' if args.dry_run else ''}] {name}: {len(todo)} matching roles never queued")
     if args.dry_run:
-        return
+        return whole
     descs = {}
     for j, fut in [(j, pool.submit(describe, c, j)) for j in todo]:
         try:
@@ -8974,6 +9087,7 @@ def _recall_company(c, name, hits, seen, queued_ids, tombstones, pool, queue, ke
     _process_company(c, name, todo, descs, True, [], True, seen, {}, queue, queued_ids, keywords, cfg, args, counts, silent=True)
     for e in queue[before:]:
         e["origin"] = "recall"
+    return whole
 
 
 def _send_summaries(notify_cfg, floods, counts, dry):
