@@ -9128,6 +9128,9 @@ def _still_listed(c, e):
         if ats == "smartrecruiters":
             http(f"https://api.smartrecruiters.com/v1/companies/{c['slug']}/postings/{pid}")
             return True
+        if ats == "amazon" and (e.get("link") or "").startswith("https://www.amazon.jobs/"):
+            http(e["link"], raw=True, headers={"Accept": "text/html"})  # a removed posting answers 404
+            return True
     except urllib.error.HTTPError as ex:
         return ex.code not in (404, 410)
     except Exception:
@@ -9156,6 +9159,30 @@ def _workday_still_listed(c, e):
 
 
 LIVENESS_WORKERS = 8
+PROBE_ATS = ("workday", "oracle", "eightfold", "smartrecruiters", "amazon")  # _still_listed can say "gone" for these
+INCOMPLETE_PROBE_DAYS = 14  # an incomplete board's row unseen this long is asked about directly
+INCOMPLETE_PROBE_MAX = 20   # rows asked about per board and run, oldest sighting first
+
+
+def _probe_unseen(c, missing, counts, now=None):
+    """Closes rows of an incomplete listing that went unseen for INCOMPLETE_PROBE_DAYS when the posting's own page
+    says it is gone (404/410); a live answer marks the row seen today. At most INCOMPLETE_PROBE_MAX a run."""
+    today = (now or date.today()).isoformat()
+    cut = ((now or date.today()) - timedelta(days=INCOMPLETE_PROBE_DAYS)).isoformat()
+    old = sorted((e for e in missing if (e.get("last_seen_live") or e.get("first_seen") or today) < cut),
+                 key=lambda e: e.get("last_seen_live") or e.get("first_seen") or "")[:INCOMPLETE_PROBE_MAX]
+    if not old:
+        return
+    with ThreadPoolExecutor(LIVENESS_WORKERS) as ex:
+        verdicts = list(ex.map(lambda e: _still_listed_budgeted(c, e), old))
+    for e, live in zip(old, verdicts):
+        if live is None:  # probe budget spent: next run
+            continue
+        if live:
+            e["last_seen_live"], e["miss_count"] = today, 0
+        else:
+            e["closed_on"], e["closed_reason"] = today, "removed"
+            counts["closed"] += 1
 LIVENESS_BUDGET_SECONDS = 420
 _liveness_started = []
 
@@ -9224,9 +9251,14 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
         print(f"! {name}: {len(missing)}/{len(open_mine)} open queue entries vanished at once, "
               f"requiring stronger evidence before closing (possible broken fetch)", file=sys.stderr)
     if not complete:
-        return  # a truncated/capped listing can't prove absence - a job outside the window isn't closed
+        # a truncated/capped listing can't prove absence - a job outside the window isn't closed - but a row unseen for
+        # INCOMPLETE_PROBE_DAYS on a board whose posting page can say "gone" is asked directly (Amazon, Microsoft and
+        # Turner & Townsend held 68 such rows open for 14 days or more on 2026-12-19)
+        if c and c.get("ats") in PROBE_ATS and not mass_vanish:
+            _probe_unseen(c, missing, counts)
+        return
     close_after = CLOSE_AFTER_MISSES * 3 if mass_vanish else CLOSE_AFTER_MISSES
-    checkable = bool(c and c.get("ats") in ("workday", "oracle", "eightfold", "smartrecruiters"))
+    checkable = bool(c and c.get("ats") in PROBE_ATS)
     due = [e for e in missing if e.get("miss_count", 0) + 1 >= close_after and (e.get("last_seen_live") or "") < today]
     listed = {}
     if checkable and due:
