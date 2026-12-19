@@ -5281,7 +5281,7 @@ _MEXICO_RE = re.compile(r"(?<!new )(?<![a-z0-9])mexico(?![a-z0-9])")
 # "Dublin" collides with two real US instances (Cardinal Health's "OH-Dublin-Cardinal Place" and
 # Fifth Third Bank's "Dublin, OH") among otherwise-all-Ireland hits, so it needs the same
 # negative-lookaround treatment as Mexico rather than a plain locations_exclude entry.
-_DUBLIN_RE = re.compile(r"(?<!oh-)(?<![a-z0-9])dublin(?![a-z0-9])(?!, oh\b)")
+_DUBLIN_RE = re.compile(r"(?<!\boh-)(?<!\boh )(?<![a-z0-9])dublin(?![a-z0-9])(?!, oh\b)")  # "oh ": a blank-location slug has its dashes spaced
 
 # Same story for "Athens": bare "Athens" (PwC's Greece office listings) vs. Gopuff's "Athens, OH"/
 # "Athens, GA" (real US college towns) - the state suffix is what disambiguates, not the word itself.
@@ -5492,7 +5492,7 @@ _US_STATE_NAMES = frozenset((
     "vermont", "virginia", "washington", "west virginia", "wisconsin", "wyoming", "district of columbia"))
 # Unambiguous US cities that count as a US site inside a multi-site string.
 _US_CITIES = frozenset(("new york", "new york city", "nyc", "chicago", "boston", "houston", "charlotte",
-                        "san francisco", "jersey city", "los angeles", "dallas", "atlanta"))
+                        "san francisco", "jersey city", "los angeles", "dallas", "atlanta", "baltimore"))
 # US towns named like a foreign place, whose state code also means a country: (town, code, state name).
 _US_TOWN_PAIRS = (("vienna", "va", "virginia"), ("geneva", "il", "illinois"), ("london", "ky", "kentucky"),
                   ("rome", "ga", "georgia"), ("moscow", "id", "idaho"), ("paris", "tx", "texas"),
@@ -8571,9 +8571,14 @@ def run(args):
     counts = dict(companies=0, errors=0, matched=0, blocked=0, queued=0, alerted=0,
                   closed=0, reopened=0, reposts=0, pruned=0, rotation_skipped=0)
     filters_sig = _filters_signature(filters)
-    if not args.dry_run and not args.check and not getattr(args, "recall", False)             and (HOME / "filters_sig.json").exists()             and load_json(HOME / "filters_sig.json", {}).get("sig") != filters_sig:
+    sig_file = load_json(HOME / "filters_sig.json", {})
+    # boards already recalled under today's filters; the global sig needs a run with no errors at all, which has not
+    # happened since 2026-10-24, so without this every run recalled (and re-described) the same roles again
+    recalled_boards = {n: s for n, s in (sig_file.get("boards") or {}).items() if s == filters_sig}
+    if not args.dry_run and not args.check and not getattr(args, "recall", False)             and (HOME / "filters_sig.json").exists()             and sig_file.get("sig") != filters_sig:
         args.recall = True  # filters changed since the last clean run: roles seen under the old filters may match now
-        print("filters changed since the last clean run: recalling previously seen roles that match now")
+        print(f"filters changed since the last clean run: recalling previously seen roles that match now"
+              f" ({len(recalled_boards)} boards already done under these filters)")
 
     if args.from_fetched:
         fetched = load_fetched(args.from_fetched, cfg["companies"])
@@ -8645,8 +8650,10 @@ def run(args):
                 floods.append((name, len(fresh)))
             _process_company(c, name, fresh, descriptions, first_run, jobs, complete, seen, state, queue, queued_ids,
                               keywords, cfg, args, counts, silent=flood)
-            if getattr(args, "recall", False) and not first_run:
-                _recall_company(c, name, hits, seen, queued_ids, tombstones, describe_pool, queue, keywords, cfg, args, counts)
+            if getattr(args, "recall", False) and not first_run and name not in recalled_boards:
+                whole = _recall_company(c, name, hits, seen, queued_ids, tombstones, describe_pool, queue, keywords, cfg, args, counts)
+                if whole and complete:  # a capped recall or a partial listing comes back next run for the rest
+                    recalled_boards[name] = filters_sig
             if not args.dry_run:
                 _update_liveness(name, jobs, complete, queue, counts, c)
     finally:
@@ -8682,9 +8689,18 @@ def run(args):
         atomic_json.write(str(HOME / "queue.json"), queue)
         atomic_json.write(str(HOME / "state.json"), state)
         _write_filtered(filtered_fresh, unverified)
-        # sig only after a clean, uncapped recall; otherwise the next run retries the leftovers
-        if getattr(args, "recall", False) and counts["errors"] == 0 and not counts["rotation_skipped"] and counts.get("recalled", 0) < RECALL_MAX:
+        # global sig only after a clean, uncapped recall of every board; each board read cleanly is recorded on its own
+        configured = {c["name"] for c in cfg["companies"]}
+        all_done = configured <= set(recalled_boards)
+        if getattr(args, "recall", False) and ((counts["errors"] == 0 and not counts["rotation_skipped"]
+                                                and counts.get("recalled", 0) < RECALL_MAX) or all_done):
             atomic_json.write(str(HOME / "filters_sig.json"), dict(sig=filters_sig, on=date.today().isoformat()))
+        elif getattr(args, "recall", False):
+            atomic_json.write(str(HOME / "filters_sig.json"), dict(sig_file, boards={n: s for n, s in recalled_boards.items() if n in configured}))
+        cleaned = {k: counts.get(k, 0) for k in ("location_dropped", "company_title_dropped", "recall_dropped", "title_dropped", "pruned")}
+        if any(cleaned.values()) or counts.get("recalled"):
+            kept = sum(1 for e in queue if e.get("origin") == "recall" and e.get("first_seen") == date.today().isoformat())
+            print(f"queue cleanup: {cleaned}; recalled rows from today still queued: {kept}")
     print(f"done: {counts['companies']} companies ({counts['errors']} errors), {counts['matched']} new matches, "
           f"{counts['blocked']} auto-blocked on sponsorship, {counts['queued']} queued, {counts['alerted']} alerts, "
           f"{counts['closed']} closed, {counts['reopened']} reopened, {counts['reposts']} reposts, "
@@ -9127,8 +9143,10 @@ def _process_company(c, name, fresh, descriptions, first_run, jobs, complete, se
     if not args.dry_run and (jobs or not first_run):
         # a first fetch that returned nothing must not seed state: once the config is fixed, every match would alert
         state[name] = seen.encode(name, (j["id"] for j in jobs))  # union: a capped search must not re-alert on drift
-    elif first_run:
+    elif first_run and args.dry_run:
         print(f"[dry-run] {name}: first run, would queue {len(fresh)} current matches silently")
+    elif first_run and not jobs and not silent:  # a recall passes no listing and is silent: nothing to say
+        print(f"{name}: empty first read, nothing seeded yet (the board's first jobs will queue silently)")
 
 
 def _alert_cap_reached(counts):
@@ -9166,13 +9184,14 @@ def _recall_company(c, name, hits, seen, queued_ids, tombstones, pool, queue, ke
             continue
         todo.append(j)  # hits are on the employer's board today, so an old posting is live; the prune keeps live entries
     room = RECALL_MAX - counts.get("recalled", 0)
+    whole = len(todo) <= max(room, 0)
     todo = todo[:max(room, 0)]
     if not todo:
-        return
+        return whole
     counts["recalled"] = counts.get("recalled", 0) + len(todo)
     print(f"[recall{' dry-run' if args.dry_run else ''}] {name}: {len(todo)} matching roles never queued")
     if args.dry_run:
-        return
+        return whole
     descs = {}
     for j, fut in [(j, pool.submit(describe, c, j)) for j in todo]:
         try:
@@ -9187,6 +9206,7 @@ def _recall_company(c, name, hits, seen, queued_ids, tombstones, pool, queue, ke
     _process_company(c, name, todo, descs, True, [], True, seen, {}, queue, queued_ids, keywords, cfg, args, counts, silent=True)
     for e in queue[before:]:
         e["origin"] = "recall"
+    return whole
 
 
 def _send_summaries(notify_cfg, floods, counts, dry):
