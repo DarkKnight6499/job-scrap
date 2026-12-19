@@ -385,7 +385,6 @@ def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
         h.setdefault("Accept-Language", "en-US")  # bare "en" gets HTTP 500 from some tenants (Truist, Regions)
     req = urllib.request.Request(url, data=body, headers=h)
     key = _challenge_key(url)
-    moved = 0
     for attempt in range(RETRY_429_MAX + 1):
         if key in _CHALLENGED:  # same status as the challenge, so callers still read it as unread, never as gone
             raise urllib.error.HTTPError(url, _CHALLENGED[key], BOT_CHALLENGE, {}, None)
@@ -396,12 +395,6 @@ def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
                 payload = r.read()
             break
         except urllib.error.HTTPError as e:
-            target = _post_redirect(url, body, e) if moved < 3 else None
-            if target:  # urllib follows 307/308 only for GET; re-send the same POST to the new address (Natixis, 2026-12-17)
-                print(f"! POST to {url} moved ({e.code}) to {target}; update the board's config", file=sys.stderr)
-                url, moved = target, moved + 1
-                req = urllib.request.Request(url, data=body, headers=h)
-                continue
             if e.headers and e.headers.get("cf-mitigated") == "challenge":  # retrying a bot check never passes it
                 _CHALLENGED[key] = e.code
                 e.msg = f"{e.msg} ({BOT_CHALLENGE})"
@@ -422,6 +415,21 @@ def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
                 raise
             time.sleep(2 ** (attempt + 1) + random.random())
     return payload if raw else json.loads(payload)
+
+
+def post_following(url, data, timeout=20, headers=None, hops=3):
+    """http() for a POST whose endpoint has moved: urllib follows 307/308 only for GET and raises them for a POST, so
+    the same body is sent again to the new https address (Natixis answered 308 from 2026-12-17)."""
+    for _ in range(hops):
+        try:
+            return http(url, data=data, timeout=timeout, headers=headers)
+        except urllib.error.HTTPError as e:
+            target = _post_redirect(url, data, e)
+            if not target:
+                raise
+            print(f"! POST to {url} moved ({e.code}) to {target}; update the board's config", file=sys.stderr)
+            url = target
+    return http(url, data=data, timeout=timeout, headers=headers)
 
 
 def _post_redirect(url, body, err):
@@ -3309,7 +3317,7 @@ def bpce(c):
     body = {"lang": "en", "keyword": "", "tax_sector": "", "tax_contract": "", "tax_place": "", "tax_job": "", "tax_experience": "",
             "tax_degree": "", "tax_brands": "", "tax_department": "", "tax_city": "", "tax_country": "", "tax_channel": "",
             "jobcode": "", "tax_community_job": "", "external": False, "userID": "", "from": 0, "size": int(c.get("max_jobs", 1000))}
-    d = (http(f"{base}/app/wp-json/bpce/v1/search/jobs", data=body, timeout=60, headers={"User-Agent": BROWSER_UA}) or {}).get("data") or {}
+    d = (post_following(f"{base}/app/wp-json/bpce/v1/search/jobs", body, timeout=60, headers={"User-Agent": BROWSER_UA}) or {}).get("data") or {}
     items = d.get("items") or []
     out = []
     for it in items:

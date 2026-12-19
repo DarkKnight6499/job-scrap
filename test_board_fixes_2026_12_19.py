@@ -30,9 +30,18 @@ def test_a_post_answered_with_308_is_sent_again_to_the_new_address(monkeypatch):
             raise urllib.error.HTTPError(req.full_url, 308, "Permanent Redirect", {"Location": "https://new.example.com/api/jobs"}, None)
         return io.BytesIO(b'{"data": {"items": []}}')
     monkeypatch.setattr(js.urllib.request, "urlopen", fake)
-    assert js.http("https://old.example.com/api/jobs", data={"size": 5}) == {"data": {"items": []}}
+    assert js.post_following("https://old.example.com/api/jobs", {"size": 5}) == {"data": {"items": []}}
     assert [u for u, _ in seen] == ["https://old.example.com/api/jobs", "https://new.example.com/api/jobs"]
     assert seen[0][1] == seen[1][1] == b'{"size": 5}'
+
+
+def test_bpce_reads_through_the_moved_endpoint(monkeypatch):
+    def fake(req, timeout=None):
+        if "recrutement.natixis.com" in req.full_url:
+            raise urllib.error.HTTPError(req.full_url, 308, "Permanent Redirect", {"Location": "https://careers.natixis.com/app/wp-json/bpce/v1/search/jobs"}, None)
+        return io.BytesIO(b'{"data": {"items": []}}')
+    monkeypatch.setattr(js.urllib.request, "urlopen", fake)
+    assert js.bpce({"name": "Natixis", "ats": "bpce", "host": "recrutement.natixis.com"}) is not None
 
 
 def test_a_get_redirect_error_or_a_non_https_target_is_not_followed():
