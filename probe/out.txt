@@ -1,4 +1,12 @@
-ERR https://recruiting.adp.com/srccar/public/rest/1/1145507/search/?d=ExternalCareerSite 400 {"errorDescription":"Invalid career site for identifier 1145507","error":400}
-ERR https://recruiting.adp.com/srccar/public/rest/1/1145507/search/ 400 {"errorDescription":"Invalid career site for identifier 1145507","error":400}
-ERR https://recruiting.adp.com/srccar/public/rest/1/1145507/search/?d=ExternalCareerSite 400 {"errorDescription":"Invalid career site for identifier 1145507","error":400}
-ERR https://recruiting.adp.com/srccar/public/rest/1/1145507/search?d=ExternalCareerSite&isResultsPage=Y 400 
+ERR https://myjobs.adp.com/public/staffing/v1/career-site/wesbanco 400 {"requestId":"1a801ef5-c07c-4bd9-80b9-a8b19bb072e9","message":"Careersite not found"}
+ERR https://recruiting.adp.com/srccar/public/rest/1/wesbanco/search/ 400 
+OK https://myjobs.adp.com/public/staffing/v1/career-site/wesbancoexternal 3554 {"id":"3db02812-071d-4301-bd5d-d4e279f8dd6d","name":"Wesbanco external","domain":"wesbancoexternal","isMyJobsEnabled":true,"isSignOutEnabled":true,"isReferAfriendEnabled":true,"isTalentCommunityEnabled":false,"isOtpLoginEnabled":false,"directToAppGrid":false,"isiClientId":"wesbanco-T","clientName":"WesBanco Bank, Inc. - UAT","orgoid":"G2VW0AY0SYQNJT9R","settings":{"themeId":"65b9bebc32d062ad8cbde2da","externalId":"4632087","externalDomain":"ExternalCareerSite","bbqVersion":"","customJobDetailsFields":[],"enabledFeatures":{"AckPrivacyStatement":true,"addStateSearchFilter":true,"allowImageTypes":true,"booleanAsCheckbox":true,"candidateApplicationWorkflow":true,"candidateProfile":true,"candidat
+ERR https://recruiting.adp.com/srccar/public/rest/1/wesbancoexternal/search/ 400 
+OK https://myjobs.adp.com/public/staffing/v1/career-site/wesbancocareers 3387 {"id":"995295a2-012e-431b-b4b6-28eb8a3eb8ec","name":"WesBanco Careers","domain":"wesbancocareers","isMyJobsEnabled":true,"isSignOutEnabled":true,"isReferAfriendEnabled":true,"isTalentCommunityEnabled":false,"isOtpLoginEnabled":false,"directToAppGrid":false,"isiClientId":"wesbancobk","clientName":"WesBanco Bank, Inc.","orgoid":"G3YVJ6YVPZDMM8ZR","settings":{"themeId":"","externalId":"1182507","externalDomain":"ExternalCareerSite","bbqVersion":"","customJobDetailsFields":[],"enabledFeatures":{"AckPrivacyStatement":true,"addStateSearchFilter":true,"allowImageTypes":true,"booleanAsCheckbox":true,"candidateProfileMyJobs":true,"chooseVerificationMethod":true,"customJobDetails":true,"customJobFilte
+ERR https://recruiting.adp.com/srccar/public/rest/1/wesbancocareers/search/ 400 
+ERR https://myjobs.adp.com/public/staffing/v1/career-site/wesbancoexternalcareers 400 {"requestId":"55987d2a-3327-4935-afdc-f91580daba73","message":"Careersite not found"}
+ERR https://recruiting.adp.com/srccar/public/rest/1/wesbancoexternalcareers/search/ 400 
+ERR https://myjobs.adp.com/public/staffing/v1/career-site/wesbancobank 400 {"requestId":"d40b220b-8d98-4d21-a5cf-0943e9e5a284","message":"Careersite not found"}
+ERR https://recruiting.adp.com/srccar/public/rest/1/wesbancobank/search/ 400 
+ERR https://myjobs.adp.com/public/staffing/v1/career-site/wesbancoext 400 {"requestId":"57780791-b884-4dcb-97ef-82d7eec641be","message":"Careersite not found"}
+ERR https://recruiting.adp.com/srccar/public/rest/1/wesbancoext/search/ 400 
