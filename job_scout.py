@@ -456,6 +456,31 @@ def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
     return payload if raw else json.loads(payload)
 
 
+def post_following(url, data, timeout=20, headers=None, hops=3):
+    """http() for a POST whose endpoint has moved: urllib follows 307/308 only for GET and raises them for a POST, so
+    the same body is sent again to the new https address (Natixis answered 308 from 2026-12-17)."""
+    for _ in range(hops):
+        try:
+            return http(url, data=data, timeout=timeout, headers=headers)
+        except urllib.error.HTTPError as e:
+            target = _post_redirect(url, data, e)
+            if not target:
+                raise
+            print(f"! POST to {url} moved ({e.code}) to {target}; update the board's config", file=sys.stderr)
+            url = target
+    return http(url, data=data, timeout=timeout, headers=headers)
+
+
+def _post_redirect(url, body, err):
+    """The https address a 307/308 answer to a POST points to, or None: urllib raises these instead of following them,
+    because only these two codes promise the same method and body at the new address."""
+    if body is None or err.code not in (307, 308) or not err.headers:
+        return None
+    loc = err.headers.get("Location")
+    target = urllib.parse.urljoin(url, loc) if loc else ""
+    return target if target.startswith("https://") and target != url else None
+
+
 _PAY_UNITS = {"year": "per year", "hour": "per hour", "month": "per month", "week": "per week"}
 
 
@@ -2553,19 +2578,38 @@ def _icims_description(job):
     return strip_html(data.get("description", "")), approx, "approx" if approx else ""
 
 
+_EIGHTFOLD_PCSX = set()  # hosts found on PCSX this run although their config has no "pcsx" flag
+
+
+def _is_pcsx(c):
+    return bool(c.get("pcsx")) or c.get("host") in _EIGHTFOLD_PCSX
+
+
 def _eightfold_page(c, term, start):
     q = urllib.parse.urlencode({"domain": c["domain"], "start": start, "num": 10, "query": term})
     if c.get("request_gap"):
         time.sleep(float(c["request_gap"]))  # spaces requests for hosts that 429 on bursts (Microsoft)
-    if c.get("pcsx"):  # PCSX tenants (Qualcomm) reject /api/apply/v2 with 403 "Not authorized for PCSX"
-        return http(f"https://{c['host']}/api/pcsx/search?{q}", headers={"Accept": "application/json"}).get("data") or {}
-    return http(f"https://{c['host']}/api/apply/v2/jobs?{q}", headers={"Accept": "application/json"})
+    pcsx = lambda: http(f"https://{c['host']}/api/pcsx/search?{q}", headers={"Accept": "application/json"}).get("data") or {}  # noqa: E731
+    if _is_pcsx(c):  # PCSX tenants (Qualcomm) reject /api/apply/v2 with 403 "Not authorized for PCSX"
+        return pcsx()
+    try:
+        return http(f"https://{c['host']}/api/apply/v2/jobs?{q}", headers={"Accept": "application/json"})
+    except urllib.error.HTTPError as e:
+        if e.code != 403:
+            raise
+        try:  # a tenant moved to PCSX refuses the old endpoint (New York Life, 403 every run from 2026-12-15)
+            d = pcsx()
+        except Exception:  # noqa: BLE001  not PCSX either: report the original refusal
+            raise e from None
+        _EIGHTFOLD_PCSX.add(c.get("host"))
+        print(f"! {c.get('name')} (eightfold): /api/apply/v2 refused, read through PCSX; set \"pcsx\": true in config", file=sys.stderr)
+        return d
 
 
 def _eightfold_detail(c, job_id):
     """Description HTML of one position; PCSX serves it from /api/pcsx/position_details."""
     hdr = {"Accept": "application/json"}
-    if c.get("pcsx"):
+    if _is_pcsx(c):
         d = http(f"https://{c['host']}/api/pcsx/position_details?position_id={job_id}&domain={c['domain']}&hl=en", headers=hdr).get("data") or {}
         return d.get("jobDescription", "")
     return http(f"https://{c['host']}/api/apply/v2/jobs/{job_id}?domain={c['domain']}", headers=hdr).get("job_description", "")
@@ -2602,7 +2646,7 @@ def _eightfold_board(c):
     _eightfold_rows(c, first.get("positions") or [], seen, out)
     for d in _pool_map(lambda st: _eightfold_page(c, "", st), range(10, total, 10), c.get("page_workers", 3)):
         _eightfold_rows(c, d.get("positions") or [], seen, out)  # a failed page raises: caller falls back to the term search
-    return out, len(seen) >= total or bool(c.get("pcsx"))  # PCSX pages overlap (Qualcomm 2082 listed, 2054 distinct), so every page read is complete
+    return out, len(seen) >= total or _is_pcsx(c)  # PCSX pages overlap (Qualcomm 2082 listed, 2054 distinct), so every page read is complete
 
 
 @_parallel_terms(board=_eightfold_board)
@@ -3312,7 +3356,7 @@ def bpce(c):
     body = {"lang": "en", "keyword": "", "tax_sector": "", "tax_contract": "", "tax_place": "", "tax_job": "", "tax_experience": "",
             "tax_degree": "", "tax_brands": "", "tax_department": "", "tax_city": "", "tax_country": "", "tax_channel": "",
             "jobcode": "", "tax_community_job": "", "external": False, "userID": "", "from": 0, "size": int(c.get("max_jobs", 1000))}
-    d = (http(f"{base}/app/wp-json/bpce/v1/search/jobs", data=body, timeout=60, headers={"User-Agent": BROWSER_UA}) or {}).get("data") or {}
+    d = (post_following(f"{base}/app/wp-json/bpce/v1/search/jobs", body, timeout=60, headers={"User-Agent": BROWSER_UA}) or {}).get("data") or {}
     items = d.get("items") or []
     out = []
     for it in items:
