@@ -18,6 +18,9 @@ def show(u, data=None, extra=None):
         print("ERR", u, e.code, body.replace("\n", " "))
     except Exception as e:
         print("ERR", u, repr(e)[:160])
-for dom in ["wesbanco", "wesbancoexternal", "wesbancocareers", "wesbancoexternalcareers", "wesbancobank", "wesbancoext"]:
-    show(f"https://myjobs.adp.com/public/staffing/v1/career-site/{dom}")
-    show(f"https://recruiting.adp.com/srccar/public/rest/1/{dom}/search/")
+for dom in ["wesbancoexternal", "wesbancocareers"]:
+    try:
+        jobs, ok = job_scout.adp_rm({"name": "WesBanco", "ats": "adp_rm", "domain": dom})
+        print("PROVE", dom, ok, len(jobs), [(j["title"], j.get("location")) for j in jobs[:6]])
+    except Exception as e:
+        print("PROVEERR", dom, repr(e)[:200])
