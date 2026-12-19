@@ -8564,6 +8564,7 @@ def run(args):
     _merge_hirebase(queue, cfg, counts)
     _classify_ghosts(queue)  # queue-wide, so it must run after every company's entries exist
     if not args.dry_run:
+        _close_unconfigured(queue, {c["name"] for c in cfg["companies"]}, counts)
         _prune_stale(queue, counts, unverified, configured={c["name"] for c in cfg["companies"]})
         _write_tombstones(counts.get("pruned_ids", []), "pruned")
         _drop_location_filtered(queue, cfg.get("filters", {}), counts)
@@ -9241,7 +9242,9 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
             e["career_link"] = career[e["id"].split(":", 1)[1]]
         if c and c.get("ats") == "workday":
             _note_possible_refresh(e, c, listed_posted.get(e["id"].split(":", 1)[1], ""))
-        if e.get("closed_on") and e.get("closed_reason") != "manual":  # same id came back: a real reopen
+        if e.get("closed_on") and e.get("closed_reason") == UNCONFIGURED_REASON:  # its board is back in config
+            e["closed_on"], e["closed_reason"] = None, None
+        elif e.get("closed_on") and e.get("closed_reason") != "manual":  # same id came back: a real reopen
             e["closed_on"], e["closed_reason"] = None, None
             e["repost_count"] = e.get("repost_count", 0) + 1
             e["reposted_on"] = today
@@ -9338,6 +9341,26 @@ def _write_tombstones(ids, reason):
     with open(HOME / "removed.jsonl", "a", encoding="utf-8", newline="\n") as f:
         for i in sorted(ids):
             f.write(json.dumps(dict(id=i, reason=reason, on=today)) + "\n")
+
+
+UNCONFIGURED_REASON = "board removed from config"
+
+
+def _close_unconfigured(queue, configured, counts):
+    """Closes open board rows whose company is no longer in config (removed, moved to Not covered, or a
+    duplicate board dropped): nothing reads that board any more, so nothing would ever close them and they
+    sat open as live roles. Runs after renames, so a renamed board's rows are already under the new name.
+    Leads come from feeds, not boards, and are left alone. A row comes back on its own if the board returns."""
+    if not configured:
+        return  # an empty config means a broken load, not every board removed
+    today = date.today().isoformat()
+    n = 0
+    for e in queue:
+        if _is_lead(e) or e.get("closed_on") or e["company"] in configured:
+            continue
+        e["closed_on"], e["closed_reason"] = today, UNCONFIGURED_REASON
+        n += 1
+    counts["closed_unconfigured"] = n
 
 
 def _prune_stale(queue, counts, unverified=frozenset(), configured=None):
