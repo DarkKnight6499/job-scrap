@@ -153,3 +153,20 @@ def test_home_paths_are_removed_before_a_push():
     for text in (r'File "C:\Users\Some Name\job-scrap\a.py"', '"C:\\\\Users\\\\bob\\\\x.json"', "c:/users/bob/x"):
         out = lc.scrub(text)
         assert "~" in out and "bob" not in out and "Some Name" not in out
+
+
+def test_recheck_reads_aon_and_shows_what_a_failing_jibe_list_url_answers(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch)
+    monkeypatch.setattr(lc, "config", lambda: CFG + [dict(name="Aon", ats="jibe", host="jobs.aon.com")])
+    asked = []
+
+    def fetch(c):
+        raise ValueError("Expecting value: line 1 column 1 (char 0)")
+    rows = lc.recheck(fetch, answer=lambda url: asked.append(url) or "HTTP 200 [text/html] '<html>'")
+    assert rows[0].startswith("FAIL jibe") and "Expecting value" in rows[0]
+    assert asked == ["https://jobs.aon.com/api/jobs?page=1&limit=1"] and "text/html" in rows[1]
+
+
+def test_recheck_says_when_a_board_left_config(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch)
+    assert lc.recheck(lambda c: (c, [], True, None), answer=lambda u: "") == ["SKIP Aon: not in config"]
