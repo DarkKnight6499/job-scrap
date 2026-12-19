@@ -1,0 +1,18 @@
+name: campus-probe
+# Scratch-branch only: live check of new campus boards before they go into a PR. Reads, commits nothing.
+on:
+  push:
+    branches: ["claude/campus-probe*"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Probe
+        run: python -u campus_probe.py
