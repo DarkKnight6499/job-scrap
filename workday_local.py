@@ -402,7 +402,7 @@ def one_pass(max_boards, push):
             break
         c = next_board(queue, pinned, times, retries=retries, extra=extra)
         is_workday = c.get("ats") == "workday"
-        js.clear_challenged()
+        js.clear_challenged(keep=("icims",))  # its WAF refuses this machine too, about 68 s a board
         guard.start()
         started, mark = time.monotonic(), first_pages(js, c) if is_workday else None
         kept = pages.get(c["name"])

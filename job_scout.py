@@ -375,10 +375,11 @@ def _challenge_key(url):
     return f"{parts.netloc}/{tenant}"
 
 
-def clear_challenged():
-    """The laptop loop runs for hours, so each board visit asks again."""
+def clear_challenged(keep=()):
+    """The laptop loop runs for hours, so each board visit asks again; `keep` names gateway families that stay skipped."""
     _CHALLENGED.clear()
-    _GATEWAY_FAILED.clear()
+    for family in [f for f in _GATEWAY_FAILED if f not in keep]:
+        del _GATEWAY_FAILED[family]
 
 
 # iCIMS answered every GitHub runner request with HTTP 504 from 2026-12-17 (133 boards), and its Jibe career sites failed
@@ -388,6 +389,7 @@ def clear_challenged():
 GATEWAY_CODES = (502, 503, 504, 522, 524)
 GATEWAY_FAMILY_ATS = frozenset({"icims", "jibe"})  # ATS types whose hosts sit behind one vendor's front end
 GATEWAY_BREAK_BOARDS = 2
+MAX_RETRY_AFTER = 60  # a longer Retry-After (maintenance pages send 3600) fails the request instead of sleeping
 GATEWAY_SKIPPED = "gateway errors on {n} of this vendor's boards, skipped for this run"
 _GATEWAY_FAILED = {}  # family -> set of hosts whose request ended in a gateway error or timeout after its retries
 _FETCH_CTX = threading.local()  # .ats of the board this thread is fetching
@@ -447,16 +449,18 @@ def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
                 if gate:
                     gate.pause(0)  # no wait; workday_local.py counts refusals here
                 raise
-            if e.code in GATEWAY_CODES and attempt == retries:
-                _note_gateway_failure(family, url)
-            if e.code not in (429,) + GATEWAY_CODES or attempt == retries:
-                raise
             try:
                 delay = float(e.headers.get("Retry-After"))
-            except (TypeError, ValueError):
+            except (TypeError, ValueError, AttributeError):
                 delay = 2 ** (attempt + 1)
+            too_long = delay > MAX_RETRY_AFTER
+            if e.code in GATEWAY_CODES and (attempt == retries or too_long):
+                _note_gateway_failure(family, url)
             if gate and e.code == 429:
-                gate.pause(delay)  # every thread on this host family backs off, not just this one
+                if attempt < retries:
+                    gate.pause(min(delay, MAX_RETRY_AFTER))  # every thread on this host family backs off, not just this one
+            if e.code not in (429,) + GATEWAY_CODES or attempt == retries or too_long:
+                raise
             time.sleep(delay + random.random())
         except (urllib.error.URLError, ConnectionError, TimeoutError):
             if attempt == retries:  # connection resets mid-pagination must not lose a whole deep fetch

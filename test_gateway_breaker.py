@@ -83,3 +83,28 @@ def test_clear_challenged_resets_the_breaker(monkeypatch):
     assert js._gateway_down("icims")
     js.clear_challenged()
     assert not js._gateway_down("icims")
+
+
+def test_a_long_retry_after_fails_the_request_without_sleeping(monkeypatch):
+    calls, slept = [], []
+
+    def fake(req, timeout=None):
+        calls.append(req.full_url)
+        raise urllib.error.HTTPError(req.full_url, 503, "Service Unavailable", {"Retry-After": "3600"}, None)
+    monkeypatch.setattr(js.urllib.request, "urlopen", fake)
+    monkeypatch.setattr(js.time, "sleep", slept.append)
+    with pytest.raises(urllib.error.HTTPError):
+        js.http("https://jobs.example.com/api/jobs")
+    assert len(calls) == 1 and slept == []
+
+
+def test_the_loop_keeps_icims_skipped_between_boards(monkeypatch):
+    calls = _gateway(monkeypatch)
+    for h in ("a", "b"):
+        with pytest.raises(urllib.error.HTTPError):
+            js.http(f"https://careers-{h}.icims.com/jobs/search", raw=True)
+        js.clear_challenged(keep=("icims",))
+    n = len(calls)
+    with pytest.raises(urllib.error.HTTPError) as e:
+        js.http("https://careers-c.icims.com/jobs/search", raw=True)
+    assert len(calls) == n and "skipped for this run" in str(e.value)
