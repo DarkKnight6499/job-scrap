@@ -5630,6 +5630,17 @@ _ENTRY_ONLY_REFUSAL_RE = re.compile(r"does not intend to hire entry[\s-]*level c
 _ABOVE_ENTRY_TITLE_RE = re.compile(r"\b(?:senior|sr|experienced|manager|director|supervisor|lead|principal)\b", re.I)
 
 
+# Federal Reserve Banks (2026-12-19): roles with confidential supervisory or FOMC access say non-citizens "may be eligible
+# for the information access required for this position and sponsorship for a work visa ... if they sign a declaration
+# of intent to become a U.S. citizen". That offers sponsorship on a condition; its "who are not U.S. citizens" used to
+# read as a refusal. Matched on abbreviation-normalized text, so "U.S." is "U S " here.
+_DECLARATION_OF_INTENT_RE = re.compile(
+    r"(?:candidates|applicants|individuals)\s+who\s+are\s+not\s+u\s?s?\s*\s?citizens[^.]{0,120}?\bmay\s+be\s+eligible\s+for"
+    r"[^.]{0,200}?\bsponsorship\s+for\s+an?\s+(?:work\s+)?visa[^.]{0,300}?\bdeclaration\s+of\s+intent\s+to\s+become"
+    r"\s+an?\s+u\s?s?\s*\s?citizen[^.]{0,200}", re.I)
+DECLARATION_TAG = "[sponsorship if you sign a declaration of intent to become a U.S. citizen] "
+
+
 def classify_sponsorship(text, title=None):
     """Blocked on language that rules out OPT too (citizenship, clearance, permanent authorization, OPT
     exclusion), "OPT Only" on plain no-sponsorship language, "Allowed" on an explicit offer of sponsorship
@@ -5641,6 +5652,11 @@ def classify_sponsorship(text, title=None):
     def evidence(m):
         s, e = max(0, m.start() - 50), min(len(text), m.end() + 50)
         return "..." + text[s:e].strip() + "..."
+    doi = _DECLARATION_OF_INTENT_RE.search(_normalize_abbreviations(text))
+    if doi:  # blank out the offer sentence: any real refusal elsewhere in the posting still decides
+        rest = text[:doi.start()] + " " * (doi.end() - doi.start()) + text[doi.end():]
+        status, found = classify_sponsorship(rest, title)
+        return (status, found) if status in ("Blocked", "OPT Only") else ("Allowed", DECLARATION_TAG + evidence(doi))
     entry_only = _ENTRY_ONLY_REFUSAL_RE.search(text)
     if entry_only and (title is None or _ABOVE_ENTRY_TITLE_RE.search(title)):
         rest = text[:entry_only.start()] + " " * (entry_only.end() - entry_only.start()) + text[entry_only.end():]
@@ -6103,6 +6119,38 @@ def role_fingerprint(title, location):
         s = re.sub(r"[^a-z0-9]+", " ", s)
         return re.sub(r"\s+", " ", s).strip()
     return f"{norm(title)}|{norm(location)}"
+
+
+_DECLARATION_EVIDENCE = "sponsorship for a work visa"
+
+
+def _heal_declaration_rows(queue):
+    """Rows queued before the Federal Reserve declaration-of-intent rule (2026-12-19) still read OPT Only from the
+    offer sentence. Re-reads each open one from its saved description (docs/jd) when there is one, else trusts the
+    quote kept at intake. Returns the count changed; runs every run, so it settles after one pass."""
+    jd_dir = HOME.parent / "docs" / "jd"
+    changed = 0
+    for e in queue:
+        ev = e.get("sponsorship_evidence") or ""
+        if (e.get("state") not in ("new", "opt_only") or e.get("closed_on") or e.get("sponsorship_status") != "OPT Only"
+                or _DECLARATION_EVIDENCE not in ev or "may be eligible" not in ev):
+            continue
+        f = jd_dir / f"{jd_key(e['id'])}.txt"
+        if f.exists():
+            status, found = classify_sponsorship(f.read_text(encoding="utf-8", errors="replace"), e["role"])
+        else:
+            status, found = "Allowed", DECLARATION_TAG + ev
+        if status == "OPT Only":
+            continue
+        e["sponsorship_status"], e["sponsorship_evidence"] = status, found
+        if status == "Allowed" and e["state"] == "opt_only":
+            e["state"] = "new"
+        elif status == "Blocked":
+            e["state"] = "auto_blocked"
+        changed += 1
+    if changed:
+        print(f"declaration of intent: reclassified {changed} rows")
+    return changed
 
 
 def _classify_ghosts(queue):
@@ -8558,6 +8606,7 @@ def run(args):
     _merge_recruiter(queue, cfg, counts)
     _merge_hirebase(queue, cfg, counts)
     _classify_ghosts(queue)  # queue-wide, so it must run after every company's entries exist
+    _heal_declaration_rows(queue)  # Federal Reserve "sponsorship ... if they sign a declaration of intent" (2026-12-19)
     if not args.dry_run:
         _prune_stale(queue, counts, unverified, configured={c["name"] for c in cfg["companies"]})
         _write_tombstones(counts.get("pruned_ids", []), "pruned")

@@ -5,7 +5,16 @@ import threading
 import time
 import urllib.error
 
+import pytest
+
 import job_scout as js
+
+
+@pytest.fixture(autouse=True)
+def _no_leftover_challenge():
+    js.clear_challenged()  # a bot-challenged host is remembered for the whole process, across test files
+    yield
+    js.clear_challenged()
 
 
 def test_gate_starts_at_most_the_configured_rate():
