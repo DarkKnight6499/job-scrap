@@ -368,6 +368,38 @@ def _challenge_key(url):
 def clear_challenged():
     """The laptop loop runs for hours, so each board visit asks again."""
     _CHALLENGED.clear()
+    _GATEWAY_FAILED.clear()
+
+
+# iCIMS answered every GitHub runner request with HTTP 504 from 2026-12-17 (133 boards), and its Jibe career sites failed
+# the same day. Each board spent its 4 retries with backoff, which pushed 15 of 20 shards to the time budget and failed
+# about 26 other boards a run. A family whose requests keep ending in gateway errors is skipped for the rest of the run
+# once GATEWAY_BREAK_BOARDS of its hosts have failed; the first failure already drops the retries for that family.
+GATEWAY_CODES = (502, 503, 504, 522, 524)
+GATEWAY_FAMILY_ATS = frozenset({"icims", "jibe"})  # ATS types whose hosts sit behind one vendor's front end
+GATEWAY_BREAK_BOARDS = 2
+GATEWAY_SKIPPED = "gateway errors on {n} of this vendor's boards, skipped for this run"
+_GATEWAY_FAILED = {}  # family -> set of hosts whose request ended in a gateway error or timeout after its retries
+_FETCH_CTX = threading.local()  # .ats of the board this thread is fetching
+
+
+def _gateway_family(url):
+    """'icims' for any *.icims.com host, else the ATS of the board this thread is fetching when it is one of
+    GATEWAY_FAMILY_ATS (Jibe sites run on each employer's own domain); None otherwise."""
+    host = urllib.parse.urlsplit(url).netloc.lower()
+    if host == "icims.com" or host.endswith(".icims.com"):
+        return "icims"
+    ats = getattr(_FETCH_CTX, "ats", None)
+    return ats if ats in GATEWAY_FAMILY_ATS else None
+
+
+def _note_gateway_failure(family, url):
+    if family:
+        _GATEWAY_FAILED.setdefault(family, set()).add(urllib.parse.urlsplit(url).netloc.lower())
+
+
+def _gateway_down(family):
+    return bool(family) and len(_GATEWAY_FAILED.get(family, ())) >= GATEWAY_BREAK_BOARDS
 
 
 def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
@@ -385,9 +417,13 @@ def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
         h.setdefault("Accept-Language", "en-US")  # bare "en" gets HTTP 500 from some tenants (Truist, Regions)
     req = urllib.request.Request(url, data=body, headers=h)
     key = _challenge_key(url)
-    for attempt in range(RETRY_429_MAX + 1):
+    family = _gateway_family(url)
+    retries = 0 if family in _GATEWAY_FAILED else RETRY_429_MAX  # one board's exhausted retries are enough proof
+    for attempt in range(retries + 1):
         if key in _CHALLENGED:  # same status as the challenge, so callers still read it as unread, never as gone
             raise urllib.error.HTTPError(url, _CHALLENGED[key], BOT_CHALLENGE, {}, None)
+        if _gateway_down(family):  # an error, never an empty board, so nothing is closed
+            raise urllib.error.HTTPError(url, 504, GATEWAY_SKIPPED.format(n=len(_GATEWAY_FAILED[family])), {}, None)
         if gate:
             gate.wait()
         try:
@@ -401,7 +437,9 @@ def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
                 if gate:
                     gate.pause(0)  # no wait; workday_local.py counts refusals here
                 raise
-            if e.code not in (429, 502, 503, 504) or attempt == RETRY_429_MAX:
+            if e.code in GATEWAY_CODES and attempt == retries:
+                _note_gateway_failure(family, url)
+            if e.code not in (429,) + GATEWAY_CODES or attempt == retries:
                 raise
             try:
                 delay = float(e.headers.get("Retry-After"))
@@ -411,7 +449,8 @@ def http(url, data=None, headers=None, timeout=20, raw=False, opener=None):
                 gate.pause(delay)  # every thread on this host family backs off, not just this one
             time.sleep(delay + random.random())
         except (urllib.error.URLError, ConnectionError, TimeoutError):
-            if attempt == RETRY_429_MAX:  # connection resets mid-pagination must not lose a whole deep fetch
+            if attempt == retries:  # connection resets mid-pagination must not lose a whole deep fetch
+                _note_gateway_failure(family, url)
                 raise
             time.sleep(2 ** (attempt + 1) + random.random())
     return payload if raw else json.loads(payload)
@@ -4508,7 +4547,11 @@ def fetch_company(c):
 
 def _timed_fetch(c):
     start = time.time()
-    name, jobs, complete, err = fetch_company(c)
+    _FETCH_CTX.ats = c.get("ats")
+    try:
+        name, jobs, complete, err = fetch_company(c)
+    finally:
+        _FETCH_CTX.ats = None
     return name, jobs, complete, err, time.time() - start
 
 
