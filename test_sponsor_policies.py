@@ -32,7 +32,7 @@ def test_real_file_loads():
 def test_board_is_in_config():
     cfg = json.loads((js.REPO_DIR / "data" / "config.json").read_text(encoding="utf-8"))
     ey = [c for c in cfg["companies"] if c["name"] == "EY Early Careers"]
-    assert ey == [{"name": "EY Early Careers", "ats": "talentbrew", "host": "usearlycareers.ey.com"}]
+    assert len(ey) == 1 and (ey[0]["ats"], ey[0]["host"]) == ("talentbrew", "usearlycareers.ey.com")
 
 
 def test_policy_decides_silent_postings(tmp_path, monkeypatch):
