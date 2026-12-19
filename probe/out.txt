@@ -1,8 +1,1 @@
-PROVEERR Varo Bank {'ats': 'lever', 'slug': 'varomoney'} <HTTPError 404: 'Not Found'>
-PROVEERR Needham & Company {'ats': 'tal', 'host': 'needhamco.tal.net', 'vacancies': [3]} URLError(gaierror(-5, 'No address associated with hostname'))
-PROVEERR Needham & Company {'ats': 'tal', 'host': 'needhamco.tal.net', 'vacancies': [3], 'board_path': 'vx/lang-en-GB/mobile-0/appcentre-ext/brand-4/xf-a663c72430c1/candidate/jobboard/vacancy/{n}/adv/'} URLError(gaierror(-5, 'No address associated with hostname'))
-PROVE Needham & Company {'ats': 'tal', 'host': 'needhamandco.tal.net', 'vacancies': [3]} True 1 [('Investment Banking Associate', 'New York')]
-PROVE Needham & Company {'ats': 'tal', 'host': 'needhamandco.tal.net', 'vacancies': [3], 'board_path': 'vx/lang-en-GB/mobile-0/appcentre-ext/brand-4/xf-a663c72430c1/candidate/jobboard/vacancy/{n}/adv/'} True 1 [('Investment Banking Associate', 'New York')]
-PROVE Needham & Company {'ats': 'tal', 'host': 'needhamandcompany.tal.net', 'vacancies': [3]} True 1 [('Investment Banking Associate', 'New York')]
-PROVE Needham & Company {'ats': 'tal', 'host': 'needhamandcompany.tal.net', 'vacancies': [3], 'board_path': 'vx/lang-en-GB/mobile-0/appcentre-ext/brand-4/xf-a663c72430c1/candidate/jobboard/vacancy/{n}/adv/'} True 1 [('Investment Banking Associate', 'New York')]
-CC5 https://recruiting.ultipro.com/CAP1015CCFC/JobBoard/32503453-07ca-4df1-8c90-9a78b291d571/?q=&o=postedDateDesc
+PROVE Cape Cod 5 {'ats': 'ukg', 'board': 'https://recruiting.ultipro.com/CAP1015CCFC/JobBoard/32503453-07ca-4df1-8c90-9a78b291d571'} True 20 [('Human Resources Business Partner', 'Raynham, MA, USA'), ('AI Engineer II', 'Hyannis, MA, USA | Leominster, MA, USA'), ('Security Associate', 'Hyannis, MA, USA'), ('Treasury Management Specialist I', 'Leominster, MA, USA | Hyannis, MA, USA'), ('Vendor Management Coordinator', 'Hyannis, MA, USA'), ('Relationship Banker I - Dennis', 'Dennis, MA, USA')]
