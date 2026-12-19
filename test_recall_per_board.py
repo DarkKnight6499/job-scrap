@@ -21,6 +21,9 @@ def _setup(tmp_path, monkeypatch, fail_y=True):
         return [], True
     monkeypatch.setitem(js.FETCH, "bad", bad)
     monkeypatch.setattr(js, "_reverify_recent_posted", lambda q, c: None)
+    # Workday refresh candidates left over by earlier tests would otherwise be fetched from the real site by run()
+    monkeypatch.setattr(js, "_refresh_candidates", [])
+    monkeypatch.setattr(js, "_apply_refreshed_dates", lambda *a: None)
     monkeypatch.setattr(js, "describe", lambda c, j: ("", "", ""))
     monkeypatch.setattr(js, "notify", lambda *a: True)
     monkeypatch.setattr(js.time, "sleep", lambda s: None)
