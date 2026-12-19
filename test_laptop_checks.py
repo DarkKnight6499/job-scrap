@@ -1,0 +1,118 @@
+"""laptop_checks.py: one resumable run of every laptop-only check, with one report."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import laptop_checks as lc
+
+CFG = [dict(name="Acme", ats="icims"), dict(name="Beta", ats="jibe"), dict(name="Gamma", ats="workday"),
+       dict(name="Delta", ats="greenhouse"), dict(name="Rip", ats="rippling")]
+
+
+def _setup(tmp_path, monkeypatch):
+    out = tmp_path / "laptop_report"
+    monkeypatch.setattr(lc, "OUT", out)
+    monkeypatch.setattr(lc, "STATE", out / "state.json")
+    monkeypatch.setattr(lc, "REPORT", out / "REPORT.md")
+    monkeypatch.setattr(lc, "config", lambda: CFG)
+    return out
+
+
+def test_loop_summary_counts_each_extra_boards_latest_result(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch)
+    log = tmp_path / "workday_local.log"
+    log.write_text("\n".join([
+        "2026-12-19 10:00:00 FAIL Acme: HTTP Error 403 [1, 5 left]",
+        "2026-12-19 10:05:00 OK Acme: 12 jobs in 3s, 0 new matching",
+        "2026-12-19 10:06:00 FAIL Beta: HTTP Error 504 [2, 4 left]",
+        "2026-12-19 10:07:00 OK Gamma: 40 jobs in 9s, 1 new matching",
+        "2026-12-19 10:08:00 published 300 boards to workday-local",
+    ]), encoding="utf-8")
+    s = lc.loop_summary(log, tmp_path / "workday_local.lock")
+    assert s["running"] is False and s["last_publish"] == "2026-12-19 10:08:00"
+    assert s["extra"]["icims"] == dict(ok=1, fail=0, boards=1)
+    assert s["extra"]["jibe"] == dict(ok=0, fail=1, boards=1)
+    assert s["extra"]["rippling"] == dict(ok=0, fail=0, boards=1)
+    assert s["extra_fail_samples"] == ["FAIL Beta: HTTP Error 504 [2, 4 left]"]
+
+
+def test_live_sample_reports_a_crashing_board_and_goes_on(monkeypatch, tmp_path):
+    _setup(tmp_path, monkeypatch)
+
+    def fetch(c):
+        if c["name"] == "Beta":
+            raise RuntimeError("boom")
+        return c, [{"id": 1}], True, None
+    rows = lc.live_sample(fetch)
+    assert [r.split()[0] for r in rows] == ["OK", "FAIL", "OK"] and "boom" in rows[1]
+
+
+def test_boards_step_takes_only_non_workday_boards_the_runner_failed():
+    health = {"companies": {"failed": ["Gamma", "Delta", "Gone"], "incomplete": ["Acme"]}}
+    assert lc.boards_to_probe(CFG, health) == ["Acme", "Delta"]
+
+
+def test_campus_step_runs_only_when_its_script_is_here_and_passes_apply(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch)
+    monkeypatch.setattr(lc, "boards_to_probe", lambda: [f"B{i}" for i in range(85)])
+    args = lc.argparse.Namespace(apply=True, campus_max=7)
+    monkeypatch.setattr(lc, "REPO", tmp_path)
+    plan = {k: cmds for k, _, cmds in lc.steps(args)}
+    assert plan["campus"] is None
+    assert [len(c) - 4 for c in plan["boards"]] == [40, 40, 5]  # chunks of names after "py -X utf8 probe_boards.py"
+    (tmp_path / "campus_probe_local.py").write_text("")
+    plan = {k: cmds for k, _, cmds in lc.steps(args)}
+    assert plan["campus"][0][-3:] == ["--max", "7", "--apply"]
+
+
+def test_a_second_run_the_same_day_skips_finished_steps_and_fresh_reruns_them(tmp_path, monkeypatch):
+    out = _setup(tmp_path, monkeypatch)
+    ran = []
+    ok = [sys.executable, "-c", "print('fine')"]
+    bad = [sys.executable, "-c", "import sys; sys.exit(3)"]
+    plan = [("loop", "Loop", None), ("domains", "Domains", [ok]), ("dates", "Dates", [bad]), ("campus", "Campus", None)]
+    monkeypatch.setattr(lc, "steps", lambda args: plan)
+    monkeypatch.setattr(lc, "step_loop", lambda log: ran.append("loop") or 0)
+    real_run = lc.run
+    monkeypatch.setattr(lc, "run", lambda c, log, t: (ran.append(c[-1]), real_run(c, log, t))[1])
+    assert lc.main([]) == 0
+    state = json.loads((out / "state.json").read_text())["steps"]
+    assert state["loop"]["status"] == "done" and state["domains"]["status"] == "done"
+    assert state["dates"]["status"].startswith("finished with errors") and state["campus"]["status"].startswith("skipped")
+    assert "fine" in (out / "domains.log").read_text()
+    report = (out / "REPORT.md").read_text()
+    assert "## Domains (domains): done" in report and "## Dates (dates): finished with errors" in report
+    ran.clear()
+    lc.main([])
+    assert ran == ["import sys; sys.exit(3)"]  # only the step that did not finish runs again
+    ran.clear()
+    lc.main(["--fresh", "--only", "loop"])
+    assert ran == ["loop"]
+
+
+def test_push_commits_the_report_on_its_own_branch_without_touching_the_checkout(tmp_path, monkeypatch):
+    git = lambda *a, cwd: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, check=True,
+                                         capture_output=True, text=True).stdout.strip()
+    origin, repo = tmp_path / "origin.git", tmp_path / "repo"
+    git("init", "-q", "--bare", "-b", "main", str(origin), cwd=tmp_path)
+    git("clone", "-q", str(origin), str(repo), cwd=tmp_path)
+    (repo / "README.md").write_text("x")
+    git("add", "README.md", cwd=repo)
+    git("commit", "-qm", "init", cwd=repo)
+    git("push", "-q", "origin", "HEAD:main", cwd=repo)
+    git("checkout", "-qb", "work", cwd=repo)
+    (repo / "local.txt").write_text("uncommitted work")
+    monkeypatch.setenv("GIT_AUTHOR_NAME", "t"); monkeypatch.setenv("GIT_AUTHOR_EMAIL", "t@t")
+    monkeypatch.setenv("GIT_COMMITTER_NAME", "t"); monkeypatch.setenv("GIT_COMMITTER_EMAIL", "t@t")
+    monkeypatch.setattr(lc, "REPO", repo)
+    monkeypatch.setattr(lc, "OUT", repo / "laptop_report")
+    (repo / "laptop_report").mkdir()
+    (repo / "laptop_report" / "REPORT.md").write_text("# report")
+    (repo / "laptop_report" / "state.json").write_text("{}")
+    assert lc.push_report("2026-12-19") == "laptop-report-2026-12-19"
+    files = git("ls-tree", "-r", "--name-only", "laptop-report-2026-12-19", cwd=origin).splitlines()
+    assert "laptop_report/REPORT.md" in files and "laptop_report/state.json" not in files
+    assert git("rev-parse", "--abbrev-ref", "HEAD", cwd=repo) == "work"
+    assert (repo / "local.txt").read_text() == "uncommitted work"
+    assert not Path(git("worktree", "list", cwd=repo).splitlines()[-1].split()[0]).name.startswith("wt")
