@@ -22,14 +22,14 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       # A "tlds=net,io,..." line in the trigger file runs the second pass with those endings
       - run: python guess_websites.py candidates --out guess_candidates.json --tlds "$(sed -n 's/^tlds=//p' data/guess_websites_trigger.txt)"
       - run: timeout 35m python -u guess_websites.py check guess_candidates.json --shard ${{ matrix.shard }}/8 | tee find.log
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: find-${{ matrix.shard }}
@@ -40,11 +40,11 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           path: logs
       - run: python guess_websites.py merge --add logs/*/find.log

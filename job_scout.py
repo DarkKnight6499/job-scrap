@@ -249,12 +249,17 @@ TITLE_TERMS = []  # filters.title_include, set from config at startup; every sea
 
 
 def _terms(c):
-    """Search terms for a search-capable fetcher. A company whose config has a `search` value is searched with the
-    one global title list (filters.title_include), never a per-company list, so every site is queried for every
-    title the user asked for. No `search` key means the fetcher pulls the whole board."""
+    """Search terms for a search-capable fetcher. A company whose config has `"search": true` is searched with the
+    one global title list (filters.title_include), so every site is queried for every title the user asked for; the
+    per-company lists that config.json used to carry were never read (removed 2026-12-19). No `search` key means
+    the fetcher pulls the whole board. A list is still honoured when no title list is loaded (tests)."""
     if c.get("_terms"):  # a chunk handed down by _parallel_terms
         return list(c["_terms"])
-    return list(TITLE_TERMS) if (c.get("search") and TITLE_TERMS) else (c.get("search") or [""])
+    if c.get("search") is True and not TITLE_TERMS:  # a tool that fetches a board without the scout's startup
+        _load_title_terms(load_json(HOME / "config.json", {}))
+    if c.get("search") and TITLE_TERMS:
+        return list(TITLE_TERMS)
+    return c["search"] if isinstance(c.get("search"), (list, str)) and c["search"] else [""]
 
 
 def _pool_map(fn, items, workers):
@@ -5640,6 +5645,17 @@ _ENTRY_ONLY_REFUSAL_RE = re.compile(r"does not intend to hire entry[\s-]*level c
 _ABOVE_ENTRY_TITLE_RE = re.compile(r"\b(?:senior|sr|experienced|manager|director|supervisor|lead|principal)\b", re.I)
 
 
+# PwC H-1B lottery policy (pwc.com/us/en/careers/H-1B_lottery_policy.html, read 2026-12-19): no hire of anyone needing
+# H-1B sponsorship now or later, except listed groups. The language-network, JD/LLM and intern exceptions are left out.
+_PWC_REFUSAL_RE = re.compile(r"PwC does not intend to hire experienced or entry[\s-]*level job seekers who will need", re.I)
+_PWC_CLAUSE_CHARS = 400  # the refusal sentence and its "except as set forth" link; role-specific lines sit outside it
+_PWC_EXCEPTION_TITLE_RE = re.compile(
+    r"\bcyber\b|risk (?:&|and) reg|strategy\s?&|financial analytics|\bFAD\b|diligence analytics|tech(?:nology)? (?:and|&) data|"
+    r"\bDDV\b|digital products?\b|commercial technology|app(?:lication)?s? (?:&|and) emerging|cloud computing|"
+    r"licens\w+ management|contract compliance|risk architect|financial engineering|insurance structured finance|"
+    r"products? (?:&|and) technology|PwC intelligence|insights factory", re.I)
+
+
 def classify_sponsorship(text, title=None):
     """Blocked on language that rules out OPT too (citizenship, clearance, permanent authorization, OPT
     exclusion), "OPT Only" on plain no-sponsorship language, "Allowed" on an explicit offer of sponsorship
@@ -5651,6 +5667,14 @@ def classify_sponsorship(text, title=None):
     def evidence(m):
         s, e = max(0, m.start() - 50), min(len(text), m.end() + 50)
         return "..." + text[s:e].strip() + "..."
+    pwc = _PWC_REFUSAL_RE.search(text)
+    if pwc and title is not None:
+        if not _PWC_EXCEPTION_TITLE_RE.search(title):
+            return "Blocked", "[PwC H-1B policy] " + evidence(pwc)
+        end = min(len(text), pwc.start() + _PWC_CLAUSE_CHARS)
+        rest = text[:pwc.start()] + " " * (end - pwc.start()) + text[end:]
+        status, found = classify_sponsorship(rest, title)  # a role's own "Sponsorship? No" still counts
+        return (status, found) if status != "Unclear" else ("Unclear", "[PwC exception group] " + evidence(pwc))
     entry_only = _ENTRY_ONLY_REFUSAL_RE.search(text)
     if entry_only and (title is None or _ABOVE_ENTRY_TITLE_RE.search(title)):
         rest = text[:entry_only.start()] + " " * (entry_only.end() - entry_only.start()) + text[entry_only.end():]
@@ -5690,6 +5714,21 @@ def classify_sponsorship(text, title=None):
                 continue  # "no immigration support is available", "Sponsorship available: No"
             return "Allowed", evidence(m)
     return "Unclear", "No sponsorship language in the description."
+
+
+def heal_pwc(e):
+    """Applies the PwC policy rule to a stored row from its saved evidence (no fetch). Returns 1 when the row changed.
+    Dismissed and applied rows keep their state."""
+    found = e.get("sponsorship_evidence") or ""
+    if e.get("sponsorship_status") not in ("OPT Only", "Unclear") or found.startswith("[PwC") or not _PWC_REFUSAL_RE.search(found):
+        return 0
+    status, evidence = classify_sponsorship(found, e.get("role") or "")
+    if (status, evidence) == (e.get("sponsorship_status"), found):
+        return 0
+    e["sponsorship_status"], e["sponsorship_evidence"] = status, evidence
+    if e.get("state") in ("new", "opt_only", "auto_blocked"):
+        e["state"] = {"Blocked": "auto_blocked", "OPT Only": "opt_only"}.get(status, "new")
+    return 1
 
 
 _EXPERIENCE_YEARS_RE = re.compile(
@@ -8569,12 +8608,14 @@ def run(args):
     _merge_hirebase(queue, cfg, counts)
     _classify_ghosts(queue)  # queue-wide, so it must run after every company's entries exist
     if not args.dry_run:
+        _close_unconfigured(queue, {c["name"] for c in cfg["companies"]}, counts)
         _prune_stale(queue, counts, unverified, configured={c["name"] for c in cfg["companies"]})
         _write_tombstones(counts.get("pruned_ids", []), "pruned")
         _drop_location_filtered(queue, cfg.get("filters", {}), counts)
         _drop_company_title_filtered(queue, cfg["companies"], counts)
         _drop_recall_filtered(queue, cfg.get("filters", {}), counts)
         _drop_title_filtered(queue, cfg.get("filters", {}), counts)
+        counts["pwc_reclassified"] = sum(heal_pwc(e) for e in queue)
         HOME.mkdir(parents=True, exist_ok=True)
         # queue first: a crash between the writes must never leave a job marked seen without its queue row
         atomic_json.write(str(HOME / "queue.json"), queue)
@@ -9138,6 +9179,9 @@ def _still_listed(c, e):
         if ats == "smartrecruiters":
             http(f"https://api.smartrecruiters.com/v1/companies/{c['slug']}/postings/{pid}")
             return True
+        if ats == "amazon" and (e.get("link") or "").startswith("https://www.amazon.jobs/"):
+            http(e["link"], raw=True, headers={"Accept": "text/html"})  # a removed posting answers 404
+            return True
     except urllib.error.HTTPError as ex:
         return ex.code not in (404, 410)
     except Exception:
@@ -9166,6 +9210,30 @@ def _workday_still_listed(c, e):
 
 
 LIVENESS_WORKERS = 8
+PROBE_ATS = ("workday", "oracle", "eightfold", "smartrecruiters", "amazon")  # _still_listed can say "gone" for these
+INCOMPLETE_PROBE_DAYS = 14  # an incomplete board's row unseen this long is asked about directly
+INCOMPLETE_PROBE_MAX = 20   # rows asked about per board and run, oldest sighting first
+
+
+def _probe_unseen(c, missing, counts, now=None):
+    """Closes rows of an incomplete listing that went unseen for INCOMPLETE_PROBE_DAYS when the posting's own page
+    says it is gone (404/410); a live answer marks the row seen today. At most INCOMPLETE_PROBE_MAX a run."""
+    today = (now or date.today()).isoformat()
+    cut = ((now or date.today()) - timedelta(days=INCOMPLETE_PROBE_DAYS)).isoformat()
+    old = sorted((e for e in missing if (e.get("last_seen_live") or e.get("first_seen") or today) < cut),
+                 key=lambda e: e.get("last_seen_live") or e.get("first_seen") or "")[:INCOMPLETE_PROBE_MAX]
+    if not old:
+        return
+    with ThreadPoolExecutor(LIVENESS_WORKERS) as ex:
+        verdicts = list(ex.map(lambda e: _still_listed_budgeted(c, e), old))
+    for e, live in zip(old, verdicts):
+        if live is None:  # probe budget spent: next run
+            continue
+        if live:
+            e["last_seen_live"], e["miss_count"] = today, 0
+        else:
+            e["closed_on"], e["closed_reason"] = today, "removed"
+            counts["closed"] += 1
 LIVENESS_BUDGET_SECONDS = 420
 _liveness_started = []
 
@@ -9219,7 +9287,9 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
             e["career_link"] = career[e["id"].split(":", 1)[1]]
         if c and c.get("ats") == "workday":
             _note_possible_refresh(e, c, listed_posted.get(e["id"].split(":", 1)[1], ""))
-        if e.get("closed_on") and e.get("closed_reason") != "manual":  # same id came back: a real reopen
+        if e.get("closed_on") and e.get("closed_reason") == UNCONFIGURED_REASON:  # its board is back in config
+            e["closed_on"], e["closed_reason"] = None, None
+        elif e.get("closed_on") and e.get("closed_reason") != "manual":  # same id came back: a real reopen
             e["closed_on"], e["closed_reason"] = None, None
             e["repost_count"] = e.get("repost_count", 0) + 1
             e["reposted_on"] = today
@@ -9234,9 +9304,14 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
         print(f"! {name}: {len(missing)}/{len(open_mine)} open queue entries vanished at once, "
               f"requiring stronger evidence before closing (possible broken fetch)", file=sys.stderr)
     if not complete:
-        return  # a truncated/capped listing can't prove absence - a job outside the window isn't closed
+        # a truncated/capped listing can't prove absence - a job outside the window isn't closed - but a row unseen for
+        # INCOMPLETE_PROBE_DAYS on a board whose posting page can say "gone" is asked directly (Amazon, Microsoft and
+        # Turner & Townsend held 68 such rows open for 14 days or more on 2026-12-19)
+        if c and c.get("ats") in PROBE_ATS and not mass_vanish:
+            _probe_unseen(c, missing, counts)
+        return
     close_after = CLOSE_AFTER_MISSES * 3 if mass_vanish else CLOSE_AFTER_MISSES
-    checkable = bool(c and c.get("ats") in ("workday", "oracle", "eightfold", "smartrecruiters"))
+    checkable = bool(c and c.get("ats") in PROBE_ATS)
     due = [e for e in missing if e.get("miss_count", 0) + 1 >= close_after and (e.get("last_seen_live") or "") < today]
     listed = {}
     if checkable and due:
@@ -9311,6 +9386,26 @@ def _write_tombstones(ids, reason):
     with open(HOME / "removed.jsonl", "a", encoding="utf-8", newline="\n") as f:
         for i in sorted(ids):
             f.write(json.dumps(dict(id=i, reason=reason, on=today)) + "\n")
+
+
+UNCONFIGURED_REASON = "board removed from config"
+
+
+def _close_unconfigured(queue, configured, counts):
+    """Closes open board rows whose company is no longer in config (removed, moved to Not covered, or a
+    duplicate board dropped): nothing reads that board any more, so nothing would ever close them and they
+    sat open as live roles. Runs after renames, so a renamed board's rows are already under the new name.
+    Leads come from feeds, not boards, and are left alone. A row comes back on its own if the board returns."""
+    if not configured:
+        return  # an empty config means a broken load, not every board removed
+    today = date.today().isoformat()
+    n = 0
+    for e in queue:
+        if _is_lead(e) or e.get("closed_on") or e["company"] in configured:
+            continue
+        e["closed_on"], e["closed_reason"] = today, UNCONFIGURED_REASON
+        n += 1
+    counts["closed_unconfigured"] = n
 
 
 def _prune_stale(queue, counts, unverified=frozenset(), configured=None):

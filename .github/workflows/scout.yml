@@ -27,11 +27,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -55,11 +55,11 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]  # keep in step with --fetch-shard's /20 below; 20 is the free plan's concurrent-job cap
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main  # a run queued behind another must not start from its stale trigger-time commit
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -68,7 +68,7 @@ jobs:
           JOB_SCOUT_ROTATION_SLOT: ${{ github.run_number }}  # same for all shards, so each run reads one Workday group (job_scout.rotation_split)
         run: python job_scout.py --fetch-shard ${{ matrix.shard }}/20 --out shard_${{ matrix.shard }}.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: shard-${{ matrix.shard }}
           path: shard_${{ matrix.shard }}.json
@@ -82,7 +82,7 @@ jobs:
           git status --porcelain --untracked-files=all -- data/mirror_pages | cut -c4- > changed.txt
           if [ -s changed.txt ]; then mkdir -p pages_out && xargs -a changed.txt cp -t pages_out && echo "changed=true" >> "$GITHUB_OUTPUT"; fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: ${{ always() && steps.pages.outputs.changed == 'true' }}
         with:
           name: mirror-pages-${{ matrix.shard }}
@@ -97,7 +97,7 @@ jobs:
         run: |
           if [ -n "$(git status --porcelain -- data/societegenerale_cache.json)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: ${{ always() && steps.sg.outputs.changed == 'true' }}
         with:
           name: sg-cache
@@ -112,28 +112,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main  # a run queued behind another must not start from its stale trigger-time commit
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         if: ${{ !inputs.local_only }}
         with:
           pattern: shard-*
           path: shards
           merge-multiple: true
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         continue-on-error: true  # absent when the cache did not change
         with:
           name: sg-cache
           path: data
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         continue-on-error: true  # absent when no career-site cache changed
         with:
           pattern: mirror-pages-*
@@ -172,7 +172,7 @@ jobs:
 
       - name: Upload scout health
         if: ${{ always() && !inputs.local_only }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: scout-health
           path: health.json
@@ -210,7 +210,7 @@ jobs:
           exit 1
 
       - name: Restore JD cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: docs/jd
           key: jd-cache-${{ github.run_id }}
@@ -227,13 +227,13 @@ jobs:
           python not_covered_page.py docs/not_covered.html
 
       - name: Save JD cache
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: docs/jd
           key: jd-cache-${{ github.run_id }}
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs
 
@@ -253,7 +253,7 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deploy1
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Wait before retry
         if: ${{ steps.deploy1.outcome == 'failure' }}
@@ -262,4 +262,4 @@ jobs:
       - name: Deploy to GitHub Pages (retry)
         id: deploy2
         if: ${{ steps.deploy1.outcome == 'failure' }}
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
