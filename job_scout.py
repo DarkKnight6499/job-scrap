@@ -5652,16 +5652,16 @@ def classify_sponsorship(text, title=None):
     def evidence(m):
         s, e = max(0, m.start() - 50), min(len(text), m.end() + 50)
         return "..." + text[s:e].strip() + "..."
-    doi = _DECLARATION_OF_INTENT_RE.search(_normalize_abbreviations(text))
-    if doi:  # blank out the offer sentence: any real refusal elsewhere in the posting still decides
-        rest = text[:doi.start()] + " " * (doi.end() - doi.start()) + text[doi.end():]
-        status, found = classify_sponsorship(rest, title)
-        return (status, found) if status in ("Blocked", "OPT Only") else ("Allowed", DECLARATION_TAG + evidence(doi))
     entry_only = _ENTRY_ONLY_REFUSAL_RE.search(text)
     if entry_only and (title is None or _ABOVE_ENTRY_TITLE_RE.search(title)):
         rest = text[:entry_only.start()] + " " * (entry_only.end() - entry_only.start()) + text[entry_only.end():]
         status, found = classify_sponsorship(rest, title)
         return (status, found) if status in ("Blocked", "OPT Only") else ("OPT Only", "[entry level only] " + evidence(entry_only))
+    doi = _DECLARATION_OF_INTENT_RE.search(normalized)
+    if doi:  # blank out the offer sentence: any real refusal elsewhere in the posting still decides
+        rest = text[:doi.start()] + " " * (doi.end() - doi.start()) + text[doi.end():]
+        status, found = classify_sponsorship(rest, title)
+        return (status, found) if status in ("Blocked", "OPT Only") else ("Allowed", DECLARATION_TAG + evidence(doi))
     for rx in HARD_BLOCK_RES:
         m = rx.search(normalized)
         if m:
@@ -6121,38 +6121,6 @@ def role_fingerprint(title, location):
     return f"{norm(title)}|{norm(location)}"
 
 
-_DECLARATION_EVIDENCE = "sponsorship for a work visa"
-
-
-def _heal_declaration_rows(queue):
-    """Rows queued before the Federal Reserve declaration-of-intent rule (2026-12-19) still read OPT Only from the
-    offer sentence. Re-reads each open one from its saved description (docs/jd) when there is one, else trusts the
-    quote kept at intake. Returns the count changed; runs every run, so it settles after one pass."""
-    jd_dir = HOME.parent / "docs" / "jd"
-    changed = 0
-    for e in queue:
-        ev = e.get("sponsorship_evidence") or ""
-        if (e.get("state") not in ("new", "opt_only") or e.get("closed_on") or e.get("sponsorship_status") != "OPT Only"
-                or _DECLARATION_EVIDENCE not in ev or "may be eligible" not in ev):
-            continue
-        f = jd_dir / f"{jd_key(e['id'])}.txt"
-        if f.exists():
-            status, found = classify_sponsorship(f.read_text(encoding="utf-8", errors="replace"), e["role"])
-        else:
-            status, found = "Allowed", DECLARATION_TAG + ev
-        if status == "OPT Only":
-            continue
-        e["sponsorship_status"], e["sponsorship_evidence"] = status, found
-        if status == "Allowed" and e["state"] == "opt_only":
-            e["state"] = "new"
-        elif status == "Blocked":
-            e["state"] = "auto_blocked"
-        changed += 1
-    if changed:
-        print(f"declaration of intent: reclassified {changed} rows")
-    return changed
-
-
 def _classify_ghosts(queue):
     """Flags evergreen/repeat-posting ("ghost") lineages: a role classified as "Likely" here has
     appeared GHOST_MIN_COUNT+ times under the same company+fingerprint, spanning GHOST_MIN_SPAN_DAYS+
@@ -6345,6 +6313,38 @@ def _upgrade_approx_date(e, c, local):
     finally:
         time.sleep(0.3)  # Workday 429s on bursts
     return _set_exact_date(e, posted, source)
+
+
+_DECLARATION_EVIDENCE = "sponsorship for a work visa"
+
+
+def _heal_declaration_rows(queue):
+    """Rows queued before the Federal Reserve declaration-of-intent rule (2026-12-19) still read OPT Only from the
+    offer sentence. Re-reads each open one from its saved description (docs/jd) when there is one, else trusts the
+    quote kept at intake. Returns the count changed; runs every run, so it settles after one pass."""
+    jd_dir = HOME.parent / "docs" / "jd"
+    changed = 0
+    for e in queue:
+        ev = e.get("sponsorship_evidence") or ""
+        if (e.get("state") not in ("new", "opt_only") or e.get("closed_on") or e.get("sponsorship_status") != "OPT Only"
+                or _DECLARATION_EVIDENCE not in ev or "may be eligible" not in ev):
+            continue
+        f = jd_dir / f"{jd_key(e['id'])}.txt"
+        if f.exists():
+            status, found = classify_sponsorship(f.read_text(encoding="utf-8", errors="replace"), e["role"])
+        else:
+            status, found = "Allowed", DECLARATION_TAG + ev
+        if status == "OPT Only":
+            continue
+        e["sponsorship_status"], e["sponsorship_evidence"] = status, found
+        if status == "Allowed" and e["state"] == "opt_only":
+            e["state"] = "new"
+        elif status == "Blocked":
+            e["state"] = "auto_blocked"
+        changed += 1
+    if changed:
+        print(f"declaration of intent: reclassified {changed} rows")
+    return changed
 
 
 def _retry_enrichment(queue, cfg, keywords, dry=False):
@@ -8602,11 +8602,11 @@ def run(args):
         _reverify_recent_posted(queue, cfg)  # a real network pass - skip on --dry-run like everything else
         _retry_enrichment(queue, cfg, keywords)
         _fill_dates_from_id(queue, cfg)
+        _heal_declaration_rows(queue)  # Federal Reserve "sponsorship ... if they sign a declaration of intent" (2026-12-19)
     _merge_handshake(queue, cfg, counts)  # after the boards, so a board row wins over a lead for the same role
     _merge_recruiter(queue, cfg, counts)
     _merge_hirebase(queue, cfg, counts)
     _classify_ghosts(queue)  # queue-wide, so it must run after every company's entries exist
-    _heal_declaration_rows(queue)  # Federal Reserve "sponsorship ... if they sign a declaration of intent" (2026-12-19)
     if not args.dry_run:
         _prune_stale(queue, counts, unverified, configured={c["name"] for c in cfg["companies"]})
         _write_tombstones(counts.get("pruned_ids", []), "pruned")
