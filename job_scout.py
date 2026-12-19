@@ -5644,6 +5644,12 @@ _PWC_EXCEPTION_TITLE_RE = re.compile(
     r"\bDDV\b|digital products?\b|commercial technology|app(?:lication)?s? (?:&|and) emerging|cloud computing|"
     r"licens\w+ management|contract compliance|risk architect|financial engineering|insurance structured finance|"
     r"products? (?:&|and) technology|PwC intelligence|insights factory", re.I)
+# Teams whose titles do not name the policy group but sit in it by PwC's usual practice names (2026-12-19): Financial
+# Risk Management and Regulatory Risk & Compliance in Cyber, Risk & Regulatory; identity and access teams in Cyber;
+# Deal Data Technology & Analytics in Deals Tech and Data Solutions. Kept open but tagged to confirm with the recruiter.
+_PWC_LIKELY_TITLE_RE = re.compile(
+    r"financial risk management|regulatory risk|financial crimes|deal data technology|security (?:&|and) risk|"
+    r"privileged access|identity (?:&|and) access|enterprise (?:&|and) cloud security", re.I)
 
 
 def classify_sponsorship(text, title=None):
@@ -5659,12 +5665,14 @@ def classify_sponsorship(text, title=None):
         return "..." + text[s:e].strip() + "..."
     pwc = _PWC_REFUSAL_RE.search(text)
     if pwc and title is not None:
-        if not _PWC_EXCEPTION_TITLE_RE.search(title):
+        likely = not _PWC_EXCEPTION_TITLE_RE.search(title) and _PWC_LIKELY_TITLE_RE.search(title)
+        if not likely and not _PWC_EXCEPTION_TITLE_RE.search(title):
             return "Blocked", "[PwC H-1B policy] " + evidence(pwc)
         end = min(len(text), pwc.start() + _PWC_CLAUSE_CHARS)
         rest = text[:pwc.start()] + " " * (end - pwc.start()) + text[end:]
         status, found = classify_sponsorship(rest, title)  # a role's own "Sponsorship? No" still counts
-        return (status, found) if status != "Unclear" else ("Unclear", "[PwC exception group] " + evidence(pwc))
+        tag = "[PwC exception group, likely: confirm with the recruiter] " if likely else "[PwC exception group] "
+        return (status, found) if status != "Unclear" else ("Unclear", tag + evidence(pwc))
     entry_only = _ENTRY_ONLY_REFUSAL_RE.search(text)
     if entry_only and (title is None or _ABOVE_ENTRY_TITLE_RE.search(title)):
         rest = text[:entry_only.start()] + " " * (entry_only.end() - entry_only.start()) + text[entry_only.end():]
@@ -5710,10 +5718,17 @@ def heal_pwc(e):
     """Applies the PwC policy rule to a stored row from its saved evidence (no fetch). Returns 1 when the row changed.
     Dismissed and applied rows keep their state."""
     found = e.get("sponsorship_evidence") or ""
-    if e.get("sponsorship_status") not in ("OPT Only", "Unclear") or found.startswith("[PwC") or not _PWC_REFUSAL_RE.search(found):
+    tagged = found.startswith("[PwC H-1B policy] ") and e.get("sponsorship_status") == "Blocked"
+    if tagged:  # blocked by an earlier version of the title list: re-check it against the current one
+        found = found[len("[PwC H-1B policy] "):]
+    elif e.get("sponsorship_status") not in ("OPT Only", "Unclear") or found.startswith("[PwC"):
+        return 0
+    if not _PWC_REFUSAL_RE.search(found):
         return 0
     status, evidence = classify_sponsorship(found, e.get("role") or "")
-    if (status, evidence) == (e.get("sponsorship_status"), found):
+    if tagged and status == "Blocked":
+        return 0  # still outside every listed group: keep the evidence as it was
+    if (status, evidence) == (e.get("sponsorship_status"), e.get("sponsorship_evidence") or ""):
         return 0
     e["sponsorship_status"], e["sponsorship_evidence"] = status, evidence
     if e.get("state") in ("new", "opt_only", "auto_blocked"):
