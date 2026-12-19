@@ -30,3 +30,18 @@ def test_the_area_filter_still_applies():
 def test_filter_reason_agrees():
     assert js.title_filter_reason(dict(title="Valuation Analytics Associate | Summer/Fall 2027"), F) is None
     assert js.title_filter_reason(dict(title="Valuation Analytics Intern | Summer 2027"), F) is not None
+
+
+def test_season_start_after_a_dash_is_kept():
+    # Grant Thornton titles its campus full-time hires by start season
+    assert _ok("Value Creation Associate - Summer 2027")
+    assert _ok("Financial Due Diligence Associate \u2013 Summer 2027")
+    assert _ok("Valuation Associate (Summer 2027)")
+    assert js.title_filter_reason(dict(title="Value Creation Associate - Summer 2027"), F) is None
+
+
+def test_summer_programs_stay_excluded():
+    assert not _ok("Value Creation Intern - Summer 2027")
+    assert not _ok("Global Markets Summer Analyst - Summer 2027")
+    assert not _ok("Risk Summer Associate 2027")
+    assert not _ok("Valuation Associate - Summer 2026")

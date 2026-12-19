@@ -5416,6 +5416,18 @@ _KEEP_INTERN_LIFTS = {"intern", "internship"}
 # "S/F 2027"), 2026-12-19: "summer" there is a start window, not an internship, so it is not excluded when the title
 # names no intern word. The role still needs a title_include hit.
 _FULL_TIME_START_RE = re.compile(r"\b(?:summer\s*/\s*fall|s\s*/\s*f)\s*'?(?:20)?(2[6-9])\b", re.I)
+# "Value Creation Associate - Summer 2027": a full-time hire labelled by its start season after a dash, comma or
+# bracket (Grant Thornton's campus titles). "Summer Associate 2027" and "Summer Analyst" stay interns: the season must
+# be followed straight by the year, and a title naming a summer analyst or associate anywhere is left alone.
+_SEASON_START_LABEL_RE = re.compile(r"[-\u2013\u2014(|,:]\s*summer\s*'?(?:20)?(2[6-9])\b", re.I)
+_SUMMER_PROGRAM_RE = re.compile(r"\bsummer\s+(?:analyst|associate)s?\b", re.I)
+
+
+def _full_time_start(t):
+    m = _FULL_TIME_START_RE.search(t)
+    if m:
+        return m
+    return None if _SUMMER_PROGRAM_RE.search(t) else _SEASON_START_LABEL_RE.search(t)
 
 
 def _lifted_intern_excludes(t, inc, f):
@@ -5423,7 +5435,7 @@ def _lifted_intern_excludes(t, inc, f):
     off-cycle internship in a target area, just "intern" and "internship" for one that names a keep term, "summer"
     for a full-time role labelled by its Summer/Fall start, else none.
     matches() and title_filter_reason() both use this so the two stay in step."""
-    start = _FULL_TIME_START_RE.search(t)
+    start = _full_time_start(t)
     if start and int(start.group(1)) >= 27 and not _INTERN_WORD_RE.search(t):
         return frozenset({"summer"})
     if is_off_cycle_internship(t) and contains_any(t, _off_cycle_area_terms(inc)):
