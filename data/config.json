@@ -861,7 +861,6 @@
    "client servicing",
    "clent servicing",
    "client onboarding",
-   "client service",
    "settlements",
    "clearance & settlement",
    "loan documentation",
@@ -2752,6 +2751,15 @@
      "liquidity",
      "regulatory reporting",
      "capital allocation"
+    ]
+   },
+   {
+    "terms": [
+     "client service"
+    ],
+    "unless": [
+     "valuation",
+     "valuations"
     ]
    }
   ]
@@ -40519,6 +40527,13 @@
    "host": "carilionclinic.wd12.myworkdayjobs.com",
    "tenant": "carilionclinic",
    "site": "External_Careers"
+  },
+  {
+   "name": "Woori America Bank",
+   "ats": "careers_page",
+   "pages": [
+    "https://www.wooriamericabank.com/Careers"
+   ]
   }
  ],
  "keywords": [

@@ -7932,6 +7932,10 @@
    "name": "QTS Data Centers",
    "reason": "Phenom career site; the scout needs the site's refNum and pageId, which could not be read from a scripted session (LinkedIn alert, 2026-12-17)",
    "url": "https://careers.qtsdatacenters.com/us/search-results"
+  },
+  {
+   "name": "Meta",
+   "reason": "Posts on its own careers site (metacareers.com), which loads openings by script; no adapter reads it. Seen: Treasury Manager, Capital & Performance, Menlo Park (checked 2026-12-19)"
   }
  ]
 }
