@@ -5637,7 +5637,8 @@ _ABOVE_ENTRY_TITLE_RE = re.compile(r"\b(?:senior|sr|experienced|manager|director
 
 # PwC H-1B lottery policy (pwc.com/us/en/careers/H-1B_lottery_policy.html, read 2026-12-19): no hire of anyone needing
 # H-1B sponsorship now or later, except listed groups. The language-network, JD/LLM and intern exceptions are left out.
-_PWC_REFUSAL_RE = re.compile(r"PwC does not intend to hire experienced or entry[\s-]*level job seekers who will need", re.I)
+_PWC_REFUSAL_RE = re.compile(  # \s+: descriptions stripped from HTML carry line breaks and hard spaces
+    r"PwC\s+does\s+not\s+intend\s+to\s+hire\s+experienced\s+or\s+entry[\s-]*level\s+job\s+seekers\s+who\s+will\s+need", re.I)
 _PWC_CLAUSE_CHARS = 400  # the refusal sentence and its "except as set forth" link; role-specific lines sit outside it
 _PWC_EXCEPTION_TITLE_RE = re.compile(
     r"\bcyber\b|risk (?:&|and) reg|strategy\s?&|financial analytics|\bFAD\b|diligence analytics|tech(?:nology)? (?:and|&) data|"
