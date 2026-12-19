@@ -620,8 +620,13 @@ def strip_html(text):
 
 # ------------------------------------------------------------------- fetchers
 
+def _greenhouse_api(c):
+    """Greenhouse runs a separate EU data center: boards hosted on job-boards.eu.greenhouse.io answer only on the EU API."""
+    return "https://boards-api.eu.greenhouse.io" if c.get("region") == "eu" else "https://boards-api.greenhouse.io"
+
+
 def greenhouse(c):
-    d = http(f"https://boards-api.greenhouse.io/v1/boards/{c['slug']}/jobs")
+    d = http(f"{_greenhouse_api(c)}/v1/boards/{c['slug']}/jobs")
     jobs = [dict(id=str(j["id"]), title=j["title"], location=(j.get("location") or {}).get("name", ""),
                  url=j["absolute_url"], posted=(j.get("first_published") or "")[:10]) for j in d.get("jobs", [])]
     if not jobs:
@@ -5125,7 +5130,7 @@ def describe(c, job):
             return "", "", ""
         return " ".join(strip_html(r.get(k) or "") for k in ("description", "basic_qualifications", "preferred_qualifications")).strip(), "", ""
     if ats == "greenhouse":
-        d = http(f"https://boards-api.greenhouse.io/v1/boards/{c['slug']}/jobs/{job['id']}")
+        d = http(f"{_greenhouse_api(c)}/v1/boards/{c['slug']}/jobs/{job['id']}")
         pay = ""
         for r in d.get("pay_input_ranges") or []:  # the posted range is a structured field, often absent from the text
             lo, hi = (r.get("min_cents") or 0) / 100, (r.get("max_cents") or 0) / 100

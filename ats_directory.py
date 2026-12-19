@@ -93,6 +93,10 @@ GUESS_ATS = {
     "personio": lambda s: {"ats": "personio", "slug": s},
     "gem": lambda s: {"ats": "gem", "slug": s},
     "careerpuck": lambda s: {"ats": "careerpuck", "slug": s},
+    # EU-hosted Greenhouse and Lever boards: discover_boards.py tries only the US APIs, and European firms with US
+    # desks (private equity, hedge funds) often keep their one board in the EU data center (2026-12-19)
+    "greenhouse_eu": lambda s: {"ats": "greenhouse", "slug": s, "region": "eu"},
+    "lever_eu": lambda s: {"ats": "lever", "slug": s, "region": "eu"},
 }
 # --- end config ---
 
@@ -361,6 +365,8 @@ def cmd_guess(a):
         cands = []
         for s in guess_slugs(e):
             for ats, build in GUESS_ATS.items():
+                if a.systems and ats not in a.systems:
+                    continue
                 f = build(s)
                 if json.dumps(f, sort_keys=True).lower() not in covered:
                     cands.append({"check": "guess", "ats": ats, "fields": f, "directory_name": "", "source": "guess", "url": ""})
@@ -368,7 +374,7 @@ def cmd_guess(a):
             found[e] = cands
             n += len(cands)
     Path(a.out).write_text(json.dumps(found, indent=0, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"employers {len(employers)}, guesses {n} on {len(GUESS_ATS)} systems")
+    print(f"employers {len(employers)}, guesses {n} on {len(a.systems or GUESS_ATS)} systems")
     return 0
 
 
@@ -399,7 +405,11 @@ BOARD_PAGE = {
 def board_title(f, get_text):
     """The board page's own title and site name, so a guessed board can be checked against the employer."""
     tmpl = BOARD_PAGE.get(f["ats"])
-    if tmpl:
+    if f["ats"] in ("greenhouse", "lever"):
+        eu = "eu." if f.get("region") == "eu" else ""
+        url = (f"https://job-boards.{eu}greenhouse.io/{f['slug']}" if f["ats"] == "greenhouse"
+               else f"https://jobs.{eu}lever.co/{f['slug']}")
+    elif tmpl:
         url = tmpl.format(**f)
     elif f.get("hosts"):
         url = f"https://{f['hosts'][0]}/jobs/search?ss=1"
@@ -595,6 +605,7 @@ def main(argv=None):
     p.add_argument("--guess", action="store_true", help="guessed boards: short request timeouts")
     g = sub.add_parser("guess", help="write a guessed board per Not covered employer and name-based system")
     g.add_argument("--out", default=str(GUESS_FILE))
+    g.add_argument("--systems", type=lambda v: [x for x in v.split(",") if x], help="only these GUESS_ATS systems, comma separated")
     r = sub.add_parser("report")
     r.add_argument("logs", nargs="+")
     ap_ = sub.add_parser("apply")
