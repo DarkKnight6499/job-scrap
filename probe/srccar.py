@@ -18,8 +18,6 @@ def show(u, data=None, extra=None):
         print("ERR", u, e.code, body.replace("\n", " "))
     except Exception as e:
         print("ERR", u, repr(e)[:160])
-base = f"https://recruiting.adp.com/srccar/public/rest/1/{c}"
-show(base + "/search/?d=ExternalCareerSite")
-show(base + "/search/", data=b"{}", extra={"Content-Type": "application/json"})
-show(base + "/search/?d=ExternalCareerSite", data=json.dumps({"filters": [], "results": {"pageTitle": "Search Results", "zeroResultsMessage": "", "searchFailureMessage": "", "resultsFoundLabel": "", "bookmarkText": "", "pageNumber": 1, "sortOrder": "00001000", "shareText": "", "fields": []}, "pagefilter": {"page": 1}}).encode(), extra={"Content-Type": "application/json"})
-show(f"https://recruiting.adp.com/srccar/public/rest/1/{c}/search?d=ExternalCareerSite&isResultsPage=Y")
+for dom in ["wesbanco", "wesbancoexternal", "wesbancocareers", "wesbancoexternalcareers", "wesbancobank", "wesbancoext"]:
+    show(f"https://myjobs.adp.com/public/staffing/v1/career-site/{dom}")
+    show(f"https://recruiting.adp.com/srccar/public/rest/1/{dom}/search/")
