@@ -97,3 +97,16 @@ def test_report_lists_hits_and_failures(tmp_path, monkeypatch):
     cp.write_report([hit], [dict(company="Zeta", host="z", error="CF: bot check")], ["Acme Bank", "Zeta"], "2026-12-19")
     md = (tmp_path / "r.md").read_text(encoding="utf-8")
     assert "Acme Bank: site `EarlyCareers`, 3 jobs" in md and "Zeta: CF: bot check" in md
+
+
+def test_progress_is_saved_after_each_employer(tmp_path, monkeypatch):
+    _fast(monkeypatch)
+    opener, _ = _opener({})
+    path, saved = tmp_path / "state.json", []
+
+    def save(state):
+        cp.save_state(state, path)
+        saved.append(sorted(json.loads(path.read_text(encoding="utf-8"))))
+
+    cp.probe([ACME, dict(ACME, name="Beta Bank")], F, {}, "2026-12-19", opener=opener, save=save)
+    assert saved == [["Acme Bank"], ["Acme Bank", "Beta Bank"]]

@@ -143,7 +143,7 @@ def probe_site(c, site, filters, opener=None):
                 passing_count=len(passing), url=f"https://{c['host']}/{site}")
 
 
-def probe(companies, filters, state, today, max_employers=None, retry_days=RETRY_DAYS, opener=None):
+def probe(companies, filters, state, today, max_employers=None, retry_days=RETRY_DAYS, opener=None, save=None):
     """Probes every target not tried in the last retry_days. Returns (hits, failed, probed_names) and updates state."""
     have = configured_sites(companies)
     hits, failed, probed = [], [], []
@@ -172,9 +172,18 @@ def probe(companies, filters, state, today, max_employers=None, retry_days=RETRY
             state[c["name"]] = dict(prev, failed_on=today, error=error[:200])
         else:
             state[c["name"]] = dict(ok_on=today, hits=found)
+        if save:
+            save(state)  # after each employer, so a killed run loses one at most
         hits.extend(found)
         print(f"{c['name']}: {len(found)} campus site(s){'; FAILED ' + error if error else ''}", flush=True)
     return hits, failed, probed
+
+
+def save_state(state, path=None):
+    path = path or STATE
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, indent=1), encoding="utf-8")
+    tmp.replace(path)  # atomic: a kill mid-write keeps the previous file
 
 
 def write_report(hits, failed, probed, today):
@@ -258,10 +267,8 @@ def main():
     state = {} if args.fresh or not STATE.exists() else json.loads(STATE.read_text(encoding="utf-8"))
     tgt = targets(cfg["companies"], args.names, args.all)
     print(f"{len(tgt)} employers to check", flush=True)
-    try:
-        hits, failed, probed = probe(tgt, cfg["filters"], state, today, args.max, retry_days=0 if args.names else RETRY_DAYS)
-    finally:
-        STATE.write_text(json.dumps(state, indent=1), encoding="utf-8")
+    hits, failed, probed = probe(tgt, cfg["filters"], state, today, args.max,
+                                 retry_days=0 if args.names else RETRY_DAYS, save=save_state)
     write_report(hits, failed, probed, today)
     print(f"{len(hits)} campus site(s) found, {len(failed)} employer(s) failed: see {REPORT_MD.name}")
     if args.apply and hits:
