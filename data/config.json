@@ -861,7 +861,6 @@
    "client servicing",
    "clent servicing",
    "client onboarding",
-   "client service",
    "settlements",
    "clearance & settlement",
    "loan documentation",
@@ -2762,6 +2761,15 @@
      "alm",
      "investment",
      "quantitative"
+    ]
+   },
+   {
+    "terms": [
+     "client service"
+    ],
+    "unless": [
+     "valuation",
+     "valuations"
     ]
    }
   ]
@@ -40541,6 +40549,13 @@
    "host": "murex.wd3.myworkdayjobs.com",
    "tenant": "murex",
    "site": "MurexCareerPage1"
+  },
+  {
+   "name": "Woori America Bank",
+   "ats": "careers_page",
+   "pages": [
+    "https://www.wooriamericabank.com/Careers"
+   ]
   }
  ],
  "keywords": [
