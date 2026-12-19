@@ -1287,7 +1287,6 @@
    "paid media",
    "paid social",
    "collections support",
-   "actuary",
    "representative",
    "builders risk",
    "inland marine",
@@ -1433,7 +1432,6 @@
    "civil design",
    "roadway design",
    "hospital billing",
-   "actuarial",
    "coordinator",
    "doctoral",
    "relationship management",
@@ -2751,6 +2749,18 @@
      "liquidity",
      "regulatory reporting",
      "capital allocation"
+    ]
+   },
+   {
+    "terms": [
+     "actuary",
+     "actuarial"
+    ],
+    "unless": [
+     "asset liability",
+     "alm",
+     "investment",
+     "quantitative"
     ]
    },
    {
@@ -40527,6 +40537,18 @@
    "host": "carilionclinic.wd12.myworkdayjobs.com",
    "tenant": "carilionclinic",
    "site": "External_Careers"
+  },
+  {
+   "name": "Caxton Associates",
+   "ats": "workable",
+   "slug": "caxton"
+  },
+  {
+   "name": "Murex",
+   "ats": "workday",
+   "host": "murex.wd3.myworkdayjobs.com",
+   "tenant": "murex",
+   "site": "MurexCareerPage1"
   },
   {
    "name": "Woori America Bank",
