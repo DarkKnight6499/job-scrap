@@ -4179,9 +4179,8 @@
  },
  "envestnet": {
   "name": "Envestnet",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-18",
+  "found": null
  },
  "plansmith": {
   "name": "Plansmith",
@@ -9743,8 +9742,9 @@
  },
  "cambridgeinvestmentresearch": {
   "name": "Cambridge Investment Research",
-  "date": "2026-11-20",
-  "found": null
+  "date": "2026-12-18",
+  "found": "workday cir.wd108.myworkdayjobs.com",
+  "note": "ZipRecruiter sweep 2026-12-18"
  },
  "c2fo": {
   "name": "C2FO",
@@ -33582,6 +33582,78 @@
   "date": "2026-12-16",
   "found": "workday wd1.myworkdaysite.com",
   "note": "found through a Hirebase job link, live fetch and company identity checked 2026-12-16"
+ },
+ "njminsurancegroup": {
+  "name": "NJM Insurance Group",
+  "date": "2026-12-18",
+  "found": "workday njm.wd1.myworkdayjobs.com",
+  "note": "ZipRecruiter sweep 2026-12-18"
+ },
+ "convera": {
+  "name": "Convera",
+  "date": "2026-12-18",
+  "found": "greenhouse convera",
+  "note": "ZipRecruiter sweep 2026-12-18"
+ },
+ "transgridenergy": {
+  "name": "TransGrid Energy",
+  "date": "2026-12-18",
+  "found": "ashby transgrid-energy",
+  "note": "ZipRecruiter sweep 2026-12-18"
+ },
+ "crawfordandcompany": {
+  "name": "Crawford and Company",
+  "date": "2026-12-18",
+  "found": "oracle fa-esau-saasfaprod1.fa.ocs.oraclecloud.com",
+  "note": "ZipRecruiter sweep 2026-12-18"
+ },
+ "ascensus": {
+  "name": "Ascensus",
+  "date": "2026-12-18",
+  "found": "sitemap https://careers.ascensus.com/sitemap.xml",
+  "note": "found 2026-12-18"
+ },
+ "redrivercommodities": {
+  "name": "Red River Commodities",
+  "date": "2026-12-18",
+  "found": "adp_wfn 896299b0-1424-4516-bcb1-23f379109636",
+  "note": "found 2026-12-18"
+ },
+ "nrgenergy": {
+  "name": "NRG Energy",
+  "date": "2026-12-18",
+  "found": "successfactors careers.nrgenergy.com",
+  "note": "found 2026-12-18"
+ },
+ "nrg": {
+  "name": "NRG",
+  "date": "2026-12-18",
+  "found": "successfactors careers.nrgenergy.com",
+  "note": "found 2026-12-18"
+ },
+ "carilionclinic": {
+  "name": "Carilion Clinic",
+  "date": "2026-12-18",
+  "found": "workday carilionclinic.wd12.myworkdayjobs.com",
+  "note": "added by hand, 413 jobs verified 2026-12-18"
+ },
+ "ithaka": {
+  "name": "ITHAKA",
+  "date": "2026-12-18",
+  "found": "greenhouse ithaka",
+  "note": "added by hand, 5 jobs verified 2026-12-18"
+ },
+ "mercyhousing": {
+  "name": "Mercy Housing",
+  "date": "2026-12-18",
+  "found": "smartrecruiters mercyhousing",
+  "note": "added by hand, 1 jobs verified 2026-12-18"
+ },
+ "veracyte": {
+  "name": "Veracyte",
+  "date": "2026-12-18",
+  "found": "greenhouse veracyte",
+  "note": "added by hand, 33 jobs verified 2026-12-18"
  },
  "longridgepartners": {
   "name": "Long Ridge Partners",
