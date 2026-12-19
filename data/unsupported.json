@@ -11,17 +11,8 @@
    "url": "https://job-boards.greenhouse.io/xai"
   },
   {
-   "name": "DriveWealth",
-   "reason": "Greenhouse board API (slug drivewealth) answered HTTP 404 on every run since 2026-12-11; check its careers page by hand and re-add the board if it reads",
-   "url": "https://drivewealth.com/careers/"
-  },
-  {
    "name": "Payabli",
    "reason": "Ashby board (slug payabli) answered HTTP 404 on every run since 2026-12-10; its openings now show on Welcome to the Jungle and Built In"
-  },
-  {
-   "name": "DZ Bank",
-   "reason": "Its job search answered HTTP 403 to the scout on every run since 2026-11-18; check its careers site by hand"
   },
   {
    "name": "Citadel",
@@ -345,11 +336,6 @@
    "name": "Federal Farm Credit Banks Funding Corporation",
    "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
    "url": "https://www.farmcreditfunding.com"
-  },
-  {
-   "name": "Envestnet",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly",
-   "url": "https://careers.envestnet.com/search/jobs"
   },
   {
    "name": "Plansmith",
@@ -7886,10 +7872,6 @@
    "reason": "H-1B cap-exempt employer (confirmed (university)); no job board the scout can read was found on its careers pages"
   },
   {
-   "name": "William Paterson University",
-   "reason": "H-1B cap-exempt employer (confirmed (university)); no job board the scout can read was found on its careers pages"
-  },
-  {
    "name": "Rider University",
    "reason": "H-1B cap-exempt employer (confirmed (university)); no job board the scout can read was found on its careers pages"
   },
@@ -7940,16 +7922,6 @@
   {
    "name": "UPMC",
    "reason": "H-1B cap-exempt employer (likely (university-affiliated hospital or medical center)); no job board the scout can read was found on its careers pages"
-  },
-  {
-   "name": "Skechers",
-   "reason": "Phenom career site; the scout needs the site's refNum and pageId, which could not be read from a scripted session (LinkedIn alert, 2026-12-17)",
-   "url": "https://careers.skechers.com/us/en/corporate-careers"
-  },
-  {
-   "name": "QTS Data Centers",
-   "reason": "Phenom career site; the scout needs the site's refNum and pageId, which could not be read from a scripted session (LinkedIn alert, 2026-12-17)",
-   "url": "https://careers.qtsdatacenters.com/us/search-results"
   },
   {
    "name": "Long Ridge Partners",
