@@ -1,23 +1,16 @@
-import json, job_scout as js
-cfg = json.load(open("data/config.json", encoding="utf-8"))
-js._load_title_terms(cfg)
-names = ["EY Early Careers"]
-for c in cfg["companies"]:
-    if c["name"] not in names:
-        continue
+import json, re, urllib.parse, job_scout as js
+host = "usearlycareers.ey.com"
+for path in ["/search-jobs", "/search-jobs/results?ActiveFacetID=0&CurrentPage=1&RecordsPerPage=50&SearchType=5&ResultsType=0",
+             "/search-jobs/results?CurrentPage=1&RecordsPerPage=50", "/sitemap.xml"]:
     try:
-        jobs, complete = js.FETCH[c["ats"]](c)
+        raw = js.http(f"https://{host}{path}", raw=True, timeout=40,
+                      headers={"X-Requested-With": "XMLHttpRequest", "Accept": "application/json, text/html, */*"})
+        t = raw.decode("utf-8", "ignore")
+        print("PROBE", path, "len", len(t))
+        print("  HEAD", re.sub(r"\s+", " ", t[:600]))
+        links = re.findall(r'href="([^"]*/job/[^"]+)"', t) or re.findall(r"<loc>([^<]*/job/[^<]+)</loc>", t)
+        print("  LINKS", len(links), links[:5])
+        m = re.search(r'data-total-pages="(\d+)"|data-total-results="(\d+)"|"totalResults"\s*:\s*(\d+)', t)
+        print("  TOTAL", m.groups() if m else None)
     except Exception as e:
-        print("PROBE", c["name"], "ERROR", repr(e)); continue
-    keep = [j for j in jobs if js.matches(j, cfg["filters"])]
-    print("PROBE", c["name"], "jobs", len(jobs), "complete", complete, "pass_filters", len(keep))
-    for j in jobs[:15]:
-        print("  ALL", j["title"], "|", j.get("location"), "|", j.get("posted"), "|", j["url"])
-    for j in keep[:60]:
-        print("  KEEP", j["title"], "|", j.get("location"))
-    for j in keep[:3]:
-        try:
-            text = js.describe(c, j)[0]
-            print("  DESC", j["title"], len(text), js.classify_sponsorship(text, j["title"]))
-        except Exception as e:
-            print("  DESC ERR", repr(e))
+        print("PROBE", path, "ERROR", repr(e))
