@@ -1,5 +1,8 @@
-PROVE First BanCorp True 63 [('ANALYST - AUTO ADM SERVICES - FIRSTBANK PR', 'San juan, PR, US'), ('SALES AND SERVICE REPRESENTATIVE- MARKET PLACE', 'St John, VI'), ('SERVICE REPRESENTATIVE- MARKET PLACE', 'St John, VI, US'), ('TELLER FULL TIME -  SAN JUAN AREA - FIRSTBANK PR', 'San Juan, PR, PR'), ('TELLER FULL TIME - CANOVANAS AREA - FIRSTBANK PR', 'Canovanas, PR, PR'), ('SALES AND SERVICE REPRESENTATIVE - GUAYNABO BRANCH - FIRSTBANK PR', 'Guaynabo, PR, PR'), ('ASSET PROTECTION SPECIALIST - SECURITY AND SAFETY DEPARTMENT - FIRSTBANK PR', 'San Juan, PR'), ('UNIT SUPERVISOR- COLLECTIONS BVI', 'VG')]
-PROVE First BanCorp 2 True 0 []
-PROVE First BanCorp 4 False 0 []
-ERR https://www.kclife.com/Careers.aspx <HTTPError 404: 'Not Found'>
-ERR https://www.kclife.com/Careers/Positions.aspx <HTTPError 404: 'Not Found'>
+PROVEERR Varo Bank {'ats': 'lever', 'slug': 'varomoney'} <HTTPError 404: 'Not Found'>
+PROVEERR Needham & Company {'ats': 'tal', 'host': 'needhamco.tal.net', 'vacancies': [3]} URLError(gaierror(-5, 'No address associated with hostname'))
+PROVEERR Needham & Company {'ats': 'tal', 'host': 'needhamco.tal.net', 'vacancies': [3], 'board_path': 'vx/lang-en-GB/mobile-0/appcentre-ext/brand-4/xf-a663c72430c1/candidate/jobboard/vacancy/{n}/adv/'} URLError(gaierror(-5, 'No address associated with hostname'))
+PROVE Needham & Company {'ats': 'tal', 'host': 'needhamandco.tal.net', 'vacancies': [3]} True 1 [('Investment Banking Associate', 'New York')]
+PROVE Needham & Company {'ats': 'tal', 'host': 'needhamandco.tal.net', 'vacancies': [3], 'board_path': 'vx/lang-en-GB/mobile-0/appcentre-ext/brand-4/xf-a663c72430c1/candidate/jobboard/vacancy/{n}/adv/'} True 1 [('Investment Banking Associate', 'New York')]
+PROVE Needham & Company {'ats': 'tal', 'host': 'needhamandcompany.tal.net', 'vacancies': [3]} True 1 [('Investment Banking Associate', 'New York')]
+PROVE Needham & Company {'ats': 'tal', 'host': 'needhamandcompany.tal.net', 'vacancies': [3], 'board_path': 'vx/lang-en-GB/mobile-0/appcentre-ext/brand-4/xf-a663c72430c1/candidate/jobboard/vacancy/{n}/adv/'} True 1 [('Investment Banking Associate', 'New York')]
+CC5 https://recruiting.ultipro.com/CAP1015CCFC/JobBoard/32503453-07ca-4df1-8c90-9a78b291d571/?q=&o=postedDateDesc
