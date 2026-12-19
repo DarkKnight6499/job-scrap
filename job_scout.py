@@ -5625,6 +5625,64 @@ def matches(job, f):
 NO_DESCRIPTION = "Description unavailable; not checked."
 
 
+# Employer H-1B policies that a posting only points to (PwC, 2026-12-19). PwC's postings all carry one sentence
+# refusing H-1B sponsorship "except as set forth within the following policy", and that policy page names the groups
+# that do sponsor. data/sponsor_policies.json holds each such policy: the refusal sentence, and per exception group
+# the title words that place a posting in it. A matching title turns that sentence into "Allowed"; any other
+# no-sponsorship wording in the same posting still wins. A missing or broken file changes nothing.
+POLICY_TAG = "H-1B policy exception"
+
+
+def load_sponsor_policies(path=None):
+    """data/sponsor_policies.json -> list of {employer, names, refusal (compiled), exceptions: [{group, terms, ...}]}."""
+    path = path or (HOME / "sponsor_policies.json")
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    out = []
+    for p in (data.get("policies") or []) if isinstance(data, dict) else []:
+        if not isinstance(p, dict) or not p.get("employer") or not p.get("refusal"):
+            continue
+        try:
+            refusal = re.compile(p["refusal"], re.I)
+        except re.error:
+            continue
+        exceptions = [x for x in p.get("exceptions") or [] if isinstance(x, dict) and x.get("group") and x.get("title_any")]
+        names = {n.strip().lower() for n in [p["employer"], *(p.get("aliases") or [])] if isinstance(n, str) and n.strip()}
+        out.append(dict(employer=p["employer"], names=names, refusal=refusal, source=p.get("source", ""), exceptions=exceptions,
+                        marker=(p.get("evidence_marker") or "").strip().lower()))
+    return out
+
+
+_SPONSOR_POLICIES = None
+
+
+def sponsor_policies():
+    global _SPONSOR_POLICIES
+    if _SPONSOR_POLICIES is None:
+        _SPONSOR_POLICIES = load_sponsor_policies()
+    return _SPONSOR_POLICIES
+
+
+def policy_exception_group(policy, title):
+    """The first exception of `policy` whose title words appear in `title` (case-insensitive), else None."""
+    t = " ".join((title or "").split()).lower()
+    for x in policy["exceptions"]:
+        if any(w.lower() in t for w in x["title_any"]):
+            return x
+    return None
+
+
+def policy_label(policy, x):
+    label = f'{policy["employer"]} {POLICY_TAG}: {x["group"]}'
+    if x.get("match") == "likely":
+        label += " (title suggests this group; confirm with the recruiter)"
+    if x.get("condition"):
+        label += f'; {x["condition"]}'
+    return label
+
+
 # RSM boilerplate refuses sponsorship for entry-level hires only (2026-12-05): other levels are OPT Only, entry-level titles stay Blocked.
 _ENTRY_ONLY_REFUSAL_RE = re.compile(r"does not intend to hire entry[\s-]*level candidates who will (?:require|need) sponsorship[^(]{0,60}\([^)]*\)", re.I)
 _ABOVE_ENTRY_TITLE_RE = re.compile(r"\b(?:senior|sr|experienced|manager|director|supervisor|lead|principal)\b", re.I)
@@ -5641,6 +5699,15 @@ def classify_sponsorship(text, title=None):
     def evidence(m):
         s, e = max(0, m.start() - 50), min(len(text), m.end() + 50)
         return "..." + text[s:e].strip() + "..."
+    for policy in sponsor_policies() if title else ():
+        hit = policy["refusal"].search(text)
+        x = hit and policy_exception_group(policy, title)
+        if x:  # blank out only the policy sentence: any other refusal in the posting still decides
+            rest = text[:hit.start()] + " " * (hit.end() - hit.start()) + text[hit.end():]
+            status, found = classify_sponsorship(rest, None)
+            if status in ("Blocked", "OPT Only"):
+                return status, found
+            return "Allowed", f"[{policy_label(policy, x)}] " + evidence(hit)
     entry_only = _ENTRY_ONLY_REFUSAL_RE.search(text)
     if entry_only and (title is None or _ABOVE_ENTRY_TITLE_RE.search(title)):
         rest = text[:entry_only.start()] + " " * (entry_only.end() - entry_only.start()) + text[entry_only.end():]
@@ -6103,6 +6170,54 @@ def role_fingerprint(title, location):
         s = re.sub(r"[^a-z0-9]+", " ", s)
         return re.sub(r"\s+", " ", s).strip()
     return f"{norm(title)}|{norm(location)}"
+
+
+def _apply_sponsor_policies(queue, policies=None):
+    """Queue-wide pass for data/sponsor_policies.json, so rows queued before a policy (or a policy edit) are
+    re-read too. Only open rows (state new or opt_only) at a listed employer are touched. Each is reclassified
+    from its saved description (docs/jd) when there is one, else from its evidence quote: a row whose quote is
+    the policy's refusal and whose title names an exception group becomes Allowed (state new); a row tagged as
+    an exception that no longer matches goes back to OPT Only (state opt_only). Returns the count changed."""
+    policies = sponsor_policies() if policies is None else policies
+    if not policies:
+        return 0
+    by_name = {n: p for p in policies for n in p["names"]}
+    jd_dir = HOME.parent / "docs" / "jd"
+    changed = 0
+    for e in queue:
+        p = by_name.get((e.get("company") or "").strip().lower())
+        if not p or e.get("state") not in ("new", "opt_only") or e.get("closed_on"):
+            continue
+        status, ev = e.get("sponsorship_status"), e.get("sponsorship_evidence") or ""
+        tagged = ev.startswith(f'[{p["employer"]} {POLICY_TAG}')
+        if status not in ("OPT Only", "Allowed") or (status == "Allowed" and not tagged):
+            continue
+        f = jd_dir / f"{jd_key(e['id'])}.txt"
+        text = f.read_text(encoding="utf-8", errors="replace") if f.exists() else ""
+        if text and p["refusal"].search(text):
+            new_status, new_ev = classify_sponsorship(text, e["role"])
+        else:  # no saved description: decide from the quote kept at intake
+            base = re.sub(r"^\[[^\]]*\]\s*", "", ev) if tagged else ev
+            x = policy_exception_group(p, e["role"])
+            if x and p["marker"] and p["marker"] in base.lower():
+                new_status, new_ev = "Allowed", f"[{policy_label(p, x)}] " + base
+            elif tagged:
+                new_status, new_ev = "OPT Only", base
+            else:
+                continue
+        if (new_status, new_ev) == (status, ev):
+            continue
+        e["sponsorship_status"], e["sponsorship_evidence"] = new_status, new_ev
+        if new_status == "Allowed" and e["state"] == "opt_only":
+            e["state"] = "new"
+        elif new_status == "OPT Only" and e["state"] == "new":
+            e["state"] = "opt_only"
+        elif new_status == "Blocked" and e["state"] == "new":
+            e["state"] = "auto_blocked"
+        changed += 1
+    if changed:
+        print(f"sponsor policies: reclassified {changed} rows")
+    return changed
 
 
 def _classify_ghosts(queue):
@@ -7814,6 +7929,8 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
         if e.get("sponsorship_status") == "OPT Only":
             _ev = html.escape(e.get("sponsorship_evidence") or "")
             role = f'<span class="optbadge" title="{_ev}">No H1B</span>' + role
+        if e.get("sponsorship_status") == "Allowed" and POLICY_TAG in (e.get("sponsorship_evidence") or "")[:200]:
+            role = f'<span class="polexc" title="{html.escape(e["sponsorship_evidence"])}">H1B group exception</span>' + role
         if low:
             role = f'<span class="lowodds" title="{html.escape(low_odds_title(low))}">Low odds</span>' + role
         opens = ""  # the href stays the row's identity for the page scripts; a click opens the employer's posting
@@ -7987,6 +8104,7 @@ summary {{ cursor: pointer; font-weight: 600; padding: 4px 0; }}
 #lowOddsLbl {{ color: #92400e; border-color: #f59e0b; }}
 #lowOddsLbl:has(input:checked) {{ background: #fde9c4; border-color: #d97706; }}
 .lowodds {{ font-size: 0.7rem; color: #3b2600; background: #f59e0b; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }}
+.polexc {{ font-size: 0.7rem; color: #fff; background: #15803d; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }}
 .optbadge {{ font-size: 0.7rem; color: #fff; background: #c0392b; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }}
 #expReset {{ margin-left: auto; color: #555; }}
 .fb-row {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }}
@@ -8551,6 +8669,7 @@ def run(args):
     _merge_recruiter(queue, cfg, counts)
     _merge_hirebase(queue, cfg, counts)
     _classify_ghosts(queue)  # queue-wide, so it must run after every company's entries exist
+    _apply_sponsor_policies(queue)  # employer H-1B policy exceptions (data/sponsor_policies.json)
     if not args.dry_run:
         _prune_stale(queue, counts, unverified, configured={c["name"] for c in cfg["companies"]})
         _write_tombstones(counts.get("pruned_ids", []), "pruned")

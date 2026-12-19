@@ -58,6 +58,25 @@ in `data/not_covered_links.json`; refresh them with the careers-links workflow (
 `data/careers_links_trigger.txt` on a `claude/careers-links*` branch, or run it by hand). Locally:
 `python not_covered_page.py docs/not_covered.html`.
 
+## Employer H-1B policies with exception groups
+
+Some employers refuse H-1B sponsorship in every posting but point to a published
+policy that lists the groups that do sponsor. PwC is the first: its postings say it
+"does not intend to hire" anyone who needs H-1B sponsorship "except as set forth
+within the following policy", and its
+[H-1B lottery policy page](https://www.pwc.com/us/en/careers/H-1B_lottery_policy.html)
+names the exception groups (Strategy&, Deals FAD, Diligence Analytics, Cyber Risk & Reg
+and others).
+
+`data/sponsor_policies.json` holds each such policy: the refusal sentence and, per
+exception group, the title words that place a posting in it. A posting whose title
+matches moves from **No H1B** to **Allowed**, gets a green **H1B group exception** tag
+(hover for the group), and goes back to the main list. A group marked `likely` matches
+team names that usually sit in that group, so its tag asks you to confirm with the
+recruiter. Any other no-sponsorship wording in the same posting still wins, and every
+run re-checks open rows, so editing the file updates rows already in the queue.
+Only public policy text goes in this file: the repo is public.
+
 ## Low-odds companies
 
 `data/low_odds.json` lists companies where an application is unlikely to go

@@ -1,0 +1,50 @@
+{
+ "_how_to_add": "One entry per employer whose postings refuse H-1B sponsorship by pointing to a published policy that lists exception groups. refusal is a regex for that boilerplate sentence; evidence_marker is a plain phrase from its start, used for rows whose saved description is gone. Each exception lists title_any: words that, found in a job title (ignoring case), place the posting in that group. match 'named' means the title names the group; 'likely' means the title names a team that sits in that group by its usual name, so the tag asks you to confirm with the recruiter. condition is shown in the tag. A posting whose title matches is reclassified from OPT Only to Allowed and gets a green H1B group exception tag; any other no-sponsorship wording in the same posting still wins. Only put public employer policy text here: this repo is public.",
+ "policies": [
+  {
+   "employer": "PwC",
+   "aliases": [],
+   "source": "https://www.pwc.com/us/en/careers/H-1B_lottery_policy.html",
+   "page_updated": "2026-08-24",
+   "checked": "2026-12-19",
+   "refusal": "PwC does not intend to hire experienced or entry level job seekers who will need[^.]{0,80}?H-1B[^.]{0,40}?lottery[^.]{0,40}?except as set forth (?:within|in) the following policy(?:\\s*:\\s*\\S+)?",
+   "evidence_marker": "PwC does not intend to hire",
+   "exceptions": [
+    {"group": "Advisory - Deals - Valuation - Financial Analytics and Derivatives (FAD)", "match": "named",
+     "title_any": ["Financial Analytics & Derivatives", "Financial Analytics and Derivatives", "(FAD)"]},
+    {"group": "Advisory - All Strategy& candidates", "match": "named", "title_any": ["Strategy&"]},
+    {"group": "Advisory - Deals - Diligence Analytics", "match": "named", "title_any": ["Diligence Analytics"]},
+    {"group": "Advisory - Commercial Technology & Innovation", "match": "named",
+     "title_any": ["Commercial Technology & Innovation", "Commercial Technology and Innovation"]},
+    {"group": "Advisory - App & Emerging Tech", "match": "named", "title_any": ["App & Emerging Tech", "Emerging Tech"]},
+    {"group": "Advisory - Digital Products", "match": "named", "title_any": ["Digital Products"]},
+    {"group": "Advisory - Cloud Computing & Networking", "match": "named", "title_any": ["Cloud Computing & Networking", "Cloud Computing and Networking"]},
+    {"group": "Advisory - Licensing Management & Contract Compliance", "match": "named",
+     "title_any": ["Licensing Management", "Contract Compliance"]},
+    {"group": "Advisory - Acceleration Center - Risk Architecture", "match": "named", "title_any": ["Risk Architecture"]},
+    {"group": "Advisory - Cyber Risk & Reg", "match": "named", "title_any": ["Cyber Risk & Reg", "Cyber, Risk & Reg", "Cyber, Risk and Reg"]},
+    {"group": "Advisory - Deals - Deals Tech and Data Solutions", "match": "named",
+     "title_any": ["Deals Tech and Data", "Deals Tech & Data", "Deals Technology and Data"]},
+    {"group": "Advisory - Deals - Deals Tech and Data Solutions", "match": "likely",
+     "title_any": ["Deal Data Technology", "Deals Tech Strategy"]},
+    {"group": "Advisory - Cyber Risk & Reg", "match": "likely",
+     "title_any": ["Risk & Reg", "Risk and Reg", "Financial Risk Management", "Regulatory Risk & Compliance", "Cyber Security", "Cybersecurity",
+                   "Cyber Defense", "Security & Risk Engineering", "Security Risk & Engineering", "Enterprise & Cloud Security",
+                   "Identity & Access", "Privileged Access Management", "Financial Crimes"]},
+    {"group": "Audit Services - Actuarial Services, Financial Engineering - Insurance Structured Finance", "match": "named",
+     "title_any": ["Insurance Structured Finance"]},
+    {"group": "Chinese, Japanese or Korean Business Network", "match": "named",
+     "title_any": ["Chinese Business Network", "Japanese Business Network", "Korean Business Network"]},
+    {"group": "Products & Technology, PwC Intelligence or Insights Factory", "match": "named",
+     "condition": "only for candidates eligible for the STEM OPT extension",
+     "title_any": ["Products & Technology", "PwC Intelligence", "Insights Factory"]}
+   ],
+   "_not_modelled": [
+    "DDV: the policy does not spell the name out, and no title in the queue uses it",
+    "Tax - Global Structuring Financial Services and International Tax Services: JD or LLM candidates only",
+    "Advisory MBA Senior Associate Intern (entry level, STEM OPT): campus roles are not on the boards job-scrap reads",
+    "Audit - Actuarial Services as a whole: the policy line reads as one group (Actuarial Services, Financial Engineering - Insurance Structured Finance), so plain actuarial titles are left as OPT Only"
+   ]
+  }
+ ]
+}
