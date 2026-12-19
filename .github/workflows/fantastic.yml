@@ -1,0 +1,91 @@
+name: fantastic
+
+# One daily read of the Fantastic.jobs career-site API (fantastic_feed.py) for the Not covered employers only: 7 groups
+# of 40 names a run with a 7-day window, so each employer is asked about once a week, and at most 4,500 jobs a month to
+# stay inside the self-serve plan's 5,000. Needs the FANTASTIC_JOBS_API_KEY repository secret; without it the run logs
+# one line and stops. Rows that pass the scout's filters and are not already queued go to data/fantastic_jobs.json,
+# which the scout merges. Each call spends plan jobs, so only main calls the API; a run on another branch prints the
+# first request only.
+on:
+  schedule:
+    - cron: "41 12 * * *"
+  # GitHub cron rarely fires here, so each finished job-scout run also starts this one; the first step stops it when
+  # the last read was under a day ago.
+  workflow_run:
+    workflows: [job-scout]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write  # merge_feeds_now.sh starts a merge-only job-scout run
+
+concurrency:
+  group: fantastic-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # main's newest commit, not the trigger's: a workflow_run or queued run starts from an older commit, misses the
+      # read_at an overlapping run just pushed, reads again and then cannot push over it
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || '' }}
+
+      - name: Skip when the last read was under a day ago, or no API key is set
+        id: due
+        env:
+          HAS_KEY: ${{ secrets.FANTASTIC_JOBS_API_KEY != '' }}
+        run: |
+          # without the secret the feed only logs one line, and job-scout starts this workflow every hour
+          if [ "$HAS_KEY" != "true" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then echo "go=false" >> "$GITHUB_OUTPUT"; echo "no FANTASTIC_JOBS_API_KEY secret"; exit 0; fi
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import calendar, json, time
+          try:
+              at = json.load(open("data/fantastic_state.json")).get("read_at", "")
+              age = time.time() - calendar.timegm(time.strptime(at, "%Y-%m-%dT%H:%M:%SZ"))
+          except (OSError, ValueError):
+              age = float("inf")
+          print("go=" + str(age >= 23 * 3600).lower())
+          PY
+          cat "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v6
+        if: steps.due.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Read Fantastic.jobs
+        if: steps.due.outputs.go == 'true'
+        env:
+          FANTASTIC_JOBS_API_KEY: ${{ secrets.FANTASTIC_JOBS_API_KEY }}
+        run: |
+          set -o pipefail
+          if [ "${{ github.ref }}" != "refs/heads/main" ]; then python -u fantastic_feed.py --show-query; exit 0; fi
+          python -u fantastic_feed.py 2>&1 | tee fantastic.log
+          grep -E "^(fantastic|!|  board:)" fantastic.log >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Commit
+        id: commit
+        if: always() && steps.due.outputs.go == 'true' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add data/fantastic_jobs.json data/fantastic_state.json 2>/dev/null || true
+          if ! git diff --cached --quiet -- data/fantastic_jobs.json; then echo "merge=true" >> "$GITHUB_OUTPUT"; fi
+          git commit -m "Fantastic.jobs feed [skip ci]" || exit 0
+          # only this workflow writes these files: on a clash keep this run's newer read (-X theirs = the replayed commit)
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs -q; then git push && exit 0; else git rebase --abort 2>/dev/null || true; fi
+            sleep 10
+          done
+          exit 1
+
+      - name: Merge the new rows into the queue now
+        if: always() && steps.commit.outcome == 'success' && steps.commit.outputs.merge == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/merge_feeds_now.sh

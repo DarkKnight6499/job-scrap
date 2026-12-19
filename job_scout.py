@@ -7502,7 +7502,7 @@ WORKDAY_NOTICE = ("Workday coverage is compromised since 2 December 2026: Workda
 
 # the Platform filter's entries, as on the dedup page; every other source counts as Other
 PF_ORDER = ["Workday", "Oracle HCM", "Greenhouse", "Lever / Ashby", "Amazon", "iCIMS", "KPMG", "SuccessFactors", "Jibe",
-            "Eightfold", "SmartRecruiters", "Handshake", "Recruiter", "Hirebase", "Added by hand",
+            "Eightfold", "SmartRecruiters", "Handshake", "Recruiter", "Hirebase", "Fantastic.jobs", "Added by hand",
             "Other / custom"]
 PF_BY_ATS = {"workday": "Workday", "oracle": "Oracle HCM", "greenhouse": "Greenhouse", "lever": "Lever / Ashby",
              "ashby": "Lever / Ashby", "amazon": "Amazon", "icims": "iCIMS", "kpmg": "KPMG",
