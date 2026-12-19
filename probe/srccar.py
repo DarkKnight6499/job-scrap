@@ -1,18 +1,16 @@
-import re, job_scout
-for name, cfg in [("First BanCorp", {"ats": "csod", "corp": "firstbankpr", "site": 3}),
-                  ("First BanCorp 2", {"ats": "csod", "corp": "firstbankpr", "site": 2}),
-                  ("First BanCorp 4", {"ats": "csod", "corp": "firstbankpr", "site": 4})]:
+import re, urllib.request, job_scout
+def prove(name, cfg):
     try:
         jobs, ok = job_scout.FETCH[cfg["ats"]]({"name": name, **cfg})
-        print("PROVE", name, ok, len(jobs), [(j["title"], j.get("location")) for j in jobs[:8]])
+        print("PROVE", name, cfg, ok, len(jobs), [(j["title"], j.get("location")) for j in jobs[:6]])
     except Exception as e:
-        print("PROVEERR", name, repr(e)[:200])
-for u in ["https://www.kclife.com/Careers.aspx", "https://www.kclife.com/Careers/Positions.aspx"]:
-    try:
-        p = job_scout.http(u, raw=True, timeout=30, headers={"User-Agent": job_scout.BROWSER_UA}).decode("utf-8", "ignore")
-    except Exception as e:
-        print("ERR", u, repr(e)[:120]); continue
-    for href, text in re.findall(r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', p, re.I | re.S):
-        t = " ".join(job_scout.strip_html(text).split())
-        if "areer" in href or "osition" in href.lower() or "osition" in t:
-            print("KCL", u, href, "|", t)
+        print("PROVEERR", name, cfg, repr(e)[:200])
+prove("Varo Bank", {"ats": "lever", "slug": "varomoney"})
+for h in ("needhamco.tal.net", "needhamandco.tal.net", "needhamandcompany.tal.net"):
+    prove("Needham & Company", {"ats": "tal", "host": h, "vacancies": [3]})
+    prove("Needham & Company", {"ats": "tal", "host": h, "vacancies": [3], "board_path": "vx/lang-en-GB/mobile-0/appcentre-ext/brand-4/xf-a663c72430c1/candidate/jobboard/vacancy/{n}/adv/"})
+try:
+    r = urllib.request.urlopen(urllib.request.Request("https://www.capecodfive.com/ultipro", headers={"User-Agent": job_scout.BROWSER_UA}), timeout=30)
+    print("CC5", r.geturl())
+except Exception as e:
+    print("CC5ERR", repr(e)[:200])
