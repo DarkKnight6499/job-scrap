@@ -27,6 +27,7 @@ finished is skipped when the command is run again on the same day, so a stopped 
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -85,12 +86,40 @@ def run(argv, log, timeout):
 
 # ---- the loop step runs in this process: it only reads files and a few boards ----
 
+def loop_folder():
+    """The loop runs from its own checkout (_local/workday-loop); take whichever folder has the newest log."""
+    found = [d for d in (REPO, REPO / "_local" / "workday-loop") if (d / "workday_local.log").exists()]
+    return max(found, key=lambda d: (d / "workday_local.log").stat().st_mtime, default=REPO)
+
+
+def lock_held(path):
+    """True when another process holds the loop's lock; the file itself stays after the loop stops."""
+    if not Path(path).exists():
+        return False
+    with open(path, "a+") as f:
+        try:
+            f.seek(0)
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+                f.seek(0)
+                msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+        except OSError:
+            return True
+    return False
+
+
 def loop_summary(log_path=None, lock_path=None, now=None):
     """What the laptop loop's log says about its last publish and the extra board types. Plain data, no requests."""
-    log_path = Path(log_path or REPO / "workday_local.log")
-    lock_path = Path(lock_path or REPO / "workday_local.lock")
+    folder = loop_folder()
+    log_path = Path(log_path or folder / "workday_local.log")
+    lock_path = Path(lock_path or folder / "workday_local.lock")
     extra = {c["name"]: c["ats"] for c in config() if c.get("ats") in EXTRA_ATS}
-    out = dict(running=lock_path.exists(), last_publish=None, last_line=None,
+    out = dict(running=lock_held(lock_path), last_publish=None, last_line=None,
                extra={a: dict(ok=0, fail=0, boards=0) for a in EXTRA_ATS}, extra_fail_samples=[])
     for a in extra.values():
         out["extra"][a]["boards"] += 1
@@ -142,7 +171,7 @@ def live_sample(fetch=None, per_ats=LIVE_SAMPLE):
 
 def step_loop(log):
     s = loop_summary()
-    lines = [f"loop running (lock file present): {s['running']}",
+    lines = [f"loop running (lock held): {s['running']}",
              f"last publish in the log: {s['last_publish'] or 'none found'}",
              f"last log line: {s['last_line']}"]
     if s.get("log") == "missing":
@@ -240,6 +269,18 @@ def write_report(state, plan):
     REPORT.write_text("\n".join(lines), encoding="utf-8")
 
 
+HOME_PATH_RE = re.compile(r"(?i)\b[a-z]:[\\/]+Users[\\/]+[^\\/\"'\r\n]+")
+
+
+def scrub(text):
+    """The repo is public: replace home folder paths (and with them the Windows username) by ~."""
+    return HOME_PATH_RE.sub("~", text)
+
+
+def copy_scrubbed(src, dest):
+    dest.write_text(scrub(src.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+
+
 def push_report(day):
     """Commits laptop_report/ (and the campus report) to branch laptop-report-<day> through a temporary worktree, so
     the checkout the laptop loop runs from is never switched or touched."""
@@ -256,10 +297,10 @@ def push_report(day):
         dest.mkdir(exist_ok=True)
         for p in OUT.iterdir():
             if p.is_file() and p.name not in ("state.json", ".gitignore"):
-                shutil.copy2(p, dest / p.name)
+                copy_scrubbed(p, dest / p.name)
         for name in ("campus_probe_report.md", "campus_probe_report.json"):
             if (REPO / name).exists():
-                shutil.copy2(REPO / name, dest / name)
+                copy_scrubbed(REPO / name, dest / name)
         git("add", "-f", "laptop_report", cwd=wt)
         git("commit", "-m", f"Laptop checks report {day}", cwd=wt)
         git("push", "-f", "origin", branch, cwd=wt)

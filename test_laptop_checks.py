@@ -118,3 +118,38 @@ def test_push_commits_the_report_on_its_own_branch_without_touching_the_checkout
     assert git("rev-parse", "--abbrev-ref", "HEAD", cwd=repo) == "work"
     assert (repo / "local.txt").read_text() == "uncommitted work"
     assert not Path(git("worktree", "list", cwd=repo).splitlines()[-1].split()[0]).name.startswith("wt")
+
+
+def test_the_loop_checkout_with_the_newest_log_is_read(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch)
+    monkeypatch.setattr(lc, "REPO", tmp_path)
+    loop = tmp_path / "_local" / "workday-loop"
+    loop.mkdir(parents=True)
+    (loop / "workday_local.log").write_text("2026-12-19T10:00:00Z published 3 boards to workday-local", encoding="utf-8")
+    assert lc.loop_folder() == loop
+    assert lc.loop_summary()["last_publish"] == "2026-12-19T10:00:00"
+
+
+def test_a_leftover_lock_file_is_not_a_running_loop(tmp_path):
+    path = tmp_path / "workday_local.lock"
+    assert lc.lock_held(path) is False
+    path.write_text("")
+    assert lc.lock_held(path) is False
+    holder = subprocess.Popen([sys.executable, "-c", (
+        "import os,sys,time\n"
+        "f=open(sys.argv[1],'a+'); f.seek(0)\n"
+        "if os.name=='nt':\n    import msvcrt; msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)\n"
+        "else:\n    import fcntl; fcntl.flock(f.fileno(), fcntl.LOCK_EX)\n"
+        "print('held', flush=True); time.sleep(30)\n"), str(path)], stdout=subprocess.PIPE, text=True)
+    try:
+        assert holder.stdout.readline().strip() == "held"
+        assert lc.lock_held(path) is True
+    finally:
+        holder.kill()
+        holder.wait()
+
+
+def test_home_paths_are_removed_before_a_push():
+    for text in (r'File "C:\Users\Some Name\job-scrap\a.py"', '"C:\\\\Users\\\\bob\\\\x.json"', "c:/users/bob/x"):
+        out = lc.scrub(text)
+        assert "~" in out and "bob" not in out and "Some Name" not in out
