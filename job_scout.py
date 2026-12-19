@@ -5646,6 +5646,58 @@ _PWC_EXCEPTION_TITLE_RE = re.compile(
     r"products? (?:&|and) technology|PwC intelligence|insights factory", re.I)
 
 
+# Employer-wide sponsorship policies that the postings themselves do not state (EY early careers, 2026-12-19):
+# data/sponsor_policies.json gives, per board, the page's default (OPT Only or Blocked) and the exception groups with
+# the title words that place a posting in them. It decides only rows whose posting left sponsorship Unclear, so a
+# posting's own wording always wins. A missing or broken file changes nothing.
+POLICY_TAG = "H-1B policy exception"
+
+
+def load_sponsor_policies(path=None):
+    """data/sponsor_policies.json -> list of {employer, names, source, default, default_note, exceptions}."""
+    path = path or (HOME / "sponsor_policies.json")
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    out = []
+    for p in (data.get("policies") or []) if isinstance(data, dict) else []:
+        if not isinstance(p, dict) or not p.get("employer"):
+            continue
+        exceptions = [x for x in p.get("exceptions") or [] if isinstance(x, dict) and x.get("group") and x.get("title_any")]
+        names = {n.strip().lower() for n in [p["employer"], *(p.get("aliases") or [])] if isinstance(n, str) and n.strip()}
+        default = p.get("default_status") if p.get("default_status") in ("OPT Only", "Blocked") else None
+        out.append(dict(employer=p["employer"], names=names, source=p.get("source", ""), exceptions=exceptions,
+                        default=default, default_note=p.get("default_note") or "employer policy"))
+    return out
+
+
+_SPONSOR_POLICIES = None
+
+
+def sponsor_policies():
+    global _SPONSOR_POLICIES
+    if _SPONSOR_POLICIES is None:
+        _SPONSOR_POLICIES = load_sponsor_policies()
+    return _SPONSOR_POLICIES
+
+
+def policy_exception_group(policy, title):
+    """The first exception of `policy` whose title words appear in `title` (case-insensitive), else None."""
+    t = " ".join((title or "").split()).lower()
+    for x in policy["exceptions"]:
+        if any(w.lower() in t for w in x["title_any"]):
+            return x
+    return None
+
+
+def policy_label(policy, x):
+    label = f'{policy["employer"]} {POLICY_TAG}: {x["group"]}'
+    if x.get("condition"):
+        label += f'; {x["condition"]}'
+    return label
+
+
 def classify_sponsorship(text, title=None):
     """Blocked on language that rules out OPT too (citizenship, clearance, permanent authorization, OPT
     exclusion), "OPT Only" on plain no-sponsorship language, "Allowed" on an explicit offer of sponsorship
@@ -6142,6 +6194,39 @@ def role_fingerprint(title, location):
         s = re.sub(r"[^a-z0-9]+", " ", s)
         return re.sub(r"\s+", " ", s).strip()
     return f"{norm(title)}|{norm(location)}"
+
+
+def _apply_sponsor_policies(queue, policies=None):
+    """Queue-wide pass for data/sponsor_policies.json, run every run so rows queued before a policy (or a policy edit)
+    follow it too. Only open rows (state new or opt_only) at a listed board whose posting left sponsorship Unclear, or
+    that an earlier pass tagged, are touched: an exception title becomes Allowed (state new), any other title the
+    policy's default (OPT Only -> opt_only). Returns the count changed."""
+    policies = sponsor_policies() if policies is None else policies
+    by_name = {n: p for p in policies for n in p["names"]}
+    changed = 0
+    for e in queue:
+        p = by_name.get((e.get("company") or "").strip().lower())
+        if not p or e.get("state") not in ("new", "opt_only") or e.get("closed_on"):
+            continue
+        status, ev = e.get("sponsorship_status"), e.get("sponsorship_evidence") or ""
+        default_tag = f'[{p["employer"]} {p["default_note"]}] '
+        if not (status == "Unclear" or ev.startswith(f'[{p["employer"]} {POLICY_TAG}') or ev.startswith(default_tag)):
+            continue
+        x = policy_exception_group(p, e["role"])
+        if x:
+            new_status, new_ev = "Allowed", f"[{policy_label(p, x)}] {p['source']}"
+        elif p["default"]:
+            new_status, new_ev = p["default"], default_tag + p["source"]
+        else:
+            new_status, new_ev = "Unclear", "No sponsorship language in the description."
+        if (new_status, new_ev) == (status, ev):
+            continue
+        e["sponsorship_status"], e["sponsorship_evidence"] = new_status, new_ev
+        e["state"] = {"OPT Only": "opt_only", "Blocked": "auto_blocked"}.get(new_status, "new") if e["state"] in ("new", "opt_only") else e["state"]
+        changed += 1
+    if changed:
+        print(f"sponsor policies: reclassified {changed} rows")
+    return changed
 
 
 def _classify_ghosts(queue):
@@ -7853,6 +7938,8 @@ def write_queue_html(q, path, updated_at=None, closed_json=None, filtered_json=N
         if e.get("sponsorship_status") == "OPT Only":
             _ev = html.escape(e.get("sponsorship_evidence") or "")
             role = f'<span class="optbadge" title="{_ev}">No H1B</span>' + role
+        if e.get("sponsorship_status") == "Allowed" and POLICY_TAG in (e.get("sponsorship_evidence") or "")[:200]:
+            role = f'<span class="polexc" title="{html.escape(e["sponsorship_evidence"])}">H1B group exception</span>' + role
         if low:
             role = f'<span class="lowodds" title="{html.escape(low_odds_title(low))}">Low odds</span>' + role
         opens = ""  # the href stays the row's identity for the page scripts; a click opens the employer's posting
@@ -8026,6 +8113,7 @@ summary {{ cursor: pointer; font-weight: 600; padding: 4px 0; }}
 #lowOddsLbl {{ color: #92400e; border-color: #f59e0b; }}
 #lowOddsLbl:has(input:checked) {{ background: #fde9c4; border-color: #d97706; }}
 .lowodds {{ font-size: 0.7rem; color: #3b2600; background: #f59e0b; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }}
+.polexc {{ font-size: 0.7rem; color: #fff; background: #15803d; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }}
 .optbadge {{ font-size: 0.7rem; color: #fff; background: #c0392b; border-radius: 4px; padding: 1px 5px; margin-right: 5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }}
 #expReset {{ margin-left: auto; color: #555; }}
 .fb-row {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }}
@@ -8597,6 +8685,7 @@ def run(args):
     _merge_recruiter(queue, cfg, counts)
     _merge_hirebase(queue, cfg, counts)
     _classify_ghosts(queue)  # queue-wide, so it must run after every company's entries exist
+    _apply_sponsor_policies(queue)  # employer-wide sponsorship policies (data/sponsor_policies.json)
     if not args.dry_run:
         _close_unconfigured(queue, {c["name"] for c in cfg["companies"]}, counts)
         _prune_stale(queue, counts, unverified, configured={c["name"] for c in cfg["companies"]})
