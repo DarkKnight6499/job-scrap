@@ -30,9 +30,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Skip when the last read was under a day ago
+      - name: Skip when the last read was under a day ago, or no API key is set
         id: due
+        env:
+          HAS_KEY: ${{ secrets.HIREBASE_API_KEY != '' }}
         run: |
+          # without the secret the feed only logs one line, and job-scout starts this workflow every hour
+          if [ "$HAS_KEY" != "true" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then echo "go=false" >> "$GITHUB_OUTPUT"; echo "no HIREBASE_API_KEY secret"; exit 0; fi
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
           import calendar, json, time
           try:

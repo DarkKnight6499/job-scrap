@@ -37,6 +37,27 @@ jobs:
             fi
           fi
 
+      - name: Alert when the laptop loop has stopped publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          # workday_local.py force-pushes its snapshot to workday-local every 10 minutes while it runs; the hosted run
+          # stops using a read after 6 hours (LOCAL_WORKDAY_MAX_AGE_HOURS). Its last push was 2026-12-16T05:03Z when
+          # this check was added, unnoticed for 3 days. First alert at 6 hours, then every 12.
+          last=$(gh api "repos/$GITHUB_REPOSITORY/branches/workday-local" --jq '.commit.commit.committer.date' 2>/dev/null || true)
+          if [ -z "$last" ] || [ "$last" = "null" ]; then echo "no workday-local branch"; exit 0; fi
+          age=$(( ( $(date +%s) - $(date -d "$last" +%s) ) / 60 ))
+          echo "minutes since the laptop loop last published: $age"
+          if [ "$age" -ge 360 ]; then
+            echo "::warning::the laptop loop (workday_local.py) has not published for $((age / 60)) hours"
+            if [ -n "$NTFY_TOPIC" ] && [ $(( (age - 360) % 720 )) -lt 60 ]; then
+              curl -s -H "Title: laptop loop stopped" -H "Priority: default" \
+                -d "workday_local.py has not published for $((age / 60)) hours, so big Workday boards are not being read. Start it on the laptop: pythonw workday_local.py" \
+                "https://ntfy.sh/$NTFY_TOPIC"
+            fi
+          fi
+
       - name: Alert when no scout run has succeeded for hours
         env:
           GH_TOKEN: ${{ github.token }}
