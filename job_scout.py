@@ -5405,10 +5405,20 @@ _ONE_SCHOOL_RE = re.compile(r"\bwith\s+(?:the\s+)?(?:[A-Z][\w&.'-]*\s+){1,4}(?:U
 _KEEP_INTERN_LIFTS = {"intern", "internship"}
 
 
+# Campus full-time roles labelled by start date (Deloitte "Summer/Fall 2027, Winter 2028", KPMG "Summer/Fall 2027", EY
+# "S/F 2027"), 2026-12-19: "summer" there is a start window, not an internship, so it is not excluded when the title
+# names no intern word. The role still needs a title_include hit.
+_FULL_TIME_START_RE = re.compile(r"\b(?:summer\s*/\s*fall|s\s*/\s*f)\s*'?(?:20)?(2[6-9])\b", re.I)
+
+
 def _lifted_intern_excludes(t, inc, f):
     """The title_exclude terms that do not apply to this title: all the intern, summer and co-op terms for an
-    off-cycle internship in a target area, just "intern" and "internship" for one that names a keep term, else none.
+    off-cycle internship in a target area, just "intern" and "internship" for one that names a keep term, "summer"
+    for a full-time role labelled by its Summer/Fall start, else none.
     matches() and title_filter_reason() both use this so the two stay in step."""
+    start = _FULL_TIME_START_RE.search(t)
+    if start and int(start.group(1)) >= 27 and not _INTERN_WORD_RE.search(t):
+        return frozenset({"summer"})
     if is_off_cycle_internship(t) and contains_any(t, _off_cycle_area_terms(inc)):
         return _INTERN_EXCLUDE_TERMS
     keep = f.get("intern_keep_terms") or []
