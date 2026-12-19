@@ -7521,6 +7521,8 @@ def platform_of(e, ats_by_company):
         return "Recruiter"
     if e.get("source") == HIREBASE_SOURCE:
         return "Hirebase"
+    if e.get("source") == FANTASTIC_SOURCE:
+        return "Fantastic.jobs"
     if e.get("source") == MANUAL_SOURCE:
         return "Added by hand"
     ats = ats_by_company.get(e.get("company"))
@@ -8883,6 +8885,7 @@ def run(args):
     _merge_handshake(queue, cfg, counts)  # after the boards, so a board row wins over a lead for the same role
     _merge_recruiter(queue, cfg, counts)
     _merge_hirebase(queue, cfg, counts)
+    _merge_fantastic(queue, cfg, counts)
     _merge_manual(queue, cfg, counts)
     _classify_ghosts(queue)  # queue-wide, so it must run after every company's entries exist
     _recheck_unclear_sponsorship(queue)  # silent and Allowed rows re-read once per sponsorship rules version
@@ -8952,12 +8955,13 @@ def hidden_handshake(e):
 
 RECRUITER_SOURCE = "recruiter-feed"  # leads from recruiter_feeds.py: no board behind them either
 HIREBASE_SOURCE = "hirebase-feed"  # leads from hirebase_feed.py (Hirebase Jobs API): no polled board behind them
+FANTASTIC_SOURCE = "fantastic-feed"  # leads from fantastic_feed.py (Fantastic.jobs career-site feed): Not covered employers
 MANUAL_SOURCE = "manual-lead"  # roles added by hand to data/manual_leads.json, found on a job site the scout can't poll
 LOCATION_UNKNOWN = "location unknown"  # a recruiter row with no place is filtered on its title alone
 
 
 def _is_lead(e):
-    return e.get("source") in (HANDSHAKE_SOURCE, RECRUITER_SOURCE, HIREBASE_SOURCE, MANUAL_SOURCE)
+    return e.get("source") in (HANDSHAKE_SOURCE, RECRUITER_SOURCE, HIREBASE_SOURCE, FANTASTIC_SOURCE, MANUAL_SOURCE)
 
 
 def _known_place(location):
@@ -9186,9 +9190,21 @@ def _merge_recruiter(queue, cfg, counts):
 
 
 def _merge_hirebase(queue, cfg, counts):
-    """Adds data/hirebase_jobs.json leads (hirebase_feed.py) not already queued by id, link, or company and title, and
-    removes an untouched one once the filters no longer pass it. Hirebase gives the posting date and the employer, and
-    the feed has already read the sponsorship from the description. No alerts."""
+    """Adds data/hirebase_jobs.json leads (hirebase_feed.py) not already queued by id, link, or employer and title
+    (lead_key), and removes an untouched one once the filters no longer pass it. Hirebase gives the posting date and the
+    employer, and the feed has already read the sponsorship from the description. No alerts."""
+    _merge_api_feed(queue, cfg, counts, "hirebase", "hirebase_jobs.json", HIREBASE_SOURCE)
+
+
+def _merge_fantastic(queue, cfg, counts):
+    """Adds data/fantastic_jobs.json leads (fantastic_feed.py, Fantastic.jobs career-site feed for the Not covered
+    employers) the same way as Hirebase's. No alerts."""
+    _merge_api_feed(queue, cfg, counts, "fantastic", "fantastic_jobs.json", FANTASTIC_SOURCE)
+
+
+def _merge_api_feed(queue, cfg, counts, label, filename, source):
+    """Shared merge for the job-API feeds: drops an untouched lead of `source` the filters no longer pass, then adds
+    each row of data/`filename` that is recent, passes the filters, and is not already queued by id, link or lead_key."""
     def passes(title, location, link):
         return matches(dict(title=title, location=_known_place(location), link=link), cfg.get("filters", {}))
 
@@ -9198,17 +9214,17 @@ def _merge_hirebase(queue, cfg, counts):
         return lead_key(company, title, employers)
 
     untouched = len(queue)
-    queue[:] = [e for e in queue if not (e.get("source") == HIREBASE_SOURCE and e.get("state") in HANDSHAKE_OPEN
+    queue[:] = [e for e in queue if not (e.get("source") == source and e.get("state") in HANDSHAKE_OPEN
                                          and not passes(e["role"], e.get("location", ""), e.get("link", "")))]
-    counts["hirebase_filtered"] = untouched - len(queue)
+    counts[f"{label}_filtered"] = untouched - len(queue)
     ids = {e["id"] for e in queue}
     links = {identity_lib.normalize_link(e.get("link")) for e in queue if e.get("link")}
     roles = {key(e.get("company"), e.get("role")) for e in queue}
     today = date.today().isoformat()
     cutoff = (date.today() - timedelta(days=PRUNE_AFTER_DAYS)).isoformat()
     added = 0
-    for r in load_json(HOME / "hirebase_jobs.json", []):
-        eid = f"hirebase:{r['id']}"
+    for r in load_json(HOME / filename, []):
+        eid = f"{label}:{r['id']}"
         link = identity_lib.normalize_link(r.get("link"))
         if eid in ids or (link and link in links) or key(r.get("company"), r.get("title")) in roles:
             continue
@@ -9220,7 +9236,7 @@ def _merge_hirebase(queue, cfg, counts):
         queue.append(dict(
             id=eid, company=r["company"], role=r["title"], location=r.get("location", ""), link=r.get("link", ""),
             posted=r.get("posted", ""), posted_source="exact" if r.get("posted") else "", posted_reverified=False,
-            description_status="failed", site=None, source=HIREBASE_SOURCE, first_seen=today,
+            description_status="failed", site=None, source=source, first_seen=today,
             sponsorship_status=spons, sponsorship_evidence=r.get("sponsorship_evidence", ""), experience=None,
             experience_evidence="", salary=r.get("salary") or "Unclear", salary_evidence="", kw_hits=[],
             state={"Blocked": "auto_blocked", "OPT Only": "opt_only"}.get(spons, "new"), first_run=False,
@@ -9230,9 +9246,9 @@ def _merge_hirebase(queue, cfg, counts):
         links.add(link)
         roles.add(key(r.get("company"), r.get("title")))
         added += 1
-    counts["hirebase_added"] = added
-    if added or counts["hirebase_filtered"]:
-        print(f"hirebase: {added} leads queued, {counts['hirebase_filtered']} dropped by the filters")
+    counts[f"{label}_added"] = added
+    if added or counts[f"{label}_filtered"]:
+        print(f"{label}: {added} leads queued, {counts[f'{label}_filtered']} dropped by the filters")
 
 
 def _merge_manual(queue, cfg, counts):
