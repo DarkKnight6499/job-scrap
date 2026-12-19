@@ -1,26 +1,5 @@
-PROVE First BanCorp True 0 []
-Traceback (most recent call last):
-  File "/home/runner/work/job-scrap/job-scrap/probe/srccar.py", line 8, in <module>
-    p = job_scout.http("https://kclife.com/Careers.aspx", raw=True, timeout=30, headers={"User-Agent": job_scout.BROWSER_UA}).decode("utf-8", "ignore")
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/job-scrap/job-scrap/job_scout.py", line 496, in http
-    with (opener.open if opener else urllib.request.urlopen)(req, timeout=timeout) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 521, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 630, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 559, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 639, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 404: Not Found
+PROVE First BanCorp True 63 [('ANALYST - AUTO ADM SERVICES - FIRSTBANK PR', 'San juan, PR, US'), ('SALES AND SERVICE REPRESENTATIVE- MARKET PLACE', 'St John, VI'), ('SERVICE REPRESENTATIVE- MARKET PLACE', 'St John, VI, US'), ('TELLER FULL TIME -  SAN JUAN AREA - FIRSTBANK PR', 'San Juan, PR, PR'), ('TELLER FULL TIME - CANOVANAS AREA - FIRSTBANK PR', 'Canovanas, PR, PR'), ('SALES AND SERVICE REPRESENTATIVE - GUAYNABO BRANCH - FIRSTBANK PR', 'Guaynabo, PR, PR'), ('ASSET PROTECTION SPECIALIST - SECURITY AND SAFETY DEPARTMENT - FIRSTBANK PR', 'San Juan, PR'), ('UNIT SUPERVISOR- COLLECTIONS BVI', 'VG')]
+PROVE First BanCorp 2 True 0 []
+PROVE First BanCorp 4 False 0 []
+ERR https://www.kclife.com/Careers.aspx <HTTPError 404: 'Not Found'>
+ERR https://www.kclife.com/Careers/Positions.aspx <HTTPError 404: 'Not Found'>
