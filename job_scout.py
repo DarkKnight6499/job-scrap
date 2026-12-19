@@ -5635,15 +5635,30 @@ _ENTRY_ONLY_REFUSAL_RE = re.compile(r"does not intend to hire entry[\s-]*level c
 _ABOVE_ENTRY_TITLE_RE = re.compile(r"\b(?:senior|sr|experienced|manager|director|supervisor|lead|principal)\b", re.I)
 
 
+# Federal Reserve Banks (2026-12-19): roles with confidential supervisory or FOMC access say non-citizens "may be eligible
+# for the information access required for this position and sponsorship for a work visa ... if they sign a declaration
+# of intent to become a U.S. citizen". That offers sponsorship on a condition; its "who are not U.S. citizens" used to
+# read as a refusal. Matched on abbreviation-normalized text, so "U.S." is "U S " here.
+_DECLARATION_OF_INTENT_RE = re.compile(
+    r"(?:candidates|applicants|individuals)\s+who\s+are\s+not\s+u\s?s?\s*\s?citizens[^.]{0,120}?\bmay\s+be\s+eligible\s+for"
+    r"[^.]{0,200}?\bsponsorship\s+for\s+an?\s+(?:work\s+)?visa[^.]{0,300}?\bdeclaration\s+of\s+intent\s+to\s+become"
+    r"\s+an?\s+u\s?s?\s*\s?citizen[^.]{0,200}", re.I)
+DECLARATION_TAG = "[sponsorship if you sign a declaration of intent to become a U.S. citizen] "
+
 # PwC H-1B lottery policy (pwc.com/us/en/careers/H-1B_lottery_policy.html, read 2026-12-19): no hire of anyone needing
 # H-1B sponsorship now or later, except listed groups. The language-network, JD/LLM and intern exceptions are left out.
-_PWC_REFUSAL_RE = re.compile(r"PwC does not intend to hire experienced or entry[\s-]*level job seekers who will need", re.I)
+_PWC_REFUSAL_RE = re.compile(  # \s+: descriptions stripped from HTML carry line breaks and hard spaces
+    r"PwC\s+does\s+not\s+intend\s+to\s+hire\s+experienced\s+or\s+entry[\s-]*level\s+job\s+seekers\s+who\s+will\s+need", re.I)
 _PWC_CLAUSE_CHARS = 400  # the refusal sentence and its "except as set forth" link; role-specific lines sit outside it
 _PWC_EXCEPTION_TITLE_RE = re.compile(
     r"\bcyber\b|risk (?:&|and) reg|strategy\s?&|financial analytics|\bFAD\b|diligence analytics|tech(?:nology)? (?:and|&) data|"
     r"\bDDV\b|digital products?\b|commercial technology|app(?:lication)?s? (?:&|and) emerging|cloud computing|"
     r"licens\w+ management|contract compliance|risk architect|financial engineering|insurance structured finance|"
-    r"products? (?:&|and) technology|PwC intelligence|insights factory", re.I)
+    r"products? (?:&|and) technology|PwC intelligence|insights factory|"
+    # team names not on the policy page that usually sit in Cyber Risk & Reg or Deals Tech and Data
+    r"deal data technology|deals tech strategy|financial risk management|regulatory risk (?:&|and) compliance|"
+    r"cyber\s?security|cyber defen[cs]e|security (?:&|and) risk engineering|security risk (?:&|and) engineering|"
+    r"enterprise (?:&|and) cloud security|identity (?:&|and) access|privileged access management|financial crimes", re.I)
 
 
 # Employer-wide sponsorship policies that the postings themselves do not state (EY early careers, 2026-12-19):
@@ -5722,6 +5737,11 @@ def classify_sponsorship(text, title=None):
         rest = text[:entry_only.start()] + " " * (entry_only.end() - entry_only.start()) + text[entry_only.end():]
         status, found = classify_sponsorship(rest, title)
         return (status, found) if status in ("Blocked", "OPT Only") else ("OPT Only", "[entry level only] " + evidence(entry_only))
+    doi = _DECLARATION_OF_INTENT_RE.search(normalized)
+    if doi:  # blank out the offer sentence: any real refusal elsewhere in the posting still decides
+        rest = text[:doi.start()] + " " * (doi.end() - doi.start()) + text[doi.end():]
+        status, found = classify_sponsorship(rest, title)
+        return (status, found) if status in ("Blocked", "OPT Only") else ("Allowed", DECLARATION_TAG + evidence(doi))
     for rx in HARD_BLOCK_RES:
         m = rx.search(normalized)
         if m:
@@ -5762,10 +5782,14 @@ def heal_pwc(e):
     """Applies the PwC policy rule to a stored row from its saved evidence (no fetch). Returns 1 when the row changed.
     Dismissed and applied rows keep their state."""
     found = e.get("sponsorship_evidence") or ""
-    if e.get("sponsorship_status") not in ("OPT Only", "Unclear") or found.startswith("[PwC") or not _PWC_REFUSAL_RE.search(found):
+    blocked_by_policy = found.startswith("[PwC H-1B policy]")  # re-read when the exception list grows
+    if not (e.get("sponsorship_status") in ("OPT Only", "Unclear") and not found.startswith("[PwC") or blocked_by_policy):
         return 0
-    status, evidence = classify_sponsorship(found, e.get("role") or "")
-    if (status, evidence) == (e.get("sponsorship_status"), found):
+    base = found.removeprefix("[PwC H-1B policy] ")
+    if not _PWC_REFUSAL_RE.search(base):
+        return 0
+    status, evidence = classify_sponsorship(base, e.get("role") or "")
+    if (status == e.get("sponsorship_status") and blocked_by_policy) or (status, evidence) == (e.get("sponsorship_status"), found):
         return 0
     e["sponsorship_status"], e["sponsorship_evidence"] = status, evidence
     if e.get("state") in ("new", "opt_only", "auto_blocked"):
@@ -6421,6 +6445,38 @@ def _upgrade_approx_date(e, c, local):
     finally:
         time.sleep(0.3)  # Workday 429s on bursts
     return _set_exact_date(e, posted, source)
+
+
+_DECLARATION_EVIDENCE = "sponsorship for a work visa"
+
+
+def _heal_declaration_rows(queue):
+    """Rows queued before the Federal Reserve declaration-of-intent rule (2026-12-19) still read OPT Only from the
+    offer sentence. Re-reads each open one from its saved description (docs/jd) when there is one, else trusts the
+    quote kept at intake. Returns the count changed; runs every run, so it settles after one pass."""
+    jd_dir = HOME.parent / "docs" / "jd"
+    changed = 0
+    for e in queue:
+        ev = e.get("sponsorship_evidence") or ""
+        if (e.get("state") not in ("new", "opt_only") or e.get("closed_on") or e.get("sponsorship_status") != "OPT Only"
+                or _DECLARATION_EVIDENCE not in ev or "may be eligible" not in ev):
+            continue
+        f = jd_dir / f"{jd_key(e['id'])}.txt"
+        if f.exists():
+            status, found = classify_sponsorship(f.read_text(encoding="utf-8", errors="replace"), e["role"])
+        else:
+            status, found = "Allowed", DECLARATION_TAG + ev
+        if status == "OPT Only":
+            continue
+        e["sponsorship_status"], e["sponsorship_evidence"] = status, found
+        if status == "Allowed" and e["state"] == "opt_only":
+            e["state"] = "new"
+        elif status == "Blocked":
+            e["state"] = "auto_blocked"
+        changed += 1
+    if changed:
+        print(f"declaration of intent: reclassified {changed} rows")
+    return changed
 
 
 def _retry_enrichment(queue, cfg, keywords, dry=False):
@@ -8681,6 +8737,7 @@ def run(args):
         _reverify_recent_posted(queue, cfg)  # a real network pass - skip on --dry-run like everything else
         _retry_enrichment(queue, cfg, keywords)
         _fill_dates_from_id(queue, cfg)
+        _heal_declaration_rows(queue)  # Federal Reserve "sponsorship ... if they sign a declaration of intent" (2026-12-19)
     _merge_handshake(queue, cfg, counts)  # after the boards, so a board row wins over a lead for the same role
     _merge_recruiter(queue, cfg, counts)
     _merge_hirebase(queue, cfg, counts)
