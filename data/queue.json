@@ -759718,7 +759718,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-20",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -1132498,7 +1132498,7 @@
   "link": "https://westernalliancebank.wd5.myworkdayjobs.com/WAB/job/Phoenix-AZ/Fraud-Monitoring-Analyst_R14362",
   "posted": "2026-12-17",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "WAB",
   "source": "job-scout",
@@ -1145853,9 +1145853,9 @@
   "role": "Risk and Regulatory Compliance Financial Advisory Services Senior Associate",
   "location": "NY-New York",
   "link": "https://pwc.wd3.myworkdayjobs.com/US_Experienced_Careers/job/NY-New-York/Risk-and-Regulatory-Compliance-Financial-Advisory-Services-Senior-Associate_779537WD",
-  "posted": "2026-12-17",
+  "posted": "2026-12-18",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "US_Experienced_Careers",
   "career_link": "https://jobs-us.pwc.com/us/en/job/PUVPUIUS779537WDEXTERNALENUS/Risk-and-Regulatory-Compliance-Financial-Services-Senior-Associate",
@@ -1146253,8 +1146253,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "M&T Bank:/job/Buffalo-NY/APM-ALM-Operations-Lead_R92718",
@@ -1146327,8 +1146327,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "M&T Bank:/job/Iselin-NJ/Compliance---Operational-Risk---Data-Analytics-Analyst_R92654",
@@ -1146365,8 +1146365,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "M&T Bank:/job/Iselin-NJ/Compliance---Operational-Risk---Process-Oversight-Analyst_R92652",
@@ -1146403,8 +1146403,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Houlihan Lokey:/job/New-York-NY-USA/Associate-VP--Financial-Modelling--Corporate-Valuation-Advisory-Services---Multiple-Locations_R2927",
@@ -1146415,17 +1146415,25 @@
   "posted": "2026-12-17",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Lateral",
   "source": "job-scout",
   "first_seen": "2026-12-18",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 2,
+  "experience_evidence": "actors that drive financial performance 2+ years of Financial Modelling experience Profi",
+  "salary": "$120,000 - $200,000",
+  "salary_evidence": "or this role at the time of posting is: $120,000 - $200,000 Actual salary at the time of hire may va",
+  "kw_hits": [
+   "capital",
+   "python",
+   "sql",
+   "vba",
+   "cfa",
+   "quantitative",
+   "equity"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-20",
@@ -1146439,8 +1146447,9 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Hospital for Special Surgery:/job/New-York-NY/Senior-Analyst-Corporate-Systems-Compensation-_JR2026-106967",
@@ -1146488,17 +1146497,21 @@
   "posted": "2026-12-17",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Integrity",
   "source": "job-scout",
   "first_seen": "2026-12-18",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 0,
+  "experience_evidence": "omics, or a related field. Experience : 0-2 years of experience in data analysis or relat",
   "salary": "Unclear",
   "salary_evidence": "",
-  "kw_hits": [],
+  "kw_hits": [
+   "python",
+   "sql",
+   "quantitative"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-20",
@@ -1146512,8 +1146525,9 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Jackson:/job/Lansing-MI/Strategic-Support-Associate---January-2027-Start-Date_REQ-04146-1",
@@ -1146524,12 +1146538,12 @@
   "posted": "2026-12-17",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Jackson_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-18",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
   "salary": "Unclear",
@@ -1146548,32 +1146562,37 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "USAA:/job/San-Antonio-Home-Office-I/Decision-Science-Analyst-Senior---Treasury-Operations--Payments-_R0122945",
   "company": "USAA",
   "role": "Decision Science Analyst Senior - Treasury Operations (Payments)",
-  "location": "6 Locations (San Antonio Home Office I)",
+  "location": "San Antonio Home Office I; Tampa Campus; Charlotte, NC - CENTS; Colorado Springs Campus; Plano Legacy; Phoenix Campus (Main)",
   "link": "https://usaa.wd1.myworkdayjobs.com/USAAJOBSWD/job/San-Antonio-Home-Office-I/Decision-Science-Analyst-Senior---Treasury-Operations--Payments-_R0122945",
   "posted": "2026-12-17",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "USAAJOBSWD",
   "source": "job-scout",
   "first_seen": "2026-12-18",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_status": "Blocked",
+  "sponsorship_evidence": "[no STEM OPT] ...for this position is: $114,080 - $218,030 . USAA does not provide visa sponsorship for this role. Please do not apply for this r...",
+  "experience": 4,
+  "experience_evidence": "ars of data & analytics experience OR a minimum of 4 years of data & analytics experience and up t",
+  "salary": "$114,080 - $218,030",
+  "salary_evidence": "The salary range for this position is: $114,080 - $218,030 . USAA does not provide visa sponsorship",
   "kw_hits": [
-   "treasury"
+   "treasury",
+   "python",
+   "sql",
+   "quantitative",
+   "operational risk"
   ],
-  "state": "new",
+  "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-20",
   "miss_count": 0,
@@ -1146586,8 +1146605,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Crusoe:361a5ead-f053-41f5-b233-428ba80cb17b",
@@ -1146735,8 +1146754,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Home Depot:/job/PENNANT-PARK-ATLANTA---9141/Sr-Financial-Analyst---Services_Req201570",
@@ -1146845,8 +1146864,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Leidos:/job/Remote-US/Project-Analyst_R-00198979",
@@ -1146881,8 +1146900,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Illumina:/job/US---Bay-Area---Hayward/Associate-Director---Quality--Compliance---Business-Process-Excellence_44040-JOB-1",
@@ -1146917,8 +1146936,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Hexcel:/job/USA---MA---Amesbury/Operations-Data-Analyst_R020578",
@@ -1146953,8 +1146972,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Remitly:/job/Seattle-Washington-United-States/Treasury-Analyst_R_107291",
@@ -1146991,8 +1147010,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Wolters Kluwer:/job/USA---New-York-City-NY/Associate-Director--Technology-Project---Program-Management_R0061818-1",
@@ -1147027,8 +1147046,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Wolters Kluwer:/job/USA---New-York-City-NY/Associate-Director--Technology-Project---Program-Management_R0061816",
@@ -1147063,32 +1147082,32 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "JLL:/job/New-York-NY/Senior-Capital-Planning-Manager_REQ554990",
   "company": "JLL",
   "role": "Senior Capital Planning Manager",
-  "location": "2 Locations (New York NY)",
+  "location": "New York, NY; Boston, MA",
   "link": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/New-York-NY/Senior-Capital-Planning-Manager_REQ554990",
   "posted": "2026-12-17",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "jllcareers",
   "source": "job-scout",
   "first_seen": "2026-12-18",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...Capital Plan management experience This position does not provide visa sponsorship. Candidates must be authorized to work in the...",
+  "experience": 7,
+  "experience_evidence": "White Papers and quarterly metrics.) \u2022 7+ years of expertise in real estate and constru",
+  "salary": "$140,000 - $170,000",
+  "salary_evidence": "Expected compensation for this position: 140,000.00 \u2013 170,000.00 USD per year Final compensation packages ar",
   "kw_hits": [
    "capital"
   ],
-  "state": "new",
+  "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-20",
   "miss_count": 0,
@@ -1147101,8 +1147120,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "JLL:/job/Chicago-IL/Audit-Manager--Global-Internal-Audit_REQ552482",
@@ -1147113,18 +1147132,21 @@
   "posted": "2026-12-17",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "jllcareers",
   "source": "job-scout",
   "first_seen": "2026-12-18",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...CFE, etc.). Master's degree or MBA. This position does not provide visa sponsorship. Candidates must be authorized to work in the...",
+  "experience": 7,
+  "experience_evidence": "year one and Parts 2 and 3 in year two. 7+ years of experience in operational or financi",
+  "salary": "$130,000 - $150,000",
+  "salary_evidence": "Expected compensation for this position: 130,000.00 \u2013 150,000.00 USD per year Final compensation packages ar",
+  "kw_hits": [
+   "operational risk",
+   "enterprise risk"
+  ],
+  "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-20",
   "miss_count": 0,
@@ -1147137,30 +1147159,32 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "JLL:/job/Atlanta-GA/Analyst_REQ555582",
   "company": "JLL",
   "role": "Analyst",
-  "location": "6 Locations (Atlanta GA)",
+  "location": "Atlanta, GA; Chicago, IL; Dallas, TX; Denver, CO; Miami, FL; Seattle, WA",
   "link": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Atlanta-GA/Analyst_REQ555582",
   "posted": "2026-12-17",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "jllcareers",
   "source": "job-scout",
   "first_seen": "2026-12-18",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...ou and what you bring to the table! This position does not provide visa sponsorship. Candidates must be authorized to work in the...",
+  "experience": 1,
+  "experience_evidence": "perience and technical skills: Required 1-3+ years in commercial real estate Strong profic",
+  "salary": "$70,000 - $85,000",
+  "salary_evidence": "Expected compensation for this position: 70,000.00 \u2013 85,000.00 USD per year Final compensation packages ar",
+  "kw_hits": [
+   "quantitative"
+  ],
+  "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-20",
   "miss_count": 0,
@@ -1147173,30 +1147197,34 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "JLL:/job/Atlanta-GA/Data-Analyst_REQ552739",
   "company": "JLL",
   "role": "Data Analyst",
-  "location": "9 Locations (Atlanta GA)",
+  "location": "Atlanta, GA; Trenton, NJ; Portland, OR; New York, NY; Sacramento, CA; Hartford, CT; Harrisburg, PA; Houston, TX; Denver, CO",
   "link": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Atlanta-GA/Data-Analyst_REQ552739",
   "posted": "2026-12-17",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "jllcareers",
   "source": "job-scout",
   "first_seen": "2026-12-18",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...ntenance Management Systems (CMMS). This position does not provide visa sponsorship. Candidates must be authorized to work in the...",
+  "experience": 2,
+  "experience_evidence": "hnology, or related quantitative field. Minimum of 2 years of relevant professional experience in",
+  "salary": "$73,500 - $80,000",
+  "salary_evidence": "Expected compensation for this position: 73,500.00 \u2013 80,000.00 USD per year Final compensation packages ar",
+  "kw_hits": [
+   "capital",
+   "sql",
+   "quantitative"
+  ],
+  "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2026-12-20",
   "miss_count": 0,
@@ -1147210,8 +1147238,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "CRC Group:/job/Jenkintown-PA/Associate-Casualty-Broker_R0000003604",
@@ -1147222,12 +1147250,12 @@
   "posted": "2026-12-17",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "CRC_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-18",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
   "salary": "Unclear",
@@ -1147246,8 +1147274,9 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "handshake:12059507",
@@ -1147320,8 +1147349,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/Charlotte/Business-Support-Manager-II---Data-Strategy--Reporting-and-Analytics_26046275",
@@ -1147356,8 +1147385,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/Charlotte/GFC-Investigations-Analyst_26046534",
@@ -1147392,8 +1147421,8 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/San-Francisco/Associate---GIB_26046528-1",
@@ -1147428,8 +1147457,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/Saint-Louis/Commercial-Associate---Middle-Market--Clayton--MO-_26046541",
@@ -1147464,8 +1147493,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/New-York/Associate---Cap-Mkts_26046499-1",
@@ -1147500,8 +1147529,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/College-Park/Sr-Business-Control-Specialist---ETS-Business-Controls-Risk-Evaluations_26044225",
@@ -1147536,8 +1147565,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/Plano/Operations-Analyst_26045300",
@@ -1147572,8 +1147601,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/Phoenix/Financial-Data-and-Reporting-Ops-Analyst_26046251-2",
@@ -1147608,8 +1147637,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/Charlotte/Global-Financial-Crimes-Specialist---Customer-Risk-Assessment---Data_26045330",
@@ -1147644,8 +1147673,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/Newark/Operations-Analyst---Check-Operations_26045856",
@@ -1147680,8 +1147709,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/Dallas/Credit-Officer-II-Commercial-Real-Estate-Credit_26046313",
@@ -1147716,8 +1147745,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/Waltham/Portfolio-Implementation-Manager_26045988",
@@ -1147752,8 +1147781,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/Dallas/Operations-Analyst---Check-Operations_26045846",
@@ -1147788,8 +1147817,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/Jacksonville/Operations-Control-Analyst_26045794-1",
@@ -1147824,8 +1147853,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/Los-Angeles/Credit-Officer-II-Commercial-Real-Estate-Credit_26046276",
@@ -1147860,8 +1147889,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/North-Bethesda/Credit-Officer-II_26046101-2",
@@ -1147896,8 +1147925,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Bank of America:/job/Charlotte/Fraud-Analytics-and-Innovation-Senior-Analyst_26037711-2",
@@ -1147970,8 +1147999,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Microsoft:1970393557132625",
@@ -1148305,8 +1148334,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Visa:/job/US---San-Francisco-CA/Sr-Associate-Council_REF091624W",
@@ -1160068,7 +1160097,7 @@
   "link": "https://pwc.wd3.myworkdayjobs.com/US_Experienced_Careers/job/NY-New-York/Technical-Product-Manager---Senior-Associate---Commercial-Technology---Innovation_779763WD",
   "posted": "2026-12-18",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "US_Experienced_Careers",
   "career_link": "https://jobs-us.pwc.com/us/en/job/PUVPUIUS779763WDEXTERNALENUS/Technical-Product-Manager-Senior-Associate-Commercial-Technology-Innovation",
@@ -1163007,7 +1163036,7 @@
   "link": "https://rbc.wd3.myworkdayjobs.com/RBCGLOBAL1/job/New-York-New-York-United-States-of-America/Associate-Director--Market-Risk_R-0000193335-1",
   "posted": "2026-12-18",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "RBCGLOBAL1",
   "career_link": "https://jobs.rbc.com/ca/en/job/RBCAA0088R0000193335EXTERNALENCA/Associate-Director-Market-Risk",
