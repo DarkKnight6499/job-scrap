@@ -269,6 +269,11 @@ def main():
                     print(f"FOUND {name}: {r['fields']['ats']} {r['jobs']} jobs ({r['evidence']}) "
                           f"{'already polled as ' + r['already_polled_as'] if r['already_polled_as'] else ''}\n"
                           f"  add_board.py \"{name}\" --ats {r['fields']['ats']} {sets}", flush=True)
+            elif any(r["jobs"] == 0 and isinstance(r["detail"], list) for r in res):
+                # the board answered but has no openings today: still the firm's board, worth polling once a person checks it
+                for r in res:
+                    if r["jobs"] == 0 and isinstance(r["detail"], list):
+                        print(f"EMPTY {name}: {json.dumps(r['fields'])} ({r['evidence']})", flush=True)
             elif any(r["jobs"] is None for r in res):
                 print(f"MANUAL {name}: " + "; ".join(f"{r['fields']['ats']} ({r['evidence']})" for r in res if r["jobs"] is None), flush=True)
             else:

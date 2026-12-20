@@ -34,6 +34,8 @@ jobs:
             grep -A1 '^FOUND' resolve.log || echo "none"
             echo "## Need a person to finish"
             grep '^MANUAL' resolve.log || echo "none"
+            echo "## Boards that answered with no openings today"
+            grep '^EMPTY' resolve.log || echo "none"
             grep '^RESOLVE_DONE' resolve.log
           } >> "$GITHUB_STEP_SUMMARY"
 
