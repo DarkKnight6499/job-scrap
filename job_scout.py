@@ -5428,6 +5428,16 @@ _CA_PROVINCE_TAIL_RE = re.compile(r"\s(?:on|bc|qc)(?:\s+can)?\s*$", re.I)
 # Foreign towns that share a name with a US place or word, so only the whole-string form is excluded.
 _BARE_NON_US_TOWN_RE = re.compile(r"^\s*(?:stafford|rugby|roma|caba|florence|valencia|buc|panama - panama)\s*$")
 _TRAILING_NON_US_CC_EXTRA_RE = re.compile(r",\s*(?:lu|cw|ps|cr|gt)\s*$")
+# "Bogota, DC, CO", "Darmstadt, HE, de", "Khajaguda, TS, in": city, region code, then a country code that is also a US
+# state code. As the last of three fields it is the country (Scotiabank, SAP and others write US rows "City, ST, US"),
+# so the middle code is a region, not Washington DC or a US state. A repeated code ("Boulder, CO, CO") is left alone.
+_REGION_COUNTRY_TAIL_RE = re.compile(
+    r"^[^,]+,\s*([a-z]{2,3}),\s*(co|ca|in|de|il|ma|md|me|mt|tn|va|al|ar|pa|ga|id|la|mn|mo|ms|ne|sc|sd|ky|nc|az|mi|or|wa)\s*$")
+
+
+def _region_country_tail(loc_folded):
+    m = _REGION_COUNTRY_TAIL_RE.match(loc_folded)
+    return bool(m) and m.group(1) != m.group(2)
 _BNC_COUNT_RE = re.compile(r"^\s*\d+\s+possible locations\s*$", re.I)
 
 
@@ -5681,6 +5691,8 @@ def _location_ok_text(job_loc, f, us_site=False):
     if _COUNTRY_CODE_SITE_RE.match(loc_folded):
         return False
     if _TRAILING_NON_US_CC_RE.search(loc_folded):
+        return False
+    if _region_country_tail(loc_folded):
         return False
     if _EY_NON_US_RE.match(loc_folded) and not _is_us_state_zip(loc_folded):
         return False
