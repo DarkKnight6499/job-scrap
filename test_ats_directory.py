@@ -123,3 +123,15 @@ def test_apply_adds_vetted_rows_and_drops_covered_ones(tmp_path, monkeypatch, ca
     left = [c["name"] for c in json.loads((tmp_path / "unsupported.json").read_text())["companies"]]
     assert left == ["Other"]  # not on the vetted list, so it stays Not covered
     assert "added 1, already polled 2" in capsys.readouterr().out
+
+
+def test_domain_guesses_use_the_website_stem():
+    assert ad.domain_slug("https://www.klimllc.com/") == "klimllc"
+    assert ad.domain_slug("https://acmecapital.com/x") == "acmecapital"
+    assert ad.domain_slug("https://wedbush.atsondemand.com/") == ""
+    assert ad.domain_slug("https://pennington.addepar.com/") == ""
+    assert ad.domain_slug("https://abc.com/") == ""
+    links = {"Kennedy Lewis Management": {"url": "https://www.klimllc.com/"}, "Acme Capital": {"url": "https://acmecapital.com/"}}
+    found = ad.domain_guesses(["Kennedy Lewis Management", "Acme Capital"], links, set())
+    assert "Acme Capital" not in found  # its name already gives that slug
+    assert {"ats": "greenhouse", "slug": "klimllc"} in [c["fields"] for c in found["Kennedy Lewis Management"]]
