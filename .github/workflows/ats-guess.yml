@@ -5,7 +5,8 @@ name: ats-guess
 # Zoho Recruit, ClearCompany, Personio, Gem, CareerPuck) with job_scout's own fetchers, across 20 shards. Only boards
 # that return jobs are logged, each with its page title, because a guessed name can belong to another firm.
 # Report only: hand-check the titles, then "python ats_directory.py apply ats_guess_report.txt --from-report
-# --only-file <checked names>" and open a PR. Start: change data/ats_guess_trigger.txt on a claude/ats-directory* branch.
+# --only-file <checked names>" and open a PR. Start: change data/ats_guess_trigger.txt on a claude/ats-directory* branch;
+# a "systems: a,b" line in it limits the run to those systems.
 on:
   push:
     branches: ["claude/ats-directory*"]
@@ -28,7 +29,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: python ats_directory.py guess --out guess.json
+      - run: |
+          python ats_directory.py guess --out guess.json $(sed -n 's/^systems: */--systems /p' data/ats_guess_trigger.txt)
       - run: timeout 50m python -u ats_directory.py prove --candidates guess.json --guess --max-per 60 --shard ${{ matrix.shard }}/20 | tee prove.log
       - uses: actions/upload-artifact@v6
         if: always()

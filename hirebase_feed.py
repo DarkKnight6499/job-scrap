@@ -22,7 +22,6 @@ data/hirebase_state.json: when it last read, and the units used this month.
 import argparse
 import json
 import os
-import re
 import sys
 import time
 import urllib.error
@@ -115,17 +114,16 @@ def to_row(job, today):
                 source="hirebase-api", first_seen=today)
 
 
-def _key(*parts):
-    return "|".join(re.sub(r"[^a-z0-9]", "", str(p or "").lower()) for p in parts)
-
-
-def tracked():
-    """(company|title keys, normalized links) already in queue.json."""
+def tracked(employers=None):
+    """(employer and title keys, normalized links) already in queue.json; keys are job_scout.lead_key, so a role the
+    queue holds under a config alias or with "Sr." for "Senior" counts as tracked."""
+    employers = employers if employers is not None else job_scout.employer_index(
+        json.loads(CONFIG.read_text(encoding="utf-8")))
     try:
         q = json.loads(QUEUE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return set(), set()
-    return ({_key(e.get("company"), e.get("role")) for e in q},
+    return ({job_scout.lead_key(e.get("company"), e.get("role"), employers) for e in q},
             {identity_lib.normalize_link(e.get("link")) for e in q if e.get("link")})
 
 
@@ -173,11 +171,14 @@ def run(a):
         return 1
     jobs = res.get("jobs") or []
     today = date.today().isoformat()
-    filters = json.loads(CONFIG.read_text(encoding="utf-8")).get("filters", {})
-    keys, links = tracked()
+    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    filters = cfg.get("filters", {})
+    employers = job_scout.employer_index(cfg)
+    keys, links = tracked(employers)
     rows = [to_row(j, today) for j in jobs]
     ok = [r for r in rows if r["title"] and r["company"] and passes(r, filters)
-          and _key(r["company"], r["title"]) not in keys and identity_lib.normalize_link(r["link"]) not in links]
+          and job_scout.lead_key(r["company"], r["title"], employers) not in keys
+          and identity_lib.normalize_link(r["link"]) not in links]
     print(f"hirebase: {len(jobs)} jobs returned of {res.get('total_count', '?')} matching; "
           f"{len(ok)} pass the title and location filters and are new; {used + len(jobs)} of {MONTH_CAP} used this month",
           flush=True)

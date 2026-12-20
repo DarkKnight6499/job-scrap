@@ -12108,6 +12108,11 @@
    "slug": "axonius"
   },
   {
+   "name": "WebBank",
+   "ats": "adp_rm",
+   "domain": "webbankcareers"
+  },
+  {
    "name": "BigID",
    "ats": "greenhouse",
    "slug": "bigid"
@@ -12131,6 +12136,12 @@
    "name": "Datarails",
    "ats": "greenhouse",
    "slug": "datarails"
+  },
+  {
+   "name": "First BanCorp",
+   "ats": "csod",
+   "corp": "firstbankpr",
+   "site": 3
   },
   {
    "name": "Dealpath",
@@ -12203,6 +12214,11 @@
    "slug": "maxwell"
   },
   {
+   "name": "Timberland Bancorp",
+   "ats": "paycom",
+   "portal": "d667d73d82a4105e2119112c8746b035"
+  },
+  {
    "name": "Northspyre",
    "ats": "greenhouse",
    "slug": "northspyre"
@@ -12211,11 +12227,6 @@
    "name": "Paystand",
    "ats": "greenhouse",
    "slug": "paystand"
-  },
-  {
-   "name": "Timberland Bancorp",
-   "ats": "paycom",
-   "portal": "d667d73d82a4105e2119112c8746b035"
   },
   {
    "name": "Pilot.com",
@@ -12660,6 +12671,14 @@
    "slug": "verifone"
   },
   {
+   "name": "Needham & Company",
+   "ats": "tal",
+   "host": "needhamandco.tal.net",
+   "vacancies": [
+    3
+   ]
+  },
+  {
    "name": "Mudflap",
    "ats": "ashby",
    "slug": "mudflap"
@@ -12711,6 +12730,12 @@
    "slug": "basiccapital"
   },
   {
+   "name": "Teacher Retirement System of Texas",
+   "ats": "csod",
+   "corp": "trs",
+   "site": 5
+  },
+  {
    "name": "Yendo",
    "ats": "ashby",
    "slug": "yendo"
@@ -12724,12 +12749,6 @@
    "name": "DTCP",
    "ats": "breezy",
    "slug": "dtcp"
-  },
-  {
-   "name": "Teacher Retirement System of Texas",
-   "ats": "csod",
-   "corp": "trs",
-   "site": 5
   },
   {
    "name": "Seven Research",
@@ -14025,6 +14044,11 @@
    "cap_exempt": "confirmed (university)"
   },
   {
+   "name": "Cape Cod 5",
+   "ats": "ukg",
+   "board": "https://recruiting.ultipro.com/CAP1015CCFC/JobBoard/32503453-07ca-4df1-8c90-9a78b291d571"
+  },
+  {
    "name": "Carnegie Mellon University",
    "ats": "workday",
    "host": "cmu.wd115.myworkdayjobs.com",
@@ -14187,6 +14211,11 @@
    "cap_exempt": "likely (nonprofit research organization)"
   },
   {
+   "name": "First Mid Bank & Trust",
+   "ats": "paycor",
+   "client_id": "8a7882675026210e015048c2cef709a2"
+  },
+  {
    "name": "Brookings Institution",
    "ats": "icims",
    "hosts": [
@@ -14343,11 +14372,6 @@
     "financial planning & analysis"
    ],
    "cap_exempt": "confirmed (university)"
-  },
-  {
-   "name": "First Mid Bank & Trust",
-   "ats": "paycor",
-   "client_id": "8a7882675026210e015048c2cef709a2"
   },
   {
    "name": "University of North Carolina at Chapel Hill",
@@ -21159,6 +21183,46 @@
    "pages": [
     "https://www.wooriamericabank.com/Careers"
    ]
+  },
+  {
+   "name": "Skechers",
+   "ats": "workday",
+   "host": "skechers.wd5.myworkdayjobs.com",
+   "tenant": "skechers",
+   "site": "one-career-site",
+   "search": true
+  },
+  {
+   "name": "William Paterson University",
+   "ats": "workday",
+   "host": "wpunj.wd1.myworkdayjobs.com",
+   "tenant": "wpunj",
+   "site": "ext",
+   "search": true
+  },
+  {
+   "name": "DZ Bank",
+   "ats": "successfactors",
+   "host": "jobs.dzbank.de",
+   "locale": "en_US"
+  },
+  {
+   "name": "QTS Data Centers",
+   "ats": "workday",
+   "host": "qtsdatacenters.wd5.myworkdayjobs.com",
+   "tenant": "qtsdatacenters",
+   "site": "qts",
+   "search": true
+  },
+  {
+   "name": "DriveWealth",
+   "ats": "ashby",
+   "slug": "drivewealth"
+  },
+  {
+   "name": "Envestnet",
+   "ats": "trakstar",
+   "slug": "envestnet"
   }
  ],
  "keywords": [
