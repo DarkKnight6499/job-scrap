@@ -7565,9 +7565,10 @@
   "found": null
  },
  "webbank": {
-  "name": "Webbank",
-  "date": "2026-11-22",
-  "found": null
+  "name": "WebBank",
+  "date": "2026-12-19",
+  "found": "adp_rm webbankcareers",
+  "note": "ats_directory.py: guess directory row '' (guess match)"
  },
  "celticbank": {
   "name": "Celtic Bank",
