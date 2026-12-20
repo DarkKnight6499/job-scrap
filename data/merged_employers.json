@@ -440,6 +440,10 @@
   "F&G Annuities & Life": {
    "parent": "Fidelity & Guaranty Life",
    "why": "Same company (F&G); its careers page loads the Fidelity & Guaranty Life Greenhouse board"
+  },
+  "PHH Mortgage": {
+   "parent": "Onity Group",
+   "why": "PHH Mortgage is Onity Group's mortgage arm; its careers link opens Onity's Oracle board, which the scout already reads (checked 2026-12-19)"
   }
  }
 }
