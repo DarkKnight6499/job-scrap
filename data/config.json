@@ -12108,6 +12108,11 @@
    "slug": "axonius"
   },
   {
+   "name": "WebBank",
+   "ats": "adp_rm",
+   "domain": "webbankcareers"
+  },
+  {
    "name": "BigID",
    "ats": "greenhouse",
    "slug": "bigid"
@@ -12131,6 +12136,12 @@
    "name": "Datarails",
    "ats": "greenhouse",
    "slug": "datarails"
+  },
+  {
+   "name": "First BanCorp",
+   "ats": "csod",
+   "corp": "firstbankpr",
+   "site": 3
   },
   {
    "name": "Dealpath",
@@ -12293,6 +12304,11 @@
    "slug": "found"
   },
   {
+   "name": "Meridiam Infrastructure North",
+   "ats": "recruitee",
+   "slug": "meridiam"
+  },
+  {
    "name": "Hebbia",
    "ats": "ashby",
    "slug": "hebbia-ai"
@@ -12301,11 +12317,6 @@
    "name": "Numeric",
    "ats": "ashby",
    "slug": "numeric"
-  },
-  {
-   "name": "Meridiam Infrastructure North",
-   "ats": "recruitee",
-   "slug": "meridiam"
   },
   {
    "name": "Oscilar",
@@ -12660,6 +12671,14 @@
    "slug": "verifone"
   },
   {
+   "name": "Needham & Company",
+   "ats": "tal",
+   "host": "needhamandco.tal.net",
+   "vacancies": [
+    3
+   ]
+  },
+  {
    "name": "Mudflap",
    "ats": "ashby",
    "slug": "mudflap"
@@ -12761,6 +12780,13 @@
    "slug": "selffinancial"
   },
   {
+   "name": "3i",
+   "ats": "workday",
+   "host": "3i.wd103.myworkdayjobs.com",
+   "tenant": "3i",
+   "site": "Intern_Career"
+  },
+  {
    "name": "Evergreen Statistical Trading",
    "ats": "greenhouse",
    "slug": "evergreenstatisticaltrading"
@@ -12774,13 +12800,6 @@
    "name": "Sumeru Equity Partners",
    "ats": "breezy",
    "slug": "sumeru-equity-partners"
-  },
-  {
-   "name": "3i",
-   "ats": "workday",
-   "host": "3i.wd103.myworkdayjobs.com",
-   "tenant": "3i",
-   "site": "Intern_Career"
   },
   {
    "name": "The Raine Group",
@@ -14026,6 +14045,11 @@
    "cap_exempt": "confirmed (university)"
   },
   {
+   "name": "Cape Cod 5",
+   "ats": "ukg",
+   "board": "https://recruiting.ultipro.com/CAP1015CCFC/JobBoard/32503453-07ca-4df1-8c90-9a78b291d571"
+  },
+  {
    "name": "Carnegie Mellon University",
    "ats": "workday",
    "host": "cmu.wd115.myworkdayjobs.com",
@@ -14267,6 +14291,12 @@
    "cap_exempt": "likely (nonprofit research organization)"
   },
   {
+   "name": "QIC US Investment Services",
+   "ats": "oracle",
+   "host": "ejbe.fa.ap1.oraclecloud.com",
+   "site": "CX_1"
+  },
+  {
    "name": "RAND Corporation",
    "ats": "workday",
    "host": "rand.wd5.myworkdayjobs.com",
@@ -14421,12 +14451,6 @@
     "financial planning & analysis"
    ],
    "cap_exempt": "confirmed (university)"
-  },
-  {
-   "name": "QIC US Investment Services",
-   "ats": "oracle",
-   "host": "ejbe.fa.ap1.oraclecloud.com",
-   "site": "CX_1"
   },
   {
    "name": "Vanderbilt University",
@@ -21161,6 +21185,46 @@
    "pages": [
     "https://www.wooriamericabank.com/Careers"
    ]
+  },
+  {
+   "name": "Skechers",
+   "ats": "workday",
+   "host": "skechers.wd5.myworkdayjobs.com",
+   "tenant": "skechers",
+   "site": "one-career-site",
+   "search": true
+  },
+  {
+   "name": "William Paterson University",
+   "ats": "workday",
+   "host": "wpunj.wd1.myworkdayjobs.com",
+   "tenant": "wpunj",
+   "site": "ext",
+   "search": true
+  },
+  {
+   "name": "DZ Bank",
+   "ats": "successfactors",
+   "host": "jobs.dzbank.de",
+   "locale": "en_US"
+  },
+  {
+   "name": "QTS Data Centers",
+   "ats": "workday",
+   "host": "qtsdatacenters.wd5.myworkdayjobs.com",
+   "tenant": "qtsdatacenters",
+   "site": "qts",
+   "search": true
+  },
+  {
+   "name": "DriveWealth",
+   "ats": "ashby",
+   "slug": "drivewealth"
+  },
+  {
+   "name": "Envestnet",
+   "ats": "trakstar",
+   "slug": "envestnet"
   }
  ],
  "keywords": [

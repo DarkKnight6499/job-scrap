@@ -89,5 +89,15 @@ def test_eightfold_still_reports_a_403_when_pcsx_fails_too(monkeypatch):
 def test_dead_boards_moved_to_not_covered():
     cfg = {c["name"] for c in json.loads((DATA / "config.json").read_text(encoding="utf-8"))["companies"]}
     unsupported = {c["name"] for c in json.loads((DATA / "unsupported.json").read_text(encoding="utf-8"))["companies"]}
-    for name in ("xAI", "DZ Bank", "Payabli", "DriveWealth"):
+    for name in ("xAI", "Payabli"):
         assert name not in cfg and name in unsupported, name
+
+
+def test_dz_bank_and_drivewealth_read_through_their_new_boards():
+    # Both were moved to Not covered on 2026-12-19; the ATS directory check that day proved a SuccessFactors board
+    # for DZ Bank (20 jobs) and an Ashby board for DriveWealth (29 jobs) from GitHub's runners.
+    cfg = {c["name"]: c for c in json.loads((DATA / "config.json").read_text(encoding="utf-8"))["companies"]}
+    unsupported = {c["name"] for c in json.loads((DATA / "unsupported.json").read_text(encoding="utf-8"))["companies"]}
+    assert cfg["DZ Bank"]["ats"] == "successfactors" and cfg["DZ Bank"]["host"] == "jobs.dzbank.de"
+    assert cfg["DriveWealth"]["ats"] == "ashby" and cfg["DriveWealth"]["slug"] == "drivewealth"
+    assert not {"DZ Bank", "DriveWealth"} & unsupported
