@@ -7514,7 +7514,7 @@ WORKDAY_NOTICE = ("Workday coverage is compromised since 2 December 2026: Workda
 
 # the Platform filter's entries, as on the dedup page; every other source counts as Other
 PF_ORDER = ["Workday", "Oracle HCM", "Greenhouse", "Lever / Ashby", "Amazon", "iCIMS", "KPMG", "SuccessFactors", "Jibe",
-            "Eightfold", "SmartRecruiters", "Handshake", "Recruiter", "Hirebase",
+            "Eightfold", "SmartRecruiters", "Handshake", "Recruiter", "Hirebase", "Added by hand",
             "Other / custom"]
 PF_BY_ATS = {"workday": "Workday", "oracle": "Oracle HCM", "greenhouse": "Greenhouse", "lever": "Lever / Ashby",
              "ashby": "Lever / Ashby", "amazon": "Amazon", "icims": "iCIMS", "kpmg": "KPMG",
@@ -7533,6 +7533,8 @@ def platform_of(e, ats_by_company):
         return "Recruiter"
     if e.get("source") == HIREBASE_SOURCE:
         return "Hirebase"
+    if e.get("source") == MANUAL_SOURCE:
+        return "Added by hand"
     ats = ats_by_company.get(e.get("company"))
     if ats:
         return PF_BY_ATS.get(ats, "Other / custom")
@@ -8893,6 +8895,7 @@ def run(args):
     _merge_handshake(queue, cfg, counts)  # after the boards, so a board row wins over a lead for the same role
     _merge_recruiter(queue, cfg, counts)
     _merge_hirebase(queue, cfg, counts)
+    _merge_manual(queue, cfg, counts)
     _classify_ghosts(queue)  # queue-wide, so it must run after every company's entries exist
     _recheck_unclear_sponsorship(queue)  # silent and Allowed rows re-read once per sponsorship rules version
     _apply_sponsor_policies(queue)  # employer-wide sponsorship policies (data/sponsor_policies.json)
@@ -8961,11 +8964,12 @@ def hidden_handshake(e):
 
 RECRUITER_SOURCE = "recruiter-feed"  # leads from recruiter_feeds.py: no board behind them either
 HIREBASE_SOURCE = "hirebase-feed"  # leads from hirebase_feed.py (Hirebase Jobs API): no polled board behind them
+MANUAL_SOURCE = "manual-lead"  # roles added by hand to data/manual_leads.json, found on a job site the scout can't poll
 LOCATION_UNKNOWN = "location unknown"  # a recruiter row with no place is filtered on its title alone
 
 
 def _is_lead(e):
-    return e.get("source") in (HANDSHAKE_SOURCE, RECRUITER_SOURCE, HIREBASE_SOURCE)
+    return e.get("source") in (HANDSHAKE_SOURCE, RECRUITER_SOURCE, HIREBASE_SOURCE, MANUAL_SOURCE)
 
 
 def _known_place(location):
@@ -9001,10 +9005,42 @@ def _employer_key(name):
     from lca_sponsors import SUFFIX
     low = re.sub(r"\(.*?\)", " ", str(name or "").lower().replace("&", " and ")).strip()
     while True:
-        cut = SUFFIX.sub("", low).strip(" ,.")
+        cut = re.sub(r"\s+and$", "", SUFFIX.sub("", low).strip(" ,."))  # "& Co." leaves a bare "and"
         if cut == low:
             return identity_lib.normalize(low)
         low = cut
+
+
+# Title words that mean the same thing in short and long form, so "Sr. Risk Analyst" and "Senior Risk Analyst" are
+# one role when a feed's copy is checked against the queue (2026-12-19)
+_TITLE_SAME = {"sr": "senior", "snr": "senior", "jr": "junior", "vp": "vice president", "avp": "assistant vice president",
+               "svp": "senior vice president", "evp": "executive vice president", "mgr": "manager", "mngr": "manager",
+               "assoc": "associate", "dir": "director", "mgmt": "management", "mkt": "market", "mkts": "markets",
+               "quant": "quantitative", "intl": "international", "ops": "operations"}
+
+
+def lead_title(title):
+    """A title reduced to the words that name the role: lowercase, '&' as 'and', short forms spelled out, requisition
+    numbers dropped, then only letters and digits."""
+    low = _REQ_NUMBER_RE.sub(" ", str(title or "").lower().replace("&", " and "))
+    words = [_TITLE_SAME.get(w, w) for w in re.findall(r"[a-z0-9]+", low)]
+    return identity_lib.normalize(" ".join(words))
+
+
+def employer_index(cfg):
+    """Every configured name and alias, keyed by _employer_key, mapped to the config name it stands for."""
+    out = {}
+    for c in cfg.get("companies", []):
+        for n in [c["name"], *c.get("aliases", [])]:
+            out.setdefault(_employer_key(n), c["name"])
+    return out
+
+
+def lead_key(company, title, employers):
+    """One identity for a role across every feed and board: the employer as config names it (aliases and legal
+    suffixes folded in) and the title as lead_title reads it. `employers` is employer_index(cfg)."""
+    k = _employer_key(company)
+    return (_employer_key(employers.get(k, company)), lead_title(title))
 
 
 def _merge_handshake(queue, cfg, counts):
@@ -9017,7 +9053,7 @@ def _merge_handshake(queue, cfg, counts):
 
     def key(company, role):
         c = configured.get(_employer_key(company))
-        return (_employer_key(c["name"] if c else company), identity_lib.normalize(role))
+        return (_employer_key(c["name"] if c else company), lead_title(role))
 
     def passes(company, title, location, link):
         c = configured.get(_employer_key(company))
@@ -9168,8 +9204,10 @@ def _merge_hirebase(queue, cfg, counts):
     def passes(title, location, link):
         return matches(dict(title=title, location=_known_place(location), link=link), cfg.get("filters", {}))
 
+    employers = employer_index(cfg)
+
     def key(company, title):
-        return re.sub(r"[^a-z0-9]", "", str(company or "").lower()) + "|" + re.sub(r"[^a-z0-9]", "", str(title or "").lower())
+        return lead_key(company, title, employers)
 
     untouched = len(queue)
     queue[:] = [e for e in queue if not (e.get("source") == HIREBASE_SOURCE and e.get("state") in HANDSHAKE_OPEN
@@ -9207,6 +9245,42 @@ def _merge_hirebase(queue, cfg, counts):
     counts["hirebase_added"] = added
     if added or counts["hirebase_filtered"]:
         print(f"hirebase: {added} leads queued, {counts['hirebase_filtered']} dropped by the filters")
+
+
+def _merge_manual(queue, cfg, counts):
+    """Adds data/manual_leads.json roles (found by hand, for example through a job site's search, at employers whose own
+    board the scout cannot read) that the queue does not already hold by id, link, or employer and title (lead_key).
+    The person chose each role, so the title filters are not applied; one older than PRUNE_AFTER_DAYS is skipped."""
+    employers = employer_index(cfg)
+    ids = {e["id"] for e in queue}
+    links = {identity_lib.normalize_link(e.get("link")) for e in queue if e.get("link")}
+    roles = {lead_key(e.get("company"), e.get("role"), employers) for e in queue}
+    today = date.today().isoformat()
+    cutoff = (date.today() - timedelta(days=PRUNE_AFTER_DAYS)).isoformat()
+    added = 0
+    for r in load_json(HOME / "manual_leads.json", {"leads": []}).get("leads", []):
+        eid = f"manual:{r['id']}"
+        link = identity_lib.normalize_link(r.get("link"))
+        k = lead_key(r.get("company"), r.get("title"), employers)
+        if eid in ids or (link and link in links) or k in roles or (r.get("posted") or today)[:10] < cutoff:
+            continue
+        spons, evidence = classify_sponsorship("", r["title"])
+        queue.append(dict(
+            id=eid, company=r["company"], role=r["title"], location=r.get("location", ""), link=r.get("link", ""),
+            posted=r.get("posted", ""), posted_source="approx" if r.get("posted") else "", posted_reverified=False,
+            description_status="failed", site=None, source=MANUAL_SOURCE, first_seen=today,
+            sponsorship_status=spons, sponsorship_evidence=evidence, experience=None, experience_evidence="",
+            salary=r.get("salary") or "Unclear", salary_evidence="", kw_hits=[],
+            state={"Blocked": "auto_blocked", "OPT Only": "opt_only"}.get(spons, "new"), first_run=False,
+            last_seen_live=None, miss_count=0, closed_on=None, closed_reason=None, repost_count=0, repost_of=None,
+            reposted_on=None, lineage_root=eid, lineage_first_seen=today, ghost_status="Unclear", ghost_evidence=""))
+        ids.add(eid)
+        links.add(link)
+        roles.add(k)
+        added += 1
+    counts["manual_added"] = added
+    if added:
+        print(f"manual leads: {added} queued")
 
 
 def _drop_location_filtered(queue, filters, counts):
