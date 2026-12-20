@@ -4179,8 +4179,9 @@
  },
  "envestnet": {
   "name": "Envestnet",
-  "date": "2026-12-18",
-  "found": null
+  "date": "2026-12-19",
+  "found": "trakstar envestnet",
+  "note": "ats_directory.py: guess directory row '' (guess match)"
  },
  "plansmith": {
   "name": "Plansmith",
@@ -33662,5 +33663,35 @@
   "date": "2026-12-18",
   "found": null,
   "note": "Recruiter, no public board; added to unsupported.json"
+ },
+ "skechers": {
+  "name": "Skechers",
+  "date": "2026-12-19",
+  "found": "workday skechers.wd5.myworkdayjobs.com",
+  "note": "ats_directory.py: stapply directory row 'Skechers' (name match)"
+ },
+ "williampatersonuniversity": {
+  "name": "William Paterson University",
+  "date": "2026-12-19",
+  "found": "workday wpunj.wd1.myworkdayjobs.com",
+  "note": "ats_directory.py: stapply directory row 'William Paterson University' (name match)"
+ },
+ "dzbank": {
+  "name": "DZ Bank",
+  "date": "2026-12-19",
+  "found": "successfactors jobs.dzbank.de",
+  "note": "ats_directory.py: stapply directory row 'DZ BANK' (name match)"
+ },
+ "qtsdatacenters": {
+  "name": "QTS Data Centers",
+  "date": "2026-12-19",
+  "found": "workday qtsdatacenters.wd5.myworkdayjobs.com",
+  "note": "ats_directory.py: stapply directory row 'QTS' (slug match)"
+ },
+ "drivewealth": {
+  "name": "DriveWealth",
+  "date": "2026-12-19",
+  "found": "ashby drivewealth",
+  "note": "ats_directory.py: upstreamit directory row '' (slug match)"
  }
 }
