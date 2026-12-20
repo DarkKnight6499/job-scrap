@@ -21143,6 +21143,46 @@
    "pages": [
     "https://www.wooriamericabank.com/Careers"
    ]
+  },
+  {
+   "name": "Skechers",
+   "ats": "workday",
+   "host": "skechers.wd5.myworkdayjobs.com",
+   "tenant": "skechers",
+   "site": "one-career-site",
+   "search": true
+  },
+  {
+   "name": "William Paterson University",
+   "ats": "workday",
+   "host": "wpunj.wd1.myworkdayjobs.com",
+   "tenant": "wpunj",
+   "site": "ext",
+   "search": true
+  },
+  {
+   "name": "DZ Bank",
+   "ats": "successfactors",
+   "host": "jobs.dzbank.de",
+   "locale": "en_US"
+  },
+  {
+   "name": "QTS Data Centers",
+   "ats": "workday",
+   "host": "qtsdatacenters.wd5.myworkdayjobs.com",
+   "tenant": "qtsdatacenters",
+   "site": "qts",
+   "search": true
+  },
+  {
+   "name": "DriveWealth",
+   "ats": "ashby",
+   "slug": "drivewealth"
+  },
+  {
+   "name": "Envestnet",
+   "ats": "trakstar",
+   "slug": "envestnet"
   }
  ],
  "keywords": [

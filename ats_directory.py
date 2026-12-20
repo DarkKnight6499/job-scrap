@@ -51,9 +51,9 @@ CONFIG = HERE / "data" / "config.json"
 CANDIDATES = HERE / "data" / "ats_directory_candidates.json"
 RAW = "https://raw.githubusercontent.com/{repo}/{sha}/{path}"
 SOURCES = {
-    "stapply": {"repo": "kalil0321/ats-scrapers", "sha": "c295b58b3f6d9b4019342d025f57f955c2fc13cb", "license": "MIT"},
-    "upstreamit": {"repo": "ElliotGbaum/upstreamit", "sha": "6bf214a260071cb30e391192797a6bda274eeb5d", "license": "MIT"},
-    "rda": {"repo": "Riley-Dorrington/job-board-aggregator", "sha": "12d5cd4a114649ac38753f90e8f47b180eb5c9d9", "license": "MIT"},
+    "stapply": {"repo": "kalil0321/ats-scrapers", "sha": "083a74c910fa3fc1a28cf94702293afe56724cb3", "license": "MIT"},
+    "upstreamit": {"repo": "ElliotGbaum/upstreamit", "sha": "71b0c69e9821e01d4397ab7134f8eec6445e26ac", "license": "MIT"},
+    "rda": {"repo": "Riley-Dorrington/job-board-aggregator", "sha": "0a522a90893373a37f6dafc9018ab4e8f490d207", "license": "MIT"},
 }
 # stapply ats-companies/<file>.csv read; the name is the directory's ATS name, mapped to a scout adapter by to_fields()
 STAPPLY_FILES = ["greenhouse", "lever", "ashby", "smartrecruiters", "workable", "bamboohr", "breezy", "jazzhr", "rippling",
