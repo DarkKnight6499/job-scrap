@@ -28,6 +28,8 @@ INTENTIONAL_RULES = {
     "marketing", "latam", "latin america", "sales specialist", "sales executive", "service representative",
     "derivatives sales", "fixed income sales", "private banker", "java developer", "java engineer",
 }
+# Level and function rules that also hide core finance titles; reported apart so the main list stays short.
+MIXED_RULES = {"director", "senior director", "managing director", "executive director", "head of", "scientist", "tax", "sales"}
 # ---- end config ----
 
 ID, ROLE, LOC, LINK, KIND, TERM = range(6)  # row layout written by job_scout._filtered_rows
@@ -39,19 +41,23 @@ def audit(data, seen_ids):
         for r in v["rows"]:
             counts[r[TERM]] = counts.get(r[TERM], 0) + 1
             key = f"{company}:{r[ID]}"
-            if r[TERM] not in INTENTIONAL_RULES and contains_any(r[ROLE], FLAG_TERMS):
+            if (r[TERM] not in INTENTIONAL_RULES or r[TERM] in MIXED_RULES) and contains_any(r[ROLE], FLAG_TERMS):
                 flagged.append((company, r, key, key not in seen_ids))
     return flagged, counts
 
 
 def render(data, flagged, counts):
     total = sum(v["n"] for v in data.get("companies", {}).values())
+    mixed = [f for f in flagged if f[1][TERM] in MIXED_RULES]
+    flagged = [f for f in flagged if f[1][TERM] not in MIXED_RULES]
     new = [f for f in flagged if f[3]]
     out = [f"# Filter audit ({data.get('updated', '?')})", "",
            f"{total} roles hidden by title rules across {len(data.get('companies', {}))} companies; "
            f"{len(flagged)} look like core fits, {len(new)} new since the last audit.", ""]
     out.append("## New flagged roles (check each rule)")
     out += [f"- {c}: [{r[ROLE]}]({r[LINK]}) ({r[LOC]}) hidden by {r[KIND]}: **{r[TERM]}**" for c, r, _, _ in new] or ["- none"]
+    out += ["", "## Intentional rules that also hid a core term (new)"]
+    out += [f"- {c}: [{r[ROLE]}]({r[LINK]}) hidden by **{r[TERM]}**" for c, r, _, is_new in mixed if is_new] or ["- none"]
     out += ["", "## Top rules by roles hidden"]
     out += [f"- {t}: {n}" for t, n in sorted(counts.items(), key=lambda kv: -kv[1])[:TOP_RULES]]
     return "\n".join(out) + "\n"
