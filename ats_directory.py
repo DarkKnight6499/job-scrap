@@ -51,9 +51,9 @@ CONFIG = HERE / "data" / "config.json"
 CANDIDATES = HERE / "data" / "ats_directory_candidates.json"
 RAW = "https://raw.githubusercontent.com/{repo}/{sha}/{path}"
 SOURCES = {
-    "stapply": {"repo": "kalil0321/ats-scrapers", "sha": "c295b58b3f6d9b4019342d025f57f955c2fc13cb", "license": "MIT"},
-    "upstreamit": {"repo": "ElliotGbaum/upstreamit", "sha": "6bf214a260071cb30e391192797a6bda274eeb5d", "license": "MIT"},
-    "rda": {"repo": "Riley-Dorrington/job-board-aggregator", "sha": "12d5cd4a114649ac38753f90e8f47b180eb5c9d9", "license": "MIT"},
+    "stapply": {"repo": "kalil0321/ats-scrapers", "sha": "083a74c910fa3fc1a28cf94702293afe56724cb3", "license": "MIT"},
+    "upstreamit": {"repo": "ElliotGbaum/upstreamit", "sha": "71b0c69e9821e01d4397ab7134f8eec6445e26ac", "license": "MIT"},
+    "rda": {"repo": "Riley-Dorrington/job-board-aggregator", "sha": "0a522a90893373a37f6dafc9018ab4e8f490d207", "license": "MIT"},
 }
 # stapply ats-companies/<file>.csv read; the name is the directory's ATS name, mapped to a scout adapter by to_fields()
 STAPPLY_FILES = ["greenhouse", "lever", "ashby", "smartrecruiters", "workable", "bamboohr", "breezy", "jazzhr", "rippling",
@@ -93,6 +93,12 @@ GUESS_ATS = {
     "personio": lambda s: {"ats": "personio", "slug": s},
     "gem": lambda s: {"ats": "gem", "slug": s},
     "careerpuck": lambda s: {"ats": "careerpuck", "slug": s},
+    # ADP Recruiting Management sites are named <employer>external, <employer>careers or <employer>externalcareers
+    # (Valley National's vnbcareers, BankUnited's bankunitedexternal, WesBanco's wesbancoexternal); a missing name
+    # answers HTTP 400 at once, and a found one names its client, which board_title reports (2026-12-19)
+    "adp_rm_external": lambda s: {"ats": "adp_rm", "domain": s.replace("-", "") + "external"},
+    "adp_rm_careers": lambda s: {"ats": "adp_rm", "domain": s.replace("-", "") + "careers"},
+    "adp_rm_externalcareers": lambda s: {"ats": "adp_rm", "domain": s.replace("-", "") + "externalcareers"},
 }
 # --- end config ---
 
@@ -361,6 +367,8 @@ def cmd_guess(a):
         cands = []
         for s in guess_slugs(e):
             for ats, build in GUESS_ATS.items():
+                if a.systems and ats not in a.systems:
+                    continue
                 f = build(s)
                 if json.dumps(f, sort_keys=True).lower() not in covered:
                     cands.append({"check": "guess", "ats": ats, "fields": f, "directory_name": "", "source": "guess", "url": ""})
@@ -368,7 +376,7 @@ def cmd_guess(a):
             found[e] = cands
             n += len(cands)
     Path(a.out).write_text(json.dumps(found, indent=0, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"employers {len(employers)}, guesses {n} on {len(GUESS_ATS)} systems")
+    print(f"employers {len(employers)}, guesses {n} on {len(a.systems or GUESS_ATS)} systems")
     return 0
 
 
@@ -399,6 +407,12 @@ BOARD_PAGE = {
 def board_title(f, get_text):
     """The board page's own title and site name, so a guessed board can be checked against the employer."""
     tmpl = BOARD_PAGE.get(f["ats"])
+    if f["ats"] == "adp_rm":
+        try:
+            m = re.search(r'"clientName"\s*:\s*"([^"]+)"', get_text(f"https://myjobs.adp.com/public/staffing/v1/career-site/{f['domain']}"))
+        except Exception:  # noqa: BLE001
+            return ""
+        return m.group(1)[:140] if m else ""
     if tmpl:
         url = tmpl.format(**f)
     elif f.get("hosts"):
@@ -595,6 +609,7 @@ def main(argv=None):
     p.add_argument("--guess", action="store_true", help="guessed boards: short request timeouts")
     g = sub.add_parser("guess", help="write a guessed board per Not covered employer and name-based system")
     g.add_argument("--out", default=str(GUESS_FILE))
+    g.add_argument("--systems", type=lambda v: [x for x in v.split(",") if x], help="only these GUESS_ATS systems, comma separated")
     r = sub.add_parser("report")
     r.add_argument("logs", nargs="+")
     ap_ = sub.add_parser("apply")
