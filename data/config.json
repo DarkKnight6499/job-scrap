@@ -12229,6 +12229,11 @@
    "slug": "maxwell"
   },
   {
+   "name": "Timberland Bancorp",
+   "ats": "paycom",
+   "portal": "d667d73d82a4105e2119112c8746b035"
+  },
+  {
    "name": "Northspyre",
    "ats": "greenhouse",
    "slug": "northspyre"
@@ -12317,6 +12322,11 @@
    "name": "Found",
    "ats": "ashby",
    "slug": "found"
+  },
+  {
+   "name": "Meridiam Infrastructure North",
+   "ats": "recruitee",
+   "slug": "meridiam"
   },
   {
    "name": "Hebbia",
@@ -12740,6 +12750,12 @@
    "slug": "basiccapital"
   },
   {
+   "name": "Teacher Retirement System of Texas",
+   "ats": "csod",
+   "corp": "trs",
+   "site": 5
+  },
+  {
    "name": "Yendo",
    "ats": "ashby",
    "slug": "yendo"
@@ -12788,6 +12804,13 @@
    "name": "Self Financial",
    "ats": "greenhouse",
    "slug": "selffinancial"
+  },
+  {
+   "name": "3i",
+   "ats": "workday",
+   "host": "3i.wd103.myworkdayjobs.com",
+   "tenant": "3i",
+   "site": "Intern_Career"
   },
   {
    "name": "Evergreen Statistical Trading",
@@ -13416,6 +13439,13 @@
    "cap_exempt": "confirmed (university)"
   },
   {
+   "name": "ReadyCap Commercial",
+   "ats": "workday",
+   "host": "readycapital.wd501.myworkdayjobs.com",
+   "tenant": "readycapital",
+   "site": "ReadyCapital"
+  },
+  {
    "name": "Monmouth University",
    "ats": "ukg",
    "board": "https://recruiting.ultipro.com/MON1000MON/JobBoard/d4da5ea7-24db-4f02-a484-7497ffffb76d",
@@ -13570,13 +13600,6 @@
     "financial planning & analysis"
    ],
    "cap_exempt": "confirmed (university)"
-  },
-  {
-   "name": "ReadyCap Commercial",
-   "ats": "workday",
-   "host": "readycapital.wd501.myworkdayjobs.com",
-   "tenant": "readycapital",
-   "site": "ReadyCapital"
   },
   {
    "name": "Dartmouth College",
@@ -14222,6 +14245,11 @@
    "cap_exempt": "likely (nonprofit research organization)"
   },
   {
+   "name": "First Mid Bank & Trust",
+   "ats": "paycor",
+   "client_id": "8a7882675026210e015048c2cef709a2"
+  },
+  {
    "name": "Brookings Institution",
    "ats": "icims",
    "hosts": [
@@ -14299,6 +14327,12 @@
     "financial planning & analysis"
    ],
    "cap_exempt": "likely (nonprofit research organization)"
+  },
+  {
+   "name": "QIC US Investment Services",
+   "ats": "oracle",
+   "host": "ejbe.fa.ap1.oraclecloud.com",
+   "site": "CX_1"
   },
   {
    "name": "RAND Corporation",
@@ -16139,6 +16173,11 @@
    "search": true
   },
   {
+   "name": "One William Street Capital Management",
+   "ats": "greenhouse",
+   "slug": "owscapitalmanagement"
+  },
+  {
    "name": "Rialto Capital",
    "ats": "workday",
    "host": "rialtocapital.wd1.myworkdayjobs.com",
@@ -16183,11 +16222,6 @@
    "name": "UVIMCO",
    "ats": "greenhouse",
    "slug": "uvimco"
-  },
-  {
-   "name": "One William Street Capital Management",
-   "ats": "greenhouse",
-   "slug": "owscapitalmanagement"
   },
   {
    "name": "WisdomTree",
@@ -17519,6 +17553,11 @@
    "slug": "HarvardUniversity"
   },
   {
+   "name": "Commonfund",
+   "ats": "adp_wfn",
+   "cid": "aebad3d9-4fa5-4393-8afb-3a6af61641d2"
+  },
+  {
    "name": "BTG Pactual",
    "ats": "greenhouse",
    "slug": "btgpactual"
@@ -17556,11 +17595,6 @@
    "host": "don.fa.em2.oraclecloud.com",
    "site": "CX_1003",
    "search": true
-  },
-  {
-   "name": "Commonfund",
-   "ats": "adp_wfn",
-   "cid": "aebad3d9-4fa5-4393-8afb-3a6af61641d2"
   },
   {
    "name": "Guild Mortgage",
@@ -18708,6 +18742,11 @@
    "slug": "okta"
   },
   {
+   "name": "Rubicon Carbon Management",
+   "ats": "greenhouse",
+   "slug": "rubiconcarbon"
+  },
+  {
    "name": "Reproductive Freedom for All",
    "ats": "greenhouse",
    "slug": "reproductivefreedomforall"
@@ -18738,11 +18777,6 @@
    "hosts": [
     "careers-channelpartners.icims.com"
    ]
-  },
-  {
-   "name": "Rubicon Carbon Management",
-   "ats": "greenhouse",
-   "slug": "rubiconcarbon"
   },
   {
    "name": "Beghou",
@@ -19848,6 +19882,11 @@
    "slug": "segal-mccambridge"
   },
   {
+   "name": "Boston Trust Walden",
+   "ats": "adp_wfn",
+   "cid": "5ef49952-1f31-4fa0-8ba7-f8e8c5f8cdc5"
+  },
+  {
    "name": "Smarsh",
    "ats": "lever",
    "slug": "smarsh"
@@ -19881,11 +19920,6 @@
     "https://www.agquantlabs.com/careers"
    ],
    "location": "Dallas, TX"
-  },
-  {
-   "name": "Boston Trust Walden",
-   "ats": "adp_wfn",
-   "cid": "5ef49952-1f31-4fa0-8ba7-f8e8c5f8cdc5"
   },
   {
    "name": "AMA Capital Partners",
