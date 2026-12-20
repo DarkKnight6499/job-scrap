@@ -32,6 +32,7 @@ import discover_boards as db
 HERE = Path(__file__).resolve().parent
 UNSUPPORTED = HERE / "data" / "unsupported.json"
 CONFIG = HERE / "data" / "config.json"
+LINKS = HERE / "data" / "not_covered_links.json"
 DOH = "https://dns.google/resolve?name={host}&type=CNAME"
 TIMEOUT_S = 15
 HOPS = 6  # 'openings' links followed from each careers page
@@ -51,7 +52,20 @@ EXTRA_LINKS = {
     "neogov": r"governmentjobs\.com/careers/([A-Za-z0-9_-]+)",
     "jazzhr": r"([a-z0-9-]+\.applytojob\.com)",
     "successfactors": r"rmkcdn\.successfactors\.com",
+    # added 2026-12-19: boards found by hand on custom sites that this list did not know
+    "csod": r"([a-z0-9-]+)\.csod\.com/ux/ats/careersite/(\d+)",
+    "tal": r"([a-z0-9-]+\.tal\.net)/vx/[^\"'\s]*?/candidate/(?:jobboard/vacancy|so/pm/\d+/pl)/(\d+)",
+    "oracle": r"([a-z0-9-]+\.fa\.[a-z0-9-]+\.oraclecloud\.com)/hcmUI/CandidateExperience/[a-z]{2}(?:-[A-Z]{2})?/sites/([A-Za-z0-9_]+)",
+    "paycor": r"recruitingbypaycor\.com/career/[A-Za-z]+\.action\?clientId=([0-9a-f]{32})",
+    "paycom": r"paycomonline\.net/v4/ats/web\.php/(?:portal|jobs)/([0-9A-Fa-f]{32})",
+    "appone": r"appone\.com/[^\"'\s]*?[?&]SearchScreenID=(\d+)",
+    "hiringthing": r"([a-z0-9-]+\.hiringthing\.com)",
+    "rippling": r"ats\.rippling\.com/([a-z0-9-]+)/jobs",
+    "pinpoint": r"([a-z0-9-]+)\.pinpointhq\.com",
+    "recruitee": r"([a-z0-9-]+)\.recruitee\.com",
+    "teamtailor": r"([a-z0-9-]+\.teamtailor\.com)",
 }
+SKIP_SLUGS = {"www", "app", "api", "static", "assets", "cdn", "careers", "jobs"}
 OPENINGS_TEXT = re.compile(r"open(?:ings|\s+positions|\s+roles)|current\s+(?:openings|opportunities|jobs|vacancies)|"
                            r"(?:view|see|search|browse|explore|find)\s+(?:all\s+|our\s+)?(?:jobs|openings|opportunities|positions|roles|careers)|"
                            r"job\s+(?:openings|opportunities|search|board|postings)|apply\s+(?:now|today|online)|career\s+opportunities", re.I)
@@ -126,6 +140,22 @@ def from_page(page_url, page):
                 out.append({"ats": ats, "host": m.group(1)})
             elif ats == "successfactors" and host:
                 out.append({"ats": ats, "host": host, "locale": "en_US"})
+            elif ats == "csod":
+                out.append({"ats": ats, "corp": m.group(1), "site": int(m.group(2))})
+            elif ats == "tal":
+                out.append({"ats": ats, "host": m.group(1), "vacancies": [int(m.group(2))]})
+            elif ats == "oracle":
+                out.append({"ats": ats, "host": m.group(1), "site": m.group(2)})
+            elif ats == "paycor":
+                out.append({"ats": ats, "client_id": m.group(1)})
+            elif ats in ("paycom", "appone"):
+                out.append({"ats": ats, "portal": m.group(1).lower()})
+            elif ats in ("hiringthing", "teamtailor"):
+                if m.group(1).split(".")[0] not in SKIP_SLUGS:
+                    out.append({"ats": ats, "host": m.group(1)})
+            elif ats in ("rippling", "pinpoint", "recruitee"):
+                if m.group(1) not in SKIP_SLUGS:
+                    out.append({"ats": ats, "slug": m.group(1)})
     seen, uniq = set(), []
     for c in out:
         k = json.dumps(c, sort_keys=True)
@@ -133,6 +163,22 @@ def from_page(page_url, page):
             seen.add(k)
             uniq.append(c)
     return uniq
+
+
+CAREERS_TEXT = re.compile(r"^\s*(?:careers?|jobs|join\s+(?:us|our\s+team)|work\s+(?:with|for)\s+us|opportunities)\s*$", re.I)
+
+
+def careers_links(page_url, page):
+    """Same-site links on a home page whose text reads 'Careers', 'Join us' or 'Work with us'."""
+    host = urllib.parse.urlsplit(page_url).netloc.lower().removeprefix("www.")
+    found = []
+    for href, text in re.findall(r'<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', page, re.I | re.S):
+        text = htmllib.unescape(re.sub(r"<[^>]+>", " ", text))
+        url = urllib.parse.urljoin(page_url, htmllib.unescape(href.strip()))
+        if CAREERS_TEXT.match(text) and urllib.parse.urlsplit(url).netloc.lower().removeprefix("www.").endswith(host) \
+                and url.rstrip("/") != page_url.rstrip("/") and url not in found:
+            found.append(url)
+    return found
 
 
 def openings_links(page_url, page, limit=HOPS):
@@ -162,6 +208,12 @@ def resolve(entry, fetch_page=get, lookup=cname):
         if c:
             cands.append((c, f"DNS: {h} is a CNAME to {c['ats']}"))
     final, page = fetch_page(url)
+    if urllib.parse.urlsplit(final).path.strip("/") == "":  # a home page: step to its careers page first
+        link = next(iter(careers_links(final, page)), None)
+        if link:
+            for c in from_page(final, page):
+                cands.append((c, f"home page {final}"))
+            final, page = fetch_page(link)
     for c in from_page(final, page):
         cands.append((c, f"careers page {final}"))
     for link in openings_links(final, page):
@@ -191,14 +243,28 @@ def prove(name, fields, fetchers):
     return len(jobs), [j.get("title") for j in jobs[:3]]
 
 
+def with_links(companies, use_links, links_file=LINKS):
+    """Employers to read: those with a url, plus (with use_links) the rest that have a careers page or home page in
+    not_covered_links.json, careers pages first."""
+    rows = [c for c in companies if c.get("url")]
+    if use_links and links_file.exists():
+        links = json.load(open(links_file, encoding="utf-8")).get("links", {})
+        extra = [{**c, "url": links[c["name"]]["url"]} for c in companies
+                 if not c.get("url") and links.get(c["name"], {}).get("url", "").startswith("http")]
+        rows += sorted(extra, key=lambda c: links[c["name"]].get("kind") != "careers")
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--names", nargs="*", help="only these unsupported employers")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--out", default="resolve_report.json")
+    ap.add_argument("--links", action="store_true",
+                    help="also read employers with no url, from the careers page or home page in data/not_covered_links.json")
     a = ap.parse_args()
     import job_scout  # imported here so the pure helpers above load without the scout
-    rows = [c for c in json.load(open(UNSUPPORTED, encoding="utf-8"))["companies"] if c.get("url")]
+    rows = with_links(json.load(open(UNSUPPORTED, encoding="utf-8"))["companies"], a.links)
     if a.names:
         rows = [c for c in rows if c["name"] in set(a.names)]
     polled = json.load(open(CONFIG, encoding="utf-8"))["companies"]
@@ -225,6 +291,11 @@ def main():
                     print(f"FOUND {name}: {r['fields']['ats']} {r['jobs']} jobs ({r['evidence']}) "
                           f"{'already polled as ' + r['already_polled_as'] if r['already_polled_as'] else ''}\n"
                           f"  add_board.py \"{name}\" --ats {r['fields']['ats']} {sets}", flush=True)
+            elif any(r["jobs"] == 0 and isinstance(r["detail"], list) for r in res):
+                # the board answered but has no openings today: still the firm's board, worth polling once a person checks it
+                for r in res:
+                    if r["jobs"] == 0 and isinstance(r["detail"], list):
+                        print(f"EMPTY {name}: {json.dumps(r['fields'])} ({r['evidence']})", flush=True)
             elif any(r["jobs"] is None for r in res):
                 print(f"MANUAL {name}: " + "; ".join(f"{r['fields']['ats']} ({r['evidence']})" for r in res if r["jobs"] is None), flush=True)
             else:

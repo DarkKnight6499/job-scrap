@@ -5,6 +5,11 @@ name: resolve-unsupported
 # boards it proves go into config.json through add_board.py and a PR.
 on:
   workflow_dispatch:
+    inputs:
+      links:
+        description: "Also read employers with no url, from data/not_covered_links.json"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -12,7 +17,7 @@ permissions:
 jobs:
   resolve:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
 
@@ -23,12 +28,14 @@ jobs:
       - name: Resolve unsupported employers
         run: |
           set -o pipefail
-          python -u resolve_hidden_ats.py --workers 8 | tee resolve.log
+          python -u resolve_hidden_ats.py --workers 16 ${{ inputs.links && '--links' || '' }} | tee resolve.log
           {
             echo "## Boards that returned jobs"
             grep -A1 '^FOUND' resolve.log || echo "none"
             echo "## Need a person to finish"
             grep '^MANUAL' resolve.log || echo "none"
+            echo "## Boards that answered with no openings today"
+            grep '^EMPTY' resolve.log || echo "none"
             grep '^RESOLVE_DONE' resolve.log
           } >> "$GITHUB_STEP_SUMMARY"
 
