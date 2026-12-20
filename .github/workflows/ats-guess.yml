@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: |
-          python ats_directory.py guess --out guess.json $(sed -n 's/^systems: */--systems /p' data/ats_guess_trigger.txt) $(grep -q '^domains' data/ats_guess_trigger.txt && echo --domains)
+          python ats_directory.py guess --out guess.json $(sed -n 's/^systems: */--systems /p' data/ats_guess_trigger.txt) $(grep -q '^domains' data/ats_guess_trigger.txt && echo --domains) $(grep -q '^variants' data/ats_guess_trigger.txt && echo --variants)
       - run: timeout 50m python -u ats_directory.py prove --candidates guess.json --guess --max-per 60 --shard ${{ matrix.shard }}/20 | tee prove.log
       - uses: actions/upload-artifact@v6
         if: always()

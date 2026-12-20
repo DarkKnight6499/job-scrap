@@ -110,6 +110,7 @@ DOMAIN_ATS = {
     "bamboohr": lambda s: {"ats": "bamboohr", "slug": s},
     "breezy": lambda s: {"ats": "breezy", "slug": s},
 }
+DOMAIN_VARIANTS = ("careers", "jobs", "-careers", "group", "inc")
 LINKS_FILE = HERE / "data" / "not_covered_links.json"
 SHARED_HOSTS = ("linkedin.", "facebook.", "google.", "wixsite.", "squarespace.", "wordpress.", "addepar.", "getro.",
                 "vimeo.", "flickr.", "github.", "medium.", "sec.gov", "notion.",
@@ -385,18 +386,20 @@ def domain_slug(url):
     return stem if len(stem.replace("-", "")) >= MIN_GUESS_SLUG else ""
 
 
-def domain_guesses(employers, links, covered):
+def domain_guesses(employers, links, covered, variants=()):
     """{employer: [candidate]} from each employer's website stem, skipping stems its name already gives."""
     found = {}
     for e in employers:
         stem = domain_slug((links.get(e) or {}).get("url", ""))
-        if not stem or stem in guess_slugs(e):
+        if not stem:
             continue
         cands = []
-        for ats, build in {**DOMAIN_ATS, **GUESS_ATS}.items():
-            f = build(stem)
-            if json.dumps(f, sort_keys=True).lower() not in covered:
-                cands.append({"check": "guess", "ats": ats, "fields": f, "directory_name": "", "source": "domain", "url": ""})
+        stems = [stem + x for x in variants] if variants else ([] if stem in guess_slugs(e) else [stem])
+        for st in stems:
+            for ats, build in ({**DOMAIN_ATS, **GUESS_ATS} if not variants else DOMAIN_ATS).items():
+                f = build(st)
+                if json.dumps(f, sort_keys=True).lower() not in covered:
+                    cands.append({"check": "guess", "ats": ats, "fields": f, "directory_name": "", "source": "domain", "url": ""})
         if cands:
             found[e] = cands
     return found
@@ -421,7 +424,7 @@ def cmd_guess(a):
             n += len(cands)
     if a.domains:
         links = json.loads(LINKS_FILE.read_text(encoding="utf-8")).get("links", {})
-        found = domain_guesses(employers, links, covered)
+        found = domain_guesses(employers, links, covered, DOMAIN_VARIANTS if a.variants else ())
         n = sum(len(v) for v in found.values())
     Path(a.out).write_text(json.dumps(found, indent=0, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"employers {len(employers)}, guesses {n} on {len(a.systems or GUESS_ATS)} systems")
@@ -660,6 +663,7 @@ def main(argv=None):
     p.add_argument("--guess", action="store_true", help="guessed boards: short request timeouts")
     g = sub.add_parser("guess", help="write a guessed board per Not covered employer and name-based system")
     g.add_argument("--out", default=str(GUESS_FILE))
+    g.add_argument("--variants", action="store_true", help="with --domains: try stem+careers, stem+jobs and stem-careers on the big systems")
     g.add_argument("--domains", action="store_true", help="guess from each firm's website stem instead of its name")
     g.add_argument("--systems", type=lambda v: [x for x in v.split(",") if x], help="only these GUESS_ATS systems, comma separated")
     r = sub.add_parser("report")
