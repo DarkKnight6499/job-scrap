@@ -165,6 +165,22 @@ def from_page(page_url, page):
     return uniq
 
 
+CAREERS_TEXT = re.compile(r"^\s*(?:careers?|jobs|join\s+(?:us|our\s+team)|work\s+(?:with|for)\s+us|opportunities)\s*$", re.I)
+
+
+def careers_links(page_url, page):
+    """Same-site links on a home page whose text reads 'Careers', 'Join us' or 'Work with us'."""
+    host = urllib.parse.urlsplit(page_url).netloc.lower().removeprefix("www.")
+    found = []
+    for href, text in re.findall(r'<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', page, re.I | re.S):
+        text = htmllib.unescape(re.sub(r"<[^>]+>", " ", text))
+        url = urllib.parse.urljoin(page_url, htmllib.unescape(href.strip()))
+        if CAREERS_TEXT.match(text) and urllib.parse.urlsplit(url).netloc.lower().removeprefix("www.").endswith(host) \
+                and url.rstrip("/") != page_url.rstrip("/") and url not in found:
+            found.append(url)
+    return found
+
+
 def openings_links(page_url, page, limit=HOPS):
     """Absolute URLs of the links whose text or address reads like 'view openings'."""
     found = []
@@ -192,6 +208,12 @@ def resolve(entry, fetch_page=get, lookup=cname):
         if c:
             cands.append((c, f"DNS: {h} is a CNAME to {c['ats']}"))
     final, page = fetch_page(url)
+    if urllib.parse.urlsplit(final).path.strip("/") == "":  # a home page: step to its careers page first
+        link = next(iter(careers_links(final, page)), None)
+        if link:
+            for c in from_page(final, page):
+                cands.append((c, f"home page {final}"))
+            final, page = fetch_page(link)
     for c in from_page(final, page):
         cands.append((c, f"careers page {final}"))
     for link in openings_links(final, page):

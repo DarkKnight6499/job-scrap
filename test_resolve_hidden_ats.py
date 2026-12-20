@@ -81,3 +81,13 @@ def test_with_links_adds_employers_without_url(tmp_path):
     assert [c["name"] for c in r.with_links(companies, False, links)] == ["A"]
     rows = r.with_links(companies, True, links)
     assert [(c["name"], c["url"]) for c in rows] == [("A", "https://a.com/careers"), ("C", "https://c.com/careers"), ("B", "https://b.com/")]
+
+
+def test_home_page_steps_to_careers_page():
+    pages = {
+        "https://acme.com/": '<a href="/about">About</a> <a href="/careers/"> Careers </a> <a href="https://other.com/careers">Careers</a>',
+        "https://acme.com/careers/": '<a href="https://boards.greenhouse.io/acmecap">Open roles</a>',
+    }
+    assert r.careers_links("https://acme.com/", pages["https://acme.com/"]) == ["https://acme.com/careers/"]
+    cands = r.resolve({"name": "Acme", "url": "https://acme.com/"}, fetch_page=lambda u: (u, pages.get(u, "")), lookup=lambda h: "")
+    assert any(c.get("slug") == "acmecap" for c, _ in cands)
