@@ -1123827,9 +1123827,9 @@
   "role": "Ecosystem Resale Enablement Associate Manager",
   "location": "Chicago, IL, USA",
   "link": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Chicago-Accenture-Tower-Corp/Ecosystem-Resale-Enablement-Associate-Manager_R00374182",
-  "posted": "2026-12-16",
-  "posted_source": "approx",
-  "posted_reverified": false,
+  "posted": "2026-12-17",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "AccentureCareers",
   "career_link": "https://www.accenture.com/us-en/careers/jobdetails?id=R00374182_en",
@@ -1138918,7 +1138918,7 @@
   "link": "https://pnc.wd5.myworkdayjobs.com/External/job/Home-Location-PA-PAH01/Technology-Solution-Center-Analyst_R243525-1",
   "posted": "2026-12-17",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "External",
   "career_link": "https://careers.pnc.com/global/en/job/PNC1GLOBALR243525/Technology-Solution-Center-Analyst",
@@ -1186725,8 +1186725,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Applied Materials:/job/Santa-ClaraCA/Investor-Relations-Director_R2635662",
@@ -1186761,8 +1186761,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Applied Materials:/job/AustinTX/REQ-1202623_R2635351",
@@ -1186798,8 +1186798,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Applied Materials:/job/Santa-ClaraCA/Senior-Internal-Auditor_R2635399",
@@ -1186835,28 +1186835,28 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Associated Banc-Corp:/job/Omaha-8990-Dodge/Senior-Manager-of-Enterprise-Risk-Management_JR106971",
   "company": "Associated Banc-Corp",
   "role": "Senior Manager of Enterprise Risk Management",
-  "location": "3 Locations (Omaha 8990 Dodge)",
+  "location": "Omaha 8990 Dodge; WI Green Bay; WI Milwaukee",
   "link": "https://associatedbank.wd1.myworkdayjobs.com/External_Careers/job/Omaha-8990-Dodge/Senior-Manager-of-Enterprise-Risk-Management_JR106971",
   "posted": "2026-12-18",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "External_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-19",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 8,
+  "experience_evidence": "ombination of education and experience. 8+ years of financial services industry experien",
+  "salary": "$130,410 - $223,560",
+  "salary_evidence": "reflected in the posted base pay range. $130,410.00 - $223,560.00 per year",
   "kw_hits": [
    "enterprise risk"
   ],
@@ -1186873,8 +1186873,9 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "AES:/job/US-Flexible-TX/Lead-Associate--Stakeholder-Relations---Central-Region_R1065390",
@@ -1186911,8 +1186912,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-19",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "AEP:/job/South-Bend-IN/Fleet-Admin-Associate_R20772",
@@ -1186947,8 +1186948,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Advisor Group:/job/Atlanta-GA/Senior-Branch-Office-Examiner_R0005317",
@@ -1186985,8 +1186986,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-19",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Advisor Group:/job/Scottsdale-AZ/Branch-Office-Examiner_R0004867-1",
@@ -1187023,8 +1187024,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-19",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "JPMorgan Chase:210808496",
@@ -1188500,8 +1188501,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Raymond James:/job/Saint-Petersburg-Florida---United-States/Manager--Risk-Strategy---Execution_R-0014319",
@@ -1188536,8 +1188537,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Callan:6ce2453c-80f1-4d7e-bd7e-f832f7bc9349",
@@ -1188828,8 +1188829,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/job/investigative-analyst-in-manhattan-jid-50486",
@@ -1188864,8 +1188865,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/job/data-analyst-data-analytics-and-reporting-in-manhattan-jid-50485",
@@ -1188900,8 +1188901,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/job/analyst-property-and-aggregate-revenue-in-manhattan-jid-50484",
@@ -1188936,8 +1188937,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/job/policy-analyst-in-queens-jid-50483",
@@ -1188972,8 +1188973,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/job/assistant-director-equity-in-budgeting-in-manhattan-jid-50482",
@@ -1189010,8 +1189011,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/job/dat-associate-in-manhattan-jid-50481",
@@ -1189046,8 +1189047,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/jobs#data-analyst-data-analytics-and-reporting",
@@ -1189082,8 +1189083,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/jobs#analyst-property-and-aggregate-revenue",
@@ -1189118,8 +1189119,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/jobs#assistant-director-equity-in-budgeting",
@@ -1189156,8 +1189157,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/jobs#dat-associate",
@@ -1189192,8 +1189193,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Millennium Management:755959686227",
@@ -1189264,8 +1189265,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Fidelity Investments:/job/Westlake-TX/Performance-and-Attribution-Analyst_2138457",
@@ -1189300,8 +1189301,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Fidelity Investments:/job/Boston-MA/Analyst--Quantitative-Investment-Management_2139504",
@@ -1189375,8 +1189376,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Fidelity Investments:/job/Salt-Lake-City-UT/Financial-Customer-Associate---Salt-Lake-City_2131727-1",
@@ -1189412,8 +1189413,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Fidelity Investments:/job/Merrimack-NH/Senior-Quantitative-Developer_2132011-1",
@@ -1189452,8 +1189453,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-19",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Fidelity Investments:/job/WIS-NE-Remote-Omaha/Financial-Customer-Associate---Omaha---Lincoln--NE-area-ONLY_2131731-1",
@@ -1189490,8 +1189491,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-19",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Guidehouse:/job/US---VA-Arlington/Senior-Consultant--Data-Analytics---Visualization_47668",
@@ -1189526,8 +1189527,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "ERCOT:/job/Austin-TX/Market-Operations-Analyst-Engineer-Sr-Lead_R2588-1",
@@ -1189562,8 +1189563,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Fox Corporation:/job/New-York-New-York-USA/Associate-Development-Specialist_R50034725",
@@ -1189598,8 +1189599,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Aegon:/job/Cedar-Rapids-Iowa/Real-Estate-Analyst---Aegon-AM_R20063555-2",
@@ -1189634,8 +1189635,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Leidos:/job/Reston-VA/Computer-Support-Analyst_R-00199594",
@@ -1190436,8 +1190437,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Woori America Bank:https://www.wooriamericabank.com/Careers#edd-analyst",
@@ -1190472,8 +1190473,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "recruiter:selby-585427",
@@ -1190972,8 +1190973,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Cardinal Health:/job/OH-Dublin-Cardinal-Place/Manager--Financial-Planning-and-Analysis_20192586-1",
@@ -1191010,8 +1191011,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Cardinal Health:/job/OH-Dublin-Cardinal-Place/Senior-Consultant--Profitability-and-Compensation-Analytics_20192905",
@@ -1191048,8 +1191049,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "New York Life:46024282",
@@ -1191271,8 +1191272,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Amgen:/job/US---Puerto-Rico---Juncos/Associate-Director-Engineering--Engineering-Technical-Authority-_R-263773",
@@ -1191349,8 +1191350,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-19",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "PwC:/job/NY-New-York/Acceleration-Center---AI-Developer---Senior-Associate_781434WD",
@@ -1191423,8 +1191424,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-20"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-21"
  },
  {
   "id": "Zeta Charter Schools:8239762003",
