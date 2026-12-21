@@ -10,12 +10,12 @@ def show(c, n=8):
         return jobs
     except Exception as e:
         print("==", c["name"], "ERR", type(e).__name__, str(e)[:200]); return []
-for lp in ("ExternalCareers/SearchJobs", "careers/SearchJobs"):
+for lp in ():
     raw = js.http(f"https://careers.fortress.com/{lp}", raw=True, timeout=40, headers={"Accept": "text/html"}).decode("utf-8", "ignore")
     ids = set(re.findall(r"/JobDetail/[^\"']+/(\d+)", raw))
     print("fortress", lp, "ids", len(ids), "articles", raw.count("article--result"), re.findall(r"(\d+)\s+results", raw)[:1])
-for lp in ("ExternalCareers/SearchJobs", "careers/SearchJobs"):
-    jobs = show({"name": "Fortress Investment Group", "ats": "avature", "host": "careers.fortress.com", "list_path": lp}, 40)
+for host, lp in (("careers.fortress.com", "ExternalCareers/SearchJobs"), ("fortress.avature.net", "ExternalCareers/SearchJobs"), ("fortress.avature.net", "careers/SearchJobs")):
+    jobs = show({"name": "Fortress Investment Group", "ats": "avature", "host": host, "list_path": lp}, 40)
     print("   valuation rows:", [j["title"] for j in jobs if "aluation" in j["title"]])
 for ps in (6, 10):
     jobs = show({"name": "MetLife", "ats": "avature", "host": "www.metlifecareers.com", "list_path": "en_US/ml/SearchJobs", "page_size": ps}, 3)

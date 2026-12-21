@@ -1,51 +1,21 @@
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
-    self.send(msg)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
-    self.connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
-    super().connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
-    self.sock = self._create_connection(
-                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 865, in create_connection
-    raise exceptions[0]
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 850, in create_connection
-    sock.connect(sa)
-ConnectionRefusedError: [Errno 111] Connection refused
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/job-scrap/job-scrap/probe/srccar.py", line 14, in <module>
-    raw = js.http(f"https://careers.fortress.com/{lp}", raw=True, timeout=40, headers={"Accept": "text/html"}).decode("utf-8", "ignore")
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/job-scrap/job-scrap/job_scout.py", line 496, in http
-    with (opener.open if opener else urllib.request.urlopen)(req, timeout=timeout) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+fetcher jobs 6 True
+  Financial Institutions Division Wholesaler | Miyagi, Japan
+  Account manager_JP Key Account Mgmt. Dept. | Tokyo, Japan
+  Lead Full Stack Engineer/Mgr or Assist Mgr | Tokyo, Japan
+  19545_アカウントマネージャー_営業開発統括部営業開発部（GG9～11/Japan） | Tokyo, Japan
+  20202_金融法人部門 ホールセラー | Tokyo, Japan
+  20359_金融法人部門 ホールセラー | Tokyo, Japan
+offset 0 len 106349 articles 6 JobDetail 12
+  total text: 389 results
+  listing sizes: ['listing" target="_blank"']
+  sample:  <h3 class="article__header__text__title title title--07"> <a class="link" href="https://www.metlifecareers.com/en_US/ml/JobDetail/19051-Japan-GG8-11/19051"> Financial Institutions Division Wholesaler </a> </h3> 
+offset 10 len 106787 articles 6 JobDetail 12
+  total text: 389 results
+  listing sizes: ['listing" target="_blank"']
+  sample:  <h3 class="article__header__text__title title title--07"> <a class="link" href="https://www.metlifecareers.com/en_US/ml/JobDetail/21522-SQL/21522"> 21522_募集管理担当／SQL（セールス・クオリティー・リーダー）初任地勤務不明 </a> </h3> 
+offset 20 len 107913 articles 6 JobDetail 12
+  total text: 389 results
+  listing sizes: ['listing" target="_blank"']
+  sample:  <h3 class="article__header__text__title title title--07"> <a class="link" href="https://www.metlifecareers.com/en_US/ml/JobDetail/Actuarial-Lead-GG10-5/22256"> Actuarial Lead </a> </h3> 
+en_US/ml/SearchJobs/?jobRecordsPerPage=50 JobDetail links 6
+en_US/ml/SearchJobs/?folderRecordsPerPage=50&jobOffset=0 JobDetail links 6
