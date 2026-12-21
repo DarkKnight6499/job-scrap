@@ -938768,23 +938768,23 @@
   "id": "Pentair:/job/Golden-Valley-MN/XMLNAME-2027-Engineering-Leadership-Development-Program---Computer-Science---Computer-Engineering_R23949",
   "company": "Pentair",
   "role": "2027 Engineering Leadership Development Program - Computer Engineering",
-  "location": "3 Locations (Golden Valley MN)",
+  "location": "Golden Valley, MN; Delavan, WI; Apex, NC",
   "link": "https://pentair.wd5.myworkdayjobs.com/Pentair_Careers/job/Golden-Valley-MN/XMLNAME-2027-Engineering-Leadership-Development-Program---Computer-Science---Computer-Engineering_R23949",
   "posted": "2026-11-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Pentair_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-13",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "[now or future] ...e legally authorized to work in the United States without sponsorship now or in the future. Posting End Date: March 1st...",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "salary": "$61,200 - $113,600",
+  "salary_evidence": "working at this location will be from ($61,200 to $113,600). At Pentair, it is not typical for an",
   "kw_hits": [],
-  "state": "new",
+  "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -938799,7 +938799,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "enrich_attempts": 4,
-  "enrich_next": "2026-12-17"
+  "enrich_next": "2026-12-17",
+  "posted_estimate": "2026-11-18"
  },
  {
   "id": "Pentair:/job/Mexicali-15-1-El-Dorado/Operations-Finance-Analyst_R24148",
@@ -939068,22 +939069,24 @@
   "id": "Granite Construction:/job/Watsonville-California/Data-Solutions-Analyst_R0000008327",
   "company": "Granite Construction",
   "role": "Data Solutions Analyst",
-  "location": "2 Locations (Watsonville California)",
+  "location": "Watsonville, California; The Woodlands, Texas",
   "link": "https://granite.wd1.myworkdayjobs.com/careers/job/Watsonville-California/Data-Solutions-Analyst_R0000008327",
   "posted": "2026-10-13",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "careers",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 2,
+  "experience_evidence": "r related field desired Work Experience 2+ years\u2019 experience with relevant software and",
+  "salary": "$83,971 - $125,957",
+  "salary_evidence": "ental United States. Base Salary Range: $83,971.00 - $125,957.00 Pay may vary based upon relevant experie",
+  "kw_hits": [
+   "sql"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-21",
@@ -939100,7 +939103,8 @@
   "origin": "recall",
   "posted_floor_on": "2026-12-13",
   "enrich_attempts": 4,
-  "enrich_next": "2026-12-17"
+  "enrich_next": "2026-12-17",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Graco:/job/Minneapolis-Minnesota-USA-Tech-Center/Senior-Analyst--Investor-Relations---Capital-Markets_R0024113",
@@ -939949,7 +939953,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-21",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -940090,7 +940094,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-21",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -944206,7 +944210,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-21",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -978303,7 +978307,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-21",
-  "miss_count": 2,
+  "miss_count": 3,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1071478,7 +1071482,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-21",
-  "miss_count": 3,
+  "miss_count": 4,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1106376,8 +1106380,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Deloitte:378688",
@@ -1106666,8 +1106670,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Publicis Groupe:198892",
@@ -1106946,8 +1106950,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Northern Trust:/job/Tempe-AZ/Sr-Consultant--Risk-Analytics_R164554",
@@ -1106982,8 +1106986,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Northern Trust:/job/Tempe-AZ/Sr-Analyst--Cash-Ops_R159275",
@@ -1107019,8 +1107023,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "US Bancorp:/job/New-York-NY/BTIG--Investment-Banking--Equity-Capital-Markets--Associate--Healthcare-_2026-0038618",
@@ -1107094,8 +1107098,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Travelers:/job/MN---St-Paul/Underwriting-Professional-Development-Program---Private-and-Non-Profit-CUF_R-54221",
@@ -1107130,8 +1107134,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "D.A. Davidson & Co.:2803efb5-3c9c-4dc1-80f5-1606786dd568",
@@ -1107244,8 +1107248,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "EarnIn:8001075",
@@ -1107431,8 +1107435,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Micron:/job/Clay-NY/Lead-Senior-Analyst--Emergency-Services_JR120684",
@@ -1107467,8 +1107471,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Xcel Energy:/job/Monticello-MN-55362/Regulatory-Analyst--Nuclear-_JR117854-1",
@@ -1107760,8 +1107764,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Wolters Kluwer:/job/USA---Kennesaw-GA/Vice-President--Financial-Planning_R0062021",
@@ -1107796,8 +1107800,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Microsoft:1970393557078549",
@@ -1107900,8 +1107904,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Montclair State University:/job/Montclair-NJ/Evaluation-Associate_R1005206-1",
@@ -1108227,8 +1108231,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-16",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Amherst Services:/job/Cuero-TX/Temp-Modular-Home-Construction-Associate_R9880",
@@ -1108264,8 +1108268,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-16",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Elavon:/job/Knoxville-TN/MSP-Partner-Incubation-Portfolio-Manager_2026-0037078",
@@ -1108300,8 +1108304,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Glencore:/job/Baar/Trainee---40-_R200001868",
@@ -1108336,8 +1108340,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Glencore:/job/Baar/Product-Risk-Analyst_R200001884",
@@ -1108372,8 +1108376,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Glencore:/job/New-York/Junior-Trade-Analyst_R200001843",
@@ -1108445,8 +1108449,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Associate-Director--Student-Leadership-Relations_R143550",
@@ -1108481,8 +1108485,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Risk---Loss-Specialist_R143472",
@@ -1108517,8 +1108521,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Senior-IT-Business-Analyst_R140084",
@@ -1108555,8 +1108559,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Senior-Associate-Director-of-Gift-Planning-for-DMSB--Bouve---CPS_R143435",
@@ -1108591,8 +1108595,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Senior-Category-Management-Analyst_R143469",
@@ -1108627,8 +1108631,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Associate-Vice-President---Enterprise-Procurement_R143387",
@@ -1108663,8 +1108667,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Associate-Director-of-Business-Career-Advising_R140943",
@@ -1108700,8 +1108704,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-16",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Associate-Director-of-Technology-Career-Advising_R140947",
@@ -1108737,8 +1108741,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-16",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Financial-Analyst_R142483",
@@ -1108774,8 +1108778,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-16",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Associate-Director---Board-Operations_R142498",
@@ -1108811,8 +1108815,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-16",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "BlackRock:/job/NY7---50-Hudson-Yards-New-York/Aladdin-Product-Management-Whole-Portfolio-technology-Team--Director_R266252-1",
@@ -1108976,8 +1108980,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Prudential:/job/Newark-NJ-USA/PGIM-Quantitative-Solutions--Sr-Director--Developer-and-Portfolio-Construction_R-125570-1",
@@ -1109014,8 +1109018,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Prudential:/job/Newark-NJ-USA/Analyst--PGIM-Investment-Operations---Collateral-Management---Hybrid--Newark--NJ-_R-125586",
@@ -1109052,8 +1109056,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Prudential:/job/Newark-NJ-USA/PGIM-Quantitative-Solutions--Sr-Director--Developer-and-Portfolio-Construction_R-125570",
@@ -1109090,8 +1109094,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "US Bancorp:/job/Minneapolis-MN/Senior-Audit-Manager---ERM---IRRA_2026-0019320",
@@ -1109167,8 +1109171,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "PayPal:/job/San-Jose-California-United-States-of-America/Director--Financial-Planning---Analysis_R0139621",
@@ -1131098,7 +1131102,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-21",
-  "miss_count": 2,
+  "miss_count": 3,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1134955,18 +1134959,18 @@
   "location": "US | MD | Columbia | 8901 Snowden River Parkway",
   "link": "https://ironmountain.wd5.myworkdayjobs.com/iron-mountain-jobs/job/US--MD--Columbia--8901-Snowden-River-Parkway/Move---Pack-Associate_J0110631",
   "posted": "2026-12-17",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "iron-mountain-jobs",
   "source": "job-scout",
   "first_seen": "2026-12-17",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "salary": "$42,500 - $53,100",
+  "salary_evidence": "utter Reasonably expected salary range: $42,500.00 - $53,100.00 Please note that an employee's starting",
   "kw_hits": [],
   "state": "new",
   "first_run": false,
@@ -1134982,7 +1134986,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_next": "2026-12-22",
+  "posted_estimate": "2026-12-17",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "NextEra Energy:1459761700",
@@ -1157145,14 +1157151,14 @@
   "posted": "2026-09-16",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "FUBCareersite",
   "source": "job-scout",
   "first_seen": "2026-12-18",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 2,
+  "experience_evidence": "ce High school diploma or GED required. Two years banking experience required. Two years",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [
@@ -1157174,7 +1157180,8 @@
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
   "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_next": "2026-12-22",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Sedgwick Claims Management Services:/job/Frisco-TX/Claim-Examiner----Product-Liability---Multi-State-Jurisdiction---Licensing-Preferred--Hybrid-_R81195",
@@ -1189205,7 +1189212,9 @@
   "lineage_root": "TD Bank:/job/Mount-Laurel-New-Jersey/Financial-Analyst-III--US---Sr-Analyst---Investment-Strategy---Analytics_R_1528623",
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "TD Bank:/job/Saint-Lonard-Qubec/Indigenous-Banking-Associate---Inviting-Applicants-who-identify-as-First-Nation--Status-and-Non-Status--Inuit--and-Mtis_R_1498999",
@@ -1189239,7 +1189248,9 @@
   "lineage_root": "TD Bank:/job/Saint-Lonard-Qubec/Indigenous-Banking-Associate---Inviting-Applicants-who-identify-as-First-Nation--Status-and-Non-Status--Inuit--and-Mtis_R_1498999",
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Interactive Brokers:3154",
@@ -1189758,7 +1189769,9 @@
   "lineage_root": "CareSource:/job/Remote/Operations-Business-Analyst-IV_R14811",
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Carvana:8506855",
@@ -1189934,7 +1189947,9 @@
   "lineage_root": "New York City Retirement Systems:https://cityjobs.nyc.gov/job/business-analyst-for-the-division-of-hpdtech-city-hap-program-in-nyc-all-boros-jid-49439",
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/jobs#business-analyst-for-the-division-of-hpdtech-city-hap-program",
@@ -1189970,7 +1189985,9 @@
   "lineage_root": "New York City Retirement Systems:https://cityjobs.nyc.gov/jobs#business-analyst-for-the-division-of-hpdtech-city-hap-program",
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "LifeSci Capital:426c056c-6782-4190-a343-5e2628341feb",
@@ -1190341,6 +1190358,8 @@
   "lineage_root": "Greenoaks Capital Partners:fk0vvy",
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-22"
  }
 ]
