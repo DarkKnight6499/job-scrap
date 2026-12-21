@@ -1,1 +1,21 @@
-PROVE Cape Cod 5 {'ats': 'ukg', 'board': 'https://recruiting.ultipro.com/CAP1015CCFC/JobBoard/32503453-07ca-4df1-8c90-9a78b291d571'} True 20 [('Human Resources Business Partner', 'Raynham, MA, USA'), ('AI Engineer II', 'Hyannis, MA, USA | Leominster, MA, USA'), ('Security Associate', 'Hyannis, MA, USA'), ('Treasury Management Specialist I', 'Leominster, MA, USA | Hyannis, MA, USA'), ('Vendor Management Coordinator', 'Hyannis, MA, USA'), ('Relationship Banker I - Dennis', 'Dennis, MA, USA')]
+fetcher jobs 6 True
+  Financial Institutions Division Wholesaler | Miyagi, Japan
+  Account manager_JP Key Account Mgmt. Dept. | Tokyo, Japan
+  Lead Full Stack Engineer/Mgr or Assist Mgr | Tokyo, Japan
+  19545_アカウントマネージャー_営業開発統括部営業開発部（GG9～11/Japan） | Tokyo, Japan
+  20202_金融法人部門 ホールセラー | Tokyo, Japan
+  20359_金融法人部門 ホールセラー | Tokyo, Japan
+offset 0 len 106349 articles 6 JobDetail 12
+  total text: 389 results
+  listing sizes: ['listing" target="_blank"']
+  sample:  <h3 class="article__header__text__title title title--07"> <a class="link" href="https://www.metlifecareers.com/en_US/ml/JobDetail/19051-Japan-GG8-11/19051"> Financial Institutions Division Wholesaler </a> </h3> 
+offset 10 len 106787 articles 6 JobDetail 12
+  total text: 389 results
+  listing sizes: ['listing" target="_blank"']
+  sample:  <h3 class="article__header__text__title title title--07"> <a class="link" href="https://www.metlifecareers.com/en_US/ml/JobDetail/21522-SQL/21522"> 21522_募集管理担当／SQL（セールス・クオリティー・リーダー）初任地勤務不明 </a> </h3> 
+offset 20 len 107913 articles 6 JobDetail 12
+  total text: 389 results
+  listing sizes: ['listing" target="_blank"']
+  sample:  <h3 class="article__header__text__title title title--07"> <a class="link" href="https://www.metlifecareers.com/en_US/ml/JobDetail/Actuarial-Lead-GG10-5/22256"> Actuarial Lead </a> </h3> 
+en_US/ml/SearchJobs/?jobRecordsPerPage=50 JobDetail links 6
+en_US/ml/SearchJobs/?folderRecordsPerPage=50&jobOffset=0 JobDetail links 6
