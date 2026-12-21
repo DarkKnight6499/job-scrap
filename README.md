@@ -128,7 +128,14 @@ command. It writes `laptop_report/REPORT.md`; a stopped run resumes at the next 
 ```
 py -3 -X utf8 laptop_checks.py           # every step, report in laptop_report/REPORT.md
 py -3 -X utf8 laptop_checks.py --push    # also push the report to branch laptop-report-<date>
+py -3 -X utf8 laptop_checks.py --fix --push   # also apply the results on branch laptop-fixes-<date> and push it
 ```
+
+`--fix` takes the campus boards with passing titles (`campus_probe_report.json`) and the proven career-site mirrors
+(`laptop_report/career_*_proposals.json`), writes them into `data/config.json` on a new branch built from `origin/main`
+in a temporary worktree, runs `validate_config.py` and the tests there, and commits only if both pass. The checkout the
+laptop loop runs from is not switched. A company that already has a different mirror is listed in the report, not
+changed. Without `--push` the branch stays local; the last line of `laptop_report/fixes.log` gives the push command.
 
 ## Dedup against your own application tracker (optional, local only)
 
