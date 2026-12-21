@@ -1,18 +1,25 @@
-# Scratch probe: why does MetLife's Avature board give only 6 jobs?
-import re, json
+# Scratch probe: Fortress Avature, MetLife page size, Mitsubishi HC Capital America ADP, SuMi Trust boards.
+import re
 import job_scout as js
-c = {"name": "MetLife", "ats": "avature", "host": "www.metlifecareers.com", "list_path": "en_US/ml/SearchJobs"}
-jobs, ok = js.avature(c)
-print("fetcher jobs", len(jobs), ok)
-for j in jobs[:10]:
-    print(" ", j["title"], "|", j["location"])
-for off in (0, 10, 20):
-    raw = js.http(f"https://{c['host']}/{c['list_path']}/?jobOffset={off}", raw=True, timeout=40, headers={"Accept": "text/html"}).decode("utf-8", "ignore")
-    print("offset", off, "len", len(raw), "articles", raw.count("article--result"), "JobDetail", len(re.findall(r"/JobDetail/", raw)))
-    m = re.search(r"(\d[\d,]*)\s+(?:results|jobs|Jobs|Results)", raw)
-    print("  total text:", m.group(0) if m else None)
-    print("  listing sizes:", re.findall(r'listing[^>]{0,80}', raw)[:3])
-    print("  sample:", re.sub(r"\s+", " ", raw[raw.find("JobDetail")-300: raw.find("JobDetail")+300])[:600] if "JobDetail" in raw else raw[:500])
-for alt in ("en_US/ml/SearchJobs/?jobRecordsPerPage=50", "en_US/ml/SearchJobs/?folderRecordsPerPage=50&jobOffset=0"):
-    raw = js.http(f"https://{c['host']}/{alt}", raw=True, timeout=40, headers={"Accept": "text/html"}).decode("utf-8", "ignore")
-    print(alt, "JobDetail links", len(set(re.findall(r"/JobDetail/[^\"']+/(\d+)", raw))))
+def show(c, n=8):
+    try:
+        jobs, ok = js.FETCH[c["ats"]](c)
+        print("==", c["name"], c["ats"], "jobs", len(jobs), ok)
+        for j in jobs[:n]:
+            print("   ", j["title"], "|", j.get("location"))
+        return jobs
+    except Exception as e:
+        print("==", c["name"], "ERR", type(e).__name__, str(e)[:200]); return []
+for lp in ("ExternalCareers/SearchJobs", "careers/SearchJobs"):
+    raw = js.http(f"https://careers.fortress.com/{lp}", raw=True, timeout=40, headers={"Accept": "text/html"}).decode("utf-8", "ignore")
+    ids = set(re.findall(r"/JobDetail/[^\"']+/(\d+)", raw))
+    print("fortress", lp, "ids", len(ids), "articles", raw.count("article--result"), re.findall(r"(\d+)\s+results", raw)[:1])
+for lp in ("ExternalCareers/SearchJobs", "careers/SearchJobs"):
+    jobs = show({"name": "Fortress Investment Group", "ats": "avature", "host": "careers.fortress.com", "list_path": lp}, 40)
+    print("   valuation rows:", [j["title"] for j in jobs if "aluation" in j["title"]])
+for ps in (6, 10):
+    jobs = show({"name": "MetLife", "ats": "avature", "host": "www.metlifecareers.com", "list_path": "en_US/ml/SearchJobs", "page_size": ps}, 3)
+    print("   US rows:", sum(1 for j in jobs if "United States" in (j.get("location") or "") or re.search(r", [A-Z]{2}\b", j.get("location") or "")))
+show({"name": "Mitsubishi HC Capital America", "ats": "adp_wfn", "cid": "2c4134ac-0d02-4861-8e4b-a28f095f23fe"}, 30)
+show({"name": "Sumitomo Mitsui Trust Bank (U.S.A.) Limited", "ats": "smartrecruiters", "slug": "sumitomomitsuitrustbankusalimited"})
+show({"name": "Fortress Workday", "ats": "workday", "host": "fortress.wd503.myworkdayjobs.com", "tenant": "fortress", "site": "Careers"})
