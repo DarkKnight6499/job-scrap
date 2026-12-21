@@ -207603,8 +207603,8 @@
   "kw_hits": [],
   "state": "dismissed",
   "first_run": false,
-  "last_seen_live": "2026-12-20",
-  "miss_count": 16,
+  "last_seen_live": "2026-12-21",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -213803,7 +213803,7 @@
   "kw_hits": [],
   "state": "dismissed",
   "first_run": false,
-  "last_seen_live": "2026-12-20",
+  "last_seen_live": "2026-12-21",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -935905,7 +935905,7 @@
   "kw_hits": [],
   "state": "new",
   "first_run": false,
-  "last_seen_live": "2026-12-20",
+  "last_seen_live": "2026-12-21",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -935945,9 +935945,9 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-20",
-  "miss_count": 4,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 5,
+  "closed_on": "2026-12-21",
+  "closed_reason": "removed",
   "repost_count": 0,
   "repost_of": null,
   "reposted_on": null,
@@ -1114335,19 +1114335,23 @@
   "location": "Hunt Valley MD",
   "link": "https://hilbgroup.wd5.myworkdayjobs.com/HG-Careers/job/Hunt-Valley-MD/Data-Analyst---Employee-Benefits_JR100964",
   "posted": "2026-12-17",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "HG-Careers",
   "source": "job-scout",
   "first_seen": "2026-12-17",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 2,
+  "experience_evidence": "degree or related discipline Minimum of 2-3 years experience preferred Working knowledge",
+  "salary": "$65,000 - $75,000",
+  "salary_evidence": "ython is a plus Benefits: Compensation: $65,000-$75,000/yr. Company Paid Life Insurance, Long-T",
+  "kw_hits": [
+   "python",
+   "sql",
+   "vba"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-21",
@@ -1114362,7 +1114366,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_next": "2026-12-18",
+  "posted_estimate": "2026-12-17",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Flagstar Bank:/job/Charlotte121-West-Trade-StreetSignature---001/Credit-Products-Analyst-II---Hospitality--Gaming---Leisure_21835",
@@ -1124494,22 +1124500,29 @@
   "location": "Charlotte, NC US",
   "link": "https://dtna.wd5.myworkdayjobs.com/DTNA_external/job/Charlotte-NC-US/Treasury-Financial-Specialist_DT-20190-2",
   "posted": "2026-12-17",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "DTNA_external",
   "source": "job-scout",
   "first_seen": "2026-12-17",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_status": "Blocked",
+  "sponsorship_evidence": "...Additional Information Applicants must be legally authorized to work permanently in the country of posting Final candidate must su...",
+  "experience": 5,
+  "experience_evidence": "hematics, or a related field and prefer 5-7 years of relevant experience or 8 years of re",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [
-   "treasury"
+   "alm",
+   "liquidity",
+   "treasury",
+   "capital",
+   "liquidity risk",
+   "capital markets",
+   "structured finance",
+   "collateral"
   ],
-  "state": "new",
+  "state": "auto_blocked",
   "first_run": true,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -1124524,7 +1124537,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_next": "2026-12-18",
+  "posted_estimate": "2026-12-17"
  },
  {
   "id": "GIC:1365743266",
@@ -1130587,20 +1130601,22 @@
   "location": "Fort Mill, SC US",
   "link": "https://dtna.wd5.myworkdayjobs.com/DTNA_external/job/Fort-Mill-SC-US/Pricing-Strategy-and-Planning-Analyst-II_DT-20982-2",
   "posted": "2026-12-17",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "DTNA_external",
   "source": "job-scout",
   "first_seen": "2026-12-17",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "sponsorship_status": "Blocked",
+  "sponsorship_evidence": "...existing Visa holders Applicants must be legally authorized to work permanently in the country the position is located in at the...",
+  "experience": 2,
+  "experience_evidence": "relevant experience in lieu of degree \u00b7 2-4 years of relevant experience \u00b7 Working knowle",
+  "salary": "$78,000 - $100,000",
+  "salary_evidence": "ition offers a starting salary range of $78,000 to $100,000 USD Pay offered dependent on knowledge, ski",
+  "kw_hits": [
+   "quantitative"
+  ],
+  "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -1130614,7 +1130630,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_next": "2026-12-18",
+  "posted_estimate": "2026-12-17"
  },
  {
   "id": "Nexstar Media Group:/job/OH-Dayton/Associate-Content-Producer_REQ-43997",
@@ -1153221,25 +1153238,32 @@
   "id": "PRA Group:/job/Norfolk-VA/Capital-Markets-Specialist_22133-1",
   "company": "PRA Group",
   "role": "Capital Market Specialist",
-  "location": "2 Locations (Norfolk VA)",
+  "location": "Norfolk, VA; Charlotte, NC",
   "link": "https://pra.wd1.myworkdayjobs.com/PRA_Careers/job/Norfolk-VA/Capital-Markets-Specialist_22133-1",
   "posted": "2026-12-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "PRA_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-18",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "[now or future] ...ork in the United States, and should not require, now or in the future, sponsorship for employment visa status....",
+  "experience": 5,
+  "experience_evidence": "Experience and Qualifications Must have 5 years minimum experience in treasury, capital",
+  "salary": "$87,500 - $134,100",
+  "salary_evidence": "n Currency Exchange Risk. Salary Range: $87,500.00 - $134,100.00 PRA Group has an effective process for a",
   "kw_hits": [
-   "capital"
+   "interest rate risk",
+   "liquidity",
+   "treasury",
+   "capital",
+   "counterparty",
+   "derivatives",
+   "capital markets",
+   "equity"
   ],
-  "state": "new",
+  "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -1153252,8 +1153276,9 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22",
+  "posted_estimate": "2026-12-18"
  },
  {
   "id": "CareSource:/job/Ohio-WFH/Financial-Planning-Analyst-III_R14818",
@@ -1153262,18 +1153287,18 @@
   "location": "Ohio WFH",
   "link": "https://caresource.wd1.myworkdayjobs.com/CareSource/job/Ohio-WFH/Financial-Planning-Analyst-III_R14818",
   "posted": "2026-12-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "CareSource",
   "source": "job-scout",
   "first_seen": "2026-12-18",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "salary": "$72,200 - $115,500",
+  "salary_evidence": "travel occasionally Compensation Range: $72,200.00 - $115,500.00 CareSource takes into consideration a co",
   "kw_hits": [],
   "state": "new",
   "first_run": false,
@@ -1153288,8 +1153313,10 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22",
+  "posted_estimate": "2026-12-18",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "QBE Insurance:QICQIMGB364787EXTERNALENGB",
@@ -1153853,8 +1153880,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Cardinal Health:/job/FL-Florida-Work-from-Home/Senior-Analyst--Account-Management---OptiFreight_20192915",
@@ -1153890,8 +1153917,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Revolution Medicines:8237479003",
@@ -1154035,8 +1154062,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Centene:/job/Remote-MO/Finance-Analyst-III_1679763",
@@ -1154072,8 +1154099,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Goldman Sachs:191723_GS_MID_CAREER",
@@ -1156145,8 +1156172,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Toast:8494905",
@@ -1156305,23 +1156332,25 @@
   "id": "USAA:/job/Charlotte-NC---CENTS/Campaign-Analyst-Senior--SFMC-Execution-Specialist-_R0123333",
   "company": "USAA",
   "role": "Campaign Analyst Senior (SFMC Execution Specialist)",
-  "location": "2 Locations (Charlotte NC   CENTS)",
+  "location": "Charlotte, NC - CENTS; Plano Legacy",
   "link": "https://usaa.wd1.myworkdayjobs.com/USAAJOBSWD/job/Charlotte-NC---CENTS/Campaign-Analyst-Senior--SFMC-Execution-Specialist-_R0123333",
   "posted": "2026-12-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "USAAJOBSWD",
   "source": "job-scout",
   "first_seen": "2026-12-18",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "sponsorship_status": "Blocked",
+  "sponsorship_evidence": "[no STEM OPT] ...ange for this position is: $93,770-$179,240. USAA does not provide visa sponsorship for this role. Please do not apply for this r...",
+  "experience": 5,
+  "experience_evidence": "Drive for Results. What sets you apart: 5+ years of journey orchestration experience wit",
+  "salary": "$93,770 - $179,240",
+  "salary_evidence": "The salary range for this position is: $93,770-$179,240. USAA does not provide visa sponsorship",
+  "kw_hits": [
+   "quantitative"
+  ],
+  "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -1156334,30 +1156363,33 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22",
+  "posted_estimate": "2026-12-18"
  },
  {
   "id": "USAA:/job/San-Antonio-Home-Office-I/Technical-Business-Risk-and-Controls-Lead_R0122225",
   "company": "USAA",
   "role": "Technical Business Risk and Controls Lead",
-  "location": "6 Locations (San Antonio Home Office I)",
+  "location": "San Antonio Home Office I; Tampa Campus; Charlotte, NC - CENTS; Colorado Springs Campus; Plano Legacy; Phoenix Campus (Main)",
   "link": "https://usaa.wd1.myworkdayjobs.com/USAAJOBSWD/job/San-Antonio-Home-Office-I/Technical-Business-Risk-and-Controls-Lead_R0122225",
   "posted": "2026-12-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "USAAJOBSWD",
   "source": "job-scout",
   "first_seen": "2026-12-18",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_status": "Blocked",
+  "sponsorship_evidence": "[no STEM OPT] ...r this position is: 143,320.00- 273,930.00 . USAA does not provide visa sponsorship for this role. Please do not apply for this r...",
+  "experience": 8,
+  "experience_evidence": "formation Security, or a related field. 8 years of minimum experience in technology ris",
   "salary": "Unclear",
   "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "kw_hits": [
+   "enterprise risk"
+  ],
+  "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -1156370,8 +1156402,9 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22",
+  "posted_estimate": "2026-12-18"
  },
  {
   "id": "Mission Lane:8993172002",
@@ -1156444,8 +1156477,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Booz Allen Hamilton:/job/Honolulu-HI/Space-Operations-Integrator-and-Strategic-Plans-Analyst--Senior_R0255668",
@@ -1156480,8 +1156513,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "PwC:/job/NY-New-York/Deals-Delivering-Deal-Value-Associate_779772WD",
@@ -1156555,8 +1156588,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Fiserv:/job/Berkeley-Heights-New-Jersey/Direct-Express-Operations-Analyst_R-10408952",
@@ -1156667,8 +1156700,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "RTX:/job/US-CA-EL-SEGUNDO-E01--2000-E-El-Segundo-Blvd--BLDG-E01/Financial-Analyst--P2---Program-Controls--HYBRID-_01892318",
@@ -1156703,8 +1156736,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19",
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22",
   "posted_estimate": "2026-12-18",
   "career_link": "https://careers.rtx.com/global/en/job/RAYTGLOBAL01892318EXTERNALENGLOBAL/Financial-Analyst-P2-Program-Controls-HYBRID"
  },
@@ -1156743,8 +1156776,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Berkeley Research Group:/job/Washington-DC/Blockchain-Consultant---Financial-Institutions-Advisory_JR100918",
@@ -1156780,8 +1156813,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Berkeley Research Group:/job/Boston-MA/Technology-Managing-Consultant---Strategic-Performance-Solutions--Private-Equity-_JR100094",
@@ -1156820,8 +1156853,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "DaVita:/job/05555---Casa-del-Mundo-Office-Denver-HQ/Financial-Sr-Analyst_R0485938",
@@ -1156830,20 +1156863,24 @@
   "location": "",
   "link": "https://davita.wd1.myworkdayjobs.com/DKC_External/job/05555---Casa-del-Mundo-Office-Denver-HQ/Financial-Sr-Analyst_R0485938",
   "posted": "2026-12-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "DKC_External",
   "career_link": "https://careers.davita.com/job/R0485938/Financial-Sr-Analyst",
   "source": "job-scout",
   "first_seen": "2026-12-18",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "salary": "$62,000 - $95,000",
+  "salary_evidence": "days. The Salary Range for the role is $62,000.00 - $95,000.00 per year. For location-specific minimum",
+  "kw_hits": [
+   "python",
+   "sql",
+   "quantitative"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-20",
@@ -1156857,8 +1156894,10 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22",
+  "posted_estimate": "2026-12-18",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "TD Bank:/job/Wilmington-Delaware/Credit-Risk-Strategy-Manager_R_1525359",
@@ -1156895,8 +1156934,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "TD Bank:/job/Mount-Laurel-New-Jersey/Quality-Assurance-Associate---Retail-Programs---OpEx_R_1528791",
@@ -1156931,8 +1156970,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Tradeweb:302047",
@@ -1157650,8 +1157689,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "State of Washington:5585918",
@@ -1157981,22 +1158020,22 @@
   "location": "Houston, Texas, United States of America",
   "link": "https://chevron.wd5.myworkdayjobs.com/jobs/job/Houston-Texas-United-States-of-America/Business-Analyst---Shale---Tight_R000074366",
   "posted": "2026-12-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "jobs",
   "source": "job-scout",
   "first_seen": "2026-12-18",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...ill not be considered. Chevron regrets that it is unable to sponsor employment Visas or consider individuals on time-...",
+  "experience": 10,
+  "experience_evidence": "d discipline, or equivalent experience. 10+ years of demonstrated experience in business",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [
    "business analyst"
   ],
-  "state": "new",
+  "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -1158010,7 +1158049,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_next": "2026-12-19",
+  "posted_estimate": "2026-12-18"
  },
  {
   "id": "Chevron:/job/Houston-Texas-United-States-of-America/GSAT-Natural-Gas-Trader--RNG_R000075708",
@@ -1158019,20 +1158059,20 @@
   "location": "Houston, Texas, United States of America",
   "link": "https://chevron.wd5.myworkdayjobs.com/jobs/job/Houston-Texas-United-States-of-America/GSAT-Natural-Gas-Trader--RNG_R000075708",
   "posted": "2026-12-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "jobs",
   "source": "job-scout",
   "first_seen": "2026-12-18",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...ill not be considered. Chevron regrets that it is unable to sponsor employment Visas or consider individuals on time-...",
+  "experience": 5,
+  "experience_evidence": "tural gas markets \u00b7 Bachelor\u2019s degree \u00b7 5+ years of physical trading and/or financial tr",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [],
-  "state": "new",
+  "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -1158046,7 +1158086,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_next": "2026-12-19",
+  "posted_estimate": "2026-12-18"
  },
  {
   "id": "Curtiss-Wright:/job/US-SC-Summerville-SAS/NDT-Level-III-Quality-Examiner_JR14012",
@@ -1158083,8 +1158124,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "First United Bank (Durant):/job/Plano-Parkwood/Treasury-Management-Client-Support-Specialist-I_R06846",
@@ -1158123,8 +1158164,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Sedgwick Claims Management Services:/job/Frisco-TX/Claim-Examiner----Product-Liability---Multi-State-Jurisdiction---Licensing-Preferred--Hybrid-_R81195",
@@ -1158160,8 +1158201,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Sedgwick Claims Management Services:/job/Frisco-TX/Claim-Examiner----Product-Liability---Multi-State-Jurisdiction---Licensing-Preferred--Hybrid-_R80226-1",
@@ -1158198,8 +1158239,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Fannie Mae:/job/Plano-TX/Single-Family---Collateral-Management---Senior-Associate_JR3124",
@@ -1158236,8 +1158277,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "US Bancorp:/job/Saint-Paul-MN/US-Bancorp-Advisors-Business-Operations-Analyst_2026-0038848",
@@ -1158420,8 +1158461,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Guidehouse:/job/US---VA-Arlington/Process-Assessment-and-Process-Mapping-Associate_44683",
@@ -1158458,8 +1158499,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Guidehouse:/job/US---MA-Boston/State-and-Local-Government-Associate-Director---Boston--MA_44664",
@@ -1158496,8 +1158537,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Gilead Sciences:/job/United-States---District-of-Columbia---Washington/Associate-Director--Policy-Advocacy---Alliances--Stakeholder-Engagement---Strategic-Initiatives_R0057194-2",
@@ -1158532,8 +1158573,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Merck:/job/USA---California---South-San-Francisco-Grand-Ave/Senior-Associate--Administrative-Support--On-site-_R431753",
@@ -1158568,8 +1158609,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Merck:/job/USA---New-Jersey---Rahway/Associate-Director--Process-Intelligence-Enablement---Delivery_R428864",
@@ -1158604,8 +1158645,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Merck:/job/USA---New-Jersey---Rahway/Associate-Director--Quality-Assurance---GCP_R432298-1",
@@ -1158640,8 +1158681,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Merck:/job/USA---New-Jersey---Rahway/Associate-Director--Technical-Product-Manager--Source-to-Pay-Technology_R432218",
@@ -1158676,8 +1158717,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Merck:/job/USA---North-Carolina---Wilson/Associate-Specialist--Lab-Facilities-Support_R431065-1",
@@ -1158712,8 +1158753,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Duke Energy:/job/Charlotte-NC/Rates-and-Regulatory-Strategy-Manager_R42826",
@@ -1158785,8 +1158826,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Dow:/job/Hahnville-LA-USA/Associate-Operator_R2067495",
@@ -1158821,8 +1158862,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "TD Bank:/job/New-York-New-York/VP-Sales-and-Trading-TDS_R_1528157-1",
@@ -1159073,8 +1159114,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "C.H. Robinson:/job/Eden-Prairie-MN-United-States-of-America/Data-Analyst_R50007",
@@ -1159109,8 +1159150,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Glenmede:9201325103149_8",
@@ -1159258,8 +1159299,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "US Bancorp:/job/Boston-MA/Business-Operations-Analyst_2026-0038411-1",
@@ -1161778,20 +1161819,26 @@
   "location": "Charlotte, NC US",
   "link": "https://dtna.wd5.myworkdayjobs.com/DTNA_external/job/Charlotte-NC-US/ABS-Transaction---Reporting-Specialist_DT-20206",
   "posted": "2026-12-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "DTNA_external",
   "source": "job-scout",
   "first_seen": "2026-12-18",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_status": "Blocked",
+  "sponsorship_evidence": "...Additional Information Applicants must be legally authorized to work permanently in the country of posting Final candidate must su...",
+  "experience": 5,
+  "experience_evidence": "usiness, Mathematics, or related field. 5+ years of experience in asset-backed securitie",
   "salary": "Unclear",
   "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "kw_hits": [
+   "treasury",
+   "capital",
+   "capital markets",
+   "structured finance",
+   "collateral"
+  ],
+  "state": "auto_blocked",
   "first_run": true,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -1161806,7 +1161853,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_next": "2026-12-19",
+  "posted_estimate": "2026-12-18"
  },
  {
   "id": "C.H. Robinson:/job/Eden-Prairie-MN-United-States-of-America/Integrated-Risk-Assurance-Manager_R50444",
@@ -1180126,7 +1180174,7 @@
   "link": "https://leidos.wd5.myworkdayjobs.com/External/job/College-Park-GA/Junior-Resource-Analyst---Primavera_R-00199534",
   "posted": "2026-12-18",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "External",
   "source": "job-scout",
@@ -1182605,7 +1182653,7 @@
   "link": "https://skechers.wd5.myworkdayjobs.com/one-career-site/job/Rancho-Belago-CA/Operations-Data---Financial-Analyst_JR127715",
   "posted": "2026-05-04",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "one-career-site",
   "source": "job-scout",
@@ -1182642,7 +1182690,7 @@
   "link": "https://qtsdatacenters.wd5.myworkdayjobs.com/qts/job/Duluth-GA/Analyst-OR-Senior-Associate--Capital-Markets_R2026-2330-1",
   "posted": "2026-12-17",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "qts",
   "source": "job-scout",
@@ -1183569,7 +1183617,7 @@
   "link": "https://carlyle.wd1.myworkdayjobs.com/Carlyle/job/New-York-NY/XMLNAME-2-Year-Associate--Direct-Lending--Summer-2027-_R-00343",
   "posted": "2026-12-18",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Carlyle",
   "source": "job-scout",
@@ -1183680,18 +1183728,18 @@
   "location": "Hunt Valley MD",
   "link": "https://hilbgroup.wd5.myworkdayjobs.com/HG-Careers/job/Hunt-Valley-MD/Data-Analyst---Employee-Benefits_JR100968",
   "posted": "2026-12-20",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "HG-Careers",
   "source": "job-scout",
   "first_seen": "2026-12-20",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "salary": "$65,000 - $75,000",
+  "salary_evidence": "me team of professionals! Compensation: $65,000-75,000/yr. The Hilb Group is an equal opportun",
   "kw_hits": [],
   "state": "new",
   "first_run": false,
@@ -1183707,7 +1183755,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_next": "2026-12-22",
+  "posted_estimate": "2026-12-20",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Ascensus:1b2356fb8a461f1c41dbd311d289b4ed",
