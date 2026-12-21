@@ -156,6 +156,18 @@ jobs:
             echo "::warning::workday-local branch has no workday_snapshot.json.gz"
           fi
 
+      # applied.json on the applied-ids branch holds only the queue ids the n8n mail flow matched (n8n/README.md)
+      - name: Fetch applied ids from the n8n mail flow
+        continue-on-error: true
+        run: |
+          if ! git fetch -q --depth 1 origin applied-ids; then
+            echo "no applied-ids branch yet"
+          elif git show FETCH_HEAD:applied.json > "$RUNNER_TEMP/applied.json"; then
+            echo "JOB_SCOUT_APPLIED=$RUNNER_TEMP/applied.json" >> "$GITHUB_ENV"
+          else
+            echo "::warning::applied-ids branch has no applied.json"
+          fi
+
       - name: Validate company config before scout
         run: python validate_config.py
 
@@ -228,6 +240,7 @@ jobs:
           mkdir -p docs
           python job_scout.py --queue --all --html docs/index.html --closed-json docs/closed.json --filtered-json docs/filtered.json
           python not_covered_page.py docs/not_covered.html
+          python match_index.py --out docs/match_index.json || echo "::warning::match index for the n8n mail flow failed"
 
       - name: Save JD cache
         uses: actions/cache/save@v5

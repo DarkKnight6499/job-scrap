@@ -64,6 +64,7 @@ REPO_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO_DIR))
 
 import atomic_json
+import applied_overlay
 import identity_lib  # noqa: E402
 import outreach_links  # noqa: E402
 import seen_state  # noqa: E402
@@ -8900,6 +8901,7 @@ def run(args):
     _classify_ghosts(queue)  # queue-wide, so it must run after every company's entries exist
     _recheck_unclear_sponsorship(queue)  # silent and Allowed rows re-read once per sponsorship rules version
     _apply_sponsor_policies(queue)  # employer-wide sponsorship policies (data/sponsor_policies.json)
+    applied_overlay.apply_applied(queue, applied_overlay.load_applied_ids(home=HOME))  # n8n mail flow's applied ids (applied_overlay.py)
     if not args.dry_run:
         _close_unconfigured(queue, {c["name"] for c in cfg["companies"]}, counts)
         _prune_stale(queue, counts, unverified, configured={c["name"] for c in cfg["companies"]})

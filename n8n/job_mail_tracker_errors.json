@@ -1,0 +1,63 @@
+{
+  "name": "job-scrap: job mail flow errors",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "When the mail flow fails",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "jmt-when-the-mail-flow-fails"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://ntfy.sh/PASTE_YOUR_NTFY_TOPIC",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Title",
+              "value": "n8n job mail flow failed"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "text/plain",
+        "body": "={{ $json.execution.error.message }} (node: {{ $json.execution.lastNodeExecuted }})",
+        "options": {}
+      },
+      "name": "Push to ntfy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "jmt-push-to-ntfy"
+    }
+  ],
+  "connections": {
+    "When the mail flow fails": {
+      "main": [
+        [
+          {
+            "node": "Push to ntfy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

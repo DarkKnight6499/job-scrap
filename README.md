@@ -17,8 +17,10 @@ marked closed, a same-id reappearance is reopened, and a new id matching a
 closed entry's (title, location) is recorded as a repost of it - alerting
 again only if the prior posting had been auto-blocked and the new one isn't.
 
-**No application-tracker integration.** Unlike a private companion version,
-this build doesn't know what you've already applied to.
+**Applied marks only.** The repo keeps no application history. The optional n8n mail
+flow (`n8n/README.md`) records applications and outcomes in a private Google Sheet and
+writes only the matched queue ids to `applied.json` on the `applied-ids` branch; each
+scout run marks those rows applied (`applied_overlay.py`).
 
 ## Setup
 

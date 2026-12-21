@@ -1,0 +1,1163 @@
+{
+  "name": "job-scrap: job mail to tracker",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 30
+            }
+          ]
+        }
+      },
+      "name": "Every 30 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "jmt-every-30-minutes"
+    },
+    {
+      "parameters": {},
+      "name": "Run once by hand",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "id": "jmt-run-once-by-hand"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-sheet",
+              "name": "sheet_id",
+              "value": "PASTE_YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "cfg-repo",
+              "name": "repo",
+              "value": "DarkKnight6499/job-scrap",
+              "type": "string"
+            },
+            {
+              "id": "cfg-branch",
+              "name": "applied_branch",
+              "value": "applied-ids",
+              "type": "string"
+            },
+            {
+              "id": "cfg-index",
+              "name": "index_url",
+              "value": "https://darkknight6499.github.io/job-scrap/match_index.json",
+              "type": "string"
+            },
+            {
+              "id": "cfg-days",
+              "name": "lookback_days",
+              "value": 3,
+              "type": "number"
+            },
+            {
+              "id": "cfg-query",
+              "name": "gmail_query",
+              "value": "(from:myworkday.com OR from:jobs-noreply@linkedin.com OR from:greenhouse-mail.io OR from:icims.com OR from:lever.co OR from:oraclecloud.com OR from:taleo.net OR from:adp.com OR from:smartrecruiters.com OR from:ashbyhq.com OR from:modernhire.com OR from:paradox.ai OR from:hackerrankforwork.com OR from:hirevue.com OR from:codesignal.com OR subject:(application OR applying OR interview OR candidacy OR assessment)) -in:sent -in:chats",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        100
+      ],
+      "id": "jmt-config"
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Events"
+        },
+        "options": {}
+      },
+      "name": "Read Events",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        440,
+        100
+      ],
+      "id": "jmt-read-events",
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Applications"
+        },
+        "options": {}
+      },
+      "name": "Read Applications",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        660,
+        100
+      ],
+      "id": "jmt-read-applications",
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Config').first().json.index_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "name": "Fetch match index",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        100
+      ],
+      "id": "jmt-fetch-match-index",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "getAll",
+        "returnAll": true,
+        "simple": false,
+        "filters": {
+          "q": "={{ $('Config').first().json.gmail_query }} newer_than:{{ $('Config').first().json.lookback_days }}d"
+        },
+        "options": {}
+      },
+      "name": "Get job mail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1100,
+        100
+      ],
+      "id": "jmt-get-job-mail",
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// mailtracker.js - classify job-application mail and match it to job-scrap queue rows.\n//\n// Shared by the n8n workflow (n8n/job_mail_tracker.json, built by n8n/build_workflow.py, which inlines this file into\n// its Code nodes) and by the tests (n8n/tests/*.test.js, run with `node --test n8n/tests`). No require(), no network:\n// n8n Code nodes run it as plain JavaScript.\n//\n// Rules only. Anything the rules cannot place becomes type \"other\" and goes to the Needs review tab, not to an AI call.\n\nconst MT = (() => {\n  const ATS_SENDER = /(myworkday\\.com|cloud\\.oracle\\.com|comeet-notifications\\.com|paylocity\\.com|workday\\.|greenhouse(-mail)?\\.io|icims\\.com|lever\\.co|oraclecloud\\.com|taleo\\.net|successfactors|smartrecruiters\\.com|ashbyhq\\.com|adp\\.com|jobvite\\.com|paradox\\.ai|modernhire\\.com|hirevue\\.com|hackerrank(forwork)?\\.com|codesignal\\.com|avature\\.net|eightfold\\.ai|phenompeople\\.com|dayforcehcm\\.com|ultipro\\.com|ukg\\.com|bamboohr\\.com|workable\\.com|recruitee\\.com|jazzhr\\.com|breezy\\.hr)/i;\n  const NOREPLY = /(^|[._-])(no-?reply|do[_-]?not[_-]?reply|donotreply|notifications?|noreply|mailer|careers?|recruiting|jobs|talent|hr|workday)([._-]|@|\\d|$)/i;\n\n  const REJECT = [\n    /not (?:to )?mov(?:e|ing) forward/i, /will not be moving forward/i, /won'?t be moving forward/i,\n    /decided to (?:pursue|move forward with|proceed with) other/i, /pursue other candidates/i,\n    /move forward with (?:other )?candidates/i, /(?:position|role|requisition) has been (?:filled|closed|cancelled)/i,\n    /no longer (?:under consideration|being considered|considering)/i, /(?:have|has) not been selected/i,\n    /were not selected/i, /regret to inform/i, /decided not to (?:proceed|move forward|pursue)/i,\n    /not (?:be )?proceed(?:ing)? with your (?:application|candidacy)/i, /unable to (?:move forward|offer you)/i,\n    /other (?:applicants|candidates) whose/i, /application (?:was|has been) unsuccessful/i,\n  ];\n  const SPONSOR_NO = /(?:\\bnot\\b|\\bunable to\\b|\\bcannot\\b|\\bcan'?t\\b|\\bno\\b|\\bwithout\\b)[^.\\n]{0,60}\\bsponsor/i;\n  const SPONSOR_NEED = /(?:you (?:will )?(?:require|need)[^.\\n]{0,40}sponsor|requir(?:e|es|ing) (?:visa |employment |immigration )?sponsorship|employment requirements|immigration (?:support|sponsorship)|work authori[sz]ation)/i;\n  const SPONSOR_ROLE = /sponsor[^.\\n]{0,60}(?:for this (?:position|role|opportunity)|this particular)|(?:for this (?:position|role)|this particular (?:position|role))[^.\\n]{0,60}sponsor/i;\n  const ASSESS_SENDER = /(hackerrank|codesignal|hirevue|pymetrics|harver|shl\\.com|testgorilla|criteriacorp|mettl|imocha|karat\\.com|vervoe)/i;\n  const ASSESS_SUBJECT = /\\b(assessment|online test|math test|coding (?:test|challenge)|hackerrank|codesignal|hirevue|pymetrics|aptitude)\\b/i;\n  const INTERVIEW_SENDER = /(modernhire\\.com|paradox\\.ai|goodtime\\.io|calendly\\.com|gem\\.com)/i;\n  const INTERVIEW_SUBJECT = /\\b(interview|phone screen|screening call|schedule (?:a|your) (?:call|time|conversation)|your availability)\\b/i;\n  const NOT_INVITE = /\\b(feedback|survey|reminder|thank you for interviewing)\\b/i;\n  const CONFIRM_SUBJECT = /(thank(?:s| you) for (?:applying|your application|your interest|considering)|application (?:received|submitted|confirmation)|we(?:'ve| have)? received your application|your application (?:to|for|with)|received your (?:application|resume)|application for )/i;\n  const ROLE_STRIP = /\\s*(?:\\(|-|–|—|#|\\bJob ID\\b|\\bReq(?:uisition)?\\b)?\\s*(?:[A-Z]{0,4}[-_]?\\d[\\d-]{3,}\\d(?:-WD)?)\\)?\\s*/g;\n  const COMPANY_NOISE = /\\b(workday|recruiting|recruitment|careers?|talent acquisition|talent|human resources|hr|notifications?|team|jobs?|global|people)\\b/gi;\n  const SUFFIX = /\\b(inc|incorporated|llc|ltd|limited|plc|corp|corporation|co|company|n\\.?a|group|holdings?|the|usa|us|na|financial|bank|bancorp|services)\\b/g;\n  const RANK = { applied: 1, assessment: 2, interview: 3, offer: 4, rejected: 5 };\n  const STATUS_OF = { confirmation: \"applied\", assessment: \"assessment\", interview: \"interview\",\n                      rejection: \"rejected\", sponsorship_rejection: \"rejected\" };\n\n  function addrOf(from) {\n    if (!from) return { address: \"\", name: \"\" };\n    if (typeof from === \"object\") {\n      const v = (from.value && from.value[0]) || {};\n      return { address: (v.address || \"\").toLowerCase(), name: v.name || \"\" };\n    }\n    const m = String(from).match(/^\\s*\"?([^\"<]*?)\"?\\s*<([^>]+)>/);\n    return m ? { address: m[2].trim().toLowerCase(), name: m[1].trim() } : { address: String(from).trim().toLowerCase(), name: \"\" };\n  }\n\n  // n8n's Gmail node returns either the full message (simplify off) or a simplified one; accept both.\n  function normalizeMail(j) {\n    const from = addrOf(j.from || j.From);\n    let text = j.text || j.textPlain || j.plaintextBody || \"\";\n    if (!text && j.html) text = String(j.html).replace(/<style[\\s\\S]*?<\\/style>|<script[\\s\\S]*?<\\/script>/gi, \" \").replace(/<[^>]+>/g, \" \").replace(/&nbsp;/g, \" \").replace(/&amp;/g, \"&\");\n    if (!text) text = j.snippet || \"\";\n    return {\n      id: j.id || \"\", threadId: j.threadId || j.id || \"\",\n      subject: (j.subject || j.Subject || \"\").replace(/\\s+/g, \" \").trim(),\n      from: from.address, fromName: from.name,\n      date: j.date ? new Date(j.date).toISOString() : (j.internalDate ? new Date(Number(j.internalDate)).toISOString() : \"\"),\n      text: String(text).slice(0, 6000), html: String(j.html || \"\").slice(0, 20000),\n      labels: j.labelIds || j.labels || [],\n    };\n  }\n\n  function hasReject(text) {\n    for (const re of REJECT) {\n      const m = text.match(re);\n      if (!m) continue;\n      const before = text.slice(Math.max(0, m.index - 40), m.index);\n      if (/\\b(if|should|in the event|whether)\\b[^.]*$/i.test(before)) continue; // \"if we decide not to move forward ...\"\n      return true;\n    }\n    return false;\n  }\n\n  function classify(mail) {\n    const s = mail.subject, t = mail.text, f = mail.from;\n    const out = { type: \"ignore\", sponsorScope: \"\" };\n    if ((mail.labels || []).includes(\"SENT\")) return out;\n    if (/linkedin\\.com$/.test(f)) {\n      if (!/^jobs-noreply@/.test(f)) return out;\n      let m = s.match(/your application was sent to (.+)$/i);\n      if (m) {\n        const lines = t.split(/\\n/).map((x) => x.trim()).filter(Boolean);\n        const i = lines.findIndex((x) => /your application was sent to/i.test(x));\n        return { ...out, type: \"confirmation\", company: m[1].trim(), role: lines[i + 1] && !/^https?:/.test(lines[i + 1]) ? lines[i + 1] : \"\" };\n      }\n      m = s.match(/^your application to (.+) at (.+)$/i);\n      if (m && (/your update from/i.test(t) || /application_rejected/i.test(mail.html + t))) {\n        return { ...out, type: \"rejection\", company: m[2].trim(), role: m[1].trim() };\n      }\n      return out;\n    }\n    const body = s + \"\\n\" + t;\n    const sponsorNo = SPONSOR_NO.test(body), sponsorNeed = SPONSOR_NEED.test(body);\n    const reject = hasReject(body);\n    if (sponsorNo && (reject || sponsorNeed)) {\n      return { ...out, type: \"sponsorship_rejection\", sponsorScope: SPONSOR_ROLE.test(body) ? \"role\" : \"company\" };\n    }\n    if (reject) return { ...out, type: \"rejection\" };\n    if (ASSESS_SENDER.test(f) || ASSESS_SUBJECT.test(s)) return { ...out, type: \"assessment\" };\n    if ((INTERVIEW_SENDER.test(f) || INTERVIEW_SUBJECT.test(s)) && !NOT_INVITE.test(s)) return { ...out, type: \"interview\" };\n    if (CONFIRM_SUBJECT.test(s) || /(thank you for applying|we have received your application|received your application)/i.test(t.slice(0, 600))) {\n      return { ...out, type: \"confirmation\" };\n    }\n    if (/\\b(feedback|survey)\\b/i.test(s)) return out; // \"rate your interview experience\" surveys\n    if (/\\b(application (?:status )?update|update (?:on|regarding) your (?:recent )?application|status of your application)\\b/i.test(s)) {\n      return { ...out, type: \"other\" }; // an ATS status mail that no rule placed: worth a look\n    }\n    // A person (not an ATS robot) writing about a role is worth a look; robots that fit no rule are ignored.\n    if (!ATS_SENDER.test(f) && !NOREPLY.test(f.split(\"@\")[0]) && /\\b(role|position|application|interview|opportunity|candidacy)\\b/i.test(s)) {\n      return { ...out, type: \"other\" };\n    }\n    return out;\n  }\n\n  function cleanRole(r) {\n    if (!r) return \"\";\n    let x = r.replace(ROLE_STRIP, \" \").replace(/\\s+/g, \" \").replace(/^[\\s:–—-]+|[\\s:!.–—-]+$/g, \"\").trim();\n    x = x.replace(/^(?:for |of )?(?:the|our|a|an) /i, \"\").replace(/ (?:position|role|opening|opportunity|job)$/i, \"\")\n         .replace(/ (?:at|with) [A-Z][\\w&.' ]+$/, \"\").replace(/ \\((?:open|ID|Job number)[^)]*\\)?$/i, \"\").trim();\n    return /^(update|application|received|thank you)$/i.test(x) ? \"\" : x;\n  }\n\n  function extractRole(mail) {\n    const s = mail.subject, t = mail.text.slice(0, 1500);\n    const subj = [\n      /applying (?:for|to) the (.+?) (?:role|position)\\b/i,\n      /(?:thanks|thank you) for applying (?:for|to) (?:the )?(.+?) at [A-Z]/i,\n      /application received for (.+)$/i,\n      /we received your application for (.+)$/i,\n      /update regarding your application for (.+?)(?: job id|$)/i,\n      /thank you for applying to (?:[A-Z][\\w&. ]+ - \\d+ - )?(.+?) at .+$/i,\n      /thank you for applying to (?:[A-Z][\\w&. ]+ - \\d+ - )(.+)$/i,\n      /thank you for your interest in (?:[^:]+: )?(.+?) (?:position|role)$/i,\n      /thank you for your interest[^:]*: (.+)$/i,\n      /thank you for your interest in (?:the )?(.+?) (?:opportunity|position|role)\\b/i,\n      /your application (?:status )?for (?:the position of )?(.+?)(?: \\(|$)/i,\n      /job application (?:to [^:]+: )(.+)$/i,\n      /application status update - (.+?) - /i,\n      /application update - (.+)$/i,\n      /application for (.+?)(?: at |$)/i,\n      /interview (?:with|at) .+? for (.+)$/i,\n      /invited to interview with \\S+(?: \\S+)?\\s{1,2}(.+)$/i,\n    ];\n    for (const re of subj) {\n      const m = s.match(re);\n      if (m && m[1] && m[1].length > 3) return cleanRole(m[1]);\n    }\n    const bod = [\n      /interest in the role of (.+?)(?:[.\\n]|-\\d{5,})/i,\n      /interest in the (.+?) (?:position|role|opportunity)\\b/i,\n      /(?:application|applying) for the (.+?) (?:position|role)\\b/i,\n      /for the position of (.+?)[.\\n]/i,\n      /received your application (?:for|to) (?:the )?(.+?)(?: \\((?:ID|Job)| position| role|,? requisition|\\. )/i,\n      /(?:submit(?:ting)? (?:your |an )?application|apply|applying) for (?:the |our )?(.+?)(?: position| role| opening| \\(|, \\d| - \\d|\\. )/i,\n      /your application for (.+?) has been received/i,\n      /review(?:ed|ing)? your application for (?:the )?(.+?)\\s*\\./i,\n      /interest in the position (?:of )?(.+?)\\.\\s/i,\n      /Job Application: [^-\\n]+ - (.+?)(?: \\(|\\n|$)/i,\n    ];\n    for (const re of bod) {\n      const m = t.match(re);\n      if (m && m[1] && m[1].length > 3 && m[1].length < 120) return cleanRole(m[1]);\n    }\n    return \"\";\n  }\n\n  function normCompany(n) {\n    return String(n || \"\").toLowerCase().replace(/&/g, \" and \").replace(/_\\d+$/, \"\").replace(/[^a-z0-9 ]+/g, \" \")\n      .replace(SUFFIX, \" \").replace(/\\s+/g, \" \").trim();\n  }\n\n  function companyHints(mail) {\n    const hints = [];\n    const [local, domain = \"\"] = mail.from.split(\"@\");\n    if (/myworkday\\.com$/.test(domain)) hints.push({ tenant: local.replace(/^donotreply/, \"\").replace(/^noreply/, \"\") });\n    const dom = domain.replace(/^(mail\\.)?(notices\\.|workday\\.|careers?\\.|jobs\\.|email\\.|recruiting\\.|people\\.|talent\\.)+/, \"\").split(\".\");\n    if (dom.length >= 2 && !ATS_SENDER.test(domain)) hints.push({ name: dom[dom.length - 2] });\n    const subj = mail.subject;\n    for (const re of [/ at ([^:!?|]+?)[!.]*$/i, /applying to ([A-Z][^!:|-]+?)!*$/i, /interest in ([A-Z][^!:|]+?)[!.]*$/i,\n                      /with ([A-Z][^!:|]+?)!*$/i, /^([A-Z][\\w&.' ]+?) (?:careers|application|- application)/i,\n                      /interview with ([A-Z][\\w&.' ]+?)\\s{1,2}/i, /^([A-Z][\\w&.' ]+?)(?:: | phone interview)/i]) {\n      const m = subj.match(re);\n      if (m) hints.push({ name: m[1].trim() });\n    }\n    for (const re of [/(?:position|role|opportunity|opening) (?:with|at) ([A-Z][\\w&.' -]{1,40}?)[.,!\\n]/,\n                      /(?:interest in|applying to|apply to|joining|career with) ([A-Z][\\w&.' -]{1,40}?)[.,!\\n]/]) {\n      const m = mail.text.match(re);\n      if (m) hints.push({ name: m[1].trim() });\n    }\n    if (mail.fromName) hints.push({ name: mail.fromName.replace(COMPANY_NOISE, \" \").replace(/\\s+/g, \" \").trim() });\n    const STOP = /^(your|you|we|our|thank|thanks|update|application|job|the|this|hello|hi|dear|great news|action needed)$/i;\n    return hints.filter((h) => (h.name || h.tenant || \"\").length > 1 && !(h.name && STOP.test(h.name.trim())));\n  }\n\n  function exactKey(n) {\n    return String(n || \"\").toLowerCase().replace(/&/g, \" and \").replace(/_\\d+$/, \"\").replace(/[^a-z0-9]+/g, \"\");\n  }\n\n  function prepareIndex(index) {\n    if (index._prepared) return index;\n    const byNorm = new Map(), byExact = new Map(), byTenant = new Map(), byToken = new Map(), rowsByCompany = new Map();\n    for (const c of index.companies || []) {\n      byExact.set(exactKey(c), c);\n      const k = normCompany(c);\n      if (k) byNorm.set(k, byNorm.has(k) && byNorm.get(k) !== c ? null : c); // null: two companies share the short name\n    }\n    for (const [t, cs] of Object.entries(index.tenants || {})) byTenant.set(t, cs);\n    (index.rows || []).forEach((r, i) => {\n      const [, company, , , tokens] = r;\n      if (!rowsByCompany.has(company)) rowsByCompany.set(company, []);\n      rowsByCompany.get(company).push(i);\n      for (const tok of tokens || []) {\n        if (!byToken.has(tok)) byToken.set(tok, []);\n        byToken.get(tok).push(i);\n      }\n    });\n    Object.assign(index, { _prepared: true, byNorm, byExact, byTenant, byToken, rowsByCompany });\n    return index;\n  }\n\n  function resolveCompany(hints, index, explicit) {\n    // LinkedIn names the company itself: no guessing from other parts of the mail\n    const names = explicit ? [{ name: explicit }] : hints;\n    for (const h of names) {\n      if (h.tenant && index.byTenant.has(h.tenant)) return { companies: index.byTenant.get(h.tenant), how: \"workday_tenant\" };\n    }\n    for (const h of names) {\n      if (h.name && index.byExact.has(exactKey(h.name))) return { companies: [index.byExact.get(exactKey(h.name))], how: \"company_name\" };\n    }\n    for (const h of names) {\n      if (!h.name) continue;\n      const n = normCompany(h.name);\n      if (n && index.byNorm.get(n)) return { companies: [index.byNorm.get(n)], how: \"company_name\" };\n    }\n    for (const h of names) { // \"Citi\" vs \"Citigroup Inc\", \"MUFG\" vs \"MUFG Americas\": one name starting the other\n      if (!h.name) continue;\n      const n = normCompany(h.name);\n      if (n.length < 4) continue;\n      const hit = [...index.byNorm.entries()].filter(([k, v]) => v && (k.startsWith(n + \" \") || n.startsWith(k + \" \")));\n      if (hit.length === 1) return { companies: [hit[0][1]], how: \"company_prefix\" };\n    }\n    return { companies: [], how: \"\" };\n  }\n\n  function mailTokens(text) {\n    const out = new Set();\n    const re = /(?<![A-Za-z0-9])([A-Za-z]{0,4}[-_]?\\d[\\d-]{3,}\\d)(?![A-Za-z0-9])/g;\n    for (const m of text.matchAll(re)) {\n      for (const v of new Set([m[1], m[1].replace(/-\\d{1,2}$/, \"\")])) {\n        const tok = v.toUpperCase().replace(/[^A-Z0-9]/g, \"\");\n        const digits = tok.replace(/\\D/g, \"\");\n        if (/[A-Z]/.test(tok) && digits.length >= 5) out.add(tok);\n        if (digits.length >= 6) out.add(digits); // bare numbers need 6+ digits: zip codes and years must not match\n      }\n    }\n    return [...out];\n  }\n\n  function words(s) {\n    return new Set(String(s || \"\").toLowerCase().replace(/&/g, \" and \").replace(/\\b(sr)\\b/g, \"senior\").replace(/\\b(mgr)\\b/g, \"manager\")\n      .split(/[^a-z0-9]+/).filter((w) => w.length > 1 && ![\"the\", \"and\", \"of\", \"for\", \"in\", \"us\", \"to\", \"at\"].includes(w)));\n  }\n\n  function titleScore(a, b) {\n    const A = words(a), B = words(b);\n    if (!A.size || !B.size) return 0;\n    let both = 0;\n    for (const w of A) if (B.has(w)) both++;\n    return (2 * both) / (A.size + B.size);\n  }\n\n  function match(mail, cls, index) {\n    prepareIndex(index);\n    const role = cleanRole(cls.role || extractRole(mail));\n    const hints = companyHints(mail);\n    const resolved = resolveCompany(hints, index, cls.company);\n    const company = resolved.companies.length === 1 ? resolved.companies[0] : (resolved.companies[0] || cls.company || (hints.find((h) => h.name) || {}).name || \"\");\n    const res = { company, inIndex: resolved.companies.length > 0, role, queueId: \"\", how: \"\", score: 0, reqId: \"\" };\n    const allowed = new Set(resolved.companies);\n    const toks = mailTokens(mail.subject + \"\\n\" + mail.text.slice(0, 3000));\n    const tokenHits = new Map();\n    for (const tok of toks) {\n      for (const i of index.byToken.get(tok) || []) {\n        const row = index.rows[i];\n        if (allowed.size && !allowed.has(row[1])) continue;\n        if (!allowed.size && tok.replace(/\\D/g, \"\").length < 7) continue;\n        tokenHits.set(i, tok);\n      }\n    }\n    if (tokenHits.size) {\n      const ranked = [...tokenHits.keys()].sort((x, y) => titleScore(role, index.rows[y][2]) - titleScore(role, index.rows[x][2]));\n      const lineage = new Set(ranked.map((i) => index.rows[i][2].toLowerCase() + \"|\" + index.rows[i][1]));\n      if (lineage.size === 1 || titleScore(role, index.rows[ranked[0]][2]) >= 0.6) {\n        const row = index.rows[ranked[0]];\n        return { ...res, company: row[1], inIndex: true, role: row[2] || role, queueId: row[0], how: \"req_id\", score: 1, reqId: tokenHits.get(ranked[0]) };\n      }\n    }\n    if (role && resolved.companies.length) {\n      let best = -1, bestScore = 0;\n      for (const c of resolved.companies) {\n        for (const i of index.rowsByCompany.get(c) || []) {\n          const sc = titleScore(role, index.rows[i][2]);\n          const prefer = sc > bestScore || (sc === bestScore && best >= 0 && index.rows[i][5] === \"applied\" && index.rows[best][5] !== \"applied\");\n          if (prefer) { best = i; bestScore = sc; }\n        }\n      }\n      if (best >= 0 && bestScore >= 0.75) {\n        const row = index.rows[best];\n        return { ...res, company: row[1], role: row[2] || role, queueId: row[0], how: resolved.how + \"+title\", score: Math.round(bestScore * 100) / 100 };\n      }\n    }\n    return { ...res, how: resolved.companies.length ? resolved.how : \"none\", reqId: toks.find((t) => /[A-Z]/.test(t)) || \"\" };\n  }\n\n  function appKey(company, role, queueId) {\n    if (queueId) return queueId;\n    return normCompany(company) + \"|\" + String(role || \"\").toLowerCase().replace(/[^a-z0-9]+/g, \" \").trim();\n  }\n\n  function mailLink(mail) {\n    return mail.threadId ? \"https://mail.google.com/mail/u/0/#all/\" + mail.threadId : \"\";\n  }\n\n  // Fold one run's events into the Applications rows. Status only moves forward (applied < assessment < interview <\n  // offer); rejected closes a row, and an interview after a rejection reopens it with a note.\n  function foldApplications(existing, events) {\n    const rows = new Map(existing.filter((r) => r.app_key).map((r) => [String(r.app_key), { ...r }]));\n    const touched = new Set(), review = [];\n    const sorted = [...events].sort((a, b) => String(a.date).localeCompare(String(b.date)));\n    for (const ev of sorted) {\n      const status = STATUS_OF[ev.type];\n      if (!status) continue;\n      let key = appKey(ev.company, ev.role, ev.queue_id);\n      if (!rows.has(key) && status !== \"applied\" && !ev.queue_id) {\n        // a rejection or invite that names no role: attach it to the one open application at that company, if only one\n        const open = [...rows.values()].filter((r) => normCompany(r.company) === normCompany(ev.company) && r.status !== \"rejected\");\n        if (open.length === 1) key = String(open[0].app_key);\n        else if (open.length > 1 && !ev.role) { review.push({ ...ev, reason: \"several open applications at this company\" }); continue; }\n        else if (!ev.role) key = appKey(ev.company, \"role unknown \" + String(ev.msg_id || ev.date)); // applied before the Sheet existed\n      }\n      const cur = rows.get(key);\n      if (!cur) {\n        rows.set(key, { app_key: key, company: ev.company, role: ev.role, req_id: ev.req_id, queue_id: ev.queue_id,\n                        status, applied_on: status === \"applied\" ? ev.date.slice(0, 10) : \"\", last_update: ev.date.slice(0, 10),\n                        last_type: ev.type, sponsorship: ev.type === \"sponsorship_rejection\" ? ev.sponsor_scope || \"yes\" : \"\",\n                        match: ev.match, mail_link: ev.mail_link, note: status === \"applied\" ? \"\" : \"first mail seen was \" + ev.type });\n        touched.add(key);\n        continue;\n      }\n      const next = { ...cur, last_update: ev.date.slice(0, 10), last_type: ev.type, mail_link: ev.mail_link };\n      if (!next.role && ev.role) next.role = ev.role;\n      if (!next.queue_id && ev.queue_id) next.queue_id = ev.queue_id;\n      if (!next.req_id && ev.req_id) next.req_id = ev.req_id;\n      if (status === \"applied\" && !next.applied_on) next.applied_on = ev.date.slice(0, 10);\n      if (cur.status === \"rejected\" && (status === \"interview\" || status === \"offer\")) {\n        next.status = status; next.note = \"reopened: \" + ev.type + \" after a rejection, check\";\n      } else if (cur.status !== \"rejected\" && (RANK[status] || 0) > (RANK[cur.status] || 0)) {\n        next.status = status;\n      }\n      if (ev.type === \"sponsorship_rejection\") next.sponsorship = ev.sponsor_scope || \"yes\";\n      rows.set(key, next);\n      touched.add(key);\n    }\n    const clean = (r) => { const { row_number, ...rest } = r; return rest; }; // n8n's read adds row_number\n    return { rows: [...touched].map((k) => clean(rows.get(k))), all: [...rows.values()], review };\n  }\n\n  // Companies to propose for data/low_odds.json: company-wide sponsorship wording counts after one mail, wording tied to\n  // one role after two. Already listed names and aliases are skipped.\n  function lowOddsCandidates(allEvents, lowOdds) {\n    const listed = new Set();\n    for (const c of (lowOdds && lowOdds.companies) || []) for (const n of [c.name, ...(c.aliases || [])]) if (n) listed.add(normCompany(n));\n    const by = new Map();\n    for (const ev of allEvents) {\n      if (ev.type !== \"sponsorship_rejection\" || !ev.company) continue;\n      const k = normCompany(ev.company);\n      if (!k || listed.has(k)) continue;\n      const cur = by.get(k) || { name: ev.company, inIndex: false, company: 0, role: 0 };\n      cur[ev.sponsor_scope === \"role\" ? \"role\" : \"company\"]++;\n      if (String(ev.in_index) === \"true\") { cur.name = ev.company; cur.inIndex = true; }\n      by.set(k, cur);\n    }\n    return [...by.values()].filter((c) => c.company >= 1 || c.role >= 2).map((c) => c.name).sort();\n  }\n\n  // One run of the \"Classify and match\" Code node. Returns plain objects; each carries _route for the Switch node.\n  function runClassify({ mails, pastEvents, apps, index }) {\n    prepareIndex(index);\n    const seen = new Set(pastEvents.map((e) => String(e.msg_id || \"\")).filter(Boolean));\n    const events = [], review = [], out = [];\n    const done = new Set();\n    for (const raw of mails) {\n      const mail = normalizeMail(raw);\n      if (!mail.id || seen.has(mail.id) || done.has(mail.id)) continue;\n      done.add(mail.id);\n      const cls = classify(mail);\n      if (cls.type === \"ignore\") continue;\n      const m = match(mail, cls, index);\n      const ev = { msg_id: mail.id, thread_id: mail.threadId, date: mail.date, type: cls.type, company: m.company,\n                   role: m.role, req_id: m.reqId, queue_id: m.queueId, match: m.how + (m.score && m.score < 1 ? \" \" + m.score : \"\"),\n                   in_index: String(m.inIndex), sponsor_scope: cls.sponsorScope, from: mail.from, subject: mail.subject.slice(0, 200),\n                   mail_link: mailLink(mail) };\n      events.push(ev);\n      if (cls.type === \"other\") review.push({ ...ev, reason: \"a person wrote about a role; no rule placed it\" });\n    }\n    const folded = foldApplications(apps, events);\n    for (const ev of events) out.push({ _route: \"event\", ...ev });\n    for (const row of folded.rows) out.push({ _route: \"application\", ...row });\n    for (const r of [...review, ...folded.review]) out.push({ _route: \"review\", msg_id: r.msg_id, date: r.date, type: r.type,\n      company: r.company, role: r.role, reason: r.reason, subject: r.subject, mail_link: r.mail_link });\n    const untracked = new Map();\n    for (const ev of events) {\n      if (ev.in_index === \"true\" || !ev.company || ev.type === \"other\") continue;\n      untracked.set(normCompany(ev.company), { _route: \"untracked\", company: ev.company, last_seen: ev.date.slice(0, 10),\n                                               example_role: ev.role, example_subject: ev.subject, mail_link: ev.mail_link });\n    }\n    out.push(...untracked.values());\n    if (events.length) {\n      const ids = [...new Set(folded.all.map((r) => String(r.queue_id || \"\")).filter(Boolean))].sort();\n      if (ids.length) out.push({ _route: \"applied\", ids });\n      const lowOdds = lowOddsCandidates([...pastEvents, ...events], null);\n      if (lowOdds.length) out.push({ _route: \"lowodds\", companies: lowOdds });\n    }\n    return out;\n  }\n\n  function b64encode(s) {\n    if (typeof Buffer !== \"undefined\") return Buffer.from(s, \"utf8\").toString(\"base64\");\n    return btoa(unescape(encodeURIComponent(s)));\n  }\n  function b64decode(s) {\n    const clean = String(s || \"\").replace(/\\s+/g, \"\");\n    if (typeof Buffer !== \"undefined\") return Buffer.from(clean, \"base64\").toString(\"utf8\");\n    return decodeURIComponent(escape(atob(clean)));\n  }\n\n  // GET /contents/applied.json?ref=<branch> (full response, never error) -> the PUT body, or changed=false.\n  function planApplied(resp, ids, branch, today) {\n    const status = Number(resp.statusCode || 0);\n    let current = [], sha;\n    if (status === 200) {\n      sha = resp.body.sha;\n      try { current = (JSON.parse(b64decode(resp.body.content)).ids || []); } catch (e) { current = []; }\n    } else if (status === 404 && /no commit found for the ref/i.test(JSON.stringify(resp.body || \"\"))) {\n      throw new Error(\"The \" + branch + \" branch does not exist yet. Create it once from main (see n8n/README.md, step 2).\");\n    } else if (status !== 404) {\n      throw new Error(\"GitHub returned \" + status + \" reading applied.json: \" + JSON.stringify(resp.body || \"\").slice(0, 300));\n    }\n    // ids only ever accumulate: an application the Sheet no longer lists keeps its applied mark\n    const merged = [...new Set([...current, ...ids])].sort();\n    if (merged.length === current.length && merged.every((x, i) => x === [...current].sort()[i])) return { changed: false };\n    const content = JSON.stringify({ ids: merged, updated: today }, null, 1) + \"\\n\";\n    const body = { message: \"Applied ids from the n8n mail flow (\" + (merged.length - current.length) + \" new)\", content: b64encode(content), branch };\n    if (sha) body.sha = sha;\n    return { changed: true, added: merged.length - current.length, body };\n  }\n\n  // Inputs: candidate company names, GET /pulls?state=open, GET /contents/data/low_odds.json?ref=main, GET /git/ref/heads/main.\n  function planLowOdds(candidates, openPulls, fileResp, refResp, today) {\n    const pulls = Array.isArray(openPulls.body) ? openPulls.body : (Array.isArray(openPulls) ? openPulls : []);\n    if (pulls.some((p) => String((p.head && p.head.ref) || \"\").startsWith(\"low-odds-auto/\"))) return { propose: false, reason: \"a low-odds PR is already open\" };\n    if (Number(fileResp.statusCode) !== 200 || Number(refResp.statusCode) !== 200) {\n      throw new Error(\"Could not read data/low_odds.json or main from GitHub (\" + fileResp.statusCode + \", \" + refResp.statusCode + \")\");\n    }\n    const text = b64decode(fileResp.body.content);\n    const data = JSON.parse(text);\n    const fresh = lowOddsCandidates(candidates.map((c) => ({ type: \"sponsorship_rejection\", company: c, sponsor_scope: \"company\" })), data);\n    if (!fresh.length) return { propose: false, reason: \"every candidate is already listed\" };\n    const entries = fresh.map((n) => \"    \" + JSON.stringify({ name: n, aliases: [] }).replace(/\",\"/g, '\", \"').replace(/\":/g, '\": ')).join(\",\\n\");\n    let next;\n    const close = text.lastIndexOf(\"\\n  ]\");\n    if (close > 0 && (data.companies || []).length) {\n      next = text.slice(0, close).replace(/\\s+$/, \"\") + \",\\n\" + entries + text.slice(close);\n    } else {\n      data.companies = [...(data.companies || []), ...fresh.map((n) => ({ name: n, aliases: [] }))];\n      next = JSON.stringify(data, null, 1) + \"\\n\";\n    }\n    JSON.parse(next); // never open a PR with a broken file\n    const branch = \"low-odds-auto/\" + today;\n    return {\n      propose: true, companies: fresh, branch, mainSha: refResp.body.object.sha,\n      put: { message: \"low_odds: add \" + fresh.join(\", \"), content: b64encode(next), sha: fileResp.body.sha, branch },\n      pull: { title: \"Low odds: add \" + fresh.join(\", \"), head: branch, base: \"main\",\n              body: \"Opened by the n8n mail flow (n8n/README.md). These companies sent rejection mail that cites visa sponsorship: \" +\n                    \"company-wide wording once, or role-specific wording twice. Mail details stay in the private Sheet.\\n\\n\" +\n                    fresh.map((n) => \"- \" + n).join(\"\\n\") + \"\\n\\nCheck each name matches the queue's company name, add aliases if needed, then merge or close.\" },\n    };\n  }\n\n  return { normalizeMail, classify, extractRole, companyHints, prepareIndex, resolveCompany, mailTokens, titleScore,\n           match, appKey, mailLink, foldApplications, lowOddsCandidates, normCompany, STATUS_OF, runClassify, planApplied,\n           planLowOdds, b64encode, b64decode };\n})();\n\nif (typeof module !== \"undefined\" && module.exports) module.exports = MT;\n\n// ---- entry ----\nconst rows = (name) => $(name).all().map((i) => i.json);\nconst out = MT.runClassify({\n  mails: rows('Get job mail').filter((j) => j && j.id),\n  pastEvents: rows('Read Events').filter((r) => r.msg_id),\n  apps: rows('Read Applications').filter((r) => r.app_key),\n  index: $('Fetch match index').first().json,\n});\nreturn out.map((json) => ({ json }));\n"
+      },
+      "name": "Classify and match",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        100
+      ],
+      "id": "jmt-classify-and-match"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c-f02cf7cd",
+                    "leftValue": "={{ $json._route }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "event"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "event"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c-5e96394c",
+                    "leftValue": "={{ $json._route }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "application"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "application"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c-84950695",
+                    "leftValue": "={{ $json._route }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "review"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "review"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c-31257925",
+                    "leftValue": "={{ $json._route }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "untracked"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "untracked"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c-0aac7210",
+                    "leftValue": "={{ $json._route }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "applied"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "applied"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c-36326c8c",
+                    "leftValue": "={{ $json._route }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "lowodds"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "lowodds"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1540,
+        100
+      ],
+      "id": "jmt-route"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Events"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": []
+        },
+        "options": {
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "name": "Add to Events",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1800,
+        -200
+      ],
+      "id": "jmt-add-to-events"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Applications"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": [],
+          "matchingColumns": [
+            "app_key"
+          ]
+        },
+        "options": {
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "name": "Update Applications",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1800,
+        -40
+      ],
+      "id": "jmt-update-applications"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Needs review"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": []
+        },
+        "options": {
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "name": "Add to Needs review",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1800,
+        120
+      ],
+      "id": "jmt-add-to-needs-review"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Untracked"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": [],
+          "matchingColumns": [
+            "company"
+          ]
+        },
+        "options": {
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "name": "Update Untracked",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1800,
+        280
+      ],
+      "id": "jmt-update-untracked"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.github.com/repos/{{ $('Config').first().json.repo }}/contents/applied.json?ref={{ $('Config').first().json.applied_branch }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "GitHub: read applied.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1800,
+        440
+      ],
+      "id": "jmt-github-read-appliedjson",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// mailtracker.js - classify job-application mail and match it to job-scrap queue rows.\n//\n// Shared by the n8n workflow (n8n/job_mail_tracker.json, built by n8n/build_workflow.py, which inlines this file into\n// its Code nodes) and by the tests (n8n/tests/*.test.js, run with `node --test n8n/tests`). No require(), no network:\n// n8n Code nodes run it as plain JavaScript.\n//\n// Rules only. Anything the rules cannot place becomes type \"other\" and goes to the Needs review tab, not to an AI call.\n\nconst MT = (() => {\n  const ATS_SENDER = /(myworkday\\.com|cloud\\.oracle\\.com|comeet-notifications\\.com|paylocity\\.com|workday\\.|greenhouse(-mail)?\\.io|icims\\.com|lever\\.co|oraclecloud\\.com|taleo\\.net|successfactors|smartrecruiters\\.com|ashbyhq\\.com|adp\\.com|jobvite\\.com|paradox\\.ai|modernhire\\.com|hirevue\\.com|hackerrank(forwork)?\\.com|codesignal\\.com|avature\\.net|eightfold\\.ai|phenompeople\\.com|dayforcehcm\\.com|ultipro\\.com|ukg\\.com|bamboohr\\.com|workable\\.com|recruitee\\.com|jazzhr\\.com|breezy\\.hr)/i;\n  const NOREPLY = /(^|[._-])(no-?reply|do[_-]?not[_-]?reply|donotreply|notifications?|noreply|mailer|careers?|recruiting|jobs|talent|hr|workday)([._-]|@|\\d|$)/i;\n\n  const REJECT = [\n    /not (?:to )?mov(?:e|ing) forward/i, /will not be moving forward/i, /won'?t be moving forward/i,\n    /decided to (?:pursue|move forward with|proceed with) other/i, /pursue other candidates/i,\n    /move forward with (?:other )?candidates/i, /(?:position|role|requisition) has been (?:filled|closed|cancelled)/i,\n    /no longer (?:under consideration|being considered|considering)/i, /(?:have|has) not been selected/i,\n    /were not selected/i, /regret to inform/i, /decided not to (?:proceed|move forward|pursue)/i,\n    /not (?:be )?proceed(?:ing)? with your (?:application|candidacy)/i, /unable to (?:move forward|offer you)/i,\n    /other (?:applicants|candidates) whose/i, /application (?:was|has been) unsuccessful/i,\n  ];\n  const SPONSOR_NO = /(?:\\bnot\\b|\\bunable to\\b|\\bcannot\\b|\\bcan'?t\\b|\\bno\\b|\\bwithout\\b)[^.\\n]{0,60}\\bsponsor/i;\n  const SPONSOR_NEED = /(?:you (?:will )?(?:require|need)[^.\\n]{0,40}sponsor|requir(?:e|es|ing) (?:visa |employment |immigration )?sponsorship|employment requirements|immigration (?:support|sponsorship)|work authori[sz]ation)/i;\n  const SPONSOR_ROLE = /sponsor[^.\\n]{0,60}(?:for this (?:position|role|opportunity)|this particular)|(?:for this (?:position|role)|this particular (?:position|role))[^.\\n]{0,60}sponsor/i;\n  const ASSESS_SENDER = /(hackerrank|codesignal|hirevue|pymetrics|harver|shl\\.com|testgorilla|criteriacorp|mettl|imocha|karat\\.com|vervoe)/i;\n  const ASSESS_SUBJECT = /\\b(assessment|online test|math test|coding (?:test|challenge)|hackerrank|codesignal|hirevue|pymetrics|aptitude)\\b/i;\n  const INTERVIEW_SENDER = /(modernhire\\.com|paradox\\.ai|goodtime\\.io|calendly\\.com|gem\\.com)/i;\n  const INTERVIEW_SUBJECT = /\\b(interview|phone screen|screening call|schedule (?:a|your) (?:call|time|conversation)|your availability)\\b/i;\n  const NOT_INVITE = /\\b(feedback|survey|reminder|thank you for interviewing)\\b/i;\n  const CONFIRM_SUBJECT = /(thank(?:s| you) for (?:applying|your application|your interest|considering)|application (?:received|submitted|confirmation)|we(?:'ve| have)? received your application|your application (?:to|for|with)|received your (?:application|resume)|application for )/i;\n  const ROLE_STRIP = /\\s*(?:\\(|-|–|—|#|\\bJob ID\\b|\\bReq(?:uisition)?\\b)?\\s*(?:[A-Z]{0,4}[-_]?\\d[\\d-]{3,}\\d(?:-WD)?)\\)?\\s*/g;\n  const COMPANY_NOISE = /\\b(workday|recruiting|recruitment|careers?|talent acquisition|talent|human resources|hr|notifications?|team|jobs?|global|people)\\b/gi;\n  const SUFFIX = /\\b(inc|incorporated|llc|ltd|limited|plc|corp|corporation|co|company|n\\.?a|group|holdings?|the|usa|us|na|financial|bank|bancorp|services)\\b/g;\n  const RANK = { applied: 1, assessment: 2, interview: 3, offer: 4, rejected: 5 };\n  const STATUS_OF = { confirmation: \"applied\", assessment: \"assessment\", interview: \"interview\",\n                      rejection: \"rejected\", sponsorship_rejection: \"rejected\" };\n\n  function addrOf(from) {\n    if (!from) return { address: \"\", name: \"\" };\n    if (typeof from === \"object\") {\n      const v = (from.value && from.value[0]) || {};\n      return { address: (v.address || \"\").toLowerCase(), name: v.name || \"\" };\n    }\n    const m = String(from).match(/^\\s*\"?([^\"<]*?)\"?\\s*<([^>]+)>/);\n    return m ? { address: m[2].trim().toLowerCase(), name: m[1].trim() } : { address: String(from).trim().toLowerCase(), name: \"\" };\n  }\n\n  // n8n's Gmail node returns either the full message (simplify off) or a simplified one; accept both.\n  function normalizeMail(j) {\n    const from = addrOf(j.from || j.From);\n    let text = j.text || j.textPlain || j.plaintextBody || \"\";\n    if (!text && j.html) text = String(j.html).replace(/<style[\\s\\S]*?<\\/style>|<script[\\s\\S]*?<\\/script>/gi, \" \").replace(/<[^>]+>/g, \" \").replace(/&nbsp;/g, \" \").replace(/&amp;/g, \"&\");\n    if (!text) text = j.snippet || \"\";\n    return {\n      id: j.id || \"\", threadId: j.threadId || j.id || \"\",\n      subject: (j.subject || j.Subject || \"\").replace(/\\s+/g, \" \").trim(),\n      from: from.address, fromName: from.name,\n      date: j.date ? new Date(j.date).toISOString() : (j.internalDate ? new Date(Number(j.internalDate)).toISOString() : \"\"),\n      text: String(text).slice(0, 6000), html: String(j.html || \"\").slice(0, 20000),\n      labels: j.labelIds || j.labels || [],\n    };\n  }\n\n  function hasReject(text) {\n    for (const re of REJECT) {\n      const m = text.match(re);\n      if (!m) continue;\n      const before = text.slice(Math.max(0, m.index - 40), m.index);\n      if (/\\b(if|should|in the event|whether)\\b[^.]*$/i.test(before)) continue; // \"if we decide not to move forward ...\"\n      return true;\n    }\n    return false;\n  }\n\n  function classify(mail) {\n    const s = mail.subject, t = mail.text, f = mail.from;\n    const out = { type: \"ignore\", sponsorScope: \"\" };\n    if ((mail.labels || []).includes(\"SENT\")) return out;\n    if (/linkedin\\.com$/.test(f)) {\n      if (!/^jobs-noreply@/.test(f)) return out;\n      let m = s.match(/your application was sent to (.+)$/i);\n      if (m) {\n        const lines = t.split(/\\n/).map((x) => x.trim()).filter(Boolean);\n        const i = lines.findIndex((x) => /your application was sent to/i.test(x));\n        return { ...out, type: \"confirmation\", company: m[1].trim(), role: lines[i + 1] && !/^https?:/.test(lines[i + 1]) ? lines[i + 1] : \"\" };\n      }\n      m = s.match(/^your application to (.+) at (.+)$/i);\n      if (m && (/your update from/i.test(t) || /application_rejected/i.test(mail.html + t))) {\n        return { ...out, type: \"rejection\", company: m[2].trim(), role: m[1].trim() };\n      }\n      return out;\n    }\n    const body = s + \"\\n\" + t;\n    const sponsorNo = SPONSOR_NO.test(body), sponsorNeed = SPONSOR_NEED.test(body);\n    const reject = hasReject(body);\n    if (sponsorNo && (reject || sponsorNeed)) {\n      return { ...out, type: \"sponsorship_rejection\", sponsorScope: SPONSOR_ROLE.test(body) ? \"role\" : \"company\" };\n    }\n    if (reject) return { ...out, type: \"rejection\" };\n    if (ASSESS_SENDER.test(f) || ASSESS_SUBJECT.test(s)) return { ...out, type: \"assessment\" };\n    if ((INTERVIEW_SENDER.test(f) || INTERVIEW_SUBJECT.test(s)) && !NOT_INVITE.test(s)) return { ...out, type: \"interview\" };\n    if (CONFIRM_SUBJECT.test(s) || /(thank you for applying|we have received your application|received your application)/i.test(t.slice(0, 600))) {\n      return { ...out, type: \"confirmation\" };\n    }\n    if (/\\b(feedback|survey)\\b/i.test(s)) return out; // \"rate your interview experience\" surveys\n    if (/\\b(application (?:status )?update|update (?:on|regarding) your (?:recent )?application|status of your application)\\b/i.test(s)) {\n      return { ...out, type: \"other\" }; // an ATS status mail that no rule placed: worth a look\n    }\n    // A person (not an ATS robot) writing about a role is worth a look; robots that fit no rule are ignored.\n    if (!ATS_SENDER.test(f) && !NOREPLY.test(f.split(\"@\")[0]) && /\\b(role|position|application|interview|opportunity|candidacy)\\b/i.test(s)) {\n      return { ...out, type: \"other\" };\n    }\n    return out;\n  }\n\n  function cleanRole(r) {\n    if (!r) return \"\";\n    let x = r.replace(ROLE_STRIP, \" \").replace(/\\s+/g, \" \").replace(/^[\\s:–—-]+|[\\s:!.–—-]+$/g, \"\").trim();\n    x = x.replace(/^(?:for |of )?(?:the|our|a|an) /i, \"\").replace(/ (?:position|role|opening|opportunity|job)$/i, \"\")\n         .replace(/ (?:at|with) [A-Z][\\w&.' ]+$/, \"\").replace(/ \\((?:open|ID|Job number)[^)]*\\)?$/i, \"\").trim();\n    return /^(update|application|received|thank you)$/i.test(x) ? \"\" : x;\n  }\n\n  function extractRole(mail) {\n    const s = mail.subject, t = mail.text.slice(0, 1500);\n    const subj = [\n      /applying (?:for|to) the (.+?) (?:role|position)\\b/i,\n      /(?:thanks|thank you) for applying (?:for|to) (?:the )?(.+?) at [A-Z]/i,\n      /application received for (.+)$/i,\n      /we received your application for (.+)$/i,\n      /update regarding your application for (.+?)(?: job id|$)/i,\n      /thank you for applying to (?:[A-Z][\\w&. ]+ - \\d+ - )?(.+?) at .+$/i,\n      /thank you for applying to (?:[A-Z][\\w&. ]+ - \\d+ - )(.+)$/i,\n      /thank you for your interest in (?:[^:]+: )?(.+?) (?:position|role)$/i,\n      /thank you for your interest[^:]*: (.+)$/i,\n      /thank you for your interest in (?:the )?(.+?) (?:opportunity|position|role)\\b/i,\n      /your application (?:status )?for (?:the position of )?(.+?)(?: \\(|$)/i,\n      /job application (?:to [^:]+: )(.+)$/i,\n      /application status update - (.+?) - /i,\n      /application update - (.+)$/i,\n      /application for (.+?)(?: at |$)/i,\n      /interview (?:with|at) .+? for (.+)$/i,\n      /invited to interview with \\S+(?: \\S+)?\\s{1,2}(.+)$/i,\n    ];\n    for (const re of subj) {\n      const m = s.match(re);\n      if (m && m[1] && m[1].length > 3) return cleanRole(m[1]);\n    }\n    const bod = [\n      /interest in the role of (.+?)(?:[.\\n]|-\\d{5,})/i,\n      /interest in the (.+?) (?:position|role|opportunity)\\b/i,\n      /(?:application|applying) for the (.+?) (?:position|role)\\b/i,\n      /for the position of (.+?)[.\\n]/i,\n      /received your application (?:for|to) (?:the )?(.+?)(?: \\((?:ID|Job)| position| role|,? requisition|\\. )/i,\n      /(?:submit(?:ting)? (?:your |an )?application|apply|applying) for (?:the |our )?(.+?)(?: position| role| opening| \\(|, \\d| - \\d|\\. )/i,\n      /your application for (.+?) has been received/i,\n      /review(?:ed|ing)? your application for (?:the )?(.+?)\\s*\\./i,\n      /interest in the position (?:of )?(.+?)\\.\\s/i,\n      /Job Application: [^-\\n]+ - (.+?)(?: \\(|\\n|$)/i,\n    ];\n    for (const re of bod) {\n      const m = t.match(re);\n      if (m && m[1] && m[1].length > 3 && m[1].length < 120) return cleanRole(m[1]);\n    }\n    return \"\";\n  }\n\n  function normCompany(n) {\n    return String(n || \"\").toLowerCase().replace(/&/g, \" and \").replace(/_\\d+$/, \"\").replace(/[^a-z0-9 ]+/g, \" \")\n      .replace(SUFFIX, \" \").replace(/\\s+/g, \" \").trim();\n  }\n\n  function companyHints(mail) {\n    const hints = [];\n    const [local, domain = \"\"] = mail.from.split(\"@\");\n    if (/myworkday\\.com$/.test(domain)) hints.push({ tenant: local.replace(/^donotreply/, \"\").replace(/^noreply/, \"\") });\n    const dom = domain.replace(/^(mail\\.)?(notices\\.|workday\\.|careers?\\.|jobs\\.|email\\.|recruiting\\.|people\\.|talent\\.)+/, \"\").split(\".\");\n    if (dom.length >= 2 && !ATS_SENDER.test(domain)) hints.push({ name: dom[dom.length - 2] });\n    const subj = mail.subject;\n    for (const re of [/ at ([^:!?|]+?)[!.]*$/i, /applying to ([A-Z][^!:|-]+?)!*$/i, /interest in ([A-Z][^!:|]+?)[!.]*$/i,\n                      /with ([A-Z][^!:|]+?)!*$/i, /^([A-Z][\\w&.' ]+?) (?:careers|application|- application)/i,\n                      /interview with ([A-Z][\\w&.' ]+?)\\s{1,2}/i, /^([A-Z][\\w&.' ]+?)(?:: | phone interview)/i]) {\n      const m = subj.match(re);\n      if (m) hints.push({ name: m[1].trim() });\n    }\n    for (const re of [/(?:position|role|opportunity|opening) (?:with|at) ([A-Z][\\w&.' -]{1,40}?)[.,!\\n]/,\n                      /(?:interest in|applying to|apply to|joining|career with) ([A-Z][\\w&.' -]{1,40}?)[.,!\\n]/]) {\n      const m = mail.text.match(re);\n      if (m) hints.push({ name: m[1].trim() });\n    }\n    if (mail.fromName) hints.push({ name: mail.fromName.replace(COMPANY_NOISE, \" \").replace(/\\s+/g, \" \").trim() });\n    const STOP = /^(your|you|we|our|thank|thanks|update|application|job|the|this|hello|hi|dear|great news|action needed)$/i;\n    return hints.filter((h) => (h.name || h.tenant || \"\").length > 1 && !(h.name && STOP.test(h.name.trim())));\n  }\n\n  function exactKey(n) {\n    return String(n || \"\").toLowerCase().replace(/&/g, \" and \").replace(/_\\d+$/, \"\").replace(/[^a-z0-9]+/g, \"\");\n  }\n\n  function prepareIndex(index) {\n    if (index._prepared) return index;\n    const byNorm = new Map(), byExact = new Map(), byTenant = new Map(), byToken = new Map(), rowsByCompany = new Map();\n    for (const c of index.companies || []) {\n      byExact.set(exactKey(c), c);\n      const k = normCompany(c);\n      if (k) byNorm.set(k, byNorm.has(k) && byNorm.get(k) !== c ? null : c); // null: two companies share the short name\n    }\n    for (const [t, cs] of Object.entries(index.tenants || {})) byTenant.set(t, cs);\n    (index.rows || []).forEach((r, i) => {\n      const [, company, , , tokens] = r;\n      if (!rowsByCompany.has(company)) rowsByCompany.set(company, []);\n      rowsByCompany.get(company).push(i);\n      for (const tok of tokens || []) {\n        if (!byToken.has(tok)) byToken.set(tok, []);\n        byToken.get(tok).push(i);\n      }\n    });\n    Object.assign(index, { _prepared: true, byNorm, byExact, byTenant, byToken, rowsByCompany });\n    return index;\n  }\n\n  function resolveCompany(hints, index, explicit) {\n    // LinkedIn names the company itself: no guessing from other parts of the mail\n    const names = explicit ? [{ name: explicit }] : hints;\n    for (const h of names) {\n      if (h.tenant && index.byTenant.has(h.tenant)) return { companies: index.byTenant.get(h.tenant), how: \"workday_tenant\" };\n    }\n    for (const h of names) {\n      if (h.name && index.byExact.has(exactKey(h.name))) return { companies: [index.byExact.get(exactKey(h.name))], how: \"company_name\" };\n    }\n    for (const h of names) {\n      if (!h.name) continue;\n      const n = normCompany(h.name);\n      if (n && index.byNorm.get(n)) return { companies: [index.byNorm.get(n)], how: \"company_name\" };\n    }\n    for (const h of names) { // \"Citi\" vs \"Citigroup Inc\", \"MUFG\" vs \"MUFG Americas\": one name starting the other\n      if (!h.name) continue;\n      const n = normCompany(h.name);\n      if (n.length < 4) continue;\n      const hit = [...index.byNorm.entries()].filter(([k, v]) => v && (k.startsWith(n + \" \") || n.startsWith(k + \" \")));\n      if (hit.length === 1) return { companies: [hit[0][1]], how: \"company_prefix\" };\n    }\n    return { companies: [], how: \"\" };\n  }\n\n  function mailTokens(text) {\n    const out = new Set();\n    const re = /(?<![A-Za-z0-9])([A-Za-z]{0,4}[-_]?\\d[\\d-]{3,}\\d)(?![A-Za-z0-9])/g;\n    for (const m of text.matchAll(re)) {\n      for (const v of new Set([m[1], m[1].replace(/-\\d{1,2}$/, \"\")])) {\n        const tok = v.toUpperCase().replace(/[^A-Z0-9]/g, \"\");\n        const digits = tok.replace(/\\D/g, \"\");\n        if (/[A-Z]/.test(tok) && digits.length >= 5) out.add(tok);\n        if (digits.length >= 6) out.add(digits); // bare numbers need 6+ digits: zip codes and years must not match\n      }\n    }\n    return [...out];\n  }\n\n  function words(s) {\n    return new Set(String(s || \"\").toLowerCase().replace(/&/g, \" and \").replace(/\\b(sr)\\b/g, \"senior\").replace(/\\b(mgr)\\b/g, \"manager\")\n      .split(/[^a-z0-9]+/).filter((w) => w.length > 1 && ![\"the\", \"and\", \"of\", \"for\", \"in\", \"us\", \"to\", \"at\"].includes(w)));\n  }\n\n  function titleScore(a, b) {\n    const A = words(a), B = words(b);\n    if (!A.size || !B.size) return 0;\n    let both = 0;\n    for (const w of A) if (B.has(w)) both++;\n    return (2 * both) / (A.size + B.size);\n  }\n\n  function match(mail, cls, index) {\n    prepareIndex(index);\n    const role = cleanRole(cls.role || extractRole(mail));\n    const hints = companyHints(mail);\n    const resolved = resolveCompany(hints, index, cls.company);\n    const company = resolved.companies.length === 1 ? resolved.companies[0] : (resolved.companies[0] || cls.company || (hints.find((h) => h.name) || {}).name || \"\");\n    const res = { company, inIndex: resolved.companies.length > 0, role, queueId: \"\", how: \"\", score: 0, reqId: \"\" };\n    const allowed = new Set(resolved.companies);\n    const toks = mailTokens(mail.subject + \"\\n\" + mail.text.slice(0, 3000));\n    const tokenHits = new Map();\n    for (const tok of toks) {\n      for (const i of index.byToken.get(tok) || []) {\n        const row = index.rows[i];\n        if (allowed.size && !allowed.has(row[1])) continue;\n        if (!allowed.size && tok.replace(/\\D/g, \"\").length < 7) continue;\n        tokenHits.set(i, tok);\n      }\n    }\n    if (tokenHits.size) {\n      const ranked = [...tokenHits.keys()].sort((x, y) => titleScore(role, index.rows[y][2]) - titleScore(role, index.rows[x][2]));\n      const lineage = new Set(ranked.map((i) => index.rows[i][2].toLowerCase() + \"|\" + index.rows[i][1]));\n      if (lineage.size === 1 || titleScore(role, index.rows[ranked[0]][2]) >= 0.6) {\n        const row = index.rows[ranked[0]];\n        return { ...res, company: row[1], inIndex: true, role: row[2] || role, queueId: row[0], how: \"req_id\", score: 1, reqId: tokenHits.get(ranked[0]) };\n      }\n    }\n    if (role && resolved.companies.length) {\n      let best = -1, bestScore = 0;\n      for (const c of resolved.companies) {\n        for (const i of index.rowsByCompany.get(c) || []) {\n          const sc = titleScore(role, index.rows[i][2]);\n          const prefer = sc > bestScore || (sc === bestScore && best >= 0 && index.rows[i][5] === \"applied\" && index.rows[best][5] !== \"applied\");\n          if (prefer) { best = i; bestScore = sc; }\n        }\n      }\n      if (best >= 0 && bestScore >= 0.75) {\n        const row = index.rows[best];\n        return { ...res, company: row[1], role: row[2] || role, queueId: row[0], how: resolved.how + \"+title\", score: Math.round(bestScore * 100) / 100 };\n      }\n    }\n    return { ...res, how: resolved.companies.length ? resolved.how : \"none\", reqId: toks.find((t) => /[A-Z]/.test(t)) || \"\" };\n  }\n\n  function appKey(company, role, queueId) {\n    if (queueId) return queueId;\n    return normCompany(company) + \"|\" + String(role || \"\").toLowerCase().replace(/[^a-z0-9]+/g, \" \").trim();\n  }\n\n  function mailLink(mail) {\n    return mail.threadId ? \"https://mail.google.com/mail/u/0/#all/\" + mail.threadId : \"\";\n  }\n\n  // Fold one run's events into the Applications rows. Status only moves forward (applied < assessment < interview <\n  // offer); rejected closes a row, and an interview after a rejection reopens it with a note.\n  function foldApplications(existing, events) {\n    const rows = new Map(existing.filter((r) => r.app_key).map((r) => [String(r.app_key), { ...r }]));\n    const touched = new Set(), review = [];\n    const sorted = [...events].sort((a, b) => String(a.date).localeCompare(String(b.date)));\n    for (const ev of sorted) {\n      const status = STATUS_OF[ev.type];\n      if (!status) continue;\n      let key = appKey(ev.company, ev.role, ev.queue_id);\n      if (!rows.has(key) && status !== \"applied\" && !ev.queue_id) {\n        // a rejection or invite that names no role: attach it to the one open application at that company, if only one\n        const open = [...rows.values()].filter((r) => normCompany(r.company) === normCompany(ev.company) && r.status !== \"rejected\");\n        if (open.length === 1) key = String(open[0].app_key);\n        else if (open.length > 1 && !ev.role) { review.push({ ...ev, reason: \"several open applications at this company\" }); continue; }\n        else if (!ev.role) key = appKey(ev.company, \"role unknown \" + String(ev.msg_id || ev.date)); // applied before the Sheet existed\n      }\n      const cur = rows.get(key);\n      if (!cur) {\n        rows.set(key, { app_key: key, company: ev.company, role: ev.role, req_id: ev.req_id, queue_id: ev.queue_id,\n                        status, applied_on: status === \"applied\" ? ev.date.slice(0, 10) : \"\", last_update: ev.date.slice(0, 10),\n                        last_type: ev.type, sponsorship: ev.type === \"sponsorship_rejection\" ? ev.sponsor_scope || \"yes\" : \"\",\n                        match: ev.match, mail_link: ev.mail_link, note: status === \"applied\" ? \"\" : \"first mail seen was \" + ev.type });\n        touched.add(key);\n        continue;\n      }\n      const next = { ...cur, last_update: ev.date.slice(0, 10), last_type: ev.type, mail_link: ev.mail_link };\n      if (!next.role && ev.role) next.role = ev.role;\n      if (!next.queue_id && ev.queue_id) next.queue_id = ev.queue_id;\n      if (!next.req_id && ev.req_id) next.req_id = ev.req_id;\n      if (status === \"applied\" && !next.applied_on) next.applied_on = ev.date.slice(0, 10);\n      if (cur.status === \"rejected\" && (status === \"interview\" || status === \"offer\")) {\n        next.status = status; next.note = \"reopened: \" + ev.type + \" after a rejection, check\";\n      } else if (cur.status !== \"rejected\" && (RANK[status] || 0) > (RANK[cur.status] || 0)) {\n        next.status = status;\n      }\n      if (ev.type === \"sponsorship_rejection\") next.sponsorship = ev.sponsor_scope || \"yes\";\n      rows.set(key, next);\n      touched.add(key);\n    }\n    const clean = (r) => { const { row_number, ...rest } = r; return rest; }; // n8n's read adds row_number\n    return { rows: [...touched].map((k) => clean(rows.get(k))), all: [...rows.values()], review };\n  }\n\n  // Companies to propose for data/low_odds.json: company-wide sponsorship wording counts after one mail, wording tied to\n  // one role after two. Already listed names and aliases are skipped.\n  function lowOddsCandidates(allEvents, lowOdds) {\n    const listed = new Set();\n    for (const c of (lowOdds && lowOdds.companies) || []) for (const n of [c.name, ...(c.aliases || [])]) if (n) listed.add(normCompany(n));\n    const by = new Map();\n    for (const ev of allEvents) {\n      if (ev.type !== \"sponsorship_rejection\" || !ev.company) continue;\n      const k = normCompany(ev.company);\n      if (!k || listed.has(k)) continue;\n      const cur = by.get(k) || { name: ev.company, inIndex: false, company: 0, role: 0 };\n      cur[ev.sponsor_scope === \"role\" ? \"role\" : \"company\"]++;\n      if (String(ev.in_index) === \"true\") { cur.name = ev.company; cur.inIndex = true; }\n      by.set(k, cur);\n    }\n    return [...by.values()].filter((c) => c.company >= 1 || c.role >= 2).map((c) => c.name).sort();\n  }\n\n  // One run of the \"Classify and match\" Code node. Returns plain objects; each carries _route for the Switch node.\n  function runClassify({ mails, pastEvents, apps, index }) {\n    prepareIndex(index);\n    const seen = new Set(pastEvents.map((e) => String(e.msg_id || \"\")).filter(Boolean));\n    const events = [], review = [], out = [];\n    const done = new Set();\n    for (const raw of mails) {\n      const mail = normalizeMail(raw);\n      if (!mail.id || seen.has(mail.id) || done.has(mail.id)) continue;\n      done.add(mail.id);\n      const cls = classify(mail);\n      if (cls.type === \"ignore\") continue;\n      const m = match(mail, cls, index);\n      const ev = { msg_id: mail.id, thread_id: mail.threadId, date: mail.date, type: cls.type, company: m.company,\n                   role: m.role, req_id: m.reqId, queue_id: m.queueId, match: m.how + (m.score && m.score < 1 ? \" \" + m.score : \"\"),\n                   in_index: String(m.inIndex), sponsor_scope: cls.sponsorScope, from: mail.from, subject: mail.subject.slice(0, 200),\n                   mail_link: mailLink(mail) };\n      events.push(ev);\n      if (cls.type === \"other\") review.push({ ...ev, reason: \"a person wrote about a role; no rule placed it\" });\n    }\n    const folded = foldApplications(apps, events);\n    for (const ev of events) out.push({ _route: \"event\", ...ev });\n    for (const row of folded.rows) out.push({ _route: \"application\", ...row });\n    for (const r of [...review, ...folded.review]) out.push({ _route: \"review\", msg_id: r.msg_id, date: r.date, type: r.type,\n      company: r.company, role: r.role, reason: r.reason, subject: r.subject, mail_link: r.mail_link });\n    const untracked = new Map();\n    for (const ev of events) {\n      if (ev.in_index === \"true\" || !ev.company || ev.type === \"other\") continue;\n      untracked.set(normCompany(ev.company), { _route: \"untracked\", company: ev.company, last_seen: ev.date.slice(0, 10),\n                                               example_role: ev.role, example_subject: ev.subject, mail_link: ev.mail_link });\n    }\n    out.push(...untracked.values());\n    if (events.length) {\n      const ids = [...new Set(folded.all.map((r) => String(r.queue_id || \"\")).filter(Boolean))].sort();\n      if (ids.length) out.push({ _route: \"applied\", ids });\n      const lowOdds = lowOddsCandidates([...pastEvents, ...events], null);\n      if (lowOdds.length) out.push({ _route: \"lowodds\", companies: lowOdds });\n    }\n    return out;\n  }\n\n  function b64encode(s) {\n    if (typeof Buffer !== \"undefined\") return Buffer.from(s, \"utf8\").toString(\"base64\");\n    return btoa(unescape(encodeURIComponent(s)));\n  }\n  function b64decode(s) {\n    const clean = String(s || \"\").replace(/\\s+/g, \"\");\n    if (typeof Buffer !== \"undefined\") return Buffer.from(clean, \"base64\").toString(\"utf8\");\n    return decodeURIComponent(escape(atob(clean)));\n  }\n\n  // GET /contents/applied.json?ref=<branch> (full response, never error) -> the PUT body, or changed=false.\n  function planApplied(resp, ids, branch, today) {\n    const status = Number(resp.statusCode || 0);\n    let current = [], sha;\n    if (status === 200) {\n      sha = resp.body.sha;\n      try { current = (JSON.parse(b64decode(resp.body.content)).ids || []); } catch (e) { current = []; }\n    } else if (status === 404 && /no commit found for the ref/i.test(JSON.stringify(resp.body || \"\"))) {\n      throw new Error(\"The \" + branch + \" branch does not exist yet. Create it once from main (see n8n/README.md, step 2).\");\n    } else if (status !== 404) {\n      throw new Error(\"GitHub returned \" + status + \" reading applied.json: \" + JSON.stringify(resp.body || \"\").slice(0, 300));\n    }\n    // ids only ever accumulate: an application the Sheet no longer lists keeps its applied mark\n    const merged = [...new Set([...current, ...ids])].sort();\n    if (merged.length === current.length && merged.every((x, i) => x === [...current].sort()[i])) return { changed: false };\n    const content = JSON.stringify({ ids: merged, updated: today }, null, 1) + \"\\n\";\n    const body = { message: \"Applied ids from the n8n mail flow (\" + (merged.length - current.length) + \" new)\", content: b64encode(content), branch };\n    if (sha) body.sha = sha;\n    return { changed: true, added: merged.length - current.length, body };\n  }\n\n  // Inputs: candidate company names, GET /pulls?state=open, GET /contents/data/low_odds.json?ref=main, GET /git/ref/heads/main.\n  function planLowOdds(candidates, openPulls, fileResp, refResp, today) {\n    const pulls = Array.isArray(openPulls.body) ? openPulls.body : (Array.isArray(openPulls) ? openPulls : []);\n    if (pulls.some((p) => String((p.head && p.head.ref) || \"\").startsWith(\"low-odds-auto/\"))) return { propose: false, reason: \"a low-odds PR is already open\" };\n    if (Number(fileResp.statusCode) !== 200 || Number(refResp.statusCode) !== 200) {\n      throw new Error(\"Could not read data/low_odds.json or main from GitHub (\" + fileResp.statusCode + \", \" + refResp.statusCode + \")\");\n    }\n    const text = b64decode(fileResp.body.content);\n    const data = JSON.parse(text);\n    const fresh = lowOddsCandidates(candidates.map((c) => ({ type: \"sponsorship_rejection\", company: c, sponsor_scope: \"company\" })), data);\n    if (!fresh.length) return { propose: false, reason: \"every candidate is already listed\" };\n    const entries = fresh.map((n) => \"    \" + JSON.stringify({ name: n, aliases: [] }).replace(/\",\"/g, '\", \"').replace(/\":/g, '\": ')).join(\",\\n\");\n    let next;\n    const close = text.lastIndexOf(\"\\n  ]\");\n    if (close > 0 && (data.companies || []).length) {\n      next = text.slice(0, close).replace(/\\s+$/, \"\") + \",\\n\" + entries + text.slice(close);\n    } else {\n      data.companies = [...(data.companies || []), ...fresh.map((n) => ({ name: n, aliases: [] }))];\n      next = JSON.stringify(data, null, 1) + \"\\n\";\n    }\n    JSON.parse(next); // never open a PR with a broken file\n    const branch = \"low-odds-auto/\" + today;\n    return {\n      propose: true, companies: fresh, branch, mainSha: refResp.body.object.sha,\n      put: { message: \"low_odds: add \" + fresh.join(\", \"), content: b64encode(next), sha: fileResp.body.sha, branch },\n      pull: { title: \"Low odds: add \" + fresh.join(\", \"), head: branch, base: \"main\",\n              body: \"Opened by the n8n mail flow (n8n/README.md). These companies sent rejection mail that cites visa sponsorship: \" +\n                    \"company-wide wording once, or role-specific wording twice. Mail details stay in the private Sheet.\\n\\n\" +\n                    fresh.map((n) => \"- \" + n).join(\"\\n\") + \"\\n\\nCheck each name matches the queue's company name, add aliases if needed, then merge or close.\" },\n    };\n  }\n\n  return { normalizeMail, classify, extractRole, companyHints, prepareIndex, resolveCompany, mailTokens, titleScore,\n           match, appKey, mailLink, foldApplications, lowOddsCandidates, normCompany, STATUS_OF, runClassify, planApplied,\n           planLowOdds, b64encode, b64decode };\n})();\n\nif (typeof module !== \"undefined\" && module.exports) module.exports = MT;\n\n// ---- entry ----\nconst ids = $('Route').all(4).length ? $('Route').all(4)[0].json.ids : [];\nconst plan = MT.planApplied($input.first().json, ids, $('Config').first().json.applied_branch, new Date().toISOString().slice(0, 10));\nreturn [{ json: plan }];\n"
+      },
+      "name": "Plan applied write",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2020,
+        440
+      ],
+      "id": "jmt-plan-applied-write"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c-3f295ad0",
+              "leftValue": "={{ $json.changed }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Anything new?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2240,
+        440
+      ],
+      "id": "jmt-anything-new?"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.github.com/repos/{{ $('Config').first().json.repo }}/contents/applied.json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}"
+      },
+      "name": "GitHub: write applied.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2460,
+        440
+      ],
+      "id": "jmt-github-write-appliedjson",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.github.com/repos/{{ $('Config').first().json.repo }}/pulls?state=open&per_page=100",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "GitHub: open PRs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1800,
+        620
+      ],
+      "id": "jmt-github-open-prs",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.github.com/repos/{{ $('Config').first().json.repo }}/contents/data/low_odds.json?ref=main",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "GitHub: read low_odds.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2020,
+        620
+      ],
+      "id": "jmt-github-read-low_oddsjson",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.github.com/repos/{{ $('Config').first().json.repo }}/git/ref/heads/main",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "GitHub: main ref",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2240,
+        620
+      ],
+      "id": "jmt-github-main-ref",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// mailtracker.js - classify job-application mail and match it to job-scrap queue rows.\n//\n// Shared by the n8n workflow (n8n/job_mail_tracker.json, built by n8n/build_workflow.py, which inlines this file into\n// its Code nodes) and by the tests (n8n/tests/*.test.js, run with `node --test n8n/tests`). No require(), no network:\n// n8n Code nodes run it as plain JavaScript.\n//\n// Rules only. Anything the rules cannot place becomes type \"other\" and goes to the Needs review tab, not to an AI call.\n\nconst MT = (() => {\n  const ATS_SENDER = /(myworkday\\.com|cloud\\.oracle\\.com|comeet-notifications\\.com|paylocity\\.com|workday\\.|greenhouse(-mail)?\\.io|icims\\.com|lever\\.co|oraclecloud\\.com|taleo\\.net|successfactors|smartrecruiters\\.com|ashbyhq\\.com|adp\\.com|jobvite\\.com|paradox\\.ai|modernhire\\.com|hirevue\\.com|hackerrank(forwork)?\\.com|codesignal\\.com|avature\\.net|eightfold\\.ai|phenompeople\\.com|dayforcehcm\\.com|ultipro\\.com|ukg\\.com|bamboohr\\.com|workable\\.com|recruitee\\.com|jazzhr\\.com|breezy\\.hr)/i;\n  const NOREPLY = /(^|[._-])(no-?reply|do[_-]?not[_-]?reply|donotreply|notifications?|noreply|mailer|careers?|recruiting|jobs|talent|hr|workday)([._-]|@|\\d|$)/i;\n\n  const REJECT = [\n    /not (?:to )?mov(?:e|ing) forward/i, /will not be moving forward/i, /won'?t be moving forward/i,\n    /decided to (?:pursue|move forward with|proceed with) other/i, /pursue other candidates/i,\n    /move forward with (?:other )?candidates/i, /(?:position|role|requisition) has been (?:filled|closed|cancelled)/i,\n    /no longer (?:under consideration|being considered|considering)/i, /(?:have|has) not been selected/i,\n    /were not selected/i, /regret to inform/i, /decided not to (?:proceed|move forward|pursue)/i,\n    /not (?:be )?proceed(?:ing)? with your (?:application|candidacy)/i, /unable to (?:move forward|offer you)/i,\n    /other (?:applicants|candidates) whose/i, /application (?:was|has been) unsuccessful/i,\n  ];\n  const SPONSOR_NO = /(?:\\bnot\\b|\\bunable to\\b|\\bcannot\\b|\\bcan'?t\\b|\\bno\\b|\\bwithout\\b)[^.\\n]{0,60}\\bsponsor/i;\n  const SPONSOR_NEED = /(?:you (?:will )?(?:require|need)[^.\\n]{0,40}sponsor|requir(?:e|es|ing) (?:visa |employment |immigration )?sponsorship|employment requirements|immigration (?:support|sponsorship)|work authori[sz]ation)/i;\n  const SPONSOR_ROLE = /sponsor[^.\\n]{0,60}(?:for this (?:position|role|opportunity)|this particular)|(?:for this (?:position|role)|this particular (?:position|role))[^.\\n]{0,60}sponsor/i;\n  const ASSESS_SENDER = /(hackerrank|codesignal|hirevue|pymetrics|harver|shl\\.com|testgorilla|criteriacorp|mettl|imocha|karat\\.com|vervoe)/i;\n  const ASSESS_SUBJECT = /\\b(assessment|online test|math test|coding (?:test|challenge)|hackerrank|codesignal|hirevue|pymetrics|aptitude)\\b/i;\n  const INTERVIEW_SENDER = /(modernhire\\.com|paradox\\.ai|goodtime\\.io|calendly\\.com|gem\\.com)/i;\n  const INTERVIEW_SUBJECT = /\\b(interview|phone screen|screening call|schedule (?:a|your) (?:call|time|conversation)|your availability)\\b/i;\n  const NOT_INVITE = /\\b(feedback|survey|reminder|thank you for interviewing)\\b/i;\n  const CONFIRM_SUBJECT = /(thank(?:s| you) for (?:applying|your application|your interest|considering)|application (?:received|submitted|confirmation)|we(?:'ve| have)? received your application|your application (?:to|for|with)|received your (?:application|resume)|application for )/i;\n  const ROLE_STRIP = /\\s*(?:\\(|-|–|—|#|\\bJob ID\\b|\\bReq(?:uisition)?\\b)?\\s*(?:[A-Z]{0,4}[-_]?\\d[\\d-]{3,}\\d(?:-WD)?)\\)?\\s*/g;\n  const COMPANY_NOISE = /\\b(workday|recruiting|recruitment|careers?|talent acquisition|talent|human resources|hr|notifications?|team|jobs?|global|people)\\b/gi;\n  const SUFFIX = /\\b(inc|incorporated|llc|ltd|limited|plc|corp|corporation|co|company|n\\.?a|group|holdings?|the|usa|us|na|financial|bank|bancorp|services)\\b/g;\n  const RANK = { applied: 1, assessment: 2, interview: 3, offer: 4, rejected: 5 };\n  const STATUS_OF = { confirmation: \"applied\", assessment: \"assessment\", interview: \"interview\",\n                      rejection: \"rejected\", sponsorship_rejection: \"rejected\" };\n\n  function addrOf(from) {\n    if (!from) return { address: \"\", name: \"\" };\n    if (typeof from === \"object\") {\n      const v = (from.value && from.value[0]) || {};\n      return { address: (v.address || \"\").toLowerCase(), name: v.name || \"\" };\n    }\n    const m = String(from).match(/^\\s*\"?([^\"<]*?)\"?\\s*<([^>]+)>/);\n    return m ? { address: m[2].trim().toLowerCase(), name: m[1].trim() } : { address: String(from).trim().toLowerCase(), name: \"\" };\n  }\n\n  // n8n's Gmail node returns either the full message (simplify off) or a simplified one; accept both.\n  function normalizeMail(j) {\n    const from = addrOf(j.from || j.From);\n    let text = j.text || j.textPlain || j.plaintextBody || \"\";\n    if (!text && j.html) text = String(j.html).replace(/<style[\\s\\S]*?<\\/style>|<script[\\s\\S]*?<\\/script>/gi, \" \").replace(/<[^>]+>/g, \" \").replace(/&nbsp;/g, \" \").replace(/&amp;/g, \"&\");\n    if (!text) text = j.snippet || \"\";\n    return {\n      id: j.id || \"\", threadId: j.threadId || j.id || \"\",\n      subject: (j.subject || j.Subject || \"\").replace(/\\s+/g, \" \").trim(),\n      from: from.address, fromName: from.name,\n      date: j.date ? new Date(j.date).toISOString() : (j.internalDate ? new Date(Number(j.internalDate)).toISOString() : \"\"),\n      text: String(text).slice(0, 6000), html: String(j.html || \"\").slice(0, 20000),\n      labels: j.labelIds || j.labels || [],\n    };\n  }\n\n  function hasReject(text) {\n    for (const re of REJECT) {\n      const m = text.match(re);\n      if (!m) continue;\n      const before = text.slice(Math.max(0, m.index - 40), m.index);\n      if (/\\b(if|should|in the event|whether)\\b[^.]*$/i.test(before)) continue; // \"if we decide not to move forward ...\"\n      return true;\n    }\n    return false;\n  }\n\n  function classify(mail) {\n    const s = mail.subject, t = mail.text, f = mail.from;\n    const out = { type: \"ignore\", sponsorScope: \"\" };\n    if ((mail.labels || []).includes(\"SENT\")) return out;\n    if (/linkedin\\.com$/.test(f)) {\n      if (!/^jobs-noreply@/.test(f)) return out;\n      let m = s.match(/your application was sent to (.+)$/i);\n      if (m) {\n        const lines = t.split(/\\n/).map((x) => x.trim()).filter(Boolean);\n        const i = lines.findIndex((x) => /your application was sent to/i.test(x));\n        return { ...out, type: \"confirmation\", company: m[1].trim(), role: lines[i + 1] && !/^https?:/.test(lines[i + 1]) ? lines[i + 1] : \"\" };\n      }\n      m = s.match(/^your application to (.+) at (.+)$/i);\n      if (m && (/your update from/i.test(t) || /application_rejected/i.test(mail.html + t))) {\n        return { ...out, type: \"rejection\", company: m[2].trim(), role: m[1].trim() };\n      }\n      return out;\n    }\n    const body = s + \"\\n\" + t;\n    const sponsorNo = SPONSOR_NO.test(body), sponsorNeed = SPONSOR_NEED.test(body);\n    const reject = hasReject(body);\n    if (sponsorNo && (reject || sponsorNeed)) {\n      return { ...out, type: \"sponsorship_rejection\", sponsorScope: SPONSOR_ROLE.test(body) ? \"role\" : \"company\" };\n    }\n    if (reject) return { ...out, type: \"rejection\" };\n    if (ASSESS_SENDER.test(f) || ASSESS_SUBJECT.test(s)) return { ...out, type: \"assessment\" };\n    if ((INTERVIEW_SENDER.test(f) || INTERVIEW_SUBJECT.test(s)) && !NOT_INVITE.test(s)) return { ...out, type: \"interview\" };\n    if (CONFIRM_SUBJECT.test(s) || /(thank you for applying|we have received your application|received your application)/i.test(t.slice(0, 600))) {\n      return { ...out, type: \"confirmation\" };\n    }\n    if (/\\b(feedback|survey)\\b/i.test(s)) return out; // \"rate your interview experience\" surveys\n    if (/\\b(application (?:status )?update|update (?:on|regarding) your (?:recent )?application|status of your application)\\b/i.test(s)) {\n      return { ...out, type: \"other\" }; // an ATS status mail that no rule placed: worth a look\n    }\n    // A person (not an ATS robot) writing about a role is worth a look; robots that fit no rule are ignored.\n    if (!ATS_SENDER.test(f) && !NOREPLY.test(f.split(\"@\")[0]) && /\\b(role|position|application|interview|opportunity|candidacy)\\b/i.test(s)) {\n      return { ...out, type: \"other\" };\n    }\n    return out;\n  }\n\n  function cleanRole(r) {\n    if (!r) return \"\";\n    let x = r.replace(ROLE_STRIP, \" \").replace(/\\s+/g, \" \").replace(/^[\\s:–—-]+|[\\s:!.–—-]+$/g, \"\").trim();\n    x = x.replace(/^(?:for |of )?(?:the|our|a|an) /i, \"\").replace(/ (?:position|role|opening|opportunity|job)$/i, \"\")\n         .replace(/ (?:at|with) [A-Z][\\w&.' ]+$/, \"\").replace(/ \\((?:open|ID|Job number)[^)]*\\)?$/i, \"\").trim();\n    return /^(update|application|received|thank you)$/i.test(x) ? \"\" : x;\n  }\n\n  function extractRole(mail) {\n    const s = mail.subject, t = mail.text.slice(0, 1500);\n    const subj = [\n      /applying (?:for|to) the (.+?) (?:role|position)\\b/i,\n      /(?:thanks|thank you) for applying (?:for|to) (?:the )?(.+?) at [A-Z]/i,\n      /application received for (.+)$/i,\n      /we received your application for (.+)$/i,\n      /update regarding your application for (.+?)(?: job id|$)/i,\n      /thank you for applying to (?:[A-Z][\\w&. ]+ - \\d+ - )?(.+?) at .+$/i,\n      /thank you for applying to (?:[A-Z][\\w&. ]+ - \\d+ - )(.+)$/i,\n      /thank you for your interest in (?:[^:]+: )?(.+?) (?:position|role)$/i,\n      /thank you for your interest[^:]*: (.+)$/i,\n      /thank you for your interest in (?:the )?(.+?) (?:opportunity|position|role)\\b/i,\n      /your application (?:status )?for (?:the position of )?(.+?)(?: \\(|$)/i,\n      /job application (?:to [^:]+: )(.+)$/i,\n      /application status update - (.+?) - /i,\n      /application update - (.+)$/i,\n      /application for (.+?)(?: at |$)/i,\n      /interview (?:with|at) .+? for (.+)$/i,\n      /invited to interview with \\S+(?: \\S+)?\\s{1,2}(.+)$/i,\n    ];\n    for (const re of subj) {\n      const m = s.match(re);\n      if (m && m[1] && m[1].length > 3) return cleanRole(m[1]);\n    }\n    const bod = [\n      /interest in the role of (.+?)(?:[.\\n]|-\\d{5,})/i,\n      /interest in the (.+?) (?:position|role|opportunity)\\b/i,\n      /(?:application|applying) for the (.+?) (?:position|role)\\b/i,\n      /for the position of (.+?)[.\\n]/i,\n      /received your application (?:for|to) (?:the )?(.+?)(?: \\((?:ID|Job)| position| role|,? requisition|\\. )/i,\n      /(?:submit(?:ting)? (?:your |an )?application|apply|applying) for (?:the |our )?(.+?)(?: position| role| opening| \\(|, \\d| - \\d|\\. )/i,\n      /your application for (.+?) has been received/i,\n      /review(?:ed|ing)? your application for (?:the )?(.+?)\\s*\\./i,\n      /interest in the position (?:of )?(.+?)\\.\\s/i,\n      /Job Application: [^-\\n]+ - (.+?)(?: \\(|\\n|$)/i,\n    ];\n    for (const re of bod) {\n      const m = t.match(re);\n      if (m && m[1] && m[1].length > 3 && m[1].length < 120) return cleanRole(m[1]);\n    }\n    return \"\";\n  }\n\n  function normCompany(n) {\n    return String(n || \"\").toLowerCase().replace(/&/g, \" and \").replace(/_\\d+$/, \"\").replace(/[^a-z0-9 ]+/g, \" \")\n      .replace(SUFFIX, \" \").replace(/\\s+/g, \" \").trim();\n  }\n\n  function companyHints(mail) {\n    const hints = [];\n    const [local, domain = \"\"] = mail.from.split(\"@\");\n    if (/myworkday\\.com$/.test(domain)) hints.push({ tenant: local.replace(/^donotreply/, \"\").replace(/^noreply/, \"\") });\n    const dom = domain.replace(/^(mail\\.)?(notices\\.|workday\\.|careers?\\.|jobs\\.|email\\.|recruiting\\.|people\\.|talent\\.)+/, \"\").split(\".\");\n    if (dom.length >= 2 && !ATS_SENDER.test(domain)) hints.push({ name: dom[dom.length - 2] });\n    const subj = mail.subject;\n    for (const re of [/ at ([^:!?|]+?)[!.]*$/i, /applying to ([A-Z][^!:|-]+?)!*$/i, /interest in ([A-Z][^!:|]+?)[!.]*$/i,\n                      /with ([A-Z][^!:|]+?)!*$/i, /^([A-Z][\\w&.' ]+?) (?:careers|application|- application)/i,\n                      /interview with ([A-Z][\\w&.' ]+?)\\s{1,2}/i, /^([A-Z][\\w&.' ]+?)(?:: | phone interview)/i]) {\n      const m = subj.match(re);\n      if (m) hints.push({ name: m[1].trim() });\n    }\n    for (const re of [/(?:position|role|opportunity|opening) (?:with|at) ([A-Z][\\w&.' -]{1,40}?)[.,!\\n]/,\n                      /(?:interest in|applying to|apply to|joining|career with) ([A-Z][\\w&.' -]{1,40}?)[.,!\\n]/]) {\n      const m = mail.text.match(re);\n      if (m) hints.push({ name: m[1].trim() });\n    }\n    if (mail.fromName) hints.push({ name: mail.fromName.replace(COMPANY_NOISE, \" \").replace(/\\s+/g, \" \").trim() });\n    const STOP = /^(your|you|we|our|thank|thanks|update|application|job|the|this|hello|hi|dear|great news|action needed)$/i;\n    return hints.filter((h) => (h.name || h.tenant || \"\").length > 1 && !(h.name && STOP.test(h.name.trim())));\n  }\n\n  function exactKey(n) {\n    return String(n || \"\").toLowerCase().replace(/&/g, \" and \").replace(/_\\d+$/, \"\").replace(/[^a-z0-9]+/g, \"\");\n  }\n\n  function prepareIndex(index) {\n    if (index._prepared) return index;\n    const byNorm = new Map(), byExact = new Map(), byTenant = new Map(), byToken = new Map(), rowsByCompany = new Map();\n    for (const c of index.companies || []) {\n      byExact.set(exactKey(c), c);\n      const k = normCompany(c);\n      if (k) byNorm.set(k, byNorm.has(k) && byNorm.get(k) !== c ? null : c); // null: two companies share the short name\n    }\n    for (const [t, cs] of Object.entries(index.tenants || {})) byTenant.set(t, cs);\n    (index.rows || []).forEach((r, i) => {\n      const [, company, , , tokens] = r;\n      if (!rowsByCompany.has(company)) rowsByCompany.set(company, []);\n      rowsByCompany.get(company).push(i);\n      for (const tok of tokens || []) {\n        if (!byToken.has(tok)) byToken.set(tok, []);\n        byToken.get(tok).push(i);\n      }\n    });\n    Object.assign(index, { _prepared: true, byNorm, byExact, byTenant, byToken, rowsByCompany });\n    return index;\n  }\n\n  function resolveCompany(hints, index, explicit) {\n    // LinkedIn names the company itself: no guessing from other parts of the mail\n    const names = explicit ? [{ name: explicit }] : hints;\n    for (const h of names) {\n      if (h.tenant && index.byTenant.has(h.tenant)) return { companies: index.byTenant.get(h.tenant), how: \"workday_tenant\" };\n    }\n    for (const h of names) {\n      if (h.name && index.byExact.has(exactKey(h.name))) return { companies: [index.byExact.get(exactKey(h.name))], how: \"company_name\" };\n    }\n    for (const h of names) {\n      if (!h.name) continue;\n      const n = normCompany(h.name);\n      if (n && index.byNorm.get(n)) return { companies: [index.byNorm.get(n)], how: \"company_name\" };\n    }\n    for (const h of names) { // \"Citi\" vs \"Citigroup Inc\", \"MUFG\" vs \"MUFG Americas\": one name starting the other\n      if (!h.name) continue;\n      const n = normCompany(h.name);\n      if (n.length < 4) continue;\n      const hit = [...index.byNorm.entries()].filter(([k, v]) => v && (k.startsWith(n + \" \") || n.startsWith(k + \" \")));\n      if (hit.length === 1) return { companies: [hit[0][1]], how: \"company_prefix\" };\n    }\n    return { companies: [], how: \"\" };\n  }\n\n  function mailTokens(text) {\n    const out = new Set();\n    const re = /(?<![A-Za-z0-9])([A-Za-z]{0,4}[-_]?\\d[\\d-]{3,}\\d)(?![A-Za-z0-9])/g;\n    for (const m of text.matchAll(re)) {\n      for (const v of new Set([m[1], m[1].replace(/-\\d{1,2}$/, \"\")])) {\n        const tok = v.toUpperCase().replace(/[^A-Z0-9]/g, \"\");\n        const digits = tok.replace(/\\D/g, \"\");\n        if (/[A-Z]/.test(tok) && digits.length >= 5) out.add(tok);\n        if (digits.length >= 6) out.add(digits); // bare numbers need 6+ digits: zip codes and years must not match\n      }\n    }\n    return [...out];\n  }\n\n  function words(s) {\n    return new Set(String(s || \"\").toLowerCase().replace(/&/g, \" and \").replace(/\\b(sr)\\b/g, \"senior\").replace(/\\b(mgr)\\b/g, \"manager\")\n      .split(/[^a-z0-9]+/).filter((w) => w.length > 1 && ![\"the\", \"and\", \"of\", \"for\", \"in\", \"us\", \"to\", \"at\"].includes(w)));\n  }\n\n  function titleScore(a, b) {\n    const A = words(a), B = words(b);\n    if (!A.size || !B.size) return 0;\n    let both = 0;\n    for (const w of A) if (B.has(w)) both++;\n    return (2 * both) / (A.size + B.size);\n  }\n\n  function match(mail, cls, index) {\n    prepareIndex(index);\n    const role = cleanRole(cls.role || extractRole(mail));\n    const hints = companyHints(mail);\n    const resolved = resolveCompany(hints, index, cls.company);\n    const company = resolved.companies.length === 1 ? resolved.companies[0] : (resolved.companies[0] || cls.company || (hints.find((h) => h.name) || {}).name || \"\");\n    const res = { company, inIndex: resolved.companies.length > 0, role, queueId: \"\", how: \"\", score: 0, reqId: \"\" };\n    const allowed = new Set(resolved.companies);\n    const toks = mailTokens(mail.subject + \"\\n\" + mail.text.slice(0, 3000));\n    const tokenHits = new Map();\n    for (const tok of toks) {\n      for (const i of index.byToken.get(tok) || []) {\n        const row = index.rows[i];\n        if (allowed.size && !allowed.has(row[1])) continue;\n        if (!allowed.size && tok.replace(/\\D/g, \"\").length < 7) continue;\n        tokenHits.set(i, tok);\n      }\n    }\n    if (tokenHits.size) {\n      const ranked = [...tokenHits.keys()].sort((x, y) => titleScore(role, index.rows[y][2]) - titleScore(role, index.rows[x][2]));\n      const lineage = new Set(ranked.map((i) => index.rows[i][2].toLowerCase() + \"|\" + index.rows[i][1]));\n      if (lineage.size === 1 || titleScore(role, index.rows[ranked[0]][2]) >= 0.6) {\n        const row = index.rows[ranked[0]];\n        return { ...res, company: row[1], inIndex: true, role: row[2] || role, queueId: row[0], how: \"req_id\", score: 1, reqId: tokenHits.get(ranked[0]) };\n      }\n    }\n    if (role && resolved.companies.length) {\n      let best = -1, bestScore = 0;\n      for (const c of resolved.companies) {\n        for (const i of index.rowsByCompany.get(c) || []) {\n          const sc = titleScore(role, index.rows[i][2]);\n          const prefer = sc > bestScore || (sc === bestScore && best >= 0 && index.rows[i][5] === \"applied\" && index.rows[best][5] !== \"applied\");\n          if (prefer) { best = i; bestScore = sc; }\n        }\n      }\n      if (best >= 0 && bestScore >= 0.75) {\n        const row = index.rows[best];\n        return { ...res, company: row[1], role: row[2] || role, queueId: row[0], how: resolved.how + \"+title\", score: Math.round(bestScore * 100) / 100 };\n      }\n    }\n    return { ...res, how: resolved.companies.length ? resolved.how : \"none\", reqId: toks.find((t) => /[A-Z]/.test(t)) || \"\" };\n  }\n\n  function appKey(company, role, queueId) {\n    if (queueId) return queueId;\n    return normCompany(company) + \"|\" + String(role || \"\").toLowerCase().replace(/[^a-z0-9]+/g, \" \").trim();\n  }\n\n  function mailLink(mail) {\n    return mail.threadId ? \"https://mail.google.com/mail/u/0/#all/\" + mail.threadId : \"\";\n  }\n\n  // Fold one run's events into the Applications rows. Status only moves forward (applied < assessment < interview <\n  // offer); rejected closes a row, and an interview after a rejection reopens it with a note.\n  function foldApplications(existing, events) {\n    const rows = new Map(existing.filter((r) => r.app_key).map((r) => [String(r.app_key), { ...r }]));\n    const touched = new Set(), review = [];\n    const sorted = [...events].sort((a, b) => String(a.date).localeCompare(String(b.date)));\n    for (const ev of sorted) {\n      const status = STATUS_OF[ev.type];\n      if (!status) continue;\n      let key = appKey(ev.company, ev.role, ev.queue_id);\n      if (!rows.has(key) && status !== \"applied\" && !ev.queue_id) {\n        // a rejection or invite that names no role: attach it to the one open application at that company, if only one\n        const open = [...rows.values()].filter((r) => normCompany(r.company) === normCompany(ev.company) && r.status !== \"rejected\");\n        if (open.length === 1) key = String(open[0].app_key);\n        else if (open.length > 1 && !ev.role) { review.push({ ...ev, reason: \"several open applications at this company\" }); continue; }\n        else if (!ev.role) key = appKey(ev.company, \"role unknown \" + String(ev.msg_id || ev.date)); // applied before the Sheet existed\n      }\n      const cur = rows.get(key);\n      if (!cur) {\n        rows.set(key, { app_key: key, company: ev.company, role: ev.role, req_id: ev.req_id, queue_id: ev.queue_id,\n                        status, applied_on: status === \"applied\" ? ev.date.slice(0, 10) : \"\", last_update: ev.date.slice(0, 10),\n                        last_type: ev.type, sponsorship: ev.type === \"sponsorship_rejection\" ? ev.sponsor_scope || \"yes\" : \"\",\n                        match: ev.match, mail_link: ev.mail_link, note: status === \"applied\" ? \"\" : \"first mail seen was \" + ev.type });\n        touched.add(key);\n        continue;\n      }\n      const next = { ...cur, last_update: ev.date.slice(0, 10), last_type: ev.type, mail_link: ev.mail_link };\n      if (!next.role && ev.role) next.role = ev.role;\n      if (!next.queue_id && ev.queue_id) next.queue_id = ev.queue_id;\n      if (!next.req_id && ev.req_id) next.req_id = ev.req_id;\n      if (status === \"applied\" && !next.applied_on) next.applied_on = ev.date.slice(0, 10);\n      if (cur.status === \"rejected\" && (status === \"interview\" || status === \"offer\")) {\n        next.status = status; next.note = \"reopened: \" + ev.type + \" after a rejection, check\";\n      } else if (cur.status !== \"rejected\" && (RANK[status] || 0) > (RANK[cur.status] || 0)) {\n        next.status = status;\n      }\n      if (ev.type === \"sponsorship_rejection\") next.sponsorship = ev.sponsor_scope || \"yes\";\n      rows.set(key, next);\n      touched.add(key);\n    }\n    const clean = (r) => { const { row_number, ...rest } = r; return rest; }; // n8n's read adds row_number\n    return { rows: [...touched].map((k) => clean(rows.get(k))), all: [...rows.values()], review };\n  }\n\n  // Companies to propose for data/low_odds.json: company-wide sponsorship wording counts after one mail, wording tied to\n  // one role after two. Already listed names and aliases are skipped.\n  function lowOddsCandidates(allEvents, lowOdds) {\n    const listed = new Set();\n    for (const c of (lowOdds && lowOdds.companies) || []) for (const n of [c.name, ...(c.aliases || [])]) if (n) listed.add(normCompany(n));\n    const by = new Map();\n    for (const ev of allEvents) {\n      if (ev.type !== \"sponsorship_rejection\" || !ev.company) continue;\n      const k = normCompany(ev.company);\n      if (!k || listed.has(k)) continue;\n      const cur = by.get(k) || { name: ev.company, inIndex: false, company: 0, role: 0 };\n      cur[ev.sponsor_scope === \"role\" ? \"role\" : \"company\"]++;\n      if (String(ev.in_index) === \"true\") { cur.name = ev.company; cur.inIndex = true; }\n      by.set(k, cur);\n    }\n    return [...by.values()].filter((c) => c.company >= 1 || c.role >= 2).map((c) => c.name).sort();\n  }\n\n  // One run of the \"Classify and match\" Code node. Returns plain objects; each carries _route for the Switch node.\n  function runClassify({ mails, pastEvents, apps, index }) {\n    prepareIndex(index);\n    const seen = new Set(pastEvents.map((e) => String(e.msg_id || \"\")).filter(Boolean));\n    const events = [], review = [], out = [];\n    const done = new Set();\n    for (const raw of mails) {\n      const mail = normalizeMail(raw);\n      if (!mail.id || seen.has(mail.id) || done.has(mail.id)) continue;\n      done.add(mail.id);\n      const cls = classify(mail);\n      if (cls.type === \"ignore\") continue;\n      const m = match(mail, cls, index);\n      const ev = { msg_id: mail.id, thread_id: mail.threadId, date: mail.date, type: cls.type, company: m.company,\n                   role: m.role, req_id: m.reqId, queue_id: m.queueId, match: m.how + (m.score && m.score < 1 ? \" \" + m.score : \"\"),\n                   in_index: String(m.inIndex), sponsor_scope: cls.sponsorScope, from: mail.from, subject: mail.subject.slice(0, 200),\n                   mail_link: mailLink(mail) };\n      events.push(ev);\n      if (cls.type === \"other\") review.push({ ...ev, reason: \"a person wrote about a role; no rule placed it\" });\n    }\n    const folded = foldApplications(apps, events);\n    for (const ev of events) out.push({ _route: \"event\", ...ev });\n    for (const row of folded.rows) out.push({ _route: \"application\", ...row });\n    for (const r of [...review, ...folded.review]) out.push({ _route: \"review\", msg_id: r.msg_id, date: r.date, type: r.type,\n      company: r.company, role: r.role, reason: r.reason, subject: r.subject, mail_link: r.mail_link });\n    const untracked = new Map();\n    for (const ev of events) {\n      if (ev.in_index === \"true\" || !ev.company || ev.type === \"other\") continue;\n      untracked.set(normCompany(ev.company), { _route: \"untracked\", company: ev.company, last_seen: ev.date.slice(0, 10),\n                                               example_role: ev.role, example_subject: ev.subject, mail_link: ev.mail_link });\n    }\n    out.push(...untracked.values());\n    if (events.length) {\n      const ids = [...new Set(folded.all.map((r) => String(r.queue_id || \"\")).filter(Boolean))].sort();\n      if (ids.length) out.push({ _route: \"applied\", ids });\n      const lowOdds = lowOddsCandidates([...pastEvents, ...events], null);\n      if (lowOdds.length) out.push({ _route: \"lowodds\", companies: lowOdds });\n    }\n    return out;\n  }\n\n  function b64encode(s) {\n    if (typeof Buffer !== \"undefined\") return Buffer.from(s, \"utf8\").toString(\"base64\");\n    return btoa(unescape(encodeURIComponent(s)));\n  }\n  function b64decode(s) {\n    const clean = String(s || \"\").replace(/\\s+/g, \"\");\n    if (typeof Buffer !== \"undefined\") return Buffer.from(clean, \"base64\").toString(\"utf8\");\n    return decodeURIComponent(escape(atob(clean)));\n  }\n\n  // GET /contents/applied.json?ref=<branch> (full response, never error) -> the PUT body, or changed=false.\n  function planApplied(resp, ids, branch, today) {\n    const status = Number(resp.statusCode || 0);\n    let current = [], sha;\n    if (status === 200) {\n      sha = resp.body.sha;\n      try { current = (JSON.parse(b64decode(resp.body.content)).ids || []); } catch (e) { current = []; }\n    } else if (status === 404 && /no commit found for the ref/i.test(JSON.stringify(resp.body || \"\"))) {\n      throw new Error(\"The \" + branch + \" branch does not exist yet. Create it once from main (see n8n/README.md, step 2).\");\n    } else if (status !== 404) {\n      throw new Error(\"GitHub returned \" + status + \" reading applied.json: \" + JSON.stringify(resp.body || \"\").slice(0, 300));\n    }\n    // ids only ever accumulate: an application the Sheet no longer lists keeps its applied mark\n    const merged = [...new Set([...current, ...ids])].sort();\n    if (merged.length === current.length && merged.every((x, i) => x === [...current].sort()[i])) return { changed: false };\n    const content = JSON.stringify({ ids: merged, updated: today }, null, 1) + \"\\n\";\n    const body = { message: \"Applied ids from the n8n mail flow (\" + (merged.length - current.length) + \" new)\", content: b64encode(content), branch };\n    if (sha) body.sha = sha;\n    return { changed: true, added: merged.length - current.length, body };\n  }\n\n  // Inputs: candidate company names, GET /pulls?state=open, GET /contents/data/low_odds.json?ref=main, GET /git/ref/heads/main.\n  function planLowOdds(candidates, openPulls, fileResp, refResp, today) {\n    const pulls = Array.isArray(openPulls.body) ? openPulls.body : (Array.isArray(openPulls) ? openPulls : []);\n    if (pulls.some((p) => String((p.head && p.head.ref) || \"\").startsWith(\"low-odds-auto/\"))) return { propose: false, reason: \"a low-odds PR is already open\" };\n    if (Number(fileResp.statusCode) !== 200 || Number(refResp.statusCode) !== 200) {\n      throw new Error(\"Could not read data/low_odds.json or main from GitHub (\" + fileResp.statusCode + \", \" + refResp.statusCode + \")\");\n    }\n    const text = b64decode(fileResp.body.content);\n    const data = JSON.parse(text);\n    const fresh = lowOddsCandidates(candidates.map((c) => ({ type: \"sponsorship_rejection\", company: c, sponsor_scope: \"company\" })), data);\n    if (!fresh.length) return { propose: false, reason: \"every candidate is already listed\" };\n    const entries = fresh.map((n) => \"    \" + JSON.stringify({ name: n, aliases: [] }).replace(/\",\"/g, '\", \"').replace(/\":/g, '\": ')).join(\",\\n\");\n    let next;\n    const close = text.lastIndexOf(\"\\n  ]\");\n    if (close > 0 && (data.companies || []).length) {\n      next = text.slice(0, close).replace(/\\s+$/, \"\") + \",\\n\" + entries + text.slice(close);\n    } else {\n      data.companies = [...(data.companies || []), ...fresh.map((n) => ({ name: n, aliases: [] }))];\n      next = JSON.stringify(data, null, 1) + \"\\n\";\n    }\n    JSON.parse(next); // never open a PR with a broken file\n    const branch = \"low-odds-auto/\" + today;\n    return {\n      propose: true, companies: fresh, branch, mainSha: refResp.body.object.sha,\n      put: { message: \"low_odds: add \" + fresh.join(\", \"), content: b64encode(next), sha: fileResp.body.sha, branch },\n      pull: { title: \"Low odds: add \" + fresh.join(\", \"), head: branch, base: \"main\",\n              body: \"Opened by the n8n mail flow (n8n/README.md). These companies sent rejection mail that cites visa sponsorship: \" +\n                    \"company-wide wording once, or role-specific wording twice. Mail details stay in the private Sheet.\\n\\n\" +\n                    fresh.map((n) => \"- \" + n).join(\"\\n\") + \"\\n\\nCheck each name matches the queue's company name, add aliases if needed, then merge or close.\" },\n    };\n  }\n\n  return { normalizeMail, classify, extractRole, companyHints, prepareIndex, resolveCompany, mailTokens, titleScore,\n           match, appKey, mailLink, foldApplications, lowOddsCandidates, normCompany, STATUS_OF, runClassify, planApplied,\n           planLowOdds, b64encode, b64decode };\n})();\n\nif (typeof module !== \"undefined\" && module.exports) module.exports = MT;\n\n// ---- entry ----\nconst plan = MT.planLowOdds(\n  $('Route').all(5)[0].json.companies,\n  $('GitHub: open PRs').first().json,\n  $('GitHub: read low_odds.json').first().json,\n  $input.first().json,\n  new Date().toISOString().slice(0, 16).replace(/[-:]/g, '').replace('T', '-'),\n);\nreturn [{ json: plan }];\n"
+      },
+      "name": "Plan low-odds PR",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2460,
+        620
+      ],
+      "id": "jmt-plan-low-odds-pr"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c-77690c3f",
+              "leftValue": "={{ $json.propose }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Propose?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2680,
+        620
+      ],
+      "id": "jmt-propose?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.github.com/repos/{{ $('Config').first().json.repo }}/git/refs",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ref: 'refs/heads/' + $json.branch, sha: $json.mainSha }) }}"
+      },
+      "name": "GitHub: create branch",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2900,
+        620
+      ],
+      "id": "jmt-github-create-branch",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.github.com/repos/{{ $('Config').first().json.repo }}/contents/data/low_odds.json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Plan low-odds PR').first().json.put) }}"
+      },
+      "name": "GitHub: write low_odds.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3120,
+        620
+      ],
+      "id": "jmt-github-write-low_oddsjson",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.github.com/repos/{{ $('Config').first().json.repo }}/pulls",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Plan low-odds PR').first().json.pull) }}"
+      },
+      "name": "GitHub: open the PR",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3340,
+        620
+      ],
+      "id": "jmt-github-open-the-pr",
+      "executeOnce": true
+    }
+  ],
+  "connections": {
+    "Every 30 minutes": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run once by hand": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Read Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Events": {
+      "main": [
+        [
+          {
+            "node": "Read Applications",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Applications": {
+      "main": [
+        [
+          {
+            "node": "Fetch match index",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch match index": {
+      "main": [
+        [
+          {
+            "node": "Get job mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get job mail": {
+      "main": [
+        [
+          {
+            "node": "Classify and match",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify and match": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Add to Events",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Applications",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Add to Needs review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Untracked",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GitHub: read applied.json",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GitHub: open PRs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub: read applied.json": {
+      "main": [
+        [
+          {
+            "node": "Plan applied write",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan applied write": {
+      "main": [
+        [
+          {
+            "node": "Anything new?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything new?": {
+      "main": [
+        [
+          {
+            "node": "GitHub: write applied.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub: open PRs": {
+      "main": [
+        [
+          {
+            "node": "GitHub: read low_odds.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub: read low_odds.json": {
+      "main": [
+        [
+          {
+            "node": "GitHub: main ref",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub: main ref": {
+      "main": [
+        [
+          {
+            "node": "Plan low-odds PR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan low-odds PR": {
+      "main": [
+        [
+          {
+            "node": "Propose?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Propose?": {
+      "main": [
+        [
+          {
+            "node": "GitHub: create branch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub: create branch": {
+      "main": [
+        [
+          {
+            "node": "GitHub: write low_odds.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub: write low_odds.json": {
+      "main": [
+        [
+          {
+            "node": "GitHub: open the PR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "timezone": "America/New_York"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
