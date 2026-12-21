@@ -212,6 +212,7 @@ HARD_BLOCK_PATTERNS += [
 ]
 HARD_BLOCK_PATTERNS += [  # export control: only a U.S. person can hold the role (Relativity Space 2026-12-10)
     r"\binternational\s+traffic\s+in\s+arms\b",
+    r"\bexport[\s-]+control[^.]{0,120}?\bby\s+being\s+(?:an?\s+)?" + _US + r"\s*citizen",  # Amazon 2026-12-19
     r"\bmust\s+(?:\w+\s+){0,3}be\s+(?:an?\s+)?\W?" + _US + r"\s*persons?\b",
 ]
 HARD_BLOCK_RES = [re.compile(p, re.I) for p in HARD_BLOCK_PATTERNS]

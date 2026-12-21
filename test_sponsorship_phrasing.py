@@ -55,6 +55,7 @@ HARD_BLOCKED = [
     "The person hired must either be a \"U.S. person\" or eligible for an export license.",
     "Applicants must be a U.S. Person as defined by export regulations.",
     "No sponsorship available. Candidates on STEM OPT or CPT are not considered.",
+    "Can meet export control requirements by being a U.S. citizen or national, U.S. permanent resident (i.e., current Green Card holder), or lawfully admitted into the U.S. as a refugee or granted asylum",
 ]
 UNCLEAR = [
     "Sponsorship for this role is not guaranteed.",
