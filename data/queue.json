@@ -152435,7 +152435,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-21",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -152475,7 +152475,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-21",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -152518,7 +152518,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-21",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -152565,7 +152565,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-21",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -333480,7 +333480,7 @@
   ],
   "state": "new",
   "first_run": false,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-21",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -335666,7 +335666,7 @@
   "kw_hits": [],
   "state": "new",
   "first_run": false,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-21",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -709473,7 +709473,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-21",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -709512,7 +709512,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-21",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -1110594,16 +1110594,16 @@
   "location": "Rosemont, IL",
   "link": "https://wintrust.wd1.myworkdayjobs.com/Search/job/Rosemont-IL/Treasury-Mgmt-Specialist---Solutions_262333",
   "posted": "2026-12-17",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Search",
   "source": "job-scout",
   "first_seen": "2026-12-17",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 1,
+  "experience_evidence": "Skills/Background/Experience Minimum of 1-2 years experience Previous banking and Treasur",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [
@@ -1110622,8 +1110622,10 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22",
+  "posted_estimate": "2026-12-17",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Wintrust Financial Corporation:/job/Des-Plaines-IL/Portfolio-Manager-I--Business-Banking_262194",
@@ -1110634,17 +1110636,19 @@
   "posted": "2026-12-16",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Search",
   "source": "job-scout",
   "first_seen": "2026-12-17",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 2,
+  "experience_evidence": "nnual reviews as needed Qualifications: 2+ years of SBA experience; servicing and liquid",
+  "salary": "$73,000 - $95,000",
+  "salary_evidence": "estimated salary range for this role is $73,000 - $95,000, along with eligibility to earn an annu",
+  "kw_hits": [
+   "collateral"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-21",
@@ -1110658,8 +1110662,9 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Lemonade:0916a76a-b2ba-4d48-aa5e-e1c18336d69e",
@@ -1110965,18 +1110970,18 @@
   "posted": "2026-12-16",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Colliers-External-Career-Site",
   "source": "job-scout",
   "first_seen": "2026-12-17",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...United States on a full-time basis. The employer will not sponsor applicants for work visas. Applications will be a...",
+  "experience": 2,
+  "experience_evidence": "rly and concisely. What you\u2019ll brin g \u00b7 2-3 years of related work experience. CRE experie",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [],
-  "state": "new",
+  "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -1110989,8 +1110994,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "RTX:/job/US-FL-REMOTE/Associate-Director--Continuous-Improvement_01893218",
@@ -1111508,15 +1111513,15 @@
   "location": "",
   "link": "https://davita.wd1.myworkdayjobs.com/DKC_External/job/01502---Team-Galaxy-Group-Office/Division-Finance-Analyst--DFA-_R0490588",
   "posted": "2026-12-16",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "DKC_External",
   "career_link": "https://careers.davita.com/job/R0490588/Division-Finance-Analyst-DFA",
   "source": "job-scout",
   "first_seen": "2026-12-17",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
   "salary": "Unclear",
@@ -1111535,8 +1111540,10 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22",
+  "posted_estimate": "2026-12-16",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Valley National Bank:5001243008400",
@@ -1111620,17 +1111627,21 @@
   "posted": "2026-12-16",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "capitalgroupcareers",
   "source": "job-scout",
   "first_seen": "2026-12-17",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "salary": "$79,573 - $127,317",
+  "salary_evidence": "\u200e \u200e \u200e Orange County Base Salary Range: $79,573-$127,317 \u200e \u200e \u200e \u200e \u200e \u200e \u200e \u200e \u200e \u200e In addition to a hig",
+  "kw_hits": [
+   "capital",
+   "sql",
+   "operational risk"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-19",
@@ -1111644,8 +1111655,9 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Bristol Myers Squibb:/job/Princeton---NJ---US/Associate-Director--Strategic-Portfolio-Lead_R1609664",
@@ -1111680,8 +1111692,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Centene:/job/Remote-NC/Data-Analyst-IV_1679666",
@@ -1111717,8 +1111729,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Vistra:/job/Oak-Harbor-Ohio/Major-Projects---Cost-Analyst-at-Davis-Besse-Nuclear_40017151-1",
@@ -1111753,8 +1111765,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Vistra:/job/Shippingport-Pennsylvania/Major-Projects---Cost-Analyst-at-Beaver-Valley-Nuclear_40017150-3",
@@ -1111789,8 +1111801,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Deloitte:378876",
@@ -1112017,8 +1112029,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Guidehouse:/job/US---VA-McLean/Portfolio-Optimization-Analytics-Consultant_47570",
@@ -1112087,8 +1112099,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Duke Energy:/job/Charlotte-NC/Senior-Financial-Analyst---Natural-Gas-Business-Unit-FP-A_R42806",
@@ -1112099,18 +1112111,21 @@
   "posted": "2026-12-16",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Search",
   "source": "job-scout",
   "first_seen": "2026-12-17",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...nion Position No Visa Sponsored Position No. This is not a Visa Sponsored Position. This role requires the ability to wor...",
+  "experience": 3,
+  "experience_evidence": "mics or Other Related Degree) Must have 3+ years (6+ desired) of increasingly diverse or",
   "salary": "Unclear",
   "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "kw_hits": [
+   "capital",
+   "cfa"
+  ],
+  "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -1112123,8 +1112138,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "ERCOT:/job/Taylor-TX/Meter-Data-Analyst_R2584-1",
@@ -1112159,8 +1112174,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Grant Thornton US:116549",
@@ -1112233,8 +1112248,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "M&T Bank:/job/Baltimore-MD/RCC-Senior-Asset-Manager--Bridge-Balance-Sheet-Portfolio-_R92895",
@@ -1112271,8 +1112286,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Hospital for Special Surgery:/job/New-York-NY/Senior-Analyst-Corporate-Systems_JR2026-106968",
@@ -1112307,8 +1112322,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Integrity Marketing Group:/job/Dallas-TX/Senior-Manager--Internal-Audit_JR5184-1",
@@ -1112343,8 +1112358,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Marsh (also covers Mercer):/job/Boston---High-St/Marsh-People-and-Investments--Investment-Analyst--College-Program-2027_R_372875-1",
@@ -1112379,8 +1112394,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Home Depot:/job/PENNANT-PARK-ATLANTA---9141/ANALYST-TRADE-CREDIT-SERVICES_Req201452",
@@ -1112415,8 +1112430,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Leidos:/job/3572-Macon-GA-Home-Office/Satellite-Analyst_R-00199326",
@@ -1112451,8 +1112466,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Leidos:/job/Reston-VA/Growth-Operations-Analyst_R-00199234",
@@ -1112487,8 +1112502,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Leidos:/job/6314-RemoteTeleworker-US/Supply-Chain-Risk-Management-Specialist_R-00199381",
@@ -1112523,8 +1112538,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Leidos:/job/Shiloh-IL/Data-Analytics---Visualization-Engineer_R-00199288",
@@ -1112559,8 +1112574,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Leidos:/job/Reston-VA/Financial-Reporting-Senior-Accountant_R-00199341",
@@ -1112595,8 +1112610,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "SS&C Technologies:/job/Kansas-City-MO/Senior-Associate--Client-Relations-Specialist_R48348",
@@ -1112703,8 +1112718,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "JLL:/job/Chicago-IL/Financial-Analyst_REQ555275",
@@ -1112739,8 +1112754,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "JLL:/job/Westmont-IL/Senior-Associate-Accountant-II_REQ554996",
@@ -1112775,8 +1112790,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "JLL:/job/Raleigh-NC/Director--Value-and-Risk-Advisory_REQ548072",
@@ -1112811,8 +1112826,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "JLL:/job/San-Francisco-CA/Events-Analyst_REQ552099",
@@ -1112848,29 +1112863,32 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "DuPont:/job/Wimington-Delaware/Data-Analyst_251083W",
   "company": "DuPont",
   "role": "Data Analyst",
-  "location": "5 Locations (Wimington Delaware)",
+  "location": "Wimington, Delaware; Maryland, United States; New Jersey, United States; Pennsylvania, United States; Delaware, United States",
   "link": "https://dupont.wd5.myworkdayjobs.com/Jobs/job/Wimington-Delaware/Data-Analyst_251083W",
   "posted": "2026-12-16",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Jobs",
   "source": "job-scout",
   "first_seen": "2026-12-17",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "gineering, Finance, or a related field. 3+ years of experience in data analytics, busine",
   "salary": "Unclear",
   "salary_evidence": "",
-  "kw_hits": [],
+  "kw_hits": [
+   "python",
+   "sql"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-21",
@@ -1112884,8 +1112902,9 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "RBC:/job/New-York-New-York-United-States-of-America/Associate-Director--Capital-Markets-US-Financial-Performance-Management_R-0000195358-1",
@@ -1113232,20 +1113251,20 @@
   "location": "USA NY New York City 66 Hudson Blvd E",
   "link": "https://bakertilly.wd5.myworkdayjobs.com/BTCareers/job/USA-NY-New-York-City-66-Hudson-Blvd-E/Transfer-Pricing-Manager_JR109431",
   "posted": "2026-12-17",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "BTCareers",
   "source": "job-scout",
   "first_seen": "2026-12-17",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...ting and billing Eligibility to work in the U.S., without sponsorship, highly preferred The pay rate range for this pos...",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "salary": "$144,900 - $201,500",
+  "salary_evidence": "ees. In New York the pay rate range is: $144,900 to $201,500",
   "kw_hits": [],
-  "state": "new",
+  "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -1113258,8 +1113277,9 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22",
+  "posted_estimate": "2026-12-17"
  },
  {
   "id": "Commonwealth of Pennsylvania:5578966",
@@ -1113625,22 +1113645,27 @@
   "id": "Brookfield:/job/Los-Angeles---333-S-Grand-Ave-Suite-2800/Associate--Investor-Relations--Private-Credit_2026-639",
   "company": "Brookfield",
   "role": "Associate, Investor Relations, Private Credit",
-  "location": "2 Locations (Los Angeles   333 S Grand Ave Suite 2800)",
+  "location": "Los Angeles - 333 S Grand Ave, Suite 2800; New York - 1290 Avenue of the Americas",
   "link": "https://brookfield.wd5.myworkdayjobs.com/brookfield/job/Los-Angeles---333-S-Grand-Ave-Suite-2800/Associate--Investor-Relations--Private-Credit_2026-639",
   "posted": "2026-12-17",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "brookfield",
   "source": "job-scout",
   "first_seen": "2026-12-17",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 2,
+  "experience_evidence": "e, client-facing matters Qualifications 2-4 years of relevant experience in a client-faci",
+  "salary": "$125,000 - $155,000",
+  "salary_evidence": "redentials is a plus. Base Salary Range $125,000 - $155,000 In addition to a competitive base salary",
+  "kw_hits": [
+   "capital",
+   "rates",
+   "cfa",
+   "equity"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-19",
@@ -1113654,8 +1113679,9 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "World Bank Group:39829",
@@ -1113700,14 +1113726,14 @@
   "location": "PSA-Serbilis (East Ave)",
   "link": "https://unisys.wd5.myworkdayjobs.com/External/job/PSA-Serbilis-East-Ave/Civil-Registry-Associate_REQ577456",
   "posted": "2026-12-17",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "External",
   "source": "job-scout",
   "first_seen": "2026-12-17",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
   "salary": "Unclear",
@@ -1113726,8 +1113752,10 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22",
+  "posted_estimate": "2026-12-17",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "DoorDash:8497577",
@@ -1113837,8 +1113865,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Expeditors International of Washington:744000167668479",
@@ -1114053,8 +1114081,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Vanguard:/job/Charlotte-NC/Data-Analyst--Specialist_184522-1",
@@ -1114126,8 +1114154,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Vanguard:/job/Charlotte-NC/Data-Analyst--Specialist_183649",
@@ -1114162,8 +1114190,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Visa:/job/US---Foster-City-CA/Pricing-Analyst--Global-Interchange-Governance-and-Deal-Strategy_REF091495W-1",
@@ -1114198,8 +1114226,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "UMB Financial:/job/Kansas-City-MO/Transaction-Manager---Energy-Hedging_R-9922",
@@ -1114234,8 +1114262,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Regeneron:/job/TARRYTOWN/Automation-Associate_R53439-1",
@@ -1114309,8 +1114337,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Centene:/job/Remote-MO/Finance-Analyst-III_1680105",
