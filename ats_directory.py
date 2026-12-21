@@ -100,6 +100,24 @@ GUESS_ATS = {
     "adp_rm_careers": lambda s: {"ats": "adp_rm", "domain": s.replace("-", "") + "careers"},
     "adp_rm_externalcareers": lambda s: {"ats": "adp_rm", "domain": s.replace("-", "") + "externalcareers"},
 }
+# Big name-based systems discover_boards.py already tried with each firm's name. --domains tries them (and GUESS_ATS)
+# with the stem of the firm's own website instead (klimllc.com -> klimllc), which often differs from its name.
+DOMAIN_ATS = {
+    "greenhouse": lambda s: {"ats": "greenhouse", "slug": s.replace("-", "")},
+    "lever": lambda s: {"ats": "lever", "slug": s},
+    "ashby": lambda s: {"ats": "ashby", "slug": s},
+    "workable": lambda s: {"ats": "workable", "slug": s},
+    "bamboohr": lambda s: {"ats": "bamboohr", "slug": s},
+    "breezy": lambda s: {"ats": "breezy", "slug": s},
+}
+LINKS_FILE = HERE / "data" / "not_covered_links.json"
+SHARED_HOSTS = ("linkedin.", "facebook.", "google.", "wixsite.", "squarespace.", "wordpress.", "addepar.", "getro.",
+                "vimeo.", "flickr.", "github.", "medium.", "sec.gov", "notion.",
+                # job systems: a careers link on one of these names the vendor, not the firm
+                "atsondemand", "icims", "myworkdayjobs", "ultipro", "ukg.", "paylocity", "adp.com", "dayforce", "greenhouse",
+                "lever.co", "ashbyhq", "applytojob", "jobvite", "taleo", "oraclecloud", "successfactors", "csod.", "bamboohr",
+                "breezy", "workable", "jobboardview", "hirebridge", "paycom", "paycor", "recruitee", "teamtailor", "isolved",
+                "applicantpro", "governmentjobs", "usajobs", "careerplug", "hireology", "smartrecruiters", "avature", "phenom")
 # --- end config ---
 
 
@@ -358,6 +376,32 @@ def guess_slugs(name):
     return [x for x in dict.fromkeys(out) if len(x.replace("-", "")) >= MIN_GUESS_SLUG]
 
 
+def domain_slug(url):
+    """The stem of a firm's own website (https://www.klimllc.com/ -> klimllc), or '' for shared or short hosts."""
+    host = urllib.parse.urlsplit(url).netloc.lower().split(":")[0].removeprefix("www.")
+    if not host or any(h in host for h in SHARED_HOSTS):
+        return ""
+    stem = host.split(".")[0] if host.count(".") <= 1 else host.split(".")[-2]
+    return stem if len(stem.replace("-", "")) >= MIN_GUESS_SLUG else ""
+
+
+def domain_guesses(employers, links, covered):
+    """{employer: [candidate]} from each employer's website stem, skipping stems its name already gives."""
+    found = {}
+    for e in employers:
+        stem = domain_slug((links.get(e) or {}).get("url", ""))
+        if not stem or stem in guess_slugs(e):
+            continue
+        cands = []
+        for ats, build in {**DOMAIN_ATS, **GUESS_ATS}.items():
+            f = build(stem)
+            if json.dumps(f, sort_keys=True).lower() not in covered:
+                cands.append({"check": "guess", "ats": ats, "fields": f, "directory_name": "", "source": "domain", "url": ""})
+        if cands:
+            found[e] = cands
+    return found
+
+
 def cmd_guess(a):
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     covered = covered_signatures(cfg)
@@ -375,6 +419,10 @@ def cmd_guess(a):
         if cands:
             found[e] = cands
             n += len(cands)
+    if a.domains:
+        links = json.loads(LINKS_FILE.read_text(encoding="utf-8")).get("links", {})
+        found = domain_guesses(employers, links, covered)
+        n = sum(len(v) for v in found.values())
     Path(a.out).write_text(json.dumps(found, indent=0, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"employers {len(employers)}, guesses {n} on {len(a.systems or GUESS_ATS)} systems")
     return 0
@@ -401,6 +449,9 @@ BOARD_PAGE = {
     "personio": "https://{slug}.jobs.personio.de/", "gem": "https://jobs.gem.com/{slug}",
     "careerpuck": "https://app.careerpuck.com/job-board/{slug}", "jobvite": "https://jobs.jobvite.com/{company}/jobs",
     "clearcompany": "https://apply.clearcompany.com/{site}",
+    "greenhouse": "https://job-boards.greenhouse.io/{slug}", "lever": "https://jobs.lever.co/{slug}",
+    "ashby": "https://jobs.ashbyhq.com/{slug}", "workable": "https://apply.workable.com/{slug}/",
+    "bamboohr": "https://{slug}.bamboohr.com/careers", "breezy": "https://{slug}.breezy.hr/",
 }
 
 
@@ -609,6 +660,7 @@ def main(argv=None):
     p.add_argument("--guess", action="store_true", help="guessed boards: short request timeouts")
     g = sub.add_parser("guess", help="write a guessed board per Not covered employer and name-based system")
     g.add_argument("--out", default=str(GUESS_FILE))
+    g.add_argument("--domains", action="store_true", help="guess from each firm's website stem instead of its name")
     g.add_argument("--systems", type=lambda v: [x for x in v.split(",") if x], help="only these GUESS_ATS systems, comma separated")
     r = sub.add_parser("report")
     r.add_argument("logs", nargs="+")
