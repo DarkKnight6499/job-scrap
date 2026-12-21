@@ -614839,7 +614839,7 @@
   "role": "Lead Business Analyst",
   "location": "New York, New York",
   "link": "https://progyny.wd5.myworkdayjobs.com/progyny/job/New-York-New-York/Lead-Business-Analyst_JR101176",
-  "posted": "2026-12-03",
+  "posted": "2026-12-14",
   "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
@@ -614864,16 +614864,17 @@
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
-  "repost_count": 0,
+  "repost_count": 1,
   "repost_of": null,
-  "reposted_on": null,
+  "reposted_on": "2026-12-14",
   "lineage_root": "Progyny:/job/New-York-New-York/Lead-Business-Analyst_JR101176",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 4,
   "enrich_next": "2026-12-13",
-  "posted_estimate": "2026-12-03"
+  "posted_estimate": "2026-12-03",
+  "posted_before_refresh": "2026-12-03"
  },
  {
   "id": "Progyny:/job/New-York-New-York/Operations---Enablement-Associate_JR101159",
@@ -917741,23 +917742,23 @@
   "id": "Health Care Service Corporation:/job/TX---Richardson/Portfolio-Mgmt-Consultant_R0056349",
   "company": "Health Care Service Corporation",
   "role": "Portfolio Mgmt Consultant",
-  "location": "2 Locations (TX   Richardson)",
+  "location": "TX - Richardson; IL - Chicago",
   "link": "https://hcsc.wd1.myworkdayjobs.com/HCSC_External/job/TX---Richardson/Portfolio-Mgmt-Consultant_R0056349",
   "posted": "2026-12-14",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "HCSC_External",
   "source": "job-scout",
   "first_seen": "2026-12-13",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...ex role: 3 days in office; 2 days work from home. Sponsorship is not available. #LI-PD1 #LI-Hybrid INGC Are you being referred t...",
+  "experience": 6,
+  "experience_evidence": "t roles; OR Technical certification and 6 years business or other relevant work experie",
+  "salary": "$84,400 - $152,300",
+  "salary_evidence": "nce with applicable law. Base Pay Range $84,400.00 - $152,300.00 Exact compensation may vary based on ski",
   "kw_hits": [],
-  "state": "new",
+  "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -917783,17 +917784,20 @@
   "posted": "2026-10-27",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "HCSC_External",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 8,
+  "experience_evidence": "b Qualifications: Bachelor's degree and 8 years of experience in health care services,",
+  "salary": "$102,000 - $184,300",
+  "salary_evidence": "nce with applicable law. Base Pay Range $102,000.00 - $184,300.00 Exact compensation may vary based on ski",
+  "kw_hits": [
+   "python",
+   "sql"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-21",
@@ -917809,7 +917813,8 @@
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-13",
   "enrich_attempts": 4,
-  "enrich_next": "2026-12-17"
+  "enrich_next": "2026-12-17",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Health Care Service Corporation:/job/Work-From-Home-HB/Claims-Correction-Analyst---LHB_R0055470-2",
@@ -917818,16 +917823,16 @@
   "location": "Work From Home (HB)",
   "link": "https://hcsc.wd1.myworkdayjobs.com/HCSC_External/job/Work-From-Home-HB/Claims-Correction-Analyst---LHB_R0055470-2",
   "posted": "2026-12-08",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "HCSC_External",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "ealth claims processing system. Minimum 3 \u2013 5 years claims processing experience. Ability t",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [],
@@ -917846,28 +917851,32 @@
   "ghost_evidence": "",
   "origin": "recall",
   "enrich_attempts": 4,
-  "enrich_next": "2026-12-17"
+  "enrich_next": "2026-12-17",
+  "posted_estimate": "2026-12-08",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Health Care Service Corporation:/job/IL---Chicago/Internal-Ops-Budgets-Fin-Analyst-III_R0055549",
   "company": "Health Care Service Corporation",
   "role": "Internal Operations Budgets/Financial Analyst",
-  "location": "2 Locations (IL   Chicago)",
+  "location": "IL - Chicago; TX - Richardson",
   "link": "https://hcsc.wd1.myworkdayjobs.com/HCSC_External/job/IL---Chicago/Internal-Ops-Budgets-Fin-Analyst-III_R0055549",
   "posted": "2026-11-23",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "HCSC_External",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 4,
+  "experience_evidence": "ing, Business, Economics or Finance and 4 years business experience in corporate financ",
+  "salary": "$63,300 - $114,300",
+  "salary_evidence": "nce with applicable law. Base Pay Range $63,300.00 - $114,300.00 Exact compensation may vary based on ski",
+  "kw_hits": [
+   "sql"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-21",
@@ -917883,7 +917892,9 @@
   "ghost_evidence": "",
   "origin": "recall",
   "enrich_attempts": 4,
-  "enrich_next": "2026-12-17"
+  "enrich_next": "2026-12-17",
+  "posted_estimate": "2026-11-23",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Health Care Service Corporation:/job/IL---Chicago/Internal-Audit-Consultant_R0051640-2",
@@ -917892,20 +917903,20 @@
   "location": "IL - Chicago",
   "link": "https://hcsc.wd1.myworkdayjobs.com/HCSC_External/job/IL---Chicago/Internal-Audit-Consultant_R0051640-2",
   "posted": "2026-11-16",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "HCSC_External",
   "source": "job-scout",
   "first_seen": "2026-12-13",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...ith an in-office requirement of 3 days a week and NO VISA sponsorship is available for this role. #LI-LK1 #LI-Hybrid Ar...",
+  "experience": 5,
+  "experience_evidence": "ce or related business or health degree 5 years auditing experience OR 4 years Internal",
+  "salary": "$76,600 - $138,500",
+  "salary_evidence": "nce with applicable law. Base Pay Range $76,600.00 - $138,500.00 Exact compensation may vary based on ski",
   "kw_hits": [],
-  "state": "new",
+  "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -917920,7 +917931,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "enrich_attempts": 4,
-  "enrich_next": "2026-12-17"
+  "enrich_next": "2026-12-17",
+  "posted_estimate": "2026-11-16"
  },
  {
   "id": "Health Care Service Corporation:/job/IL---Chicago/Early-Careers---Governance--Risk---Compliance--GRC--Intern_R0059509",
@@ -917931,18 +917943,18 @@
   "posted": "2026-10-20",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "HCSC_External",
   "source": "job-scout",
   "first_seen": "2026-12-13",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...icted authorization to work in the United States; sponsorship is not available for this role. What Does the Internship Program E...",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [],
-  "state": "new",
+  "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -931163,7 +931175,7 @@
   "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2026-12-21",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -933412,22 +933424,26 @@
   "id": "CRC Group:/job/Remote---Texas/Catastrophe-Modeling-Analyst_R0000003535",
   "company": "CRC Group",
   "role": "Catastrophe Modeling Analyst",
-  "location": "2 Locations (Remote   Texas)",
+  "location": "Remote - Texas; Remote - Georgia",
   "link": "https://tihinsurance.wd1.myworkdayjobs.com/CRC_Careers/job/Remote---Texas/Catastrophe-Modeling-Analyst_R0000003535",
-  "posted": "2026-12-07",
-  "posted_source": "approx",
+  "posted": "2026-12-17",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "CRC_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
   "salary": "Unclear",
   "salary_evidence": "",
-  "kw_hits": [],
+  "kw_hits": [
+   "python",
+   "sql",
+   "quantitative"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-21",
@@ -933442,7 +933458,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 4,
-  "enrich_next": "2026-12-17"
+  "enrich_next": "2026-12-17",
+  "posted_estimate": "2026-12-07",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "CRC Group:/job/Raleigh-NC/Financial-Reporting-Manager_R0000003478-1",
@@ -933451,19 +933469,21 @@
   "location": "Raleigh, NC",
   "link": "https://tihinsurance.wd1.myworkdayjobs.com/CRC_Careers/job/Raleigh-NC/Financial-Reporting-Manager_R0000003478-1",
   "posted": "2026-11-23",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "CRC_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-13",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 4,
+  "experience_evidence": "Finance, or related field. \u2022 Minimum of 4\u20136 years of experience in financial reporting or",
   "salary": "Unclear",
   "salary_evidence": "",
-  "kw_hits": [],
+  "kw_hits": [
+   "cfa"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-21",
@@ -933478,7 +933498,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 4,
-  "enrich_next": "2026-12-17"
+  "enrich_next": "2026-12-17",
+  "posted_estimate": "2026-11-23",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "CRC Group:/job/Charlotte-NC---600-S-Tryon-St/Finance-Business-Partner--Property-and-Select_R0000003291",
@@ -1072316,7 +1072338,7 @@
   "role": "Sr. Deal Structurer",
   "location": "California - San Diego - Trading Office; Texas - Houston - One Thousand Main",
   "link": "https://shell.wd3.myworkdayjobs.com/ShellCareers/job/California---San-Diego---Trading-Office/Sr-Deal-Structurer_R214052",
-  "posted": "2026-12-04",
+  "posted": "2026-12-18",
   "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
@@ -1072341,9 +1072363,9 @@
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
-  "repost_count": 0,
+  "repost_count": 1,
   "repost_of": null,
-  "reposted_on": null,
+  "reposted_on": "2026-12-18",
   "lineage_root": "Shell:/job/California---San-Diego---Trading-Office/Sr-Deal-Structurer_R214052",
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
@@ -1072351,7 +1072373,8 @@
   "origin": "recall",
   "enrich_attempts": 1,
   "enrich_next": "2026-12-16",
-  "posted_estimate": "2026-12-04"
+  "posted_estimate": "2026-12-04",
+  "posted_before_refresh": "2026-12-04"
  },
  {
   "id": "Janney Montgomery Scott:8922",
@@ -1092017,15 +1092040,15 @@
   "role": "Analyst I",
   "location": "Jefferson City, Missouri",
   "link": "https://scholastic.wd5.myworkdayjobs.com/External/job/Jefferson-City-Missouri/Analyst-I_R15971",
-  "posted": "2026-12-16",
-  "posted_source": "approx",
+  "posted": "2026-12-17",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "External",
   "source": "job-scout",
   "first_seen": "2026-12-16",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
   "salary": "Unclear",
@@ -1092045,7 +1092068,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_next": "2026-12-17",
+  "posted_estimate": "2026-12-16",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "MidFirst Bank:e143aa1d-b647-4c54-bf50-519069b1949e",
@@ -1096181,21 +1096206,21 @@
   "id": "Health Care Service Corporation:/job/TX---Richardson/Mgr-Analytics-Consulting_R0056817-1",
   "company": "Health Care Service Corporation",
   "role": "Mgr Analytics Consulting",
-  "location": "2 Locations (TX   Richardson)",
+  "location": "TX - Richardson; IL - Chicago",
   "link": "https://hcsc.wd1.myworkdayjobs.com/HCSC_External/job/TX---Richardson/Mgr-Analytics-Consulting_R0056817-1",
   "posted": "2026-12-16",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "HCSC_External",
   "source": "job-scout",
   "first_seen": "2026-12-16",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 5,
+  "experience_evidence": "nting or Finance OR 4 years experience. 5 years experience interfacing with external cl",
+  "salary": "$112,200 - $202,600",
+  "salary_evidence": "nce with applicable law. Base Pay Range $112,200.00 - $202,600.00 Exact compensation may vary based on ski",
   "kw_hits": [],
   "state": "new",
   "first_run": false,
@@ -1096211,7 +1096236,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_next": "2026-12-17",
+  "posted_estimate": "2026-12-16",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Wabtec:3743990017486406",
@@ -1099371,16 +1099398,16 @@
   "location": "Kalamazoo - Downtown Portage Street",
   "link": "https://zoetis.wd5.myworkdayjobs.com/zoetis/job/Kalamazoo---Downtown-Portage-Street/Associate-Director-GPRA_JR00022367-1",
   "posted": "2026-12-16",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "zoetis",
   "source": "job-scout",
   "first_seen": "2026-12-16",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 9,
+  "experience_evidence": "scipline, along with an advanced degree Minimum 9 years of experience regulatory experience, wi",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [],
@@ -1099398,7 +1099425,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_next": "2026-12-17",
+  "posted_estimate": "2026-12-16",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "New York University:19065",
@@ -1099479,20 +1099508,20 @@
   "location": "IL - Chicago",
   "link": "https://hcsc.wd1.myworkdayjobs.com/HCSC_External/job/IL---Chicago/Internal-Audit-Consultant_R0055436",
   "posted": "2026-12-16",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "HCSC_External",
   "source": "job-scout",
   "first_seen": "2026-12-16",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...ybrid) role: 3 days in the office; 2 days remote. Sponsorship is not available. #LI-LO1 #LI-Hybrid Are you being referred to one...",
+  "experience": 5,
+  "experience_evidence": "ce or related business or health degree 5 years auditing experience OR 4 years Internal",
+  "salary": "$76,600 - $138,500",
+  "salary_evidence": "nce with applicable law. Base Pay Range $76,600.00 - $138,500.00 Exact compensation may vary based on ski",
   "kw_hits": [],
-  "state": "new",
+  "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2026-12-21",
   "miss_count": 0,
@@ -1099507,7 +1099536,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_next": "2026-12-17",
+  "posted_estimate": "2026-12-16"
  },
  {
   "id": "UWM Holdings:17038",
@@ -1107727,16 +1107757,16 @@
   "location": "New York, New York",
   "link": "https://scholastic.wd5.myworkdayjobs.com/External/job/New-York-New-York/Senior-Financial-Analyst_R15970",
   "posted": "2026-12-16",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "External",
   "source": "job-scout",
   "first_seen": "2026-12-16",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 1,
+  "experience_evidence": "onomics, or related field. Experience : 1\u20134 years of experience in financial analysis, FP",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [],
@@ -1107754,7 +1107784,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-17"
+  "enrich_next": "2026-12-17",
+  "posted_estimate": "2026-12-16",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Hofstra University:7938",
@@ -1124334,22 +1124366,24 @@
   "id": "Deluxe:/job/Minneapolis-MN-USA/Business-Req-Analyst-III_260800WD",
   "company": "Deluxe",
   "role": "Business Req. Analyst III",
-  "location": "3 Locations (Minneapolis MN USA)",
+  "location": "Minneapolis, MN, USA; Remote, , USA; Atlanta-GA-USA-5565 Glenridge Connector NE",
   "link": "https://deluxe.wd5.myworkdayjobs.com/usa_can/job/Minneapolis-MN-USA/Business-Req-Analyst-III_260800WD",
   "posted": "2026-12-17",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "usa_can",
   "source": "job-scout",
   "first_seen": "2026-12-17",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 10,
+  "experience_evidence": "k. 42% of our employees have stayed for 10+ years, citing our people, benefits, work-life",
+  "salary": "$85,000 - $95,000",
+  "salary_evidence": "compensation range for this position is $85,000.00 - $95,000.00 annually. This position will be eligible",
+  "kw_hits": [
+   "equity"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-21",
@@ -1124364,7 +1124398,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_next": "2026-12-18",
+  "posted_estimate": "2026-12-17",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Prog Leasing:/job/Atlanta-GA/Senior-Treasury-Analyst---Hybrid_JR102160",
@@ -1124373,20 +1124409,25 @@
   "location": "Atlanta, GA",
   "link": "https://progleasing.wd5.myworkdayjobs.com/progleasingcareers/job/Atlanta-GA/Senior-Treasury-Analyst---Hybrid_JR102160",
   "posted": "2026-12-17",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "progleasingcareers",
   "source": "job-scout",
   "first_seen": "2026-12-17",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 5,
+  "experience_evidence": "Mathematics, or related field preferred 5+ years of experience in Treasury, Finance, or",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [
-   "treasury"
+   "treasury",
+   "capital",
+   "cfa",
+   "capital markets",
+   "structured finance",
+   "collateral"
   ],
   "state": "new",
   "first_run": false,
@@ -1124402,7 +1124443,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_next": "2026-12-18",
+  "posted_estimate": "2026-12-17",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Montclair State University:/job/Montclair-NJ/Data-Analyst_R1005208",
@@ -1124411,19 +1124454,22 @@
   "location": "Montclair, NJ",
   "link": "https://montclair.wd1.myworkdayjobs.com/JobOpportunities/job/Montclair-NJ/Data-Analyst_R1005208",
   "posted": "2026-12-17",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "JobOpportunities",
   "source": "job-scout",
   "first_seen": "2026-12-17",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "cial science or a related field Minimum three years of professional experience performing q",
+  "salary": "$76,486 - $91,777",
+  "salary_evidence": "application instructions. Salary Range $76,486.40-$91,777.27 Annual The position may also be eligible",
+  "kw_hits": [
+   "quantitative",
+   "equity"
+  ],
   "state": "dismissed",
   "first_run": false,
   "last_seen_live": "2026-12-21",
@@ -1124438,7 +1124484,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_next": "2026-12-18",
+  "posted_estimate": "2026-12-17"
  },
  {
   "id": "Daimler Truck North America:/job/Charlotte-NC-US/Treasury-Financial-Specialist_DT-20190-2",
@@ -1131863,21 +1131910,21 @@
   "id": "Ryan Specialty:/job/Houston---Texas---State-Highway/Underwriting-Operations-Manager_JR26-5651",
   "company": "Ryan Specialty",
   "role": "Underwriting Operations Manager",
-  "location": "3 Locations (Houston   Texas   State Highway)",
+  "location": "Houston - Texas - State Highway; New York - New York - 1185 Ave of Americas; Remote - New Jersey",
   "link": "https://ryansg.wd5.myworkdayjobs.com/Ryan_Specialty_Career_Site/job/Houston---Texas---State-Highway/Underwriting-Operations-Manager_JR26-5651",
   "posted": "2026-12-17",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Ryan_Specialty_Career_Site",
   "source": "job-scout",
   "first_seen": "2026-12-17",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 5,
+  "experience_evidence": "nt professional experience. \u00b7 Typically 5+ years of experience in underwriting support,",
+  "salary": "$112,000 - $140,000",
+  "salary_evidence": "arget salary range for this position is $112,000.00 - $140,000.00 annually. The wage range for this role c",
   "kw_hits": [],
   "state": "new",
   "first_run": false,
@@ -1131893,7 +1131940,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-18"
+  "enrich_next": "2026-12-18",
+  "posted_estimate": "2026-12-17",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "OneMain Financial:104732524368",
@@ -1145379,7 +1145428,7 @@
   "link": "https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Arlington-VA/Combined-Joint-All-Domain-Command-and-Control-Policy-and-Requirements-Analyst_R0255641",
   "posted": "2026-12-18",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "BAH_Jobs",
   "source": "job-scout",
@@ -1148078,8 +1148127,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "OneAZ Credit Union:4559820009",
@@ -1148372,8 +1148421,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "NJM Insurance Group:/job/NJM---Trenton/Fixed-Income-Investment-Analyst_R2008487",
@@ -1148410,8 +1148459,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "NJM Insurance Group:/job/NJM---Trenton/First-Notice-of-Loss-Associate_R2008290",
@@ -1148484,8 +1148533,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "NJM Insurance Group:/job/NJM---Trenton/Senior-Capital-Projects-Manager--Facilities-_R2008460",
@@ -1148522,8 +1148571,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "NJM Insurance Group:/job/NJM---Trenton/First-Notice-of-Loss-Associate---Hourly_R2008414-1",
@@ -1148559,8 +1148608,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "recruiter:selby-623477",
@@ -1149156,7 +1149205,7 @@
   "link": "https://citi.wd5.myworkdayjobs.com/2/job/Irving-Texas-United-States/IT-Business-Analyst--Fraud-Risk-Technology_261004887",
   "posted": "2026-10-23",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "2",
   "career_link": "https://jobs.citi.com/job/irving/it-business-analyst-fraud-risk-technology/287/102348293712",
@@ -1149263,8 +1149312,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Wells Fargo:/job/CHARLOTTE-NC/Vice-President---Lead-Securities-Python-Quantitative-Developer--_R-585626",
@@ -1149303,8 +1149352,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "RBC:/job/Portland-Maine-United-States-of-America/Office-Associate_R-0000195583",
@@ -1149417,8 +1149466,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "MUFG:/job/Jersey-City-NJ/Senior-Business-Analyst---Transaction-Banking-Technology_10080243-WD-1",
@@ -1149457,8 +1149506,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "State Street:/job/Boston-Massachusetts/Portfolio-Finance---Execution-Business-Officer--Vice-President_R-798794",
@@ -1149617,8 +1149666,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Morgan Stanley:/job/New-York-New-York-United-States-of-America/MSIM---Asset-Backed-Finance---Investment-Analyst-Associate_PT-JR047963",
@@ -1149653,8 +1149702,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Morgan Stanley:/job/Tempe-Arizona-United-States-of-America/Institutional-Client-Specialist--Associate-AVP---Arizona_JR047878",
@@ -1149690,8 +1149739,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "American Express:26016025",
@@ -1149761,8 +1149810,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Artisan Partners:8352897",
@@ -1149836,8 +1149885,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Huntington Bancshares:/job/Huntsville-AL/CRB-Treasury-Mgmt-Advisor-II---Huntsville--AL_R0076481-1",
@@ -1149910,8 +1149959,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Fifth Third Bank:/job/Cincinnati-OH/Digital-Product-Owner-Associate_R76087",
@@ -1149946,8 +1149995,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "NBCUniversal:744000156881019",
@@ -1150243,8 +1150292,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Deutsche Bank:/job/New-York-1-Columbus-Circle/Foreign-Exchange-Prime-Brokerage---Product-Specialist---Vice-President_R0439352",
@@ -1150281,8 +1150330,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Booz Allen Hamilton:/job/Atlanta-GA/Accessibility-and-Human-Centered-Design-Analyst_R0255646",
@@ -1150317,8 +1150366,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Booz Allen Hamilton:/job/Wharton-NJ/Operational-Analyst_R0250684",
@@ -1150354,8 +1150403,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Parsons:/job/US---MD-Field-Location/Forensics-Examiner--Several-Levels-_R188782",
@@ -1150392,8 +1150441,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Parsons:/job/US---MO-Saint-Louis/Polygraph-Examiner_R186840",
@@ -1150430,8 +1150479,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "PwC:/job/NY-New-York/Technical-Product-Manager---Senior-Associate---Commercial-Technology---Innovation_779763WD",
@@ -1150698,8 +1150747,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "GE Vernova:/job/Remote/Contract-Performance-Manager_R5049733-1",
@@ -1150892,8 +1150941,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Williams Companies:/job/OK-Tulsa---Headquarters/Credit-Analyst-I--II--III_R113236",
@@ -1150928,8 +1150977,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "MGM Resorts:/job/Property---Bellagio/Male-Shoe-Shine-Associate---Bellagio_280818",
@@ -1150966,8 +1151015,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Motorola Solutions:/job/Arizona-Remote-Work/Associate-Customer-Support-Manager---Arizona-or-Colorado_R68029-1",
@@ -1151004,8 +1151053,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Raiffeisen Bank International:/job/Corp---Popeyes-Miami-Corporate-Office/Sr-Analyst--Operations-Coach--Popeyes-Louisiana-Kitchen--US_R4211",
@@ -1151149,8 +1151198,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Goldman Sachs:188397_GS_EARLY_CAREER",
@@ -1151221,8 +1151270,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "TD Bank:/job/Boston-Massachusetts/Senior-Manager--Wealth-Product-and-Pricing-Analytics---Boston--MA_R_1528330",
@@ -1151257,8 +1151306,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "TD Bank:/job/Boston-Massachusetts/Senior-Manager--Wealth-Client-and-Segmentation-Analytics---Boston--MA_R_1528322",
@@ -1151293,8 +1151342,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "TD Bank:/job/Mount-Laurel-New-Jersey/Credit-Card-Analytics-Specialist--CREDIT-CARD-Expert-_R_1524841-1",
@@ -1151329,8 +1151378,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "TD Bank:/job/Remote-Jacksonville-FL/Crime-Prevention-Specialist--US----Risk-Assessment_R_1526964-1",
@@ -1151365,8 +1151414,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "TD Bank:/job/Fredericton-New-Brunswick/Manager--Cash-Management-I_R_1526582",
@@ -1151402,8 +1151451,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Oppenheimer:02b4490c-e858-93e3-48f4-b04705faa028",
@@ -1151880,16 +1151929,16 @@
   "location": "",
   "link": "https://situsamc.wd1.myworkdayjobs.com/SitusAMC/job/Referrals---CRE-SAM-Platforms---DO-NOT-POST_JR03405",
   "posted": "2026-12-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "SitusAMC",
   "source": "job-scout",
   "first_seen": "2026-12-18",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 0,
+  "experience_evidence": "our team! Analyst - FOR REFERRALS ONLY Entry level professional with 0-2 years of industry",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [],
@@ -1151906,8 +1151955,10 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22",
+  "posted_estimate": "2026-12-18",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "SitusAMC:/job/Remote/AVP--AI-Risk-and-Governance_JR03419",
@@ -1151942,8 +1151993,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Grant Thornton US:115988",
@@ -1152378,8 +1152429,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Scientech Research:40bfdae5-2f60-4760-974e-eb469618cf8a",
@@ -1152539,19 +1152590,23 @@
   "location": "Scottsdale",
   "link": "https://earlywarning.wd5.myworkdayjobs.com/earlywarningcareers/job/Scottsdale/Sr-Lead-Strategy---Transformation---Risk_REQ20261207",
   "posted": "2026-12-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "earlywarningcareers",
   "source": "job-scout",
   "first_seen": "2026-12-18",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 12,
+  "experience_evidence": "d. Minimum Qualifications Typically has 12 years of experience or demonstrated portfolio",
+  "salary": "$129,000 - $161,000",
+  "salary_evidence": "ion in: Phoenix, AZ in USD per year is: $129,000 - $161,000. Additionally, candidates are eligible",
+  "kw_hits": [
+   "rates",
+   "quantitative",
+   "equity"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-21",
@@ -1152566,7 +1152621,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_next": "2026-12-19",
+  "posted_estimate": "2026-12-18",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "First American Financial (Careers):/job/USA-Ohio-Remote/Commercial-Title-Examiner--Remote---Ohio-_R059657-1",
@@ -1153083,8 +1153140,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Regal Rexnord:/job/Randolph-Wisconsin-United-States/Material-Associate---Shipping_R26_06842-1",
@@ -1153119,8 +1153176,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-22"
  },
  {
   "id": "Group 1001:/job/Stamford-Connecticut/Quantitative-Analysis-Intern_R26_0627-1",
@@ -1181638,7 +1181695,7 @@
   "link": "https://amgen.wd1.myworkdayjobs.com/Careers/job/US---Puerto-Rico---Juncos/Associate-Director-Engineering--Engineering-Technical-Authority-_R-263773",
   "posted": "2026-12-19",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Careers",
   "career_link": "https://careers.amgen.com/en/job/juncos/associate-director-engineering-engineering-technical-authority/87/104818043936",
