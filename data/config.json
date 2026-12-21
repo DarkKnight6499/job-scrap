@@ -229,7 +229,8 @@
    "examiner",
    "swaps",
    "derivative",
-   "securitisation"
+   "securitisation",
+   "insurance investment"
   ],
   "title_exclude": [
    "accounts payable",
@@ -2760,7 +2761,8 @@
      "asset liability",
      "alm",
      "investment",
-     "quantitative"
+     "quantitative",
+     "model validation"
     ]
    },
    {
@@ -3796,7 +3798,8 @@
    "name": "MetLife",
    "ats": "avature",
    "host": "www.metlifecareers.com",
-   "list_path": "en_US/ml/SearchJobs"
+   "list_path": "en_US/ml/SearchJobs",
+   "page_size": 6
   },
   {
    "name": "Bracebridge Capital",
@@ -12234,6 +12237,12 @@
    "name": "Timberland Bancorp",
    "ats": "paycom",
    "portal": "d667d73d82a4105e2119112c8746b035"
+  },
+  {
+   "name": "Mitsubishi HC Capital America",
+   "ats": "adp_wfn",
+   "cid": "2c4134ac-0d02-4861-8e4b-a28f095f23fe",
+   "ccId": "9200128486213_2"
   },
   {
    "name": "Northspyre",
