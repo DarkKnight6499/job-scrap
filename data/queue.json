@@ -220463,8 +220463,8 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-21",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-22",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -700450,22 +700450,26 @@
   "id": "Houlihan Lokey:/job/New-York-NY-USA/Experienced-Financial-Analyst--IP-Valuation---Advisory-Services_R3846",
   "company": "Houlihan Lokey",
   "role": "Experienced Financial Analyst, IP Valuation & Advisory Services",
-  "location": "2 Locations (New York NY USA)",
+  "location": "New York, NY, USA; Chicago, IL, USA",
   "link": "https://hl.wd1.myworkdayjobs.com/Lateral/job/New-York-NY-USA/Experienced-Financial-Analyst--IP-Valuation---Advisory-Services_R3846",
   "posted": "2026-12-11",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Lateral",
   "source": "job-scout",
   "first_seen": "2026-12-11",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 2,
+  "experience_evidence": "ives and client pitches. Qualifications 2 \u2013 3 years of experience in consulting, investment",
+  "salary": "$85,000 - $105,000",
+  "salary_evidence": "or this role at the time of posting is: $85,000 - $105,000 Actual salary at the time of hire may va",
+  "kw_hits": [
+   "capital",
+   "cfa",
+   "quantitative"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-22",
@@ -700480,7 +700484,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 4,
-  "enrich_next": "2026-12-16"
+  "enrich_next": "2026-12-16",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "JLL:/job/Boston-MA/Associate-Solutions-Consultant_REQ552418",
@@ -779457,22 +779462,31 @@
   "id": "Houlihan Lokey:/job/New-York-NY-USA/Analyst--CVAS-Complex-Securities--_R3791",
   "company": "Houlihan Lokey",
   "role": "Analyst, CVAS Complex Securities -",
-  "location": "2 Locations (New York NY USA)",
+  "location": "New York, NY, USA; Los Angeles, CA, USA",
   "link": "https://hl.wd1.myworkdayjobs.com/Lateral/job/New-York-NY-USA/Analyst--CVAS-Complex-Securities--_R3791",
   "posted": "2026-11-23",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Lateral",
   "source": "job-scout",
   "first_seen": "2026-12-12",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "salary": "$85,000 - $105,000",
+  "salary_evidence": "or this role at the time of posting is: $85,000 - $105,000 Actual salary at the time of hire may va",
+  "kw_hits": [
+   "capital",
+   "rates",
+   "derivatives",
+   "monte carlo",
+   "python",
+   "vba",
+   "quantitative",
+   "equity"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-22",
@@ -779488,7 +779502,9 @@
   "ghost_evidence": "",
   "origin": "recall",
   "enrich_attempts": 4,
-  "enrich_next": "2026-12-16"
+  "enrich_next": "2026-12-16",
+  "posted_estimate": "2026-11-23",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Hospital for Special Surgery:/job/New-York-NY/Contact-Center-Analyst_JR2026-104371",
@@ -1093740,8 +1093756,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Marsh (also covers Mercer):/job/Boston---High-St/Marsh-People-and-Investments--Investment-Analyst--College-Program-2027_R_372875-1",
@@ -1093776,8 +1093792,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Home Depot:/job/PENNANT-PARK-ATLANTA---9141/ANALYST-TRADE-CREDIT-SERVICES_Req201452",
@@ -1093812,8 +1093828,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Leidos:/job/3572-Macon-GA-Home-Office/Satellite-Analyst_R-00199326",
@@ -1093848,8 +1093864,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Leidos:/job/Reston-VA/Growth-Operations-Analyst_R-00199234",
@@ -1093884,8 +1093900,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Leidos:/job/6314-RemoteTeleworker-US/Supply-Chain-Risk-Management-Specialist_R-00199381",
@@ -1093920,8 +1093936,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Leidos:/job/Shiloh-IL/Data-Analytics---Visualization-Engineer_R-00199288",
@@ -1093956,8 +1093972,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Leidos:/job/Reston-VA/Financial-Reporting-Senior-Accountant_R-00199341",
@@ -1093992,8 +1094008,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "SS&C Technologies:/job/Kansas-City-MO/Senior-Associate--Client-Relations-Specialist_R48348",
@@ -1094069,25 +1094085,25 @@
   "id": "JLL:/job/Houston-TX/Global-PMO---Capital-Planning-Lead_REQ553758",
   "company": "JLL",
   "role": "Global PMO & Capital Planning Lead",
-  "location": "3 Locations (Houston TX)",
+  "location": "Houston, TX; Portland, OR; Atlanta, GA",
   "link": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Houston-TX/Global-PMO---Capital-Planning-Lead_REQ553758",
   "posted": "2026-12-16",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "jllcareers",
   "source": "job-scout",
   "first_seen": "2026-12-17",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...ast-paced, high-volume environment. This position does not provide visa sponsorship. Candidates must be authorized to work in the...",
+  "experience": 10,
+  "experience_evidence": "Engineering, or Construction Management Minimum 10 years of experience in IFM/CRE, project manag",
+  "salary": "$95,000 - $110,000",
+  "salary_evidence": "Expected compensation for this position: 95,000.00 \u2013 110,000.00 USD per year Final compensation packages ar",
   "kw_hits": [
    "capital"
   ],
-  "state": "new",
+  "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-22",
   "miss_count": 0,
@@ -1094100,8 +1094116,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "JLL:/job/Chicago-IL/Financial-Analyst_REQ555275",
@@ -1094148,18 +1094164,18 @@
   "posted": "2026-12-16",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "jllcareers",
   "source": "job-scout",
   "first_seen": "2026-12-17",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...and their accounting considerations This position does not provide visa sponsorship. Candidates must be authorized to work in the...",
+  "experience": 5,
+  "experience_evidence": "Finance from an accredited institution Minimum 5 years of accounting experience with specific",
+  "salary": "$82,650 - $97,000",
+  "salary_evidence": "Expected compensation for this position: 82,650.00 \u2013 97,000.00 USD per year Final compensation packages ar",
   "kw_hits": [],
-  "state": "new",
+  "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-22",
   "miss_count": 0,
@@ -1094172,30 +1094188,32 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "JLL:/job/Raleigh-NC/Director--Value-and-Risk-Advisory_REQ548072",
   "company": "JLL",
   "role": "Director, Value and Risk Advisory",
-  "location": "4 Locations (Raleigh NC)",
+  "location": "Raleigh, NC; Charlotte, NC; Nashville, TN; Atlanta, GA",
   "link": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Raleigh-NC/Director--Value-and-Risk-Advisory_REQ548072",
   "posted": "2026-12-16",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "jllcareers",
   "source": "job-scout",
   "first_seen": "2026-12-17",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...nce VetNet Women\u2019s Business Network This position does not provide visa sponsorship. Candidates must be authorized to work in the...",
+  "experience": 1,
+  "experience_evidence": "emporary practice permits when required Minimum 1 years of holding CG license Sign reports Mana",
   "salary": "Unclear",
   "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "kw_hits": [
+   "equity"
+  ],
+  "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-22",
   "miss_count": 0,
@@ -1094208,8 +1094226,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "JLL:/job/San-Francisco-CA/Events-Analyst_REQ552099",
@@ -1094220,18 +1094238,20 @@
   "posted": "2026-12-16",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "jllcareers",
   "source": "job-scout",
   "first_seen": "2026-12-17",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...Francisco, CA Schedule: M-F 8AM-5PM This position does not provide visa sponsorship. Candidates must be authorized to work in the...",
+  "experience": 1,
+  "experience_evidence": ": High School Diploma or GED equivalent 1-3 years of experience in event planning, projec",
+  "salary": "$66,080 - $82,600",
+  "salary_evidence": "Expected compensation for this position: 66,080.00 \u2013 82,600.00 USD per year Final compensation packages ar",
+  "kw_hits": [
+   "quantitative"
+  ],
+  "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2026-12-22",
   "miss_count": 0,
@@ -1094245,8 +1094265,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "DuPont:/job/Wimington-Delaware/Data-Analyst_251083W",
@@ -1095247,8 +1095267,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Expeditors International of Washington:744000167668479",
@@ -1095463,8 +1095483,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Vanguard:/job/Charlotte-NC/Data-Analyst--Specialist_184522-1",
@@ -1095536,8 +1095556,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Vanguard:/job/Charlotte-NC/Data-Analyst--Specialist_183649",
@@ -1095572,8 +1095592,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Visa:/job/US---Foster-City-CA/Pricing-Analyst--Global-Interchange-Governance-and-Deal-Strategy_REF091495W-1",
@@ -1095608,8 +1095628,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "UMB Financial:/job/Kansas-City-MO/Transaction-Manager---Energy-Hedging_R-9922",
@@ -1095644,8 +1095664,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Regeneron:/job/TARRYTOWN/Automation-Associate_R53439-1",
@@ -1095719,8 +1095739,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Centene:/job/Remote-MO/Finance-Analyst-III_1680105",
@@ -1095756,8 +1095776,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Centene:/job/Remote-FL/Health-Policy-Analyst_1678744-1",
@@ -1095794,8 +1095814,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Trimble:/job/US---Remote-OH/Sr-Manager--Product-Management---Portfolio-Operations_R58933",
@@ -1095830,8 +1095850,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Curinos:9202058218322_1",
@@ -1096109,8 +1096129,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "BGE, Inc.:5513535008",
@@ -1096329,8 +1096349,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Charles Schwab:135658",
@@ -1096367,8 +1096387,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Deloitte:378913",
@@ -1096558,8 +1096578,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Two Harbors Investment Corp.:3894",
@@ -1096878,8 +1096898,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Arthur J. Gallagher:71448",
@@ -1096986,8 +1097006,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Zeta Charter Schools:8003634003",
@@ -1102683,8 +1102703,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "US Bancorp:/job/Milwaukee-WI/Financial---Regulatory-Reporting-Associate_2026-0022220-1",
@@ -1102940,8 +1102960,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "FactSet Research Systems:/job/New-York-NY-USA/SOX-PMO-Associate-Manager_R34072",
@@ -1103122,8 +1103142,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Hamilton Lane:/job/Conshohocken-PA-USA/Senior-Associate--Structuring-Operations_R003175",
@@ -1103194,8 +1103214,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Western Alliance Bank:/job/Westlake-Village-CA/Assistant-Vice-President-Trader---Non-Agency_R14271-2",
@@ -1103273,8 +1103293,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Western Alliance Bank:/job/Westlake-Village-CA/Vice-President--Trader--Bulk-Desk-_R14273-2",
@@ -1103309,8 +1103329,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "DoorDash:8496942",
@@ -1103420,8 +1103440,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "PwC:/job/NY-New-York/Deals-Diligence-Analytics-Manager_777558WD",
@@ -1103575,8 +1103595,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Vertex Pharmaceuticals:/job/Boston-MA/Sr-Manager_REQ-30882",
@@ -1103769,8 +1103789,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "GE Vernova:/job/Remote/EHS-Events-and-Risk-Manager_R5061633-1",
@@ -1103996,8 +1104016,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Goldman Sachs:189785_GS_MID_CAREER",
@@ -1105121,8 +1105141,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "handshake:12227418",
@@ -1107715,8 +1107735,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Fidelity Investments:/job/Westlake-TX/Senior-Business-Analyst_2137594-2",
