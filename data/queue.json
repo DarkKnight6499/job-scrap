@@ -35486,7 +35486,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -186091,7 +186091,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-22",
-  "miss_count": 3,
+  "miss_count": 4,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -248683,9 +248683,9 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-20",
-  "miss_count": 1,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 2,
+  "closed_on": "2026-12-22",
+  "closed_reason": "removed",
   "repost_count": 0,
   "repost_of": null,
   "reposted_on": null,
@@ -288390,7 +288390,7 @@
   "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 1,
@@ -468625,7 +468625,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 1,
@@ -468779,7 +468779,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -488960,9 +488960,9 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-20",
-  "miss_count": 1,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 2,
+  "closed_on": "2026-12-22",
+  "closed_reason": "removed",
   "repost_count": 0,
   "repost_of": null,
   "reposted_on": null,
@@ -596621,7 +596621,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -700531,7 +700531,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -796039,9 +796039,9 @@
   "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2026-12-20",
-  "miss_count": 1,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 2,
+  "closed_on": "2026-12-22",
+  "closed_reason": "removed",
   "repost_count": 0,
   "repost_of": null,
   "reposted_on": null,
@@ -797072,9 +797072,9 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-20",
-  "miss_count": 1,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 2,
+  "closed_on": "2026-12-22",
+  "closed_reason": "removed",
   "repost_count": 0,
   "repost_of": null,
   "reposted_on": null,
@@ -1001728,8 +1001728,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-14",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Spider Management:/job/UR-Main-Campus/Sr-Transfer-and-Curriculum-Analyst_JR101604",
@@ -1001951,8 +1001951,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "ClarityPay:a023cb59-f6b9-40ae-ad0f-f6b9b5e9ccd6",
@@ -1002183,8 +1002183,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "BlackRock:/job/New-York-NY/Associate--Private-Credit-PEP-Quality-Control-Financial-Reporting--PFS_R265412",
@@ -1002715,8 +1002715,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Dualitas Capital Management:https://www.dualitascapital.co/careers.html#senior-quant-researcher-equities",
@@ -1002751,8 +1002751,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Dualitas Capital Management:https://www.dualitascapital.co/careers.html#quant-researcher-equities",
@@ -1002787,8 +1002787,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Dualitas Capital Management:https://www.dualitascapital.co/careers.html#quant-researcher-portfolio-construction",
@@ -1002823,8 +1002823,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Dualitas Capital Management:https://www.dualitascapital.co/careers.html#quant-developer-equities-technology",
@@ -1002859,8 +1002859,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Satori Capital:https://jobs.lever.co/satoricapital/3838b3dc-3ebe-4267-80f1-2a0a09719721",
@@ -1002895,8 +1002895,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "337 Frontier Capital:https://www.337frontier.com/careers-at-337-frontier/2019/8/28/financial-research-analyst",
@@ -1002931,8 +1002931,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Cummins:2442672",
@@ -1003568,7 +1003568,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1003835,8 +1003835,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/job/sidewalk-inspection-management-fiscal-associate-in-manhattan-jid-50190",
@@ -1004315,8 +1004315,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Marsh (also covers Mercer):/job/Washington---Conn-Ave-NW/Oliver-Wyman---Private-Capital-Aerospace---Defense---Engagement-Manager_R_294262-1",
@@ -1004615,8 +1004615,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/jobs#staff-analyst",
@@ -1004651,8 +1004651,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Huntington Bancshares:/job/Columbus-OH/Sr-Segment-Risk-Officer_R0078512",
@@ -1004874,8 +1004874,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-14",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/job/policy-analyst-in-manhattan-jid-48734",
@@ -1004910,8 +1004910,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-15"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/job/people-data-and-strategy-analyst-in-manhattan-jid-41384",
@@ -1004982,8 +1004982,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/jobs#people-data-strategy-analyst",
@@ -1006633,8 +1006633,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_estimate": "2026-12-14",
   "career_link": "https://careers.rtx.com/global/en/job/RAYTGLOBAL01893570EXTERNALENGLOBAL/Senior-Analyst-Procurement-Onsite"
  },
@@ -1007804,8 +1007804,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "PNC:/job/PA---Pittsburgh-15222/Senior-Accounting-Associate---Capital-Markets-Finance_R242738-1",
@@ -1007923,8 +1007923,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "M&T Bank:/job/Wilmington-DE/Business-Risk-Team-Lead--Enterprise-Analytics--Customer-Experience--and-The-Way-We-Work_R92148",
@@ -1008762,8 +1008762,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Williams Companies:/job/PA-Pittsburgh/Senior-Construction-Management-Analyst---Power--Project-Execution_R113138",
@@ -1011790,8 +1011790,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_estimate": "2026-12-14",
   "career_link": "https://careers.rtx.com/global/en/job/RAYTGLOBAL01893358EXTERNALENGLOBAL/Entry-level-Business-Analyst-Puerto-Rico"
  },
@@ -1011829,8 +1011829,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_estimate": "2026-12-14",
   "career_link": "https://careers.rtx.com/global/en/job/RAYTGLOBAL01893300EXTERNALENGLOBAL/Sr-Finance-Manager"
  },
@@ -1019678,8 +1019678,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "State of Wisconsin Investment Board:/job/Madison-Wisconsin/Private-Equity-Analyst_R-001354",
@@ -1019792,8 +1019792,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "MUFG:/job/New-York-NY/Senior-Counterparty-Credit-Risk-Manager_10081226-WD",
@@ -1019832,8 +1019832,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "US Bancorp:/job/Milwaukee-WI/Business-Technology-Analyst_2026-0037254",
@@ -1020102,8 +1020102,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "John Hancock:/job/Boston-Massachusetts/Digital-Product-Analyst_JR26090926-1",
@@ -1020139,8 +1020139,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Baxter International:/job/Marion-North-Carolina/Associate-Director--OpEx_JR-215091-1",
@@ -1020400,8 +1020400,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Booz Allen Hamilton:/job/Peterson-AFB-CO/FISINT-Analyst--Senior_R0255039",
@@ -1020436,8 +1020436,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Booz Allen Hamilton:/job/Norfolk-VA/Travel-and-Expense-PCard-Analyst_R0246047",
@@ -1020473,8 +1020473,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Carrier:/job/TX22-1501-Distribution-Drive-Fort-Worth-TX-76052-USA/Senior-Finance-Manager_30224384",
@@ -1020809,8 +1020809,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_estimate": "2026-12-14",
   "career_link": "https://careers.rtx.com/global/en/job/RAYTGLOBAL01893355EXTERNALENGLOBAL/Business-Analyst-MES-Hybrid"
  },
@@ -1020849,8 +1020849,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-22",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_estimate": "2026-12-14",
   "career_link": "https://careers.rtx.com/global/en/job/RAYTGLOBAL01893356EXTERNALENGLOBAL/Jr-Business-Analyst-Hybrid-Puerto-Rico"
  },
@@ -1021950,9 +1021950,9 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-20",
-  "miss_count": 1,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 2,
+  "closed_on": "2026-12-22",
+  "closed_reason": "removed",
   "repost_count": 0,
   "repost_of": null,
   "reposted_on": null,
@@ -1139922,7 +1139922,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1184414,19 +1184414,23 @@
   "location": "US - San Francisco, CA",
   "link": "https://visa.wd5.myworkdayjobs.com/Visa/job/US---San-Francisco-CA/Sr-Finance-Manager_REF092009W",
   "posted": "2026-12-21",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Visa",
   "source": "job-scout",
   "first_seen": "2026-12-22",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 6,
+  "experience_evidence": "rk experience with a Bachelor Degree or at least 6 years of experience with an Advanced Degree (",
+  "salary": "$149,800 - $240,100",
+  "salary_evidence": "mated salary range for this position is $149,800.00 to $ 240,100.00 USD per year, which may include potential s",
+  "kw_hits": [
+   "cfa",
+   "quantitative",
+   "equity"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-22",
@@ -1184441,7 +1184445,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "enrich_attempts": 1,
-  "enrich_next": "2026-12-23"
+  "enrich_next": "2026-12-23",
+  "posted_estimate": "2026-12-21",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Visa:/job/US---Ashburn-VA/Sr-Manager-Visa-Consulting-and-Analytics--Community_REF089382W",
@@ -1188585,7 +1188591,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1188621,7 +1188627,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1194043,20 +1194049,22 @@
   "location": "Frisco, TX, US",
   "link": "https://tiaa.wd1.myworkdayjobs.com/Search/job/Dallas-TX-USA/Quantitative-Risk-Management-Senior-Associate_R261200270-2",
   "posted": "2026-12-22",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Search",
   "career_link": "https://careers.tiaa.org/quantitative-risk-management-senior-associate/job/92C27144259808F4292B507D7C1C2D13",
   "source": "job-scout",
   "first_seen": "2026-12-22",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "sity (Degree) Preferred Work Experience 3+ Years Required; 5+ Years Preferred Physical R",
+  "salary": "$100,000 - $124,000",
+  "salary_evidence": "ng End Date: 2026-12-24 Base Pay Range: $100,000/yr - $124,000/yr Actual base salary may vary based up",
   "kw_hits": [
+   "python",
+   "sql",
    "quantitative"
   ],
   "state": "new",
@@ -1194071,7 +1194079,11 @@
   "lineage_root": "TIAA:/job/Dallas-TX-USA/Quantitative-Risk-Management-Senior-Associate_R261200270-2",
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23",
+  "posted_estimate": "2026-12-22",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Deloitte:379113",
@@ -1194192,19 +1194204,21 @@
   "location": "Flexible Location, USA",
   "link": "https://cw.wd1.myworkdayjobs.com/External/job/Flexible-Location-USA/Portfolio-Administration-Associate-Manager_R347431-1",
   "posted": "2026-12-22",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "External",
   "source": "job-scout",
   "first_seen": "2026-12-22",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "l ADDITIONAL ELIGIBILITY QUALIFICATIONS 3+ years relevant work experience Ability to rea",
+  "salary": "$52,700 - $62,000",
+  "salary_evidence": ". The compensation for the position is: $ 52,700.00 - $62,000.00 Cushman & Wakefield is an Equal Opportun",
+  "kw_hits": [
+   "rates"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-22",
@@ -1194217,7 +1194231,11 @@
   "lineage_root": "Cushman & Wakefield:/job/Flexible-Location-USA/Portfolio-Administration-Associate-Manager_R344350",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23",
+  "posted_estimate": "2026-12-22",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "BGRE:/job/Atlanta-Georgia/Senior-Associate--Asset-Management_R2054270",
@@ -1194251,7 +1194269,9 @@
   "lineage_root": "BGRE:/job/Atlanta-Georgia/Senior-Associate--Asset-Management_R2054270",
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Early Warning:/job/New-York-City/Sr-Director--Pricing_REQ20261241",
@@ -1194285,7 +1194305,9 @@
   "lineage_root": "Early Warning:/job/New-York-City/Sr-Director--Pricing_REQ20261241",
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Capital City Bank Group:5e0d5ca8-1a65-40a4-8ef7-c20b7ab97678",
@@ -1194357,7 +1194379,9 @@
   "lineage_root": "Health Care Service Corporation:/job/National-Remote/Analytics-Consultant_R0057038-1",
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "CSAA Insurance Group:CIEXUSR8165EXTERNALENUS",
@@ -1194468,6 +1194492,193 @@
   "repost_of": null,
   "reposted_on": null,
   "lineage_root": "University of Pennsylvania:/job/Stouffer-College-House/Senior-Associate-Director--Building-Operations--Residential-Services_JR00131833",
+  "lineage_first_seen": "2026-12-22",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "spons_rules": "2026-12-19"
+ },
+ {
+  "id": "Prudential:/job/150-North-Riverside-Chicago-IL/PGIM-Real-Estate-Director--Agency-Lending-Capital-Market-_R-125662-2",
+  "company": "Prudential",
+  "role": "PGIM Real Estate-Director (Agency Lending Capital Market)",
+  "location": "150 North Riverside, Chicago, IL",
+  "link": "https://pru.wd5.myworkdayjobs.com/Careers/job/150-North-Riverside-Chicago-IL/PGIM-Real-Estate-Director--Agency-Lending-Capital-Market-_R-125662-2",
+  "posted": "2026-12-22",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "Careers",
+  "source": "job-scout",
+  "first_seen": "2026-12-22",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [
+   "capital"
+  ],
+  "state": "new",
+  "first_run": false,
+  "last_seen_live": "2026-12-22",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "Prudential:/job/150-North-Riverside-Chicago-IL/PGIM-Real-Estate-Director--Agency-Lending-Capital-Market-_R-125662-2",
+  "lineage_first_seen": "2026-12-22",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
+ },
+ {
+  "id": "Prudential:/job/150-North-Riverside-Chicago-IL/PGIM-Real-Estate-Director--Agency-Lending-Capital-Market-_R-125662",
+  "company": "Prudential",
+  "role": "PGIM Real Estate-Director (Agency Lending Capital Market)",
+  "location": "150 North Riverside, Chicago, IL",
+  "link": "https://pru.wd5.myworkdayjobs.com/PGIM_Careers/job/150-North-Riverside-Chicago-IL/PGIM-Real-Estate-Director--Agency-Lending-Capital-Market-_R-125662",
+  "posted": "2026-12-22",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "PGIM_Careers",
+  "source": "job-scout",
+  "first_seen": "2026-12-22",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [
+   "capital"
+  ],
+  "state": "new",
+  "first_run": false,
+  "last_seen_live": "2026-12-22",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "Prudential:/job/150-North-Riverside-Chicago-IL/PGIM-Real-Estate-Director--Agency-Lending-Capital-Market-_R-125662",
+  "lineage_first_seen": "2026-12-22",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
+ },
+ {
+  "id": "Vanguard:/job/Malvern-PA/Investment-Strategy-Analyst--Specialist_184711-1",
+  "company": "Vanguard",
+  "role": "Investment Strategy Analyst, Specialist",
+  "location": "Malvern, PA; Scottsdale, AZ; Charlotte, NC",
+  "link": "https://vanguard.wd5.myworkdayjobs.com/vanguard_external/job/Malvern-PA/Investment-Strategy-Analyst--Specialist_184711-1",
+  "posted": "2026-12-22",
+  "posted_source": "exact",
+  "posted_reverified": false,
+  "description_status": "ok",
+  "site": "vanguard_external",
+  "source": "job-scout",
+  "first_seen": "2026-12-22",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...r this role. Special Factors Sponsorship Vanguard is not offering visa sponsorship for this position. About Vanguard At Vanguard...",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [
+   "python",
+   "quantitative"
+  ],
+  "state": "opt_only",
+  "first_run": false,
+  "last_seen_live": "2026-12-22",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "Vanguard:/job/Malvern-PA/Investment-Strategy-Analyst--Specialist_184711-1",
+  "lineage_first_seen": "2026-12-22",
+  "ghost_status": "Unclear",
+  "ghost_evidence": ""
+ },
+ {
+  "id": "Vanguard:/job/Malvern-PA/Category-Analyst_184732",
+  "company": "Vanguard",
+  "role": "Category Analyst",
+  "location": "Malvern, PA",
+  "link": "https://vanguard.wd5.myworkdayjobs.com/vanguard_external/job/Malvern-PA/Category-Analyst_184732",
+  "posted": "2026-12-22",
+  "posted_source": "exact",
+  "posted_reverified": false,
+  "description_status": "ok",
+  "site": "vanguard_external",
+  "source": "job-scout",
+  "first_seen": "2026-12-22",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...procurement Special Factors Sponsorship Vanguard is not offering visa sponsorship for this position. About Vanguard At Vanguard...",
+  "experience": 3,
+  "experience_evidence": "her duties as assigned. Qualifications: Three to five years related procurement experience Undergra",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "opt_only",
+  "first_run": false,
+  "last_seen_live": "2026-12-22",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "Vanguard:/job/Malvern-PA/Category-Analyst_184732",
+  "lineage_first_seen": "2026-12-22",
+  "ghost_status": "Unclear",
+  "ghost_evidence": ""
+ },
+ {
+  "id": "Visa:/job/US---San-Francisco-CA/Finance-Manager--Acceptance-Solutions_REF091981W",
+  "company": "Visa",
+  "role": "Finance Manager, Acceptance Solutions",
+  "location": "US - San Francisco, CA",
+  "link": "https://visa.wd5.myworkdayjobs.com/Visa/job/US---San-Francisco-CA/Finance-Manager--Acceptance-Solutions_REF091981W",
+  "posted": "2026-12-22",
+  "posted_source": "exact",
+  "posted_reverified": false,
+  "description_status": "ok",
+  "site": "Visa",
+  "source": "job-scout",
+  "first_seen": "2026-12-22",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 2,
+  "experience_evidence": "experience with a Bachelor\u2019s Degree or at least 2 years of work experience with an Advanced deg",
+  "salary": "$129,200 - $206,700",
+  "salary_evidence": "mated salary range for this position is $129,200.00 to $ 206,700.00 USD per year, which may include potential s",
+  "kw_hits": [
+   "python",
+   "sql",
+   "quantitative",
+   "equity"
+  ],
+  "state": "new",
+  "first_run": false,
+  "last_seen_live": "2026-12-22",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "Visa:/job/US---San-Francisco-CA/Finance-Manager--Acceptance-Solutions_REF091981W",
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
