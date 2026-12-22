@@ -1126465,8 +1126465,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Venture Global:/job/Arlington-VA/Senior-Accountant--Financial-Reporting_JR1270-3",
@@ -1126680,8 +1126680,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "First Merchants:6493f78e-c487-4119-9d9c-3637220dd9a9",
@@ -1127242,18 +1127242,23 @@
   "posted": "2026-12-18",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Clearwater_Analytics_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-18",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "hnical audiences What We\u2019re Looking For 3+ years of development experience using Python",
+  "salary": "$179,000 - $243,000",
+  "salary_evidence": "ear Work from home Fridays Salary Range 179,000.00 - 243,000.00 USD Annual This is the pay range the Compan",
   "kw_hits": [
-   "quantitative"
+   "xva",
+   "var",
+   "derivatives",
+   "python",
+   "quantitative",
+   "enterprise risk"
   ],
   "state": "new",
   "first_run": true,
@@ -1127269,8 +1127274,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Clearwater Analytics:/job/Office---New-York/Quantitative-Developer--Associate---FX_R10839",
@@ -1127281,17 +1127287,18 @@
   "posted": "2026-12-18",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Clearwater_Analytics_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-18",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "o support all clients Responsibilities: 3+ years of experience in quantitative developme",
+  "salary": "$179,400 - $243,136",
+  "salary_evidence": "[2 ranges listed, widest shown] ar Work from home Fridays Salary Range: $179,400 - $243,136 USD Salary Range $179,400.00 - $243,136.45 This is the pay range the Company believ",
   "kw_hits": [
+   "python",
    "quantitative"
   ],
   "state": "new",
@@ -1127308,8 +1127315,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Clearwater Analytics:/job/Office---New-York/Quantitative-Developer-III--Securitized-Products_R12518",
@@ -1127320,18 +1127328,22 @@
   "posted": "2026-11-02",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Clearwater_Analytics_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-18",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 4,
+  "experience_evidence": "eering solutions What We're Looking For 4+ years of experience in quantitative developme",
+  "salary": "$137,770 - $178,250",
+  "salary_evidence": "ear Work from home Fridays Salary Range $137,770.00 - $178,250.00 This is the pay range the Company believ",
   "kw_hits": [
-   "quantitative"
+   "python",
+   "bloomberg",
+   "quantitative",
+   "credit risk",
+   "stress testing"
   ],
   "state": "new",
   "first_run": true,
@@ -1127348,8 +1127360,9 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Stewart Information Services:/job/USA-NV---Remote/Commercial-Title-Examiner_JR109076",
@@ -1127394,19 +1127407,19 @@
   "id": "Stewart Information Services:/job/USA-GA---Remote/Commercial-Title-Examiner_JR108991",
   "company": "Stewart Information Services",
   "role": "Commercial Title Examiner",
-  "location": "2 Locations (USA GA   Remote)",
+  "location": "USA GA - Remote; USA GA Atlanta - 5901-A Peachtree Dunwoody Rd",
   "link": "https://stewart.wd1.myworkdayjobs.com/External/job/USA-GA---Remote/Commercial-Title-Examiner_JR108991",
   "posted": "2026-11-16",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "External",
   "source": "job-scout",
   "first_seen": "2026-12-18",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 2,
+  "experience_evidence": "preferred Experience Typically requires 2+ years of related work experience Equal Employ",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [],
@@ -1127425,8 +1127438,9 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Stewart Information Services:/job/USA-UT-Midvale---7730-S-Union-Park-Ave/Commercial-Title-Examiner_JR109021-2",
@@ -1127501,8 +1127515,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Stewart Information Services:/job/USA-FL---Remote/Senior-Commercial-Title-Examiner_JR108440",
@@ -1127539,8 +1127553,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Stewart Information Services:/job/USA-MO---Remote/Title-Examiner-II_JR108766",
@@ -1127577,8 +1127591,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Stewart Information Services:/job/USA-MI---Remote/Senior-Title-Examiner_JR108290",
@@ -1127615,8 +1127629,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Fidelity National Title Group:/job/Chicago-IL/Title-Examiner---Residential_26-35",
@@ -1127692,8 +1127706,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Janus Henderson:1459944100",
@@ -1127956,8 +1127970,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Man Group:4936364101",
@@ -1128035,8 +1128049,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "State of Maryland:26-009287-0001",
@@ -1128258,8 +1128272,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Arrowstreet Capital:/job/Boston/Quantitative-Developer_R1433-1",
@@ -1128298,8 +1128312,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "RLI Corp:/job/Chicago-IL/Claim-Examiner-Casualty-Property-Damage--hybrid-_R1898",
@@ -1128335,8 +1128349,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "RLI Corp:/job/Chicago-IL/Claim-Examiner-Casualty-BI-PD--hybrid-_R1849",
@@ -1128373,8 +1128387,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "State of Michigan:5529219",
@@ -1128516,8 +1128530,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Sompo:/job/Boston-Massachusetts/Underwriting-Trainee--Surety-Boston_R5175",
@@ -1128552,8 +1128566,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Sompo:/job/Conshohocken-Pennsylvania/Underwriting-Trainee--Surety-Conshohocken_R4821",
@@ -1128588,8 +1128602,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Sompo:/job/Seattle-Washington/Underwriting-Trainee--Surety-Seattle_R4830",
@@ -1128624,8 +1128638,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Sompo:/job/San-Francisco-California/Ocean-Marine-Underwriting-Trainee_R4669",
@@ -1128660,8 +1128674,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Sompo:/job/Dallas-Texas/Underwriting-Trainee--Surety-Texas_R4673",
@@ -1128696,8 +1128710,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Sompo:/job/Chicago-Illinois/Underwriting-Trainee--Commercial-Management-Liability_R4828",
@@ -1128732,8 +1128746,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Sompo:/job/New-York-City-New-York/Pricing-Intern_R5185",
@@ -1128768,8 +1128782,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Sompo:/job/Alpharetta-Georgia/Risk-Control-Trainee_R4671",
@@ -1128804,8 +1128818,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Sompo:/job/USA---GA---Alpharetta/Risk-Control-Intern_R4846",
@@ -1128840,8 +1128854,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "OneAZ Credit Union:4559820009",
@@ -1129134,8 +1129148,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "NJM Insurance Group:/job/NJM---Trenton/Fixed-Income-Investment-Analyst_R2008487",
@@ -1129172,8 +1129186,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "NJM Insurance Group:/job/NJM---Trenton/First-Notice-of-Loss-Associate_R2008290",
@@ -1129246,8 +1129260,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "NJM Insurance Group:/job/NJM---Trenton/Senior-Capital-Projects-Manager--Facilities-_R2008460",
@@ -1129284,8 +1129298,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "NJM Insurance Group:/job/NJM---Trenton/First-Notice-of-Loss-Associate---Hourly_R2008414-1",
@@ -1129321,8 +1129335,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "recruiter:selby-623477",
@@ -1130025,8 +1130039,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Wells Fargo:/job/CHARLOTTE-NC/Vice-President---Lead-Securities-Python-Quantitative-Developer--_R-585626",
@@ -1130065,8 +1130079,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "RBC:/job/Portland-Maine-United-States-of-America/Office-Associate_R-0000195583",
@@ -1130179,8 +1130193,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "MUFG:/job/Jersey-City-NJ/Senior-Business-Analyst---Transaction-Banking-Technology_10080243-WD-1",
@@ -1130219,8 +1130233,8 @@
   "ghost_evidence": "",
   "origin": "recall",
   "posted_floor_on": "2026-12-18",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "State Street:/job/Boston-Massachusetts/Portfolio-Finance---Execution-Business-Officer--Vice-President_R-798794",
@@ -1130379,8 +1130393,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Morgan Stanley:/job/New-York-New-York-United-States-of-America/MSIM---Asset-Backed-Finance---Investment-Analyst-Associate_PT-JR047963",
@@ -1130415,8 +1130429,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Morgan Stanley:/job/Tempe-Arizona-United-States-of-America/Institutional-Client-Specialist--Associate-AVP---Arizona_JR047878",
@@ -1130452,8 +1130466,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "American Express:26016025",
@@ -1130523,8 +1130537,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Artisan Partners:8352897",
@@ -1164093,9 +1164107,9 @@
   "role": "Procurement Operations Analyst",
   "location": "2 Locations (Irving TX)",
   "link": "https://qtsdatacenters.wd5.myworkdayjobs.com/qts/job/Irving-TX/Procurement-Operations-Analyst_R2026-2186",
-  "posted": "",
-  "posted_source": "",
-  "posted_reverified": false,
+  "posted": "2026-09-28",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "qts",
   "source": "job-scout",
@@ -1164167,9 +1164181,9 @@
   "role": "Director, Procurement Systems & Analytics",
   "location": "4 Locations (Duluth GA)",
   "link": "https://qtsdatacenters.wd5.myworkdayjobs.com/qts/job/Duluth-GA/Director--Procurement-Systems---Analytics_R2026-1224-1",
-  "posted": "",
-  "posted_source": "",
-  "posted_reverified": false,
+  "posted": "2026-06-08",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "qts",
   "source": "job-scout",
@@ -1170295,7 +1170309,7 @@
   "link": "https://morningstar.wd5.myworkdayjobs.com/MorningstarDBRS/job/New-York/Credit-Analyst--New-and-Cross-Sector-Assets---New-York_AP-24664348",
   "posted": "2026-12-21",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "MorningstarDBRS",
   "source": "job-scout",
@@ -1176559,7 +1176573,7 @@
   "link": "https://vst.wd5.myworkdayjobs.com/vistra_careers/job/Irving-Texas/Internal-Audit-Specialist-II_40017218-1",
   "posted": "2026-12-21",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "vistra_careers",
   "source": "job-scout",
