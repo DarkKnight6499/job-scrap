@@ -7265,9 +7265,10 @@ _EXTRA_SCRIPT = r"""
     if (metroBox) { metroBox.checked = false; applyLocation(); }
     hideBoxes.forEach(function(h) { h.box.checked = false; });
     applyCompany();
+    if (typeof updateCoLabel === 'function') updateCoLabel();
   });
 
-  // Hide one company
+  // Hide companies (dropdown)
   var toggles = document.getElementById('fbToggles');
   var label = null;
   var hideBoxes = [];
@@ -7283,19 +7284,41 @@ _EXTRA_SCRIPT = r"""
       try { localStorage.setItem(h.key, h.box.checked ? '1' : '0'); } catch (e) {}
     });
   }
-  COMPANIES.forEach(function(name, i) {
-    var chip = document.createElement('label');
-    chip.className = 'chip';
-    chip.innerHTML = '<input type="checkbox"> Hide ' + name;
-    if (toggles) toggles.appendChild(chip);
-    else if (bar) bar.appendChild(chip);
-    var box = chip.querySelector('input');
-    var key = i === 0 ? 'jobScoutHideCompany' : 'jobScoutHideCompany:' + name;  // first company keeps the old key so a saved choice survives
+  // Dropdown of every company in the table; a ticked company is hidden. The first pinned company keeps the legacy key.
+  var coCount = {};
+  rows.forEach(function(tr) { var c = textOf(tr, COL_COMPANY).trim(); if (c) coCount[c] = (coCount[c] || 0) + 1; });
+  COMPANIES.forEach(function(n) { if (!(n in coCount)) coCount[n] = 0; });
+  var coNames = Object.keys(coCount).sort(function(a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
+  var coMenu = document.createElement('details');
+  coMenu.className = 'chip co-menu';
+  coMenu.style.cssText = 'position:relative;display:inline-block';
+  coMenu.innerHTML = '<summary style="cursor:pointer">Hide companies</summary><div style="position:absolute;z-index:50;background:#fff;border:1px solid #ccc;border-radius:6px;padding:6px;margin-top:4px;min-width:260px;max-height:320px;overflow:auto;box-shadow:0 2px 8px rgba(0,0,0,.15)"><input type="search" placeholder="Search companies" style="width:100%;box-sizing:border-box;margin-bottom:4px"><div class="co-list"></div></div>';
+  var coList = coMenu.querySelector('.co-list'), coSummary = coMenu.querySelector('summary');
+  coNames.forEach(function(name) {
+    var item = document.createElement('label');
+    item.style.cssText = 'display:block;white-space:nowrap;padding:1px 2px';
+    item.dataset.name = name.toLowerCase();
+    item.innerHTML = '<input type="checkbox"> ' + name.replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' <span style="color:#888">(' + coCount[name] + ')</span>';
+    coList.appendChild(item);
+    var box = item.querySelector('input');
+    var key = name === COMPANIES[0] ? 'jobScoutHideCompany' : 'jobScoutHideCompany:' + name;
     try { box.checked = localStorage.getItem(key) === '1'; } catch (e) {}
-    box.addEventListener('change', applyCompany);
+    box.addEventListener('change', function() { applyCompany(); updateCoLabel(); });
     hideBoxes.push({name: name, key: key, box: box});
-    label = chip;
   });
+  function updateCoLabel() {
+    var n = hideBoxes.filter(function(h) { return h.box.checked; }).length;
+    coSummary.textContent = n ? 'Hide companies (' + n + ' hidden)' : 'Hide companies';
+  }
+  coMenu.querySelector('input[type=search]').addEventListener('input', function() {
+    var q = this.value.trim().toLowerCase();
+    Array.prototype.forEach.call(coList.children, function(it) { it.style.display = !q || it.dataset.name.indexOf(q) !== -1 ? 'block' : 'none'; });
+  });
+  document.addEventListener('click', function(e) { if (!coMenu.contains(e.target)) coMenu.open = false; });
+  if (toggles) toggles.appendChild(coMenu); else if (bar) bar.appendChild(coMenu);
+  label = coMenu;
+  updateCoLabel();
+  applyCompany();
 
   // NY metro only: NY/NJ/CT area by location text; upstate NY cities excluded.
   var METRO_RE = /\b(new york|nyc|manhattan|brooklyn|queens|bronx|long island|westchester|white plains|new jersey|nj|jersey city|newark|hoboken|harrison|stamford|greenwich|norwalk|connecticut|ct|ny)\b/;
