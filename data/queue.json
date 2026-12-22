@@ -108965,7 +108965,7 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-21",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -178858,44 +178858,6 @@
   "ghost_evidence": ""
  },
  {
-  "id": "PNC:/job/AZ---Phoenix/Corporate---Institutional-Banking-Development-Program-Analyst-Associate---Treasury-Management_R230896",
-  "company": "PNC",
-  "role": "Corporate & Institutional Banking Development Program Analyst/Associate - Treasury Management",
-  "location": "AZ - Phoenix",
-  "link": "https://pnc.wd5.myworkdayjobs.com/External/job/AZ---Phoenix/Corporate---Institutional-Banking-Development-Program-Analyst-Associate---Treasury-Management_R230896",
-  "posted": "2026-10-22",
-  "posted_source": "exact",
-  "posted_reverified": true,
-  "description_status": "ok",
-  "site": "External",
-  "source": "job-scout",
-  "first_seen": "2026-10-19",
-  "sponsorship_status": "Blocked",
-  "sponsorship_evidence": "...ensure the role aligns with their goals. PNC will not provide sponsorship for employment visas or participate in STEM OPT for this position. Job Description . By joining o...",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [
-   "treasury",
-   "capital"
-  ],
-  "state": "auto_blocked",
-  "first_run": false,
-  "last_seen_live": "2026-10-30",
-  "miss_count": 19,
-  "closed_on": "2026-10-31",
-  "closed_reason": "removed",
-  "repost_count": 1,
-  "repost_of": null,
-  "reposted_on": "2026-10-22",
-  "lineage_root": "PNC:/job/AZ---Phoenix/Corporate---Institutional-Banking-Development-Program-Analyst-Associate---Treasury-Management_R230896",
-  "lineage_first_seen": "2026-10-19",
-  "ghost_status": "Unclear",
-  "ghost_evidence": "",
-  "posted_before_refresh": "2026-10-19"
- },
- {
   "id": "Turner & Townsend:744000156388920",
   "company": "Turner & Townsend",
   "role": "Associate Director of Scheduling - Construction Management",
@@ -195323,79 +195285,6 @@
   "spons_rules": "2026-12-19"
  },
  {
-  "id": "PNC:/job/OH---Cleveland-44114/Portfolio-Administrator_R237890-2",
-  "company": "PNC",
-  "role": "Portfolio Administrator",
-  "location": "OH - Cleveland (44114); Plaza Building Indianapolis (IN001); KY - Louisville (40202)",
-  "link": "https://pnc.wd5.myworkdayjobs.com/External/job/OH---Cleveland-44114/Portfolio-Administrator_R237890-2",
-  "posted": "2026-10-22",
-  "posted_source": "exact",
-  "posted_reverified": true,
-  "description_status": "ok",
-  "site": "External",
-  "source": "job-scout",
-  "first_seen": "2026-10-22",
-  "sponsorship_status": "Blocked",
-  "sponsorship_evidence": "...ensure the role aligns with their goals. PNC will not provide sponsorship for employment visas or participate in STEM OPT for this position. Job Description Responsible fo...",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "$52,500 - $105,000",
-  "salary_evidence": "sessments Pay Transparency Base Salary: $52,500.00 \u2013 $105,000.00 Salaries may vary based on geographic lo",
-  "kw_hits": [
-   "enterprise risk"
-  ],
-  "state": "auto_blocked",
-  "first_run": false,
-  "last_seen_live": "2026-12-07",
-  "miss_count": 2,
-  "closed_on": "2026-12-10",
-  "closed_reason": "removed",
-  "repost_count": 0,
-  "repost_of": null,
-  "reposted_on": null,
-  "lineage_root": "PNC:/job/OH---Cleveland-44114/Portfolio-Administrator_R237890-2",
-  "lineage_first_seen": "2026-10-22",
-  "ghost_status": "Unclear",
-  "ghost_evidence": "",
-  "career_link": "https://careers.pnc.com/global/en/job/PNC1GLOBALR237890/Portfolio-Administrator"
- },
- {
-  "id": "PNC:/job/OH---Cleveland-44114/Portfolio-Administrator_R229281",
-  "company": "PNC",
-  "role": "Portfolio Administrator",
-  "location": "OH - Cleveland (44114)",
-  "link": "https://pnc.wd5.myworkdayjobs.com/External/job/OH---Cleveland-44114/Portfolio-Administrator_R229281",
-  "posted": "2026-10-22",
-  "posted_source": "exact",
-  "posted_reverified": true,
-  "description_status": "ok",
-  "site": "External",
-  "source": "job-scout",
-  "first_seen": "2026-10-22",
-  "sponsorship_status": "Blocked",
-  "sponsorship_evidence": "...ensure the role aligns with their goals. PNC will not provide sponsorship for employment visas or participate in STEM OPT for this position. Job Description Responsible fo...",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "$52,500 - $87,500",
-  "salary_evidence": "sessments Pay Transparency Base Salary: $52,500.00 \u2013 $87,500.00 Salaries may vary based on geographic lo",
-  "kw_hits": [
-   "enterprise risk"
-  ],
-  "state": "auto_blocked",
-  "first_run": false,
-  "last_seen_live": "2026-11-04",
-  "miss_count": 8,
-  "closed_on": "2026-11-05",
-  "closed_reason": "removed",
-  "repost_count": 1,
-  "repost_of": "PNC:/job/OH---Cleveland-44114/Portfolio-Administrator_R235944-1",
-  "reposted_on": "2026-10-22",
-  "lineage_root": "PNC:/job/OH---Cleveland-44114/Portfolio-Administrator_R235944-1",
-  "lineage_first_seen": "2026-10-05",
-  "ghost_status": "Unclear",
-  "ghost_evidence": ""
- },
- {
   "id": "JPMorgan Chase:210802589",
   "company": "JPMorgan Chase",
   "role": "Compliance and Ops Risk Test Senior Specialist - Associate",
@@ -196226,43 +196115,6 @@
   "ghost_evidence": ""
  },
  {
-  "id": "PNC:/job/CO---Denver-80202/Associate-Treasury-Management-Officer_R238440",
-  "company": "PNC",
-  "role": "Associate Treasury Management Officer",
-  "location": "CO - Denver (80202)",
-  "link": "https://pnc.wd5.myworkdayjobs.com/External/job/CO---Denver-80202/Associate-Treasury-Management-Officer_R238440",
-  "posted": "2026-10-22",
-  "posted_source": "exact",
-  "posted_reverified": true,
-  "description_status": "ok",
-  "site": "External",
-  "source": "job-scout",
-  "first_seen": "2026-10-22",
-  "sponsorship_status": "Blocked",
-  "sponsorship_evidence": "...ensure the role aligns with their goals. PNC will not provide sponsorship for employment visas or participate in STEM OPT for this position. Job Description Performs or as...",
-  "experience": 2,
-  "experience_evidence": "ire a university / college degree, with 2+ years of relevant professional experience. In",
-  "salary": "$82,500 - $137,500",
-  "salary_evidence": "sessments Pay Transparency Base Salary: $82,500.00 \u2013 $137,500.00 Salaries may vary based on geographic lo",
-  "kw_hits": [
-   "treasury",
-   "enterprise risk"
-  ],
-  "state": "auto_blocked",
-  "first_run": false,
-  "last_seen_live": "2026-10-30",
-  "miss_count": 14,
-  "closed_on": "2026-10-31",
-  "closed_reason": "removed",
-  "repost_count": 0,
-  "repost_of": null,
-  "reposted_on": null,
-  "lineage_root": "PNC:/job/CO---Denver-80202/Associate-Treasury-Management-Officer_R238440",
-  "lineage_first_seen": "2026-10-22",
-  "ghost_status": "Unclear",
-  "ghost_evidence": ""
- },
- {
   "id": "US Bancorp:/job/Charlotte-NC/Quantitative-Model-Analyst---Treasury_2026-0032367",
   "company": "US Bancorp",
   "role": "Quantitative Model Analyst - Treasury",
@@ -196569,44 +196421,6 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "career_link": "https://careers.tiaa.org/analyst-capital-markets/job/F9097E82F995AAF2586329AB5C8687B8"
- },
- {
-  "id": "PNC:/job/PA---Pittsburgh-15222/Independent-Risk-Management-Development-Program-Analyst-Associate_R231463-1",
-  "company": "PNC",
-  "role": "Independent Risk Management Development Program Analyst/Associate",
-  "location": "PA - Pittsburgh (15222)",
-  "link": "https://pnc.wd5.myworkdayjobs.com/External/job/PA---Pittsburgh-15222/Independent-Risk-Management-Development-Program-Analyst-Associate_R231463-1",
-  "posted": "2026-10-22",
-  "posted_source": "exact",
-  "posted_reverified": false,
-  "description_status": "ok",
-  "site": "External",
-  "source": "job-scout",
-  "first_seen": "2026-10-22",
-  "sponsorship_status": "Blocked",
-  "sponsorship_evidence": "...ensure the role aligns with their goals. PNC will not provide sponsorship for employment visas or participate in STEM OPT for this position. Job Description By joining PNC...",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [
-   "operational risk",
-   "credit risk",
-   "enterprise risk"
-  ],
-  "state": "auto_blocked",
-  "first_run": false,
-  "last_seen_live": "2026-10-22",
-  "miss_count": 6,
-  "closed_on": "2026-10-23",
-  "closed_reason": "removed",
-  "repost_count": 0,
-  "repost_of": null,
-  "reposted_on": null,
-  "lineage_root": "PNC:/job/PA---Pittsburgh-15222/Independent-Risk-Management-Development-Program-Analyst-Associate_R231463-1",
-  "lineage_first_seen": "2026-10-22",
-  "ghost_status": "Unclear",
-  "ghost_evidence": ""
  },
  {
   "id": "Chime:8895833002",
@@ -197369,43 +197183,6 @@
   "ghost_evidence": "",
   "career_link": "https://careers.statestreet.com/global/en/job/STSTGLOBALR799964EXTERNALENGLOBAL/Product-Implementation-Specialist-VP-II-State-Street-Investment-Management",
   "spons_rules": "2026-12-19"
- },
- {
-  "id": "PNC:/job/PA---Pittsburgh-15222/Risk-and-Control-Advisor---Business-Resiliency-Oversight_R234547-1",
-  "company": "PNC",
-  "role": "Risk and Control Advisor - Business Resiliency Oversight",
-  "location": "PA - Pittsburgh (15222); OH - Strongsville; AL - Birmingham; OH - Cleveland; NC - Charlotte",
-  "link": "https://pnc.wd5.myworkdayjobs.com/External/job/PA---Pittsburgh-15222/Risk-and-Control-Advisor---Business-Resiliency-Oversight_R234547-1",
-  "posted": "2026-10-22",
-  "posted_source": "exact",
-  "posted_reverified": true,
-  "description_status": "ok",
-  "site": "External",
-  "source": "job-scout",
-  "first_seen": "2026-10-22",
-  "sponsorship_status": "Blocked",
-  "sponsorship_evidence": "...ensure the role aligns with their goals. PNC will not provide sponsorship for employment visas or participate in STEM OPT for this position. Job Description Partners withi...",
-  "experience": 5,
-  "experience_evidence": "ire a university / college degree, with 5+ years of industry-relevant experience. Specif",
-  "salary": "$91,000 - $202,800",
-  "salary_evidence": "sessments Pay Transparency Base Salary: $91,000.00 \u2013 $202,800.00 Salaries may vary based on geographic lo",
-  "kw_hits": [
-   "operational risk",
-   "enterprise risk"
-  ],
-  "state": "auto_blocked",
-  "first_run": false,
-  "last_seen_live": "2026-10-26",
-  "miss_count": 12,
-  "closed_on": "2026-10-27",
-  "closed_reason": "removed",
-  "repost_count": 0,
-  "repost_of": null,
-  "reposted_on": null,
-  "lineage_root": "PNC:/job/PA---Pittsburgh-15222/Risk-and-Control-Advisor---Business-Resiliency-Oversight_R234547-1",
-  "lineage_first_seen": "2026-10-22",
-  "ghost_status": "Unclear",
-  "ghost_evidence": ""
  },
  {
   "id": "Truist:/job/Charlotte-NC/Liquidity-Risk-Analyst-II_R0121072",
@@ -199605,42 +199382,6 @@
   "ghost_evidence": "",
   "career_link": "https://careers.statestreet.com/global/en/job/STSTGLOBALR800158EXTERNALENGLOBAL/Lead-Business-Analyst-Investment-Accounting-Middle-Office-Business-Services-3",
   "spons_rules": "2026-12-19"
- },
- {
-  "id": "PNC:/job/PA---Pittsburgh-15222/Accounting-Associate_R238935-2",
-  "company": "PNC",
-  "role": "Accounting Associate",
-  "location": "PA - Pittsburgh (15222)",
-  "link": "https://pnc.wd5.myworkdayjobs.com/External/job/PA---Pittsburgh-15222/Accounting-Associate_R238935-2",
-  "posted": "2026-10-22",
-  "posted_source": "exact",
-  "posted_reverified": true,
-  "description_status": "ok",
-  "site": "External",
-  "source": "job-scout",
-  "first_seen": "2026-10-22",
-  "sponsorship_status": "Blocked",
-  "sponsorship_evidence": "...ensure the role aligns with their goals. PNC will not provide sponsorship for employment visas or participate in STEM OPT for this position. Job Description Supports the o...",
-  "experience": 2,
-  "experience_evidence": "ire a university / college degree, with 2+ years of relevant professional experience. In",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [
-   "enterprise risk"
-  ],
-  "state": "auto_blocked",
-  "first_run": false,
-  "last_seen_live": "2026-11-18",
-  "miss_count": 14,
-  "closed_on": "2026-11-19",
-  "closed_reason": "removed",
-  "repost_count": 0,
-  "repost_of": null,
-  "reposted_on": null,
-  "lineage_root": "PNC:/job/PA---Pittsburgh-15222/Accounting-Associate_R238935-2",
-  "lineage_first_seen": "2026-10-22",
-  "ghost_status": "Unclear",
-  "ghost_evidence": ""
  },
  {
   "id": "Ardent Mills:/job/Denver-CO/Sr-FP-A-Analyst--Risk---Hybrid-_R10332",
@@ -211963,49 +211704,6 @@
   "posted_before_refresh": "2026-09-25"
  },
  {
-  "id": "PNC:/job/PNC-Harborside-MD124/Senior-Fixed-Income-Credit-Analyst---PNC-Capital-Advisors_R231390-1",
-  "company": "PNC",
-  "role": "Senior Fixed Income Credit Analyst - PNC Capital Advisors",
-  "location": "PNC Harborside (MD124); PNC Center - Cleveland (OH001)",
-  "link": "https://pnc.wd5.myworkdayjobs.com/External/job/PNC-Harborside-MD124/Senior-Fixed-Income-Credit-Analyst---PNC-Capital-Advisors_R231390-1",
-  "posted": "2026-08-06",
-  "posted_source": "exact",
-  "posted_reverified": true,
-  "description_status": "ok",
-  "site": "External",
-  "source": "job-scout",
-  "first_seen": "2026-10-24",
-  "sponsorship_status": "Blocked",
-  "sponsorship_evidence": "...ensure the role aligns with their goals. PNC will not provide sponsorship for employment visas or participate in STEM OPT for this position. Job Description Analyzes finan...",
-  "experience": 8,
-  "experience_evidence": "dustry relevant experience is typically 8+ years. Specific certifications are often requ",
-  "salary": "$112,000 - $228,800",
-  "salary_evidence": "icense(s) Pay Transparency Base Salary: $112,000.00 \u2013 $228,800.00 Salaries may vary based on geographic lo",
-  "kw_hits": [
-   "capital",
-   "fixed income",
-   "credit research",
-   "cfa",
-   "quantitative",
-   "enterprise risk"
-  ],
-  "state": "auto_blocked",
-  "first_run": true,
-  "last_seen_live": "2026-12-21",
-  "miss_count": 2,
-  "closed_on": null,
-  "closed_reason": null,
-  "repost_count": 0,
-  "repost_of": null,
-  "reposted_on": null,
-  "lineage_root": "PNC:/job/PNC-Harborside-MD124/Senior-Fixed-Income-Credit-Analyst---PNC-Capital-Advisors_R231390-1",
-  "lineage_first_seen": "2026-10-24",
-  "ghost_status": "Unclear",
-  "ghost_evidence": "",
-  "origin": "recall",
-  "career_link": "https://careers.pnc.com/global/en/job/PNC1GLOBALR231390/Senior-Fixed-Income-Credit-Analyst-PNC-Capital-Advisors"
- },
- {
   "id": "PNC:/job/PA---Philadelphia-19103/Fixed-Income-Trader---Buy-Side_R231058-1",
   "company": "PNC",
   "role": "Fixed Income Trader - Buy Side",
@@ -212170,48 +211868,6 @@
   "ghost_evidence": "",
   "origin": "recall",
   "career_link": "https://careers.pnc.com/global/en/job/PNC1GLOBALR227218/Portfolio-Manager-III"
- },
- {
-  "id": "PNC:/job/OH---Brecksville/LOB-Consumer-Credit-Risk-Advisor---Data--Modeling---Analytics_R223442-1",
-  "company": "PNC",
-  "role": "LOB Consumer Credit Risk Advisor - Data, Modeling & Analytics",
-  "location": "OH - Brecksville; NC - Charlotte (28210); PA - Pittsburgh (15222); VA - Tysons Corner; AL - Birmingham; OH - Cleveland; Two Tower Center (NJ260)",
-  "link": "https://pnc.wd5.myworkdayjobs.com/External/job/OH---Brecksville/LOB-Consumer-Credit-Risk-Advisor---Data--Modeling---Analytics_R223442-1",
-  "posted": "2026-10-22",
-  "posted_source": "exact",
-  "posted_reverified": true,
-  "description_status": "ok",
-  "site": "External",
-  "source": "job-scout",
-  "first_seen": "2026-10-24",
-  "sponsorship_status": "Blocked",
-  "sponsorship_evidence": "...ensure the role aligns with their goals. PNC will not provide sponsorship for employment visas or participate in STEM OPT for this position. Job Description Reviews activi...",
-  "experience": 5,
-  "experience_evidence": "ire a university / college degree, with 5+ years of industry-relevant experience. Specif",
-  "salary": "$70,000 - $156,000",
-  "salary_evidence": "sessments Pay Transparency Base Salary: $70,000.00 \u2013 $156,000.00 Salaries may vary based on geographic lo",
-  "kw_hits": [
-   "model validation",
-   "python",
-   "sql",
-   "quantitative",
-   "credit risk",
-   "enterprise risk"
-  ],
-  "state": "auto_blocked",
-  "first_run": true,
-  "last_seen_live": "2026-11-06",
-  "miss_count": 7,
-  "closed_on": "2026-11-07",
-  "closed_reason": "removed",
-  "repost_count": 0,
-  "repost_of": null,
-  "reposted_on": null,
-  "lineage_root": "PNC:/job/OH---Brecksville/LOB-Consumer-Credit-Risk-Advisor---Data--Modeling---Analytics_R223442-1",
-  "lineage_first_seen": "2026-10-24",
-  "ghost_status": "Unclear",
-  "ghost_evidence": "",
-  "origin": "recall"
  },
  {
   "id": "PNC:/job/The-Tower-at-PNC-Plaza-PAA86/Capital-Markets-ESOP-Director-Sales---IC--F-_R223425-1",
@@ -229581,8 +229237,8 @@
   ],
   "state": "auto_blocked",
   "first_run": false,
-  "last_seen_live": "2026-12-21",
-  "miss_count": 2,
+  "last_seen_live": "2026-12-22",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -460280,46 +459936,6 @@
   "enrich_attempts": 4,
   "enrich_next": "2026-12-14",
   "posted_estimate": "2026-10-26"
- },
- {
-  "id": "PNC:/job/PA---Pittsburgh-15222/Business-Analytics-Lead---Data--Modeling---Analytics_R238200-1",
-  "company": "PNC",
-  "role": "Business Analytics Lead - Data, Modeling & Analytics",
-  "location": "PA - Pittsburgh (15222); VA - Tysons Corner; NJ - East Brunswick; OH - Cleveland",
-  "link": "https://pnc.wd5.myworkdayjobs.com/External/job/PA---Pittsburgh-15222/Business-Analytics-Lead---Data--Modeling---Analytics_R238200-1",
-  "posted": "2026-10-22",
-  "posted_source": "exact",
-  "posted_reverified": true,
-  "description_status": "ok",
-  "site": "External",
-  "source": "job-scout",
-  "first_seen": "2026-11-22",
-  "sponsorship_status": "Blocked",
-  "sponsorship_evidence": "...ensure the role aligns with their goals. PNC will not provide sponsorship for employment visas or participate in STEM OPT for this position. Job Description Leads the anal...",
-  "experience": 10,
-  "experience_evidence": "iscipline. Advanced degree preferred. \u2022 10+ years of experience in advanced analytics, st",
-  "salary": "$91,000 - $202,800",
-  "salary_evidence": "sessments Pay Transparency Base Salary: $91,000.00 \u2013 $202,800.00 Salaries may vary based on geographic lo",
-  "kw_hits": [
-   "python",
-   "sql",
-   "quantitative",
-   "enterprise risk"
-  ],
-  "state": "auto_blocked",
-  "first_run": true,
-  "last_seen_live": "2026-12-03",
-  "miss_count": 3,
-  "closed_on": "2026-12-04",
-  "closed_reason": "removed",
-  "repost_count": 0,
-  "repost_of": null,
-  "reposted_on": null,
-  "lineage_root": "PNC:/job/PA---Pittsburgh-15222/Business-Analytics-Lead---Data--Modeling---Analytics_R238200-1",
-  "lineage_first_seen": "2026-11-22",
-  "ghost_status": "Unclear",
-  "ghost_evidence": "",
-  "origin": "recall"
  },
  {
   "id": "PNC:/job/Firstside-Center-Bldg-PA373/Business-Analytics-Consultant-Sr--Commercial-_R223894-2",
@@ -698676,9 +698292,9 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-21",
-  "miss_count": 2,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 3,
+  "closed_on": "2026-12-22",
+  "closed_reason": "removed",
   "repost_count": 0,
   "repost_of": null,
   "reposted_on": null,
@@ -938697,7 +938313,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-22",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -938734,7 +938350,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-22",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -938772,7 +938388,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-22",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -938810,7 +938426,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-22",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -938849,7 +938465,7 @@
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-18",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -938887,7 +938503,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-22",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -938925,7 +938541,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-22",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -938963,7 +938579,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-22",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -939001,7 +938617,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-18",
+  "last_seen_live": "2026-12-22",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -1112144,7 +1111760,7 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-21",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1126646,7 +1126262,7 @@
   "state": "auto_blocked",
   "first_run": true,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1157863,7 +1157479,7 @@
   "link": "https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Equity-Research-Senior-Associate--Retail--Broadlines---Hardlines---Assistant-Vice-President_261015375",
   "posted": "2026-12-18",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "2",
   "career_link": "https://jobs.citi.com/job/new-york/equity-research-senior-associate-retail-broadlines-and-hardlines-assistant-vice-president/287/104783904928",
@@ -1157939,7 +1157555,7 @@
   "link": "https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Equity-Research-Senior-Associate--Leisure-and-Gaming--Assistant-Vice-President_261015364-1",
   "posted": "2026-12-18",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "2",
   "career_link": "https://jobs.citi.com/job/new-york/equity-research-senior-associate-leisure-and-gaming-assistant-vice-president/287/104783904656",
@@ -1158013,9 +1157629,9 @@
   "role": "Equity Research Analyst, Retail, Broadlines & Hardlines, Vice President",
   "location": "New York, NY, US",
   "link": "https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Equity-Research-Analyst--Retail--Broadlines---Hardlines--Vice-President_261015385",
-  "posted": "2026-12-18",
+  "posted": "2026-12-21",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "2",
   "career_link": "https://jobs.citi.com/job/new-york/equity-research-analyst-retail-broadlines-and-hardlines-vice-president/287/104783904896",
@@ -1165733,7 +1165349,7 @@
   "link": "https://qtsdatacenters.wd5.myworkdayjobs.com/qts/job/US-GA-Atlanta-Suwanee-1-DC1/Resiliency-Analyst_R2026-2617",
   "posted": "2026-12-15",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "qts",
   "source": "job-scout",
@@ -1165765,9 +1165381,9 @@
   "role": "Procurement Operations Analyst",
   "location": "2 Locations (US TX Irving DAL1)",
   "link": "https://qtsdatacenters.wd5.myworkdayjobs.com/qts/job/US-TX-Irving-DAL1/Procurement-Operations-Analyst_R2026-2524",
-  "posted": "2026-12-15",
-  "posted_source": "approx",
-  "posted_reverified": false,
+  "posted": "2026-12-14",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "qts",
   "source": "job-scout",
@@ -1165801,9 +1165417,9 @@
   "role": "Manager, Database Analytics",
   "location": "US GA Atlanta Metro 1 DC2",
   "link": "https://qtsdatacenters.wd5.myworkdayjobs.com/qts/job/US-GA-Atlanta-Metro-1-DC2/Manager--Database-Analytics_R2026-2706-1",
-  "posted": "2026-12-11",
-  "posted_source": "approx",
-  "posted_reverified": false,
+  "posted": "2026-12-10",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "qts",
   "source": "job-scout",
@@ -1165945,9 +1165561,9 @@
   "role": "Senior Manager, Portfolio Demand Planning",
   "location": "3 Locations (US VA Ashburn 1 DC1)",
   "link": "https://qtsdatacenters.wd5.myworkdayjobs.com/qts/job/US-VA-Ashburn-1-DC1/Senior-Manager--Portfolio-Demand-Planning_R2026-2645",
-  "posted": "2026-12-04",
-  "posted_source": "approx",
-  "posted_reverified": false,
+  "posted": "2026-12-03",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "qts",
   "source": "job-scout",
@@ -1167544,7 +1167160,7 @@
   "link": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Mountain-View-650-Castro-Corp/Technical-and-Logistics-Support-Analyst_R00357468",
   "posted": "2026-12-18",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "AccentureCareers",
   "career_link": "https://www.accenture.com/us-en/careers/jobdetails?id=R00357468_en",
@@ -1167741,7 +1167357,7 @@
   "link": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---University-Park-Campus/Associate-Athletic-Director--Venue-Operations-and-Revenue_REQ20184094",
   "posted": "2026-12-21",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "ExternalUSCCareers",
   "source": "job-scout",
@@ -1167766,8 +1167382,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "AIG:/job/NY-New-York/Senior-Manager--Retail-Casualty-Underwriting_JR2605011",
@@ -1167802,8 +1167418,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Nationwide:/job/Ohio---Columbus-One-Nationwide-Plaza/Technical-Director--Exchange-Traded-Funds_101843",
@@ -1168195,8 +1167811,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Sixth Street:/job/San-Francisco-CA/Capital-Formation---Strategy-Analyst---Associate_JR00213",
@@ -1168206,7 +1167822,7 @@
   "link": "https://sixthstreet.wd1.myworkdayjobs.com/sixthstreetcareers/job/San-Francisco-CA/Capital-Formation---Strategy-Analyst---Associate_JR00213",
   "posted": "2026-12-21",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "sixthstreetcareers",
   "source": "job-scout",
@@ -1168244,7 +1167860,7 @@
   "link": "https://pfizer.wd1.myworkdayjobs.com/PfizerCareers/job/United-States---New-York---Pearl-River/Animal-Care-Technical-Associate--T2-_4969381-2",
   "posted": "2026-12-21",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "PfizerCareers",
   "source": "job-scout",
@@ -1168279,7 +1167895,7 @@
   "link": "https://pfizer.wd1.myworkdayjobs.com/PfizerCareers/job/United-States---New-York---Pearl-River/Quality-Assurance-Associate_4969044-2",
   "posted": "2026-12-21",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "PfizerCareers",
   "source": "job-scout",
@@ -1168339,8 +1167955,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Amerant Bank:9205277382412_11",
@@ -1169031,8 +1168647,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22",
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23",
   "career_link": "https://jobs.baxter.com/en/job/santiago-de-cali/analyst-training/152/103218295680"
  },
  {
@@ -1169068,8 +1168684,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Thermo Fisher Scientific:/job/Austin-Texas-USA/Study-Team-Associate--STA-_R-01376700",
@@ -1169140,8 +1168756,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Centene:/job/Remote-CA/Senior-Health-Policy-Analyst_1679896",
@@ -1169177,8 +1168793,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "EY:1468305233",
@@ -1169340,7 +1168956,7 @@
   "link": "https://cornell.wd1.myworkdayjobs.com/CornellCareerPage/job/Ithaca-Tompkins-County/Associate-Director-of-College-and-Unit-Annual-Giving_WDR-00062973-1",
   "posted": "2026-12-21",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "CornellCareerPage",
   "career_link": "https://jobs.hr.cornell.edu/us/en/job/CUICUGUSWDR00062973EXTERNALENUS/Associate-Director-of-College-and-Unit-Annual-Giving",
@@ -1169739,7 +1169355,7 @@
   "link": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Risk-and-Control-Officer-II-_R0122588",
   "posted": "2026-12-21",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Careers",
   "career_link": "https://careers.truist.com/us/en/job/TBJTBFUSR0122588EXTERNALENUS/Risk-and-Control-Officer-II",
@@ -1169776,7 +1169392,7 @@
   "link": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-Asset-Manager---Truist-Community-Capital_R0123080",
   "posted": "2026-12-21",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Careers",
   "career_link": "https://careers.truist.com/us/en/job/TBJTBFUSR0123080EXTERNALENUS/Senior-Asset-Manager-Truist-Community-Capital",
@@ -1170055,7 +1169671,7 @@
   "link": "https://usaa.wd1.myworkdayjobs.com/USAAJOBSWD/job/San-Antonio-Home-Office-I/Business-Support-Analyst-Senior--DTCC-Insurance---Retirement-Services--I-RS---Life-Company-Retail-Annuity-Distribution---Operations_R0123130",
   "posted": "2026-12-21",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "USAAJOBSWD",
   "source": "job-scout",
@@ -1170080,8 +1169696,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Deutsche Bank:/job/Chicago-222-South-Riverside-Plaza/Real-Estate-Portfolio-Reporting-Analyst_R0457128-1",
@@ -1170116,8 +1169732,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "FIS:/job/US-FL-JAX-347/Analyst-Lead--Managed-Service_JR0309940",
@@ -1170191,8 +1169807,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Trane:/job/Davidson-North-Carolina/XMLNAME-2027-Accelerated-Development-Program---AI---Analytics_JR-7594-1",
@@ -1170338,8 +1169954,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "HSBC:563774612849781",
@@ -1171254,8 +1170870,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Procter & Gamble:/job/MASON-BUS-AND-INNOVATION-CTR/Associate-Researcher--Beauty-Analytical_R000162308",
@@ -1172085,8 +1171701,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "RBC:/job/Minneapolis-Minnesota-United-States-of-America/Operations-Associate---Operations-Specialist_R-0000194184-2",
@@ -1172159,8 +1171775,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "JPMorgan Chase:210813733",
@@ -1172391,8 +1172007,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "DBRS Morningstar:/job/New-York/Credit-Analyst--New-and-Cross-Sector-Assets---New-York_AP-24664348",
@@ -1172544,8 +1172160,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "NBCUniversal:744000168281795",
@@ -1172618,8 +1172234,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Revolution Medicines:8240764003",
@@ -1172691,8 +1172307,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Booz Allen Hamilton:/job/Arlington-VA/Defense-Industry-Outreach-Analyst--Senior_R0255696",
@@ -1172727,8 +1172343,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Axos Bank:/job/HQ---San-Diego-CA/Portfolio-Analyst-l_JR6186",
@@ -1172763,8 +1172379,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Thermo Fisher Scientific:/job/Remote-Pennsylvania-USA/Global-Portfolio-Leader_R-01378981",
@@ -1172835,8 +1172451,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "RTX:/job/US-PR-REMOTE/Senior-Analyst--Contracts---LCC-Shared-Services-Analyst--Remote--Puerto-Rico-_01895839",
@@ -1172871,8 +1172487,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Eversource:/job/Hooksett-NH/Associate-Analyst--Project-Controls--Risk-Management--Hybrid-Schedule-_R-033010",
@@ -1172945,8 +1172561,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "TD Bank:/job/Mount-Laurel-New-Jersey/Financial-Analyst-III--US---Sr-Analyst---Investment-Strategy---Analytics_R_1528623",
@@ -1172981,8 +1172597,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "TD Bank:/job/Saint-Lonard-Qubec/Indigenous-Banking-Associate---Inviting-Applicants-who-identify-as-First-Nation--Status-and-Non-Status--Inuit--and-Mtis_R_1498999",
@@ -1173017,8 +1172633,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Interactive Brokers:3154",
@@ -1173538,8 +1173154,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Carvana:8506855",
@@ -1173716,8 +1173332,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/jobs#business-analyst-for-the-division-of-hpdtech-city-hap-program",
@@ -1173754,8 +1173370,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "LifeSci Capital:426c056c-6782-4190-a343-5e2628341feb",
@@ -1174127,8 +1173743,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "AEP:/job/Shreveport-LA/MRO-Data-Analyst_R21513",
@@ -1174465,8 +1174081,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Morgan Stanley:/job/New-York-New-York-United-States-of-America/Investment-Banking-Industrials-Analyst---New-York_JR045881-1",
@@ -1174502,8 +1174118,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Fidelity Investments:/job/Boston-MA/Director--Derivatives-and-Liquid-Alternative-Investments-Product-Manager_2138436-1",
@@ -1174540,8 +1174156,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Great American Insurance Group:/job/Ocala-FL-USA/Associate-Underwriter---Equine-Mortality_R9990",
@@ -1174551,7 +1174167,7 @@
   "link": "https://gaig.wd1.myworkdayjobs.com/GAIG_External/job/Ocala-FL-USA/Associate-Underwriter---Equine-Mortality_R9990",
   "posted": "2026-12-21",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "GAIG_External",
   "source": "job-scout",
@@ -1174576,8 +1174192,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "MetLife:21697",
@@ -1175264,8 +1174880,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Raymond James:/job/Saint-Petersburg-Florida---United-States/Accounting-Associate---RJ-Bank-Operations_R-0014282",
@@ -1175300,8 +1174916,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Raymond James:/job/Villanova-Pennsylvania---United-States/Portfolio-Manager---C-I_R-0014290",
@@ -1175336,8 +1174952,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Toast:8406780",
@@ -1175410,8 +1175026,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Fifth Third Bank:/job/Cincinnati-OH/Business-Analyst-III---Commercial-Loan_R75900",
@@ -1175483,8 +1175099,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Lincoln International:8506995",
@@ -1176142,7 +1175758,7 @@
   "link": "https://clearwateranalytics.wd1.myworkdayjobs.com/Clearwater_Analytics_Careers/job/Office---Chicago/Senior-Financial-Analyst_R7077-2",
   "posted": "2026-12-21",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "Clearwater_Analytics_Careers",
   "source": "job-scout",
@@ -1176214,7 +1175830,7 @@
   "link": "https://clearwateranalytics.wd1.myworkdayjobs.com/Clearwater_Analytics_Careers/job/Office---Boise/Implementation-Analyst_R12376",
   "posted": "2026-12-21",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "Clearwater_Analytics_Careers",
   "source": "job-scout",
@@ -1177081,7 +1176697,7 @@
   "link": "https://hcsc.wd1.myworkdayjobs.com/HCSC_External/job/National-Remote/Analytics-and-Reporting-Consultant_R0055988-2",
   "posted": "2026-12-21",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "HCSC_External",
   "source": "job-scout",
@@ -1177494,7 +1177110,7 @@
   "link": "https://osu.wd1.myworkdayjobs.com/OSUCareers/job/Harding-Hospital/Unit-Clerical-Associate_R161891-1",
   "posted": "2026-12-21",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "OSUCareers",
   "source": "job-scout",
@@ -1179424,23 +1179040,26 @@
   "id": "PNC:/job/East-Brunswick-NJ233/Loan-Support-Analyst--Commercial---Participated-Servicing-_R244225-1",
   "company": "PNC",
   "role": "Loan Support Analyst (Commercial - Participated Servicing)",
-  "location": "8 Locations (East Brunswick NJ233)",
+  "location": "East Brunswick (NJ233); NJ - East Brunswick; OH - Cincinnati; TX - Houston; MI - Kalamazoo; PA - Pittsburgh; TX - Dallas; OH - Cleveland",
   "link": "https://pnc.wd5.myworkdayjobs.com/External/job/East-Brunswick-NJ233/Loan-Support-Analyst--Commercial---Participated-Servicing-_R244225-1",
   "posted": "2026-12-21",
   "posted_source": "exact",
   "posted_reverified": false,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "External",
   "source": "job-scout",
   "first_seen": "2026-12-21",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "sponsorship_status": "Blocked",
+  "sponsorship_evidence": "...ensure the role aligns with their goals. PNC will not provide sponsorship for employment visas or participate in STEM OPT for this position. Job Description As a Loan Supp...",
+  "experience": 3,
+  "experience_evidence": "lish primary duties. Typically requires 3+ years experience. In lieu of a degree, a comp",
+  "salary": "$37,500 - $75,000",
+  "salary_evidence": "sessments Pay Transparency Base Salary: $37,500.00 \u2013 $75,000.00 Salaries may vary based on geographic lo",
+  "kw_hits": [
+   "capital",
+   "enterprise risk"
+  ],
+  "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-22",
   "miss_count": 0,
@@ -1179462,23 +1179081,25 @@
   "id": "PNC:/job/PA---Pittsburgh-15222/PNC-Wealth-Management-Development-Program-Associate_R244904-1",
   "company": "PNC",
   "role": "PNC Wealth Management Development Program Associate",
-  "location": "2 Locations (PA   Pittsburgh 15222)",
+  "location": "PA - Pittsburgh (15222); PA - Pittsburgh",
   "link": "https://pnc.wd5.myworkdayjobs.com/External/job/PA---Pittsburgh-15222/PNC-Wealth-Management-Development-Program-Associate_R244904-1",
   "posted": "2026-12-21",
   "posted_source": "exact",
   "posted_reverified": false,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "External",
   "source": "job-scout",
   "first_seen": "2026-12-21",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_status": "Blocked",
+  "sponsorship_evidence": "...ensure the role aligns with their goals. PNC will not provide sponsorship for employment visas or participate in STEM OPT for this position. Job Description By joining one...",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
   "salary": "Unclear",
   "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "kw_hits": [
+   "enterprise risk"
+  ],
+  "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-22",
   "miss_count": 0,
@@ -1182361,7 +1181982,7 @@
   "link": "https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite/job/Remote/Portfolio-Fulfillment-Supervisor_R5061552",
   "posted": "2026-12-17",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "Vernova_ExternalSite",
   "source": "job-scout",
@@ -1183277,7 +1182898,7 @@
   "link": "https://colliers.wd3.myworkdayjobs.com/Colliers-External-Career-Site/job/Washington-DC-District-of-Columbia-United-States-of-America/Senior-Production-Analyst--Fannie-Mae_JR19058",
   "posted": "2026-12-21",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "Colliers-External-Career-Site",
   "source": "job-scout",
@@ -1183386,7 +1183007,7 @@
   "link": "https://zillow.wd5.myworkdayjobs.com/Zillow_Group_External/job/Remote-USA/Mortgage-Pricing---Margin-Management-Manager_P752368-1",
   "posted": "2026-12-21",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Zillow_Group_External",
   "source": "job-scout",
@@ -1184991,7 +1184612,9 @@
   "lineage_root": "Daimler Truck North America:/job/Portland-OR-US/Manager-Finance---Finance-Analytics--FA---Methods--Processes---Systems--MPS--and-Controlling-Operations--CO-_DT-21166",
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Carvana:8508428",
