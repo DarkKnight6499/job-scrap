@@ -227365,7 +227365,7 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-22",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -350826,7 +350826,7 @@
   "state": "auto_blocked",
   "first_run": true,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 1,
@@ -414094,7 +414094,7 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -457812,7 +457812,7 @@
   "state": "auto_blocked",
   "first_run": true,
   "last_seen_live": "2026-12-22",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 1,
@@ -580093,7 +580093,7 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -778006,8 +778006,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Booz Allen Hamilton:/job/McLean-VA/Maritime-Signals-Development-Analyst_R0252755",
@@ -778043,8 +778043,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Booz Allen Hamilton:/job/McLean-VA/Screening-and-Vetting-Analyst_R0253681",
@@ -778080,8 +778080,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Booz Allen Hamilton:/job/McLean-VA/Watch-Operations-Analyst_R0253672",
@@ -778314,16 +778314,16 @@
   "location": "",
   "link": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Iasi/Procurement-Senior-Analyst---Sourcing---Acquisitions-with-French-or-Italian_14827077",
   "posted": "2026-12-11",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "AccentureCareers",
   "source": "job-scout",
   "first_seen": "2026-12-12",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "ations English & Italian \u2013 B2-C1 level; Minimum 3 years of experience in procurement area or in",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [],
@@ -778340,8 +778340,10 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
+  "posted_estimate": "2026-12-11",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Accenture:/job/New-York-One-Manhattan-West-Corp/Risk-Consulting-Manager---Senior-Manager_R00380828",
@@ -779860,8 +779862,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Booz Allen Hamilton:/job/Beavercreek-OH/Air-Campaign-Modeling-and-Simulation-Analyst_R0253603",
@@ -779897,8 +779899,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Booz Allen Hamilton:/job/Beavercreek-OH/Air-Campaign-Modeling-and-Simulation-Analyst_R0253601",
@@ -779934,8 +779936,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Booz Allen Hamilton:/job/Arlington-VA/International-Treaty-and-Agreement-Analyst_R0245458",
@@ -779971,8 +779973,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Booz Allen Hamilton:/job/McLean-VA/Warfighting-Analyst--Junior_R0253488",
@@ -780045,8 +780047,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Booz Allen Hamilton:/job/Honolulu-HI/Posture-Construction-Analyst_R0253263",
@@ -780120,8 +780122,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780158,8 +780160,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780196,8 +780198,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780234,8 +780236,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780272,8 +780274,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780310,8 +780312,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780424,8 +780426,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780462,8 +780464,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780500,8 +780502,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780538,8 +780540,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780576,8 +780578,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780614,8 +780616,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780652,8 +780654,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780728,8 +780730,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780766,8 +780768,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780842,8 +780844,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780880,8 +780882,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780918,8 +780920,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -780994,8 +780996,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -781032,8 +781034,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -781070,8 +781072,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -781108,8 +781110,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -781146,8 +781148,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -781184,8 +781186,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -781222,8 +781224,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -781336,8 +781338,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -781374,8 +781376,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -781450,8 +781452,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -781526,8 +781528,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-15",
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -781564,8 +781566,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23",
   "posted_floor_on": "2026-12-13"
  },
  {
@@ -785257,8 +785259,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-16"
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "GlobalFoundries:/job/USA---New-York---Malta/Sr-Analyst-Logistics---NPI-and-Shipping_JR-2606719",
@@ -1046033,7 +1046035,7 @@
   "state": "auto_blocked",
   "first_run": true,
   "last_seen_live": "2026-12-22",
-  "miss_count": 1,
+  "miss_count": 2,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1078139,7 +1078141,7 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1124248,7 +1124250,7 @@
   "state": "auto_blocked",
   "first_run": true,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1177230,7 +1177232,7 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
