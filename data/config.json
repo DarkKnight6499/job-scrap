@@ -2485,7 +2485,8 @@
      "fixed income",
      "collateral",
      "valuation",
-     "interest rate risk"
+     "interest rate risk",
+     "product control"
     ]
    },
    {
@@ -2509,7 +2510,8 @@
      "fixed income",
      "collateral",
      "valuation",
-     "interest rate risk"
+     "interest rate risk",
+     "product control"
     ]
    },
    {
@@ -2762,7 +2764,9 @@
      "alm",
      "investment",
      "quantitative",
-     "model validation"
+     "model validation",
+     "market risk",
+     "model risk"
     ]
    },
    {
@@ -6474,7 +6478,11 @@
    "tenant": "happen",
    "site": "External",
    "search": true,
-   "max_per_term": 100
+   "max_per_term": 100,
+   "aliases": [
+    "Happen Bank",
+    "Happen Bank, National Association"
+   ]
   },
   {
    "name": "Global Payments",
