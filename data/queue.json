@@ -58291,8 +58291,8 @@
   ],
   "state": "new",
   "first_run": false,
-  "last_seen_live": "2026-12-21",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-22",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 1,
@@ -92563,8 +92563,8 @@
   ],
   "state": "new",
   "first_run": false,
-  "last_seen_live": "2026-12-21",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-22",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 2,
@@ -393017,8 +393017,8 @@
   "kw_hits": [],
   "state": "new",
   "first_run": false,
-  "last_seen_live": "2026-12-21",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-22",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 3,
@@ -709412,8 +709412,8 @@
   "kw_hits": [],
   "state": "new",
   "first_run": false,
-  "last_seen_live": "2026-12-21",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-22",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1088338,8 +1088338,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Northern Trust:/job/Tempe-AZ/Sr-Consultant--Risk-Analytics_R164554",
@@ -1088374,8 +1088374,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Northern Trust:/job/Tempe-AZ/Sr-Analyst--Cash-Ops_R159275",
@@ -1088411,8 +1088411,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "US Bancorp:/job/New-York-NY/BTIG--Investment-Banking--Equity-Capital-Markets--Associate--Healthcare-_2026-0038618",
@@ -1088486,8 +1088486,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Travelers:/job/MN---St-Paul/Underwriting-Professional-Development-Program---Private-and-Non-Profit-CUF_R-54221",
@@ -1088522,8 +1088522,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "D.A. Davidson & Co.:2803efb5-3c9c-4dc1-80f5-1606786dd568",
@@ -1088636,8 +1088636,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "EarnIn:8001075",
@@ -1088794,22 +1088794,26 @@
   "id": "Humana:/job/Arlington-VA/Associate-Vice-President--Enterprise-Resilience_R-439384",
   "company": "Humana",
   "role": "Associate Vice President, Enterprise Resilience",
-  "location": "7 Locations (Arlington VA)",
+  "location": "Arlington, VA; Louisville, KY; Tampa, FL; Chicago, IL; New York, NY; Nashville, TN; Boston, MA",
   "link": "https://humana.wd5.myworkdayjobs.com/Humana_External_Career_Site/job/Arlington-VA/Associate-Vice-President--Enterprise-Resilience_R-439384",
   "posted": "2026-12-16",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Humana_External_Career_Site",
   "source": "job-scout",
   "first_seen": "2026-12-16",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 10,
+  "experience_evidence": "d Qualifications \u00b7 Bachelor\u2019s degree. \u00b7 Minimum 10 years of progressive experience in enterprise",
+  "salary": "$184,800 - $254,100",
+  "salary_evidence": "rience, education, certifications, etc. $184,800 - $254,100 per year This job is eligible for a bonu",
+  "kw_hits": [
+   "rates",
+   "operational risk",
+   "enterprise risk"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-22",
@@ -1088823,8 +1088827,10 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23",
+  "posted_estimate": "2026-12-16",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Micron:/job/Clay-NY/Lead-Senior-Analyst--Emergency-Services_JR120684",
@@ -1088859,8 +1088865,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Xcel Energy:/job/Monticello-MN-55362/Regulatory-Analyst--Nuclear-_JR117854-1",
@@ -1089152,8 +1089158,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Wolters Kluwer:/job/USA---Kennesaw-GA/Vice-President--Financial-Planning_R0062021",
@@ -1089188,8 +1089194,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Microsoft:1970393557078549",
@@ -1089266,19 +1089272,24 @@
   "location": "The Woodlands, TX",
   "link": "https://pbfenergy.wd1.myworkdayjobs.com/PBF/job/The-Woodlands-TX/Energy-Markets-and-Strategy-Research-Analyst_R03314",
   "posted": "2026-12-16",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "PBF",
   "source": "job-scout",
   "first_seen": "2026-12-16",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 2,
+  "experience_evidence": "cs, data science, or related discipline 2+ years of experience in consulting, energy or",
   "salary": "Unclear",
   "salary_evidence": "",
-  "kw_hits": [],
+  "kw_hits": [
+   "rates",
+   "python",
+   "sql",
+   "quantitative"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-22",
@@ -1089292,8 +1089303,10 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23",
+  "posted_estimate": "2026-12-16",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Montclair State University:/job/Montclair-NJ/Evaluation-Associate_R1005206-1",
@@ -1089619,8 +1089632,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-16",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Amherst Services:/job/Cuero-TX/Temp-Modular-Home-Construction-Associate_R9880",
@@ -1089656,29 +1089669,32 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-16",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Elavon:/job/Knoxville-TN/MSP-Partner-Incubation-Portfolio-Manager_2026-0037078",
   "company": "Elavon",
   "role": "MSP Partner Incubation Portfolio Manager",
-  "location": "2 Locations (Knoxville TN)",
+  "location": "Knoxville, TN; Englewood, CO",
   "link": "https://usbank.wd1.myworkdayjobs.com/Elavon_Careers/job/Knoxville-TN/MSP-Partner-Incubation-Portfolio-Manager_2026-0037078",
   "posted": "2026-12-09",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Elavon_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-16",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 4,
+  "experience_evidence": "s degree or equivalent work experience. Four or more years of experience in payments, financial se",
+  "salary": "$77,310 - $94,490",
+  "salary_evidence": "o eligibility requirements). Pay Range: $77,310.00 - 94,490.00 U.S. Bank will consider qualified applic",
+  "kw_hits": [
+   "rates",
+   "equity"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-22",
@@ -1089692,8 +1089708,10 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23",
+  "posted_estimate": "2026-12-09",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Glencore:/job/Baar/Trainee---40-_R200001868",
@@ -1089728,8 +1089746,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Glencore:/job/Baar/Product-Risk-Analyst_R200001884",
@@ -1089811,19 +1089829,21 @@
   "location": "Boston, MA (Main Campus)",
   "link": "https://northeastern.wd1.myworkdayjobs.com/careers/job/Boston-MA-Main-Campus/Associate-Director-of-Engineering---Innovation-Career-Advising_R140949",
   "posted": "2026-12-14",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "careers",
   "source": "job-scout",
   "first_seen": "2026-12-16",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 4,
+  "experience_evidence": "exam preparation) is a plus. Minimum of 4\u20136 years of experience in career services, engin",
+  "salary": "$76,335 - $107,823",
+  "salary_evidence": "e/Pay Type: 110S Expected Hiring Range: $76,335.00 - $107,823.75 With the pay range(s) shown above, the s",
+  "kw_hits": [
+   "rates"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-22",
@@ -1089837,8 +1089857,10 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23",
+  "posted_estimate": "2026-12-14",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Associate-Director--Student-Leadership-Relations_R143550",
@@ -1089847,18 +1089869,18 @@
   "location": "Boston, MA (Main Campus)",
   "link": "https://northeastern.wd1.myworkdayjobs.com/careers/job/Boston-MA-Main-Campus/Associate-Director--Student-Leadership-Relations_R143550",
   "posted": "2026-12-01",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "careers",
   "source": "job-scout",
   "first_seen": "2026-12-16",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "hrough a bachelor\u2019s degree and at least three years of relevant experience in higher educat",
+  "salary": "$60,315 - $85,192",
+  "salary_evidence": "e/Pay Type: 108S Expected Hiring Range: $60,315.00 - $85,192.50 With the pay range(s) shown above, the s",
   "kw_hits": [],
   "state": "new",
   "first_run": true,
@@ -1089873,8 +1089895,10 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23",
+  "posted_estimate": "2026-12-01",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Risk---Loss-Specialist_R143472",
@@ -1089882,19 +1089906,19 @@
   "role": "Risk & Loss Specialist",
   "location": "Boston, MA (Main Campus)",
   "link": "https://northeastern.wd1.myworkdayjobs.com/careers/job/Boston-MA-Main-Campus/Risk---Loss-Specialist_R143472",
-  "posted": "2026-11-30",
-  "posted_source": "approx",
+  "posted": "2026-12-21",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "careers",
   "source": "job-scout",
   "first_seen": "2026-12-16",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "combination of education and experience 3-5 Years of experience in commercial insurance,",
+  "salary": "$60,315 - $85,192",
+  "salary_evidence": "e/Pay Type: 108S Expected Hiring Range: $60,315.00 - $85,192.50 With the pay range(s) shown above, the s",
   "kw_hits": [],
   "state": "new",
   "first_run": true,
@@ -1089909,8 +1089933,10 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23",
+  "posted_estimate": "2026-11-30",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Senior-IT-Business-Analyst_R140084",
@@ -1089919,22 +1089945,22 @@
   "location": "Boston, MA (Main Campus)",
   "link": "https://northeastern.wd1.myworkdayjobs.com/careers/job/Boston-MA-Main-Campus/Senior-IT-Business-Analyst_R140084",
   "posted": "2026-11-25",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "careers",
   "source": "job-scout",
   "first_seen": "2026-12-16",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "[now or future] ...d to work in the United States. The University is unable to work sponsor for this role, now or in the future. MINIMUM QUAL...",
+  "experience": 3,
+  "experience_evidence": "istration, or a related field. At least 3-5 years of relevant experience in a business an",
+  "salary": "$99,010 - $143,567",
+  "salary_evidence": "e/Pay Type: 112S Expected Hiring Range: $99,010.00 - $143,567.50 With the pay range(s) shown above, the s",
   "kw_hits": [
    "business analyst"
   ],
-  "state": "new",
+  "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2026-12-22",
   "miss_count": 0,
@@ -1089947,8 +1089973,9 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23",
+  "posted_estimate": "2026-11-25"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Senior-Associate-Director-of-Gift-Planning-for-DMSB--Bouve---CPS_R143435",
@@ -1089957,18 +1089984,18 @@
   "location": "Boston, MA (Main Campus)",
   "link": "https://northeastern.wd1.myworkdayjobs.com/careers/job/Boston-MA-Main-Campus/Senior-Associate-Director-of-Gift-Planning-for-DMSB--Bouve---CPS_R143435",
   "posted": "2026-11-24",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "careers",
   "source": "job-scout",
   "first_seen": "2026-12-16",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 6,
+  "experience_evidence": "chelor's degree (or equivalent) with to six to eight years of gift planning or fundraising experie",
+  "salary": "$99,010 - $143,567",
+  "salary_evidence": "e/Pay Type: 112S Expected Hiring Range: $99,010.00 - $143,567.50 With the pay range(s) shown above, the s",
   "kw_hits": [],
   "state": "new",
   "first_run": true,
@@ -1089983,8 +1090010,10 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23",
+  "posted_estimate": "2026-11-24",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Senior-Category-Management-Analyst_R143469",
@@ -1090019,8 +1090048,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Associate-Vice-President---Enterprise-Procurement_R143387",
@@ -1090055,8 +1090084,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Associate-Director-of-Business-Career-Advising_R140943",
@@ -1090092,8 +1090121,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-16",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Associate-Director-of-Technology-Career-Advising_R140947",
@@ -1090129,8 +1090158,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-16",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Financial-Analyst_R142483",
@@ -1090166,8 +1090195,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-16",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Associate-Director---Board-Operations_R142498",
@@ -1090203,8 +1090232,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "posted_floor_on": "2026-12-16",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "BlackRock:/job/NY7---50-Hudson-Yards-New-York/Aladdin-Product-Management-Whole-Portfolio-technology-Team--Director_R266252-1",
@@ -1090467,19 +1090496,21 @@
   "location": "Newark, NJ, USA",
   "link": "https://pru.wd5.myworkdayjobs.com/PGIM_Careers/job/Newark-NJ-USA/PGIM-Quantitative-Solutions--Sr-Director--Developer-and-Portfolio-Construction_R-125570",
   "posted": "2026-12-16",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "PGIM_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-16",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 7,
+  "experience_evidence": ", or a related quantitative discipline. 7 to 10 years of hands-on experience in option-based",
+  "salary": "$195,000 - $215,000",
+  "salary_evidence": "ions. The salary range for this role is from $195,000 to $215,000. Specific pricing for the role may vary",
   "kw_hits": [
+   "derivatives",
+   "python",
    "quantitative"
   ],
   "state": "dismissed",
@@ -1090495,8 +1090526,9 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23",
+  "posted_estimate": "2026-12-16"
  },
  {
   "id": "US Bancorp:/job/Minneapolis-MN/Senior-Audit-Manager---ERM---IRRA_2026-0019320",
@@ -1090572,8 +1090604,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "PayPal:/job/San-Jose-California-United-States-of-America/Director--Financial-Planning---Analysis_R0139621",
@@ -1090608,8 +1090640,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "LPL Financial:/job/Fort-MillCharlotte/Sr-Analyst--Risk-Management_R-055451",
@@ -1156089,7 +1156121,7 @@
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-22",
-  "miss_count": 0,
+  "miss_count": 1,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -1191118,7 +1191150,9 @@
   "lineage_root": "TD Bank:/job/Portland-Maine/Senior-Business-Management-Analyst--US-_R_1528212",
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "TIAA:/job/New-York-NY-USA/Senior-Associate--Real-Estate-Development-Management_R261200121-3",
@@ -1191153,7 +1191187,9 @@
   "lineage_root": "TIAA:/job/New-York-NY-USA/Senior-Associate--Real-Estate-Development-Management_R261200121-3",
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "FHLB Topeka:/job/Topeka-Kansas/Director-of-Credit-Analytics_JR100407",
@@ -1191187,7 +1191223,9 @@
   "lineage_root": "FHLB Topeka:/job/Topeka-Kansas/Director-of-Credit-Analytics_JR100407",
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "SitusAMC:/job/New-York-NY/Associate-CRE-Transaction-Management---Closing_JR03421",
@@ -1191221,7 +1191259,9 @@
   "lineage_root": "SitusAMC:/job/New-York-NY/Associate-CRE-Transaction-Management---Closing_JR03421",
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Grant Thornton US:116571",
@@ -1191290,7 +1191330,9 @@
   "lineage_root": "Cushman & Wakefield:/job/New-York-New-York-USA/Associate_R336817",
   "lineage_first_seen": "2026-11-05",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Baker Tilly:/job/USA-FL-Miami/Associate--Managed-Services_JR109560",
@@ -1191324,7 +1191366,9 @@
   "lineage_root": "Baker Tilly:/job/USA-FL-Miami/Associate--Managed-Services_JR109560",
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Cherry Bekaert:/job/Torrance/CFOA-Accounting-Advisory-Senior-Associate_JR101546",
@@ -1191392,7 +1191436,9 @@
   "lineage_root": "Wolters Kluwer:/job/USA---Wichita-KS/Content-Management-Analyst---Hybrid--Wichita--KS-_R0061901",
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "BGRE:/job/East-Rutherford-New-Jersey/Analyst--Asset-Management_R2054265",
@@ -1191426,7 +1191472,9 @@
   "lineage_root": "BGRE:/job/East-Rutherford-New-Jersey/Analyst--Asset-Management_R2054265",
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Shift4:/job/Las-Vegas-NV-Office/Financial-Operations-Analyst---US_JR0001103",
@@ -1191605,7 +1191653,9 @@
   "lineage_root": "Unisys:/job/Remote-PA-United-States-of-America/Associate-Systems-Admin_REQ577012",
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Ohio State University:/job/Columbus-Campus/Associate-Director--Digital-Strategy-and-Operations_R164462-1",
@@ -1191639,7 +1191689,9 @@
   "lineage_root": "Ohio State University:/job/Columbus-Campus/Associate-Director--Digital-Strategy-and-Operations_R164462-1",
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Associate-Director-of-Pre-College-Programs_R144039",
@@ -1191675,5 +1191727,41 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "spons_rules": "2026-12-19"
+ },
+ {
+  "id": "KeyBank:/job/Brooklyn-OH/Senior-BRC-Risk-Advisor_R-43719",
+  "company": "KeyBank",
+  "role": "Senior BRC Risk Advisor",
+  "location": "2 Locations (Brooklyn OH)",
+  "link": "https://keybank.wd5.myworkdayjobs.com/External_Career_Site/job/Brooklyn-OH/Senior-BRC-Risk-Advisor_R-43719",
+  "posted": "2026-12-22",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "External_Career_Site",
+  "source": "job-scout",
+  "first_seen": "2026-12-22",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": false,
+  "last_seen_live": "2026-12-22",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "KeyBank:/job/Brooklyn-OH/Senior-BRC-Risk-Advisor_R-43719",
+  "lineage_first_seen": "2026-12-22",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-23"
  }
 ]
