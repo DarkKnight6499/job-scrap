@@ -7530,10 +7530,8 @@ def _filtered_section(sidecar, rows_as_list=False):
             f'<div class="closed-slot">Loading filtered rows...</div></details>')
 
 
-WORKDAY_NOTICE = ("Workday coverage is compromised since 2 December 2026: Workday's bot protection refuses most reads from "
-                  "GitHub's servers, so most Workday boards (Citi, BlackRock, PNC and about 475 others) are not read on a "
-                  "given run. Roles there can be missing or late; check LinkedIn alerts, Indeed, ZipRecruiter or the "
-                  "company's career site.")  # set to "" once Workday reads recover
+WORKDAY_NOTICE = ("Most Workday boards are read again, but Workday still refuses about one hourly run in three, so some "
+                  "roles there can show up a few hours late.")  # set to "" once no run is refused
 
 
 # the Platform filter's entries, as on the dedup page; every other source counts as Other

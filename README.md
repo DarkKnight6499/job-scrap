@@ -92,6 +92,19 @@ Workday loop are untouched; it adds only sites with at least one matching title,
 validates the config and pushes `campus-boards-<date>` for a PR. `--names "TD Bank"`
 probes named employers, `--all` every Workday employer, `--max N` a batch.
 
+## Laptop Workday loop (`workday_local.py`)
+
+Workday refuses about one hourly run in three on GitHub, so a home machine reads what those runs missed and pushes
+it to the `workday-local` branch. Rules, all in the config block at the top of the file:
+
+- A board GitHub read in full in the last 12 hours (`last_success` in `health.json`) is skipped. A `health.json` older
+  than 3 hours skips nothing.
+- On a skipped board only missing descriptions are read, at most twice a day. A row with its description and an exact
+  date is finished.
+- A board tried here waits 4 hours. Citi and PNC are read every 3 hours.
+- Two refused boards in a row: rest 10 minutes, then 30 if refusals come straight back. Passes start at least 10
+  minutes apart.
+
 ## Low-odds companies
 
 `data/low_odds.json` lists companies where an application is unlikely to go

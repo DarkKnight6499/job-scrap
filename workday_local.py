@@ -3,6 +3,7 @@
 Cloudflare challenges GitHub runner IPs on most Workday requests since 2026-12-02, while a home IP passes at a slow
 pace. The loop reads one board at 1 request a second, keeps each good read for 6 hours in one snapshot, and force-pushes
 that file to the workday-local branch every 10 minutes; scout.yml uses it to fill boards the run itself could not read.
+A board GitHub read in full within COVERED_HOURS (health.json) is skipped here; only its missing descriptions are read.
 It also reads the descriptions of new matches (and of queue rows added since the break) and ships them in the snapshot.
 Boards of the ATS types in job_scout.LOCAL_EXTRA_ATS (iCIMS, Jibe, Rippling: refused on the runner since 2026-12-17) are
 read the same way every EXTRA_EVERY_HOURS, between Workday boards, and the hourly run fills them from the snapshot too.
@@ -48,6 +49,11 @@ TOTAL_CAP = 2000            # Workday stops counting here, so a total at the cap
 REFUSED_SHARE, REFUSED_MIN, REFUSED_BOARDS = 0.5, 15, 2  # a board over half refused is dropped; 2 in a row: rest
 RESTS, GOOD_RUN = (600, 1800), 20  # 10 min, then 30 while refusals return before a good run
 RETRY_AFTER_HOURS = (1, 2, 4)  # a refused board comes back this long after each refusal, then waits for the next pass
+COVERED_HOURS = 12          # a board health.json shows read in full this recently is left to GitHub
+HEALTH_MAX_AGE_HOURS = 3    # an older health.json proves nothing, so no board is skipped on it
+TRIED_HOURS = 4             # a board tried here waits this long, whatever came of it, since passes can be short
+PASS_MIN_SECONDS = 600      # a pass that found little to do waits out the rest of this before the next
+DETAILS_ONLY = "descriptions only"  # err of a snapshot row without a listing: job_scout takes its details, never its jobs
 FAILURE_KEEP_HOURS = 24     # a board's last failure stays in the snapshot this long, for health.json to show
 CUT_SHORT = "HTTP 429: bot challenge partway through the listing"  # its text keeps "429", so it is retried and counted
 
@@ -165,6 +171,43 @@ def drop_read_today(queue, read_ok, now=None):
     return [c for c in queue if c["name"] not in DAILY_BOARDS or read_ok.get(c["name"], "") < cut]
 
 
+def covered_boards(report, mirrored, read_ok, now=None):
+    """Boards that need no listing read here: read in full by GitHub's runs (health.json) or, for a mirrored board
+    (GitHub reads its career site, not Workday), read by this loop, within COVERED_HOURS."""
+    now = now or datetime.now(timezone.utc)
+    cut = stamp(now - timedelta(hours=COVERED_HOURS))
+    out = {n for n in mirrored if read_ok.get(n, "") >= cut}
+    if (report.get("generated_at") or "") < stamp(now - timedelta(hours=HEALTH_MAX_AGE_HOURS)):
+        return out
+    out |= {n for n, t in (report.get("last_success") or {}).items() if n not in mirrored and (t or "") >= cut}
+    groups, fetched = report.get("companies") or {}, report.get("last_fetch_ok") or {}
+    empty = set(groups.get("zero_results") or ()) - set(groups.get("incomplete") or ()) - set(mirrored)
+    return out | {n for n in empty if (fetched.get(n) or "") >= cut}  # last_success counts only boards with postings
+
+
+def due_boards(queue, covered, times, pinned_names, now=None):
+    """The pass's boards: not pinned (next_board brings those), not covered and not tried within TRIED_HOURS."""
+    cut = stamp((now or datetime.now(timezone.utc)) - timedelta(hours=TRIED_HOURS))
+    return [c for c in queue if c["name"] not in pinned_names and c["name"] not in covered and times.get(c["name"], "") < cut]
+
+
+def description_boards(queue, covered, times, pinned_names, queue_rows, boards, sent, now=None):
+    """Covered boards that still have postings without a description, each at most once per COVERED_HOURS."""
+    cut = stamp((now or datetime.now(timezone.utc)) - timedelta(hours=COVERED_HOURS))
+    return [c for c in queue if c["name"] in covered and c["name"] not in pinned_names and times.get(c["name"], "") < cut
+            and detail_targets(c["name"], [], queue_rows, (boards.get(c["name"]) or {}).get("details") or {}, sent)]
+
+
+def add_details(boards, name, found, now=None):
+    """Puts descriptions read without a listing into the snapshot, beside a listing already there or in a DETAILS_ONLY row."""
+    row = boards.get(name)
+    if row is None:
+        row = boards[name] = dict(jobs=[], complete=False, err=DETAILS_ONLY, details={})
+    if row.get("err") is not None:
+        row["read_at"] = stamp(now)
+    row["details"] = {**(row.get("details") or {}), **found}
+
+
 def recently_checked(mirrored, read_ok, now=None):
     """Mirrored boards whose own Workday listing was read lately; only these may wait at the back of a pass."""
     cut = stamp((now or datetime.now(timezone.utc)) - timedelta(hours=DAILY_EVERY_HOURS))
@@ -276,11 +319,13 @@ def detail_targets(name, new_jobs, queue_rows, have, sent):
     """Postings of one board that need a description: new matches, then queue rows whose description failed (newest
     first: their sponsorship, experience and salary are unchecked until one is read), then rows shown and either
     recent, undated or still dated by the listing's "Posted N Days Ago" estimate (the detail read carries the exact
-    startDate, which the scout then stores in place of the estimate or the blank)."""
+    startDate, which the scout then stores in place of the estimate or the blank). A row with its description and an
+    exact date is finished."""
     out = {str(j["id"]): j for j in new_jobs}
     rows = [e for e in queue_rows if e.get("company") == name and not e.get("closed_on") and e["id"] not in sent
             and (e.get("description_status") == "failed"
                  or (e.get("state") in ("new", "opt_only")
+                     and not (e.get("description_status") == "ok" and e.get("posted") and e.get("posted_source") != "approx")
                      and (e.get("first_seen", "") >= BACKFILL_SINCE or not e.get("posted")
                           or e.get("posted_source") == "approx")))]
     rows.sort(key=lambda e: e.get("first_seen", ""), reverse=True)
@@ -350,7 +395,14 @@ def request_merge():
         return False
 
 
+def wait_out(began, clock=time.monotonic, sleep=time.sleep):
+    """Keeps short passes PASS_MIN_SECONDS apart. It runs in the pass, since the parent process keeps its old code for days."""
+    while not STOP.exists() and clock() - began < PASS_MIN_SECONDS:
+        sleep(10)
+
+
 def one_pass(max_boards, push):
+    began = time.monotonic()
     sys.path.insert(0, str(REPO))
     import job_scout as js
     cfg = js.load_json(js.HOME / "config.json", None)
@@ -392,77 +444,96 @@ def one_pass(max_boards, push):
     retries, tries, pinned_names = {}, {}, {c["name"] for c in pinned}
     recent = stamp(datetime.now(timezone.utc) - timedelta(hours=PINNED_EVERY_HOURS))
     seed = random.randrange(10000)
-    queue = drop_read_today(queue, read_ok)
-    queue = pass_order(queue, set(boards), recently_checked(mirrored, read_ok), pinned_names, {n for n, t in times.items() if t >= recent}, seed)
-    say(f"pass start: {len(queue)} Workday boards at {RATE} requests a second, start seed {seed};"
+    covered = covered_boards(report, mirrored, read_ok)
+    describe = description_boards(queue, covered, times, pinned_names, queue_rows, boards, sent)
+    describe_names, listed_total = {c["name"] for c in describe}, len(queue)
+    queue = drop_read_today(due_boards(queue, covered, times, pinned_names), read_ok)
+    queue = pass_order(queue, {n for n, r in boards.items() if r.get("err") is None}, recently_checked(mirrored, read_ok), pinned_names,
+                       {n for n, t in times.items() if t >= recent}, seed) + describe
+    say(f"pass start: {len(queue) - len(describe)} of {listed_total} Workday boards to read ({len(covered)} read by GitHub or"
+        f" today), {len(describe)} for descriptions only, at {RATE} requests a second, start seed {seed};"
         f" {len(extra)} iCIMS, Jibe and Rippling boards every {EXTRA_EVERY_HOURS} h")
     while not STOP.exists() and (max_boards is None or done < max_boards):
-        ready = any(due_at <= stamp() for due_at, _ in retries.values())
-        if not queue and not ready:  # retries not yet due are left to the next pass
-            break
         c = next_board(queue, pinned, times, retries=retries, extra=extra)
+        if c is None:  # retries not yet due are left to a later pass
+            break
         is_workday = c.get("ats") == "workday"
         js.clear_challenged(keep=("icims",))  # its WAF refuses this machine too, about 68 s a board
         guard.start()
-        started, mark = time.monotonic(), first_pages(js, c) if is_workday else None
-        kept = pages.get(c["name"])
-        reused = unchanged(kept, mark)
-        if reused:  # incomplete on purpose: a reused listing may add postings and never closes one
-            name, jobs, complete, err, took = c["name"], kept["jobs"], False, None, time.monotonic() - started
-            if kept.get("live") is not None:
-                js.LIVE_TOTALS[name] = kept["live"]
-        else:
-            name, jobs, complete, err, took = js._timed_fetch(c)
-            if err is None and complete and mark and not guard.dropped:
-                pages[name] = dict(mark=mark, jobs=jobs, full_at=stamp(), live=js.LIVE_TOTALS.get(name))
-            elif err is None:
-                pages.pop(name, None)
-        if guard.dropped:  # a partial read after dropping must never count as the board's listing
-            jobs, complete, err = None, None, f"HTTP 429 on {guard.refusals} of {guard.requests} requests, board dropped"
-        cut = cut_short(reused, err, complete, js._CHALLENGED)
-        refused = CUT_SHORT if cut else err  # what the retry queue and the rest count see
-        done += 1
-        times[name] = stamp()  # tried: a refused pinned board must not be retried back to back
-        write_json(TIMES, times)
-        if err is None:
-            if (name in DAILY_BOARDS or name in mirrored) and not cut:
-                read_ok[name] = stamp()
-                write_json(DAILY, read_ok)
-            seen = js.seen_state.SeenIds(state.get(name))  # raw list or packed hashes, same `in` either way
-            new = [j for j in jobs if str(j["id"]) not in seen and js.matches(j, cfg["filters"])]
-            listed = {str(j["id"]) for j in jobs}
-            details = {i: d for i, d in ((boards.get(name) or {}).get("details") or {}).items() if i in listed}
-            targets = [] if cut else detail_targets(name, new, queue_rows, details, sent)  # the host is challenging
-            tally = {}
+        if c["name"] in describe_names:
+            name, tally = c["name"], {}
+            targets = detail_targets(name, [], queue_rows, (boards.get(name) or {}).get("details") or {}, sent)
             found = read_details(js, c, targets, guard, tally)
-            details.update(found)
-            sent.update({f"{name}:{i}": stamp() for i in found})
-            write_json(SENT, sent)
-            kept_old = keep_entry(boards.get(name), jobs, cut)
-            if kept_old is None:
-                boards[name] = dict(jobs=jobs, complete=complete, err=None, read_at=stamp(), details=details,
-                                    **({"live": js.LIVE_TOTALS[name]} if name in js.LIVE_TOTALS else {}))
-            if cut or complete:
-                note_failure(failures, name, refused)
-            dirty = True
-            say(f"OK {name}: {len(jobs)} jobs in {took:.0f}s, {len(new)} new matching"
-                f"{' (unchanged)' if reused else '' if complete else ' (incomplete)'}"
-                f"{f', {len(found)}/{len(targets)} descriptions' if targets else ''}{describe_misses(tally)}"
-                f" [{done}, {len(queue)} left]")
-            for j in new[:8]:
-                say(f"   NEW {name} | {j['title']} | {j.get('location', '')}")
-            if cut:
-                wait_hours = schedule_retry(retries, tries, c, refused, pinned_names) if is_workday else None
-                say(f"CUT SHORT {name}: bot challenge after {len(jobs)} rows"
-                    f"{', kept the earlier complete read' if kept_old else ''}"
-                    f"{f', retry in {wait_hours} h' if wait_hours else ''}")
+            done += 1
+            times[name] = stamp()
+            write_json(TIMES, times)
+            if found:
+                add_details(boards, name, found)
+                sent.update({f"{name}:{i}": stamp() for i in found})
+                write_json(SENT, sent)
+                dirty = True
+            refused = f"HTTP 429 on {guard.refusals} of {guard.requests} requests, board dropped" if guard.dropped else None
+            say(f"DESCRIBED {name}: {len(found)}/{len(targets)} descriptions{describe_misses(tally)} [{done}, {len(queue)} left]")
         else:
-            note_failure(failures, name, err)
-            wait_hours = schedule_retry(retries, tries, c, err, pinned_names) if is_workday else None  # extras: next round
-            say(f"FAIL {name}: {str(err)[:120]} [{done}, {len(queue)} left]"
-                f"{f', retry in {wait_hours} h' if wait_hours else ''}")
+            started, mark = time.monotonic(), first_pages(js, c) if is_workday else None
+            kept = pages.get(c["name"])
+            reused = unchanged(kept, mark)
+            if reused:  # incomplete on purpose: a reused listing may add postings and never closes one
+                name, jobs, complete, err, took = c["name"], kept["jobs"], False, None, time.monotonic() - started
+                if kept.get("live") is not None:
+                    js.LIVE_TOTALS[name] = kept["live"]
+            else:
+                name, jobs, complete, err, took = js._timed_fetch(c)
+                if err is None and complete and mark and not guard.dropped:
+                    pages[name] = dict(mark=mark, jobs=jobs, full_at=stamp(), live=js.LIVE_TOTALS.get(name))
+                elif err is None:
+                    pages.pop(name, None)
+            if guard.dropped:  # a partial read after dropping must never count as the board's listing
+                jobs, complete, err = None, None, f"HTTP 429 on {guard.refusals} of {guard.requests} requests, board dropped"
+            cut = cut_short(reused, err, complete, js._CHALLENGED)
+            refused = CUT_SHORT if cut else err  # what the retry queue and the rest count see
+            done += 1
+            times[name] = stamp()  # tried: a refused pinned board must not be retried back to back
+            write_json(TIMES, times)
+            if err is None:
+                if (name in DAILY_BOARDS or name in mirrored) and not cut:
+                    read_ok[name] = stamp()
+                    write_json(DAILY, read_ok)
+                seen = js.seen_state.SeenIds(state.get(name))  # raw list or packed hashes, same `in` either way
+                new = [j for j in jobs if str(j["id"]) not in seen and js.matches(j, cfg["filters"])]
+                listed = {str(j["id"]) for j in jobs}
+                details = {i: d for i, d in ((boards.get(name) or {}).get("details") or {}).items() if i in listed}
+                targets = [] if cut else detail_targets(name, new, queue_rows, details, sent)  # the host is challenging
+                tally = {}
+                found = read_details(js, c, targets, guard, tally)
+                details.update(found)
+                sent.update({f"{name}:{i}": stamp() for i in found})
+                write_json(SENT, sent)
+                kept_old = keep_entry(boards.get(name), jobs, cut)
+                if kept_old is None:
+                    boards[name] = dict(jobs=jobs, complete=complete, err=None, read_at=stamp(), details=details,
+                                        **({"live": js.LIVE_TOTALS[name]} if name in js.LIVE_TOTALS else {}))
+                if cut or complete:
+                    note_failure(failures, name, refused)
+                dirty = True
+                say(f"OK {name}: {len(jobs)} jobs in {took:.0f}s, {len(new)} new matching"
+                    f"{' (unchanged)' if reused else '' if complete else ' (incomplete)'}"
+                    f"{f', {len(found)}/{len(targets)} descriptions' if targets else ''}{describe_misses(tally)}"
+                    f" [{done}, {len(queue)} left]")
+                for j in new[:8]:
+                    say(f"   NEW {name} | {j['title']} | {j.get('location', '')}")
+                if cut:
+                    wait_hours = schedule_retry(retries, tries, c, refused, pinned_names) if is_workday else None
+                    say(f"CUT SHORT {name}: bot challenge after {len(jobs)} rows"
+                        f"{', kept the earlier complete read' if kept_old else ''}"
+                        f"{f', retry in {wait_hours} h' if wait_hours else ''}")
+            else:
+                note_failure(failures, name, err)
+                wait_hours = schedule_retry(retries, tries, c, err, pinned_names) if is_workday else None  # extras: next round
+                say(f"FAIL {name}: {str(err)[:120]} [{done}, {len(queue)} left]"
+                    f"{f', retry in {wait_hours} h' if wait_hours else ''}")
         boards = prune(boards)
-        if dirty and (time.time() - published >= PUBLISH_EVERY or not queue):
+        if dirty and time.time() - published >= PUBLISH_EVERY:
             write_snapshot(boards, failures)
             write_pages(pages)
             if push:
@@ -497,6 +568,8 @@ def one_pass(max_boards, push):
             publish()
             say(f"published {len(boards)} boards to {BRANCH}")
             request_merge()
+    if max_boards is None:
+        wait_out(began)
     sys.stdout.flush()
     os._exit(0)
 

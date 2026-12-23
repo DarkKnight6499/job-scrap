@@ -301,3 +301,74 @@ def test_a_career_site_that_misses_matching_postings_is_reported(monkeypatch):
     mirrored = {"Bad": {"jobs": wd[:1]}, "Good": {"jobs": wd[:4]}}
     got = js.mirror_gaps(fill, mirrored, {})
     assert len(got) == 1 and "Bad" in got[0] and "4 of 5" in got[0]
+
+
+def ago(hours):
+    return wl.stamp(NOW - timedelta(hours=hours))
+
+
+def health_file(**k):
+    return {"generated_at": ago(1), "last_success": {"Read": ago(2), "Old": ago(20), "Never": None, "Mirror": ago(1)},
+            "last_fetch_ok": {"Empty": ago(2), "Partial": ago(2)},
+            "companies": {"zero_results": ["Empty", "Partial"], "incomplete": ["Partial"]}, **k}
+
+
+def test_boards_github_read_in_full_are_covered_and_a_mirrored_one_needs_its_own_read():
+    assert wl.covered_boards(health_file(), {"Mirror"}, {}, now=NOW) == {"Read", "Empty"}
+    assert wl.covered_boards(health_file(), {"Mirror"}, {"Mirror": ago(3)}, now=NOW) == {"Read", "Empty", "Mirror"}
+
+
+def test_an_old_or_missing_health_file_covers_nothing():
+    assert wl.covered_boards(health_file(generated_at=ago(5)), {"Mirror"}, {}, now=NOW) == set()
+    assert wl.covered_boards({}, set(), {}, now=NOW) == set()
+
+
+def test_due_boards_leave_out_covered_pinned_and_just_tried_ones():
+    queue = [{"name": n} for n in ("Read", "Citi", "Tried", "Old")]
+    got = wl.due_boards(queue, {"Read"}, {"Tried": ago(1), "Old": ago(9)}, {"Citi"}, now=NOW)
+    assert [c["name"] for c in got] == ["Old"]
+
+
+def test_a_covered_board_is_still_visited_for_missing_descriptions_twice_a_day_at_most():
+    rows = [{"id": f"{n}:1", "company": n, "state": "new", "first_seen": "2026-12-02", "description_status": s, "posted": "2026-12-02",
+             "posted_source": "exact"} for n, s in (("Fails", "failed"), ("Done", "ok"))]
+    queue = [{"name": "Fails"}, {"name": "Done"}]
+
+    def names(times, sent=()):
+        return [c["name"] for c in wl.description_boards(queue, {"Fails", "Done"}, times, set(), rows, {}, dict.fromkeys(sent, "x"), now=NOW)]
+    assert names({}) == ["Fails"] and names({"Fails": ago(3)}) == [] and names({"Fails": ago(13)}) == ["Fails"]
+    assert names({}, ["Fails:1"]) == []
+
+
+def test_a_finished_description_is_not_read_again():
+    def row(i, **k):
+        return {"id": f"Citi:{i}", "company": "Citi", "state": "new", "first_seen": "2026-12-05", "posted": "2026-12-04", "posted_source": "exact", **k}
+    rows = [row("done", description_status="ok"), row("estimate", description_status="ok", posted_source="approx"),
+            row("undated", description_status="ok", posted=""), row("unread")]
+    assert {j["id"] for j in wl.detail_targets("Citi", [], rows, {}, {})} == {"estimate", "undated", "unread"}
+
+
+def test_descriptions_without_a_listing_reach_the_run_and_never_count_as_a_listing(tmp_path, monkeypatch):
+    boards = {"Read": dict(jobs=[{"id": "9"}], complete=True, err=None, read_at=ago(2), details={"9": {"text": "a"}})}
+    wl.add_details(boards, "Read", {"8": {"text": "b"}}, now=NOW)
+    wl.add_details(boards, "Fails", {"1": {"text": "c"}}, now=NOW)
+    assert boards["Read"]["read_at"] == ago(2) and set(boards["Read"]["details"]) == {"8", "9"}
+    monkeypatch.setattr(wl, "SNAPSHOT", tmp_path / "snap.gz")
+    wl.write_snapshot(boards)
+    shards = tmp_path / "shards"
+    js.write_skip_shards(shards, [{"name": "Fails"}, {"name": "Read"}])
+    js.merge_local_workday(tmp_path / "snap.gz", shards, tmp_path / "used.json", now=NOW)
+    assert set(json.loads((shards / "workday_local.json").read_text(encoding="utf-8"))) == {"Read"}
+    monkeypatch.setenv("JOB_SCOUT_WORKDAY_SNAPSHOT", str(tmp_path / "snap.gz"))
+    assert js._local_detail("Fails:1") == {"text": "c"}
+
+
+def test_a_short_pass_waits_out_the_minimum(monkeypatch, tmp_path):
+    monkeypatch.setattr(wl, "STOP", tmp_path / "stop")
+    now, slept = [30.0], []
+
+    def sleep(seconds):
+        slept.append(seconds)
+        now[0] += seconds
+    wl.wait_out(0.0, clock=lambda: now[0], sleep=sleep)
+    assert now[0] >= wl.PASS_MIN_SECONDS and wl.wait_out(-700.0, clock=lambda: now[0], sleep=sleep) is None and sum(slept) == 570
