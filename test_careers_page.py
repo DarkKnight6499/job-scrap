@@ -61,6 +61,13 @@ def test_a_commented_out_role_and_a_repeated_title_are_not_listed():
         "Treasury Consultant - London", "Job Title: Risk Consultant"]
 
 
+def test_a_heading_whose_role_page_is_linked_is_listed_once():
+    page = ("<a href='/jobs/1'><h3>Risk Analyst</h3> Boston</a><h3>Credit Analyst</h3><a href='/jobs/2'>Credit Analyst</a>"
+            "<h3>Treasury Analyst</h3><a href='/jobs/3'>Read more</a>")
+    assert [r["url"].rpartition("/")[2] for r in job_scout.careers_page_rows("https://acme.com/careers", page)] == [
+        "1", "2", "careers#treasury-analyst"]
+
+
 ROLES = "https://acme.com/careers"
 TWO_HEADINGS = "<h3>Treasury Analyst</h3><p>Cash.</p><h3>Treasury Risk Analyst</h3><p>Risk.</p><h3>Treasury Associate</h3>"  \
                "<a href='https://acme.com/jobs/77'>Treasury Officer</a>"

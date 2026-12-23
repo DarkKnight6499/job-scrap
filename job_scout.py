@@ -1202,7 +1202,7 @@ def _cp_title(text):
 def careers_page_rows(page_url, raw):
     """Job-like entries on one careers page: JobPosting JSON-LD, plus links whose address reads like a job and
     headings, both only when their text names a role (analyst, associate, trader and so on)."""
-    rows = [_posting_row(p, page_url) for p in _jsonld_all(raw)]
+    rows, linked = [_posting_row(p, page_url) for p in _jsonld_all(raw)], set()
     body = re.sub(r"<!--.*?-->", " ", raw, flags=re.S)  # a role commented out of the page is not on it
     body = re.sub(r"<(script|style|nav|footer|header)\b.*?</\1>", " ", body, flags=re.S | re.I)
     for href, text in re.findall(r'<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', body, re.I | re.S):
@@ -1210,10 +1210,11 @@ def careers_page_rows(page_url, raw):
         title = _cp_title(text)
         if title and full.startswith("http") and full.rstrip("/") != page_url.rstrip("/") and _CP_JOB_HREF.search(full):
             rows.append(dict(id=full, title=title, url=full, location="", posted=""))
+            linked |= {title, *(_cp_title(h) for h in re.findall(r"<h[2-5]\b[^>]*>(.*?)</h[2-5]>", text, re.I | re.S))}
     last = set()
     for text in re.findall(r"<h[2-5]\b[^>]*>(.*?)</h[2-5]>", body, re.I | re.S):
         title = _cp_title(text)
-        if title:
+        if title and title not in linked:  # a role whose own page is linked is already listed
             words = set(re.findall(r"[a-z0-9]+", title.lower()))
             if title.lower().startswith("job title:") and words - {"job", "title"} <= last:
                 continue  # the opened entry repeats the title it was listed under (PMC Treasury)
