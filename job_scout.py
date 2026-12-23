@@ -1203,17 +1203,23 @@ def careers_page_rows(page_url, raw):
     """Job-like entries on one careers page: JobPosting JSON-LD, plus links whose address reads like a job and
     headings, both only when their text names a role (analyst, associate, trader and so on)."""
     rows = [_posting_row(p, page_url) for p in _jsonld_all(raw)]
-    body = re.sub(r"<(script|style|nav|footer|header)\b.*?</\1>", " ", raw, flags=re.S | re.I)
+    body = re.sub(r"<!--.*?-->", " ", raw, flags=re.S)  # a role commented out of the page is not on it
+    body = re.sub(r"<(script|style|nav|footer|header)\b.*?</\1>", " ", body, flags=re.S | re.I)
     for href, text in re.findall(r'<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', body, re.I | re.S):
         full = urllib.parse.urljoin(page_url, html.unescape(href.strip()))
         title = _cp_title(text)
         if title and full.startswith("http") and full.rstrip("/") != page_url.rstrip("/") and _CP_JOB_HREF.search(full):
             rows.append(dict(id=full, title=title, url=full, location="", posted=""))
+    last = set()
     for text in re.findall(r"<h[2-5]\b[^>]*>(.*?)</h[2-5]>", body, re.I | re.S):
         title = _cp_title(text)
         if title:
-            rows.append(dict(id=f"{page_url}#{re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')}", title=title,
-                             url=page_url, location="", posted=""))
+            words = set(re.findall(r"[a-z0-9]+", title.lower()))
+            if title.lower().startswith("job title:") and words - {"job", "title"} <= last:
+                continue  # the opened entry repeats the title it was listed under (PMC Treasury)
+            last = words
+            own = f"{page_url}#{re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')}"  # the page's own link would be shared by all its roles
+            rows.append(dict(id=own, title=title, url=own, location="", posted=""))
     return rows
 
 
@@ -8801,6 +8807,7 @@ def run(args):
     state = seen_state.migrate(load_json(HOME / "state.json", {}))  # old raw lists become hashes here, no manual step
     queue = load_json(HOME / "queue.json", [])
     renames = apply_renames(cfg["companies"], state, queue)
+    own_heading_links(queue)
     queued_ids = {e["id"] for e in queue}
     jd_texts = {}  # queue id -> description read this run
     counts = dict(companies=0, errors=0, matched=0, blocked=0, queued=0, alerted=0,
@@ -9746,6 +9753,21 @@ def apply_renames(companies, state, queue):
                 row[key] = f"{new}:{row[key][len(old_prefix):]}"
         row["company"] = new
     return renames
+
+
+def own_heading_links(queue):
+    """Rows queued while a careers page heading shared its page's link take their own, page#title, which is already in
+    their id. Only the link moves, so the state, dates and seen ids stay. Returns how many rows changed."""
+    changed = 0
+    for e in queue:
+        own = str(e.get("id", ""))[len(str(e.get("company", ""))) + 1:]
+        page, mark, _ = own.rpartition("#")
+        if mark and page.startswith("http") and e.get("link") == page:
+            e["link"] = own
+            changed += 1
+    if changed:
+        print(f"careers page headings: {changed} rows moved to their own link")
+    return changed
 
 
 def _renamed_id(i, renames):
