@@ -21337,6 +21337,33 @@
    "name": "Envestnet",
    "ats": "trakstar",
    "slug": "envestnet"
+  },
+  {
+   "name": "Varo Bank",
+   "ats": "kula",
+   "slug": "varo-money"
+  },
+  {
+   "name": "Hudson Americas",
+   "ats": "oracle",
+   "host": "fa-exvv-saasfaprod1.fa.ocs.oraclecloud.com",
+   "site": "Hudson",
+   "search": true
+  },
+  {
+   "name": "Al Bahr",
+   "ats": "workable",
+   "slug": "abu-dhabi-investment-council"
+  },
+  {
+   "name": "Townsend Holdings",
+   "ats": "paycor",
+   "client_id": "8a7883d09397efbb0193b6e9b52f0b52"
+  },
+  {
+   "name": "State Universities Retirement System",
+   "ats": "adp_wfn",
+   "cid": "ab4398e4-28f8-488c-b789-fa44f7bef8fd"
   }
  ],
  "keywords": [

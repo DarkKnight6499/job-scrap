@@ -612,6 +612,22 @@ def iso_date(text, ref_year=None):
     return ""
 
 
+def sane_posted(value):
+    """A posting date after tomorrow is an end date or a parse slip, never a posting date, so it is left blank."""
+    return value if not value or value[:10] <= (date.today() + timedelta(days=1)).isoformat() else ""
+
+
+def _drop_future_dates(queue):
+    n = 0
+    for e in queue:
+        if e.get("posted") and not sane_posted(e["posted"]):
+            e["posted"], e["posted_source"] = "", ""
+            n += 1
+    if n:
+        print(f"dates: cleared {n} posted dates that were in the future")
+    return n
+
+
 def strip_html(text):
     text = html.unescape(text or "")
     text = html.unescape(text)  # Greenhouse double-escapes
@@ -624,7 +640,8 @@ def strip_html(text):
 def greenhouse(c):
     d = http(f"https://boards-api.greenhouse.io/v1/boards/{c['slug']}/jobs")
     jobs = [dict(id=str(j["id"]), title=j["title"], location=(j.get("location") or {}).get("name", ""),
-                 url=j["absolute_url"], posted=(j.get("first_published") or "")[:10]) for j in d.get("jobs", [])]
+                 url=j["absolute_url"], posted=(j.get("first_published") or "")[:10],
+                 closes=(j.get("application_deadline") or "")[:10]) for j in d.get("jobs", [])]
     if not jobs:
         # Trumid and Sound Point read empty every run since Nov 12 while this same URL lists 6 and 1 jobs when read
         # from elsewhere; logging the API's own total shows whether the runner gets an empty board or a short answer.
@@ -5116,8 +5133,9 @@ def describe(c, job):
     if job.get("desc"):
         return job["desc"], "", ""
     if ats == "neogov" and job.get("url"):  # the list says only "Posted today" or nothing; the job page's JSON-LD has the date and text
-        raw, _, text = _public_job_detail(job["url"])
+        raw, ld, text = _public_job_detail(job["url"])
         posted = _page_date(raw)
+        job["closes"] = str(ld.get("validThrough") or "")[:10]  # NEOGOV's own Closing Date; blank when open until filled
         return text, posted, "exact" if posted else ""
     if ats == "ukg":
         return _ukg_detail(c, job), "", ""
@@ -5149,6 +5167,8 @@ def describe(c, job):
         if hit:  # read from the laptop: the runner is refused on most detail calls
             if hit.get("location") and _MULTI_LOC_RE.match((job.get("location") or "").split(" (")[0]):
                 job["location"] = hit["location"]
+            if hit.get("closes"):
+                job["closes"] = hit["closes"]
             return hit["text"], hit.get("posted", ""), hit.get("posted_source", "")
         if c.get("mirror") and job.get("career_url"):  # same text as Workday, from a host that answers the runner
             try:
@@ -5172,6 +5192,8 @@ def describe(c, job):
             raise err
         info = d.get("jobPostingInfo") or {}
         posted, posted_source = _workday_detail_posted(info)
+        if info.get("endDate"):
+            job["closes"] = str(info["endDate"])[:10]
         full = _workday_full_location(info)
         if full and _MULTI_LOC_RE.match((job.get("location") or "").split(" (")[0]):
             job["location"] = full  # replaces "2 Locations (City)" with every site the posting lists
@@ -5185,6 +5207,8 @@ def describe(c, job):
         if not items:
             return "", "", ""
         it = items[0]
+        if it.get("ExternalPostedEndDate"):
+            job["closes"] = str(it["ExternalPostedEndDate"])[:10]
         parts = [it.get(k) for k in ("ExternalDescriptionStr", "ExternalResponsibilitiesStr", "ExternalQualificationsStr", "CorporateDescriptionStr")]
         return strip_html(" ".join(p for p in parts if p)), "", ""
     if ats == "csod":  # no public detail endpoint; the list call carries externalDescription, so cache it per corp
@@ -6566,7 +6590,7 @@ def _reverify_recent_posted(queue, cfg):
 def _set_exact_date(e, posted, posted_source):
     """Replaces an estimated or missing posted date with an exact one. Returns 1 when the row changed, else 0. An
     exact date already stored is left alone: moving it is the renewal check's job (_apply_refreshed_dates)."""
-    if not posted or posted_source != "exact" or (e.get("posted") and e.get("posted_source") == "exact"):
+    if not sane_posted(posted) or posted_source != "exact" or (e.get("posted") and e.get("posted_source") == "exact"):
         return 0
     if e.get("posted") and e.get("posted_source") == "approx":
         e["posted_estimate"] = e["posted"]  # kept so a change in the row can be traced
@@ -6653,9 +6677,11 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
                                                                   and e.get("sponsorship_evidence") == NO_DESCRIPTION)
         undated = c.get("ats") in DETAIL_DATED_ATS and not e.get("posted")
         approx = c.get("ats") in APPROX_UPGRADE_ATS and e.get("posted") and e.get("posted_source") == "approx"
-        if not (desc_failed or undated or approx):
+        # a NEOGOV row never read for its closing date, or listed past it (the employer may have extended it)
+        unclosed = c.get("ats") == "neogov" and ("closes" not in e or "" < (e["closes"] or "") < date.today().isoformat())
+        if not (desc_failed or undated or approx or unclosed):
             continue
-        if not (desc_failed or undated):  # only the date needs work: read just the date, not the description
+        if not (desc_failed or undated or unclosed):  # only the date needs work: read just the date, not the description
             if not local and approx_budget <= 0:
                 continue
             fixed += _upgrade_approx_date(e, c, local)
@@ -6680,9 +6706,12 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
             if c.get("ats") == "workday" and not local:
                 time.sleep(0.3)  # Workday 429s on bursts
         save_jd_text(e, text)
+        if "closes" in job:
+            e["closes"] = job["closes"]
         if job["location"] != e["location"]:
             e["location"] = job["location"]  # describe() replaced "N Locations (city)" with every site
             fixed += 1
+        posted = sane_posted(posted)
         if posted and not e.get("posted"):
             e["posted"], e["posted_source"] = posted, posted_source
             fixed += 1
@@ -8921,6 +8950,7 @@ def run(args):
         _reverify_recent_posted(queue, cfg)  # a real network pass - skip on --dry-run like everything else
         _retry_enrichment(queue, cfg, keywords)
         _fill_dates_from_id(queue, cfg)
+        _drop_future_dates(queue)
         _heal_declaration_rows(queue)  # Federal Reserve "sponsorship ... if they sign a declaration of intent" (2026-12-19)
     _merge_handshake(queue, cfg, counts)  # after the boards, so a board row wins over a lead for the same role
     _merge_recruiter(queue, cfg, counts)
@@ -9422,7 +9452,7 @@ def _process_company(c, name, fresh, descriptions, first_run, jobs, complete, se
             if not prior.get("closed_on"):
                 prior["closed_on"], prior["closed_reason"] = today, "reposted"
 
-        posted = j.get("posted") or ""
+        posted = sane_posted(j.get("posted") or "")
         # provenance for the date, surfaced on the tracker page so a date never looks more certain
         # than it is: every non-Workday ATS returns an exact native timestamp from its list call
         # (see the per-fetcher functions above), so a posted value there is always "exact". Workday
@@ -9436,6 +9466,7 @@ def _process_company(c, name, fresh, descriptions, first_run, jobs, complete, se
                      description_status="failed" if j.get("desc_failed") or not text else "ok",  # an empty reply is unchecked too
                      site=j.get("site"),  # which Workday site this came from, for multi-site companies
                      **({"career_link": j["career_url"]} if j.get("career_url") else {}),
+                     **({"closes": j["closes"]} if j.get("closes") else {}),
                      source="job-scout", first_seen=today,
                      sponsorship_status=spons, sponsorship_evidence=evidence,
                      experience=experience, experience_evidence=experience_evidence,
@@ -9660,6 +9691,7 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
     listed_source = {j["id"]: j.get("posted_source") or ("approx" if workday_list else "exact") for j in jobs if j.get("posted")}
     career = {j["id"]: j["career_url"] for j in jobs if j.get("career_url")}
     floored = {j["id"] for j in jobs if j.get("posted_floor")}
+    closing = {j["id"]: j["closes"] for j in jobs if "closes" in j}
     today = date.today().isoformat()
     mine = [e for e in queue if e["company"] == name and not _is_lead(e)]
     open_mine = [e for e in mine if not e.get("closed_on")]
@@ -9671,6 +9703,8 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
         e["last_seen_live"] = today
         e["miss_count"] = 0
         jid = e["id"].split(":", 1)[1]
+        if jid in closing and (closing[jid] or "closes" in e):  # the list states the closing date, so an extension or removal is followed
+            e["closes"] = closing[jid]
         got = listed_posted.get(jid, "")
         career_site = workday_list and listed_source.get(jid) == "exact"  # a Workday row's exact date is a career site's
         if career_site and not _mirror_date_agrees(got, e.get("posted", "") if e.get("posted_source") == "approx" else "",

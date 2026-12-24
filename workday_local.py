@@ -355,7 +355,8 @@ def read_details(js, c, targets, guard, tally=None):
         if not text:
             tally["empty"] += 1
         else:
-            found[str(j["id"])] = dict(text=text, posted=posted, posted_source=source, location=job.get("location", ""))
+            found[str(j["id"])] = dict(text=text, posted=posted, posted_source=source, location=job.get("location", ""),
+                                       closes=job.get("closes", ""))
     return found
 
 

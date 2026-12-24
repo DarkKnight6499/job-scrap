@@ -58,6 +58,10 @@ in `data/not_covered_links.json`; refresh them with the careers-links workflow (
 `data/careers_links_trigger.txt` on a `claude/careers-links*` branch, or run it by hand). Locally:
 `python not_covered_page.py docs/not_covered.html`.
 
+`scan_not_covered.py scan` sweeps those links for job boards (including embed scripts) and records why each employer
+still cannot be read; `scan_not_covered.py report` counts the reasons. Check a found board belongs to the employer
+(venture firms link portfolio companies' boards) before adding it with `add_board.py`.
+
 ## Employer-wide sponsorship policies
 
 Some employers publish a sponsorship policy that their postings never repeat. EY's

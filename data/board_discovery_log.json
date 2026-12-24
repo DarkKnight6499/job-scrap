@@ -3374,9 +3374,9 @@
  },
  "varobank": {
   "name": "Varo Bank",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-23",
+  "found": "kula varo-money",
+  "note": "scan_not_covered.py: embedded on varomoney.com/careers"
  },
  "possiblefinance": {
   "name": "Possible Finance",
@@ -5662,9 +5662,9 @@
  },
  "stateuniversitiesretirementsystem": {
   "name": "State Universities Retirement System",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "no_supported_url"
+  "date": "2026-12-23",
+  "found": "adp_wfn ab4398e4-28f8-488c-b789-fa44f7bef8fd",
+  "note": "scan_not_covered.py: linked from surs.org careers"
  },
  "losangelescountyemployeesretirementassociation": {
   "name": "Los Angeles County Employees Retirement Association",
@@ -22173,8 +22173,9 @@
  },
  "townsendholdings": {
   "name": "Townsend Holdings",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-23",
+  "found": "paycor 8a7883d09397efbb0193b6e9b52f0b52",
+  "note": "scan_not_covered.py: linked from the SEC adviser list website"
  },
  "bundo": {
   "name": "Bundo",
@@ -24879,8 +24880,9 @@
  },
  "hudsonamericas": {
   "name": "Hudson Americas",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-23",
+  "found": "oracle fa-exvv-saasfaprod1.fa.ocs.oraclecloud.com",
+  "note": "scan_not_covered.py: Hudson Advisors board linked from hudson-advisors.com/careers"
  },
  "westcapmanagement": {
   "name": "Westcap Management",
@@ -27599,8 +27601,9 @@
  },
  "albahr": {
   "name": "Al Bahr",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-23",
+  "found": "workable abu-dhabi-investment-council",
+  "note": "scan_not_covered.py: linked from adcouncil.ae careers, the H-1B filing email domain"
  },
  "cdibcapitalinternational": {
   "name": "CDIB Capital International",
