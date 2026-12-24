@@ -575838,7 +575838,7 @@
   "role": "Finance Manager \u2013 FEC & Corporate Development at Cinemark USA, Inc",
   "location": "",
   "link": "https://cinemark.wd1.myworkdayjobs.com/cinemark/job/CORP---Cinemark-Service-Center-Plano-TX/Finance-Manager---FEC---Corporate-Development_R40647",
-  "posted": "2026-12-18",
+  "posted": "2026-12-21",
   "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
@@ -575864,14 +575864,14 @@
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
-  "repost_count": 2,
+  "repost_count": 3,
   "repost_of": null,
-  "reposted_on": "2026-12-18",
+  "reposted_on": "2026-12-21",
   "lineage_root": "Cinemark:/job/CORP---Cinemark-Service-Center-Plano-TX/Finance-Manager---FEC---Corporate-Development_R40647",
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "posted_before_refresh": "2026-12-02"
+  "posted_before_refresh": "2026-12-18"
  },
  {
   "id": "USAA:/job/San-Antonio-Home-Office-I/Program-Manager-Lead_R0122358-1",
@@ -1146072,7 +1146072,10 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "spons_rules": "2026-12-19"
+  "spons_rules": "2026-12-19",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-25",
+  "closes": ""
  },
  {
   "id": "Commonwealth of Pennsylvania:5584656",
@@ -1146109,7 +1146112,10 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "spons_rules": "2026-12-19"
+  "spons_rules": "2026-12-19",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-25",
+  "closes": ""
  },
  {
   "id": "Commonwealth of Pennsylvania:5585259",
@@ -1146146,7 +1146152,10 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "spons_rules": "2026-12-19"
+  "spons_rules": "2026-12-19",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-25",
+  "closes": ""
  },
  {
   "id": "Accenture:/job/Mountain-View-650-Castro-Corp/Technical-and-Logistics-Support-Analyst_R00357468",
@@ -1146378,8 +1146387,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "AIG:/job/NY-New-York/Senior-Manager--Retail-Casualty-Underwriting_JR2605011",
@@ -1146414,8 +1146423,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Nationwide:/job/Ohio---Columbus-One-Nationwide-Plaza/Technical-Director--Exchange-Traded-Funds_101843",
@@ -1146927,14 +1146936,14 @@
   "location": "New Castle, DE",
   "link": "https://sallie-mae.wd5.myworkdayjobs.com/careers/job/New-Castle-DE/Associate--Education_R26_000746",
   "posted": "2026-12-21",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "careers",
   "source": "job-scout",
   "first_seen": "2026-12-21",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
   "salary": "Unclear",
@@ -1146953,8 +1146962,10 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25",
+  "posted_estimate": "2026-12-21",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Amerant Bank:9205277382412_11",
@@ -1147645,8 +1147656,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24",
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25",
   "career_link": "https://jobs.baxter.com/en/job/santiago-de-cali/analyst-training/152/103218295680"
  },
  {
@@ -1147682,8 +1147693,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Thermo Fisher Scientific:/job/Austin-Texas-USA/Study-Team-Associate--STA-_R-01376700",
@@ -1147754,8 +1147765,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Centene:/job/Remote-CA/Senior-Health-Policy-Analyst_1679896",
@@ -1147791,8 +1147802,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "EY:1468305233",
@@ -1147907,7 +1147918,10 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "spons_rules": "2026-12-19"
+  "spons_rules": "2026-12-19",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-25",
+  "closes": ""
  },
  {
   "id": "Amazon:10634279",
@@ -1148694,8 +1148708,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Deutsche Bank:/job/Chicago-222-South-Riverside-Plaza/Real-Estate-Portfolio-Reporting-Analyst_R0457128-1",
@@ -1148730,8 +1148744,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "FIS:/job/US-FL-JAX-347/Analyst-Lead--Managed-Service_JR0309940",
@@ -1148805,8 +1148819,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Trane:/job/Davidson-North-Carolina/XMLNAME-2027-Accelerated-Development-Program---AI---Analytics_JR-7594-1",
@@ -1148952,8 +1148966,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "HSBC:563774612849781",
@@ -1149868,8 +1149882,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Procter & Gamble:/job/MASON-BUS-AND-INNOVATION-CTR/Associate-Researcher--Beauty-Analytical_R000162308",
@@ -1150699,8 +1150713,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "RBC:/job/Minneapolis-Minnesota-United-States-of-America/Operations-Associate---Operations-Specialist_R-0000194184-2",
@@ -1150773,8 +1150787,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "JPMorgan Chase:210813733",
@@ -1151168,8 +1151182,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "NBCUniversal:744000168281795",
@@ -1151242,8 +1151256,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Revolution Medicines:8240764003",
@@ -1151315,8 +1151329,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Booz Allen Hamilton:/job/Arlington-VA/Defense-Industry-Outreach-Analyst--Senior_R0255696",
@@ -1151351,8 +1151365,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Axos Bank:/job/HQ---San-Diego-CA/Portfolio-Analyst-l_JR6186",
@@ -1151387,8 +1151401,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Thermo Fisher Scientific:/job/Remote-Pennsylvania-USA/Global-Portfolio-Leader_R-01378981",
@@ -1151459,8 +1151473,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "RTX:/job/US-PR-REMOTE/Senior-Analyst--Contracts---LCC-Shared-Services-Analyst--Remote--Puerto-Rico-_01895839",
@@ -1151495,8 +1151509,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24",
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25",
   "posted_estimate": "2026-12-21",
   "career_link": "https://careers.rtx.com/global/en/job/RAYTGLOBAL01895839EXTERNALENGLOBAL/Senior-Analyst-Contracts-LCC-Shared-Services-Analyst-Remote-Puerto-Rico"
  },
@@ -1151571,8 +1151585,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "TD Bank:/job/Mount-Laurel-New-Jersey/Financial-Analyst-III--US---Sr-Analyst---Investment-Strategy---Analytics_R_1528623",
@@ -1151607,8 +1151621,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "TD Bank:/job/Saint-Lonard-Qubec/Indigenous-Banking-Associate---Inviting-Applicants-who-identify-as-First-Nation--Status-and-Non-Status--Inuit--and-Mtis_R_1498999",
@@ -1151643,8 +1151657,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Interactive Brokers:3154",
@@ -1152127,8 +1152141,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Carvana:8506855",
@@ -1152682,8 +1152696,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "AEP:/job/Shreveport-LA/MRO-Data-Analyst_R21513",
@@ -1153106,8 +1153120,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 4,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Great American Insurance Group:/job/Ocala-FL-USA/Associate-Underwriter---Equine-Mortality_R9990",
@@ -1175240,8 +1175254,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Capital City Bank Group:5e0d5ca8-1a65-40a4-8ef7-c20b7ab97678",
@@ -1175314,8 +1175328,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "CSAA Insurance Group:CIEXUSR8165EXTERNALENUS",
@@ -1175466,8 +1175480,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Prudential:/job/150-North-Riverside-Chicago-IL/PGIM-Real-Estate-Director--Agency-Lending-Capital-Market-_R-125662",
@@ -1175504,8 +1175518,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Vanguard:/job/Malvern-PA/Investment-Strategy-Analyst--Specialist_184711-1",
@@ -1175728,8 +1175742,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Freddie Mac:/job/McLean-VA/Multifamily-Asset-Management--Associate--Asset-Resolution-Team-_JR17898",
@@ -1176146,8 +1176160,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Commerce Bank:/job/800-Laurel-Oak-Drive-Suite-101/Credit-Analyst---FineMark_38881",
@@ -1176330,8 +1176344,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Baker Hughes:/job/US-TX-HOUSTON-575-N-DAIRY-ASHFORD-RD-ENERGY-CENTER-II-EC2/Lead-Operational-Controllership-Analyst_R173996-1",
@@ -1176366,8 +1176380,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "First American Financial (Careers):/job/101-Huntington-Ave-Ste-410-Boston-MA-02199/New-England-Regional-Underwriting-Director--Hybrid-_R060001",
@@ -1177537,7 +1177551,7 @@
   "link": "https://carrier.wd5.myworkdayjobs.com/jobs/job/CAM60-Sensitech-Inc-800-Cummings-Center-Beverly-MA-01915-USA/Senior-Associate--Product---Technical-Support_30221299",
   "posted": "2026-12-22",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "jobs",
   "career_link": "https://jobs.carrier.com/en/job/beverly/senior-associate-product-and-technical-support/29289/104937329120",
@@ -1178520,7 +1178534,7 @@
   "link": "https://carrier.wd5.myworkdayjobs.com/jobs/job/CAF77-CCS---CIB-13995-Pasteur-Boulevard-Palm-Beach-Gardens-FL-33418-USA/Associate-Director--Carrier-Excellence_30223804",
   "posted": "2026-12-22",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "jobs",
   "career_link": "https://jobs.carrier.com/en/job/palm-beach-gardens/associate-director-carrier-excellence/29289/104953805184",
@@ -1179669,7 +1179683,7 @@
   "link": "https://pnc.wd5.myworkdayjobs.com/External/job/NC---Charlotte-28210/Treasury-Management-Officer-III_R245022-1",
   "posted": "2026-12-23",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "External",
   "career_link": "https://careers.pnc.com/global/en/job/PNC1GLOBALR245022/Treasury-Management-Officer-III",
@@ -1179782,7 +1179796,7 @@
   "link": "https://ms.wd5.myworkdayjobs.com/External/job/Dallas-Texas-United-States-of-America/Global-Financial-Crimes-KYC-Controls-Model-and-Data-Analyst_PT-JR047744-1",
   "posted": "2026-12-23",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "External",
   "source": "job-scout",
@@ -1180693,7 +1180707,7 @@
   "link": "https://rb.wd5.myworkdayjobs.com/FRS/job/Boston-MA/Economist_R-0000032947",
   "posted": "2026-12-23",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "FRS",
   "source": "job-scout",
@@ -1180805,7 +1180819,7 @@
   "link": "https://ameriprise.wd5.myworkdayjobs.com/Ameriprise/job/Minneapolis-Minnesota/Sr-Business-Analyst_R26_4924",
   "posted": "2026-12-23",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Ameriprise",
   "source": "job-scout",
@@ -1181285,7 +1181299,7 @@
   "link": "https://citi.wd5.myworkdayjobs.com/2/job/METALICA-BUILDING/Securities---Derivatives-Analyst_261017425-1",
   "posted": "2026-12-23",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "2",
   "source": "job-scout",
@@ -1182069,7 +1182083,7 @@
   "link": "https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/Scranton/Operations-Analyst---Global-Payment-Operations_26045782",
   "posted": "2026-12-23",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "Lateral-US",
   "source": "job-scout",
@@ -1182512,7 +1182526,7 @@
   "link": "https://deluxe.wd5.myworkdayjobs.com/usa_can/job/Fort-Worth-TX-USA-2601-Meacham-Blvd/Workforce-Management-Associate_261484WD",
   "posted": "2026-12-23",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "usa_can",
   "source": "job-scout",
@@ -1182930,7 +1182944,7 @@
   "link": "https://centene.wd5.myworkdayjobs.com/Centene_External/job/Remote-MO/Business-Technical-Analyst_1680652",
   "posted": "2026-12-23",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "Centene_External",
   "career_link": "https://jobs.centene.com/us/en/jobs/1680652/business-technical-analyst/",
@@ -1184198,7 +1184212,7 @@
   "link": "https://lplfinancial.wd1.myworkdayjobs.com/External/job/Fort-MillCharlotte/Analyst--Finance--Corporate-Insurance_R-055471",
   "posted": "2026-12-23",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "External",
   "source": "job-scout",
@@ -1184344,7 +1184358,7 @@
   "link": "https://medtronic.wd1.myworkdayjobs.com/MedtronicCareers/job/San-Juan-Puerto-Rico-United-States-of-America/Senior-Strategic-Accounts---Capital-Manager_R83647-1",
   "posted": "2026-12-22",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "MedtronicCareers",
   "source": "job-scout",
@@ -1188349,7 +1188363,7 @@
   "link": "https://xcelenergy.wd1.myworkdayjobs.com/External/job/Minneapolis-MN-55401/Sr-Rate-Analyst---NSPM_JR117375-1",
   "posted": "2026-12-23",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "External",
   "career_link": "https://jobs.xcelenergy.com/sr-rate-analyst-nspm/job/DF52F7874B6F69F8DF5F8571E1916705",
@@ -1190209,5 +1190223,41 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "spons_rules": "2026-12-19"
+ },
+ {
+  "id": "Stryker:/job/California-Virtual-Address/Planning-Business-Process-Expert-and-Analytics-Manager_R577475-1",
+  "company": "Stryker",
+  "role": "Planning Business Process Expert and Analytics Manager",
+  "location": "5 Locations (California Virtual Address)",
+  "link": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/California-Virtual-Address/Planning-Business-Process-Expert-and-Analytics-Manager_R577475-1",
+  "posted": "2026-12-16",
+  "posted_source": "approx",
+  "posted_reverified": false,
+  "description_status": "failed",
+  "site": "StrykerCareers",
+  "source": "job-scout",
+  "first_seen": "2026-12-24",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "Description unavailable; not checked.",
+  "experience": null,
+  "experience_evidence": "No years-of-experience language found.",
+  "salary": "Unclear",
+  "salary_evidence": "",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": false,
+  "last_seen_live": "2026-12-24",
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "Stryker:/job/California-Virtual-Address/Planning-Business-Process-Expert-and-Analytics-Manager_R577475-1",
+  "lineage_first_seen": "2026-12-24",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-25"
  }
 ]
