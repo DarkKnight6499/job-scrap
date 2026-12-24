@@ -143,7 +143,8 @@ def test_successfactors_pages_past_a_page_that_only_repeats_earlier_searches():
     def _http(url, data=None, headers=None, timeout=20, raw=False):
         q = dict(x.split("=", 1) for x in url.split("?", 1)[1].split("&"))
         return pages[(js.urllib.parse.unquote(q["keywords"]), int(q["startrow"]))]
-    with mock.patch.object(js, "http", _http):
+    # an empty global title list keeps this board's own search list: another test may have loaded the real one
+    with mock.patch.object(js, "http", _http), mock.patch.object(js, "TITLE_TERMS", []):
         jobs, complete = js.successfactors(dict(host="h", locale="en_US", search=["a", "b"], max_per_term=100))
     assert complete and len(jobs) == 25
 
