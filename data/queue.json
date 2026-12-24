@@ -908864,7 +908864,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-22",
+  "last_seen_live": "2026-12-24",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -908898,7 +908898,7 @@
   "kw_hits": [],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-22",
+  "last_seen_live": "2026-12-24",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -908932,7 +908932,7 @@
   "kw_hits": [],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-22",
+  "last_seen_live": "2026-12-24",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -908966,7 +908966,7 @@
   "kw_hits": [],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-22",
+  "last_seen_live": "2026-12-24",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -1162873,8 +1162873,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Booz Allen Hamilton:/job/Fort-Leavenworth-KS/Protection-and-Law-Enforcement-Analyst_R0255764",
@@ -1162909,8 +1162909,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Viatris:/job/Greensboro-North-Carolina-USA/Quality-Validation-and-Compliance-Associate_R5677082-1",
@@ -1162945,8 +1162945,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Toyota Motor North America / Toyota Financial:/job/Plano-Texas/Service-Parts-Logistics-Operations-Analyst_10342527",
@@ -1163057,7 +1163057,10 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "spons_rules": "2026-12-19"
+  "spons_rules": "2026-12-19",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-25",
+  "closes": ""
  },
  {
   "id": "QBE Insurance:QICQIMGB364621EXTERNALENGB",
@@ -1163546,8 +1163549,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Cathay Bank:c61c90fc-a732-41ef-a8a1-426e47a4b9b5",
@@ -1163652,8 +1163655,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Carvana:8508428",
@@ -1163758,8 +1163761,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Booz Allen Hamilton:/job/Springfield-VA/Commercial-GEOINT-Business-Analyst_R0231175",
@@ -1163796,28 +1163799,28 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Advisor Group:/job/Scottsdale-AZ/Branch-Office-Examiner_R0005430",
   "company": "Advisor Group",
   "role": "Branch Office Examiner",
-  "location": "5 Locations (Scottsdale AZ)",
+  "location": "Scottsdale, AZ; Oakdale, MN; La Vista; St. Petersburg; Atlanta, GA",
   "link": "https://advisorgroup.wd1.myworkdayjobs.com/Advisor_Career_Site/job/Scottsdale-AZ/Branch-Office-Examiner_R0005430",
   "posted": "2026-12-21",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Advisor_Career_Site",
   "source": "job-scout",
   "first_seen": "2026-12-22",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "ms during the exam. Basic Requirements: Minimum 3 years Independent Broker-Dealer experience. F",
+  "salary": "$65,000 - $75,000",
+  "salary_evidence": "ted States Role Type: Full-time Salary: $65,000 \u2013 $75,000 per year + annual bonus Actual compensat",
   "kw_hits": [],
   "state": "new",
   "first_run": false,
@@ -1163832,8 +1163835,9 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Baker Tilly:/job/USA-FL-Fort-Lauderdale-200-E-Las-Olas-Blvd/Senior-Associate--Family-Office--Outsourced-Accounting-_JR109517",
@@ -1163868,8 +1163872,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "State of Maryland:26-004434-0005",
@@ -1163941,7 +1163945,10 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "spons_rules": "2026-12-19"
+  "spons_rules": "2026-12-19",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-25",
+  "closes": ""
  },
  {
   "id": "Fortune Brands Innovations:744000168451039",
@@ -1164123,8 +1164130,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Bank of America:/job/New-York/Compliance-and-Operational-Risk-Specialist_26046714-1",
@@ -1164161,8 +1164168,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Bank of America:/job/Newark/Cons-Prod-Strategic-Analyst-IV_26038186-2",
@@ -1164198,8 +1164205,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Barings:/job/Charlotte--NC-United-States/Assistant-Fund-Controller---Private-Credit_JR_006843-1",
@@ -1164311,8 +1164318,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Cushman & Wakefield:/job/Weehawken-New-Jersey-USA/Portfolio-Administration-Associate-Manager_R346656",
@@ -1164347,8 +1164354,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Cushman & Wakefield:/job/Client-Site---USA---MO---St-Louis---575-Maryville-Centre-Drive/BI-Analyst_R348063-1",
@@ -1164383,8 +1164390,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Blue Cross and Blue Shield of North Carolina:/job/Hybrid-Flex---Durham/Manager--Treasury-Operations_RQ0019291",
@@ -1164460,8 +1164467,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Boeing:/job/USA---Hazelwood-MO/Financial-Analyst--Associate--Experienced--and-or-Senior-_JR2026528019-1",
@@ -1164496,8 +1164503,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "PwC:/job/MA-Boston/Deals---Capital-Markets-Accounting-Advisory-Services---Senior-Associate_780075WD",
@@ -1164608,8 +1164615,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "M&T Bank:/job/Buffalo-NY/Commercial-Portfolio-Administrator_R92809",
@@ -1164756,8 +1164763,8 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Leidos:/job/Honolulu-HI/Asset-Lifecycle-Analyst_R-00199641",
@@ -1164792,8 +1164799,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Gartner:/job/Arlington-VA/Associate-Contracts-Director_116891",
@@ -1164867,7 +1164874,10 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "spons_rules": "2026-12-19"
+  "spons_rules": "2026-12-19",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-25",
+  "closes": ""
  },
  {
   "id": "Kimberly-Clark:/job/Sricity-Mill/Associate-Trainee-L1_888755-1",
@@ -1164902,8 +1164912,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Apogem Capital LLC (f/k/a New York Life Investment Alternatives LLC):1453231400",
@@ -1165201,8 +1165211,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Santander:/job/Madison-Ave-Corp/Underwriting---Portfolio-Management--Commercail-Real-Estate_Req1642980",
@@ -1165237,8 +1165247,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Vanguard:/job/Malvern-PA/Senior-Quantitative-MBS-Research-Analyst_184680",
@@ -1165275,8 +1165285,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Vanguard:/job/Scottsdale-AZ/Manager--Investment-Operations---Derivatives_184442",
@@ -1165395,8 +1165405,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Hiscox:/job/York/Schemes-Analyst_R0020925",
@@ -1165431,8 +1165441,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Simmons Bank:/job/Little-Rock-AR/BLC-Analyst-I_R115919",
@@ -1166221,9 +1166231,10 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 1,
-  "enrich_next": "2026-12-23",
-  "spons_rules": "2026-12-19"
+  "enrich_attempts": 2,
+  "enrich_next": "2026-12-25",
+  "spons_rules": "2026-12-19",
+  "closes": ""
  },
  {
   "id": "JENSEN HUGHES:5435371008",
@@ -1166653,8 +1166664,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Fifth Third Bank:/job/Cincinnati-OH/Disputes-Resolution-Analyst-I---ACH_R76353-1",
@@ -1166725,8 +1166736,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "RSM US:/job/Remote/Change-Management-Supervisor---Risk-Technology_JR122742",
@@ -1166761,8 +1166772,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Regeneron:/job/RENSSELAER/Associate-Manager-Manufacturing-Production---Support_R51220",
@@ -1166835,8 +1166846,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "TD Bank:/job/Mount-Laurel-New-Jersey/Senior-Manager--Advanced-Analytics_R_1529271",
@@ -1166871,8 +1166882,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "WSFS Bank:/job/Wilmington-DE/CLO-Modeler_R-104229-2",
@@ -1167726,8 +1167737,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "GE Vernova:/job/Schenectady/Workforce-Planning---Analytics-Manager_R5062676-1",
@@ -1167775,16 +1167786,16 @@
   "location": "Corporate - Springdale, Arkansas",
   "link": "https://tysonfoods.wd5.myworkdayjobs.com/TSFD/job/Corporate---Springdale-Arkansas/Senior-Analyst-Trade-Applications---Corporate_R0503601",
   "posted": "2026-12-22",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "TSFD",
   "source": "job-scout",
   "first_seen": "2026-12-22",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "e in Business or equivalent. Experience Minimum of 3 years of professional experience. Experience",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [],
@@ -1167801,8 +1167812,10 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25",
+  "posted_estimate": "2026-12-22",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "C2FO:35",
@@ -1168311,8 +1168324,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25"
  },
  {
   "id": "Judi Health:5517517008",
@@ -1168468,16 +1168481,16 @@
   "location": "Nashville, Tennessee",
   "link": "https://abglobal.wd1.myworkdayjobs.com/alliancebernsteincareers/job/Nashville-Tennessee/Senior-Business-Analyst_R0020491-2",
   "posted": "2026-12-22",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "alliancebernsteincareers",
   "source": "job-scout",
   "first_seen": "2026-12-22",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 7,
+  "experience_evidence": "rough delivery. What We're Looking For: 7+ years of experience in business analysis Demo",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [
@@ -1168496,8 +1168509,10 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25",
+  "posted_estimate": "2026-12-22",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Arch Capital Group:/job/Washington-DC-United-States-of-America/Senior-Data-Analyst_R26_1438",
@@ -1168506,19 +1168521,23 @@
   "location": "Washington, DC United States of America",
   "link": "https://archgroup.wd1.myworkdayjobs.com/Careers/job/Washington-DC-United-States-of-America/Senior-Data-Analyst_R26_1438",
   "posted": "2026-12-22",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Careers",
   "source": "job-scout",
   "first_seen": "2026-12-22",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "ence or Data Analytics Engineering plus 3 years of experience in the job offered or rel",
+  "salary": "$143,250 - $150,100",
+  "salary_evidence": "osting. Position is incentive eligible. $143,250 to $150,100 Total individual compensation (base sala",
+  "kw_hits": [
+   "capital",
+   "python",
+   "sql"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2026-12-24",
@@ -1168532,8 +1168551,11 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 3,
+  "enrich_next": "2026-12-25",
+  "closes": "2027-01-08",
+  "posted_estimate": "2026-12-22",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Avis Budget Group:/job/Avis-Budget-House-HQ/Senior-FP-A-Analyst---Overheads---Operations-Support_R0192312",
@@ -1171369,7 +1171391,7 @@
   "link": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Quantitative-Manager--Wholesale-Credit-Solutions_R0123074",
   "posted": "2026-12-22",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Careers",
   "career_link": "https://careers.truist.com/us/en/job/TBJTBFUSR0123074EXTERNALENUS/Quantitative-Manager-Wholesale-Credit-Solutions",
@@ -1176832,7 +1176854,7 @@
   "link": "https://cardinalhealth.wd1.myworkdayjobs.com/EXT/job/PR-Guaynabo-Bldg-10/Analyst--Inventory-Management--Rx_20193075",
   "posted": "2026-12-22",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "EXT",
   "career_link": "https://jobs.cardinalhealth.com/search/jobdetails/analyst-inventory-management-rx/aa5ace73-c744-47a1-8b3c-c27d4474b1e7",
@@ -1177943,9 +1177965,9 @@
   "role": "Analyst II - Consumer Banking FP&A",
   "location": "2 Locations (Charlotte NC)",
   "link": "https://ally.wd1.myworkdayjobs.com/Ally/job/Charlotte-NC/Analyst-II---Consumer-Banking-FP-A_R2601656",
-  "posted": "2026-12-23",
-  "posted_source": "approx",
-  "posted_reverified": false,
+  "posted": "2026-12-22",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "Ally",
   "source": "job-scout",
@@ -1178121,9 +1178143,9 @@
   "role": "Portfolio Manager - AVP",
   "location": "Chicago 525 Monroe",
   "link": "https://associatedbank.wd1.myworkdayjobs.com/External_Careers/job/Chicago-525-Monroe/Portfolio-Manager---AVP_JR106862",
-  "posted": "2026-12-23",
-  "posted_source": "approx",
-  "posted_reverified": false,
+  "posted": "2026-12-22",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "External_Careers",
   "source": "job-scout",
@@ -1178195,9 +1178217,9 @@
   "role": "Financial Analyst, Field Finance",
   "location": "379 Interpace Pkwy, Parsippany, 07054",
   "link": "https://avisbudget.wd1.myworkdayjobs.com/ABG_Careers/job/379-Interpace-Pkwy-Parsippany-07054/Financial-Analyst--Field-Finance_R0192430-1",
-  "posted": "2026-12-23",
-  "posted_source": "approx",
-  "posted_reverified": false,
+  "posted": "2026-12-22",
+  "posted_source": "exact",
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "ABG_Careers",
   "source": "job-scout",
@@ -1178951,7 +1178973,7 @@
   "link": "https://guidehouse.wd1.myworkdayjobs.com/External/job/US---DC-Washington/Senior-Data-Analyst_40210",
   "posted": "2026-12-22",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "External",
   "source": "job-scout",
@@ -1179392,7 +1179414,7 @@
   "link": "https://kimberlyclark.wd1.myworkdayjobs.com/LinkedIn/job/Sricity-Mill/Associate-Trainee-L1_888752",
   "posted": "2026-12-23",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "LinkedIn",
   "source": "job-scout",
@@ -1179427,7 +1179449,7 @@
   "link": "https://kimberlyclark.wd1.myworkdayjobs.com/LinkedIn/job/Sricity-Mill/Associate-Trainee-L1_888753-1",
   "posted": "2026-12-23",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "LinkedIn",
   "source": "job-scout",
@@ -1180547,7 +1180569,7 @@
   "link": "https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/Washington/Identity---Access-Management--IAM--Authentication--Authorization---AI-Governance-Analyst_26047074",
   "posted": "2026-12-23",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "Lateral-US",
   "source": "job-scout",
@@ -1180888,7 +1180910,7 @@
   "link": "https://thermofisher.wd5.myworkdayjobs.com/ThermoFisherCareers/job/Remote-New-York-USA/Account-Development-Analyst--US---Remote_R-01376840",
   "posted": "2026-12-23",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "ThermoFisherCareers",
   "career_link": "https://jobs.thermofisher.com/global/en/job/TFSCGLOBALR01376840EXTERNALENGLOBAL/Account-Development-Analyst-US-Remote",
@@ -1180924,7 +1180946,7 @@
   "link": "https://finra.wd1.myworkdayjobs.com/FINRA/job/Rockville-MD-Job-Posting/Principal-Analyst--Financial-Planning---Analysis---Technology_R-010529",
   "posted": "2026-12-23",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "FINRA",
   "source": "job-scout",
@@ -1182828,7 +1182850,7 @@
   "link": "https://cigna.wd5.myworkdayjobs.com/cignacareers/job/United-States-Work-at-Home/Contract-Senior-Analyst---CuraScript---Remote_26011104-1",
   "posted": "2026-12-23",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "cignacareers",
   "career_link": "https://jobs.thecignagroup.com/us/en/job/CIGNUS26011104EXTERNALENUS/Contract-Senior-Analyst-CuraScript-Remote",
@@ -1183774,7 +1183796,7 @@
   "link": "https://freddiemac.wd5.myworkdayjobs.com/External/job/McLean-VA/Multifamily-Capital-Markets-Analyst_JR17894",
   "posted": "2026-12-23",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "External",
   "career_link": "https://careers.freddiemac.com/us/en/job/FRMAUSJR17894EXTERNAL/Multifamily-Capital-Markets-Analyst",
@@ -1184026,7 +1184048,7 @@
   "link": "https://moog.wd5.myworkdayjobs.com/MOOG_External_Career_Site/job/Salt-Lake-City-UT/Site-Finance-Manager_R-26-21774",
   "posted": "2026-12-23",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "MOOG_External_Career_Site",
   "source": "job-scout",
@@ -1184062,7 +1184084,7 @@
   "link": "https://transamerica.wd5.myworkdayjobs.com/US/job/Cedar-Rapids-Iowa/Lead-Financial-Analyst_R20063605",
   "posted": "2026-12-23",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "US",
   "source": "job-scout",
@@ -1184098,7 +1184120,7 @@
   "link": "https://usaa.wd1.myworkdayjobs.com/USAAJOBSWD/job/San-Antonio-Home-Office-I/Decision-Science-Analyst-II_R0122813",
   "posted": "2026-12-23",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "USAAJOBSWD",
   "source": "job-scout",
@@ -1184390,7 +1184412,7 @@
   "link": "https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite/job/Hai-Phong/Operations-Management-Development-Program--OMDP---Haiphong--Vietnam-_R5062134-2",
   "posted": "2026-12-22",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Vernova_ExternalSite",
   "career_link": "https://careers.gevernova.com/operations-management-development-program-omdp-haiphong-vietnam/job/R5062134",
@@ -1184428,7 +1184450,7 @@
   "link": "https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite/job/Remote/Digital-Analytics-Leader_R4048083",
   "posted": "2026-12-21",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "GEHC_ExternalSite",
   "career_link": "https://careers.gehealthcare.com/global/en/job/GEVGHLGLOBALR4048083EXTERNALENGLOBAL/Digital-Analytics-Leader",
@@ -1184538,7 +1184560,7 @@
   "link": "https://tysonfoods.wd5.myworkdayjobs.com/TSFD/job/Off-Site-Employees-Corp-Use---Springdale-Arkansas/Associate-Director-Continuous-Improvement-Governance_R0503063",
   "posted": "2026-12-23",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "TSFD",
   "source": "job-scout",
@@ -1185669,7 +1185691,7 @@
   "link": "https://wellington.wd5.myworkdayjobs.com/External/job/Boston-MA-United-States/Private-Investments--Product-Launch-Analyst_R95378-1",
   "posted": "2026-12-23",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "External",
   "source": "job-scout",
@@ -1186082,7 +1186104,7 @@
   "link": "https://thrivent.wd5.myworkdayjobs.com/External/job/MN---Minneapolis/Investment-Operations-Analyst_REQ-49409",
   "posted": "2026-12-23",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "External",
   "career_link": "https://careers.thrivent.com/jobs/49409/investment-operations-analyst/",
@@ -1188396,7 +1188418,7 @@
   "link": "https://huron.wd1.myworkdayjobs.com/huroncareers/job/Chicago---550-Van-Buren/Consulting-Associate---Healthcare--Performance-Improvement_JR-0017586",
   "posted": "2026-12-23",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "huroncareers",
   "source": "job-scout",
