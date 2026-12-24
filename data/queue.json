@@ -742491,17 +742491,20 @@
   "posted": "2026-09-17",
   "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Guggenheim_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-12",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 1,
+  "experience_evidence": "ior leadership Preferred Qualifications Minimum of 1 year of investment banking or equivalent M&A",
+  "salary": "$125,000 - $135,000",
+  "salary_evidence": "week. Salary Annual base salary between $125,000 and $135,000. The base salary range represents the l",
+  "kw_hits": [
+   "capital",
+   "capital markets"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2026-12-24",
@@ -742518,7 +742521,8 @@
   "origin": "recall",
   "enrich_attempts": 5,
   "enrich_next": "2026-12-17",
-  "posted_floor_on": "2026-12-13"
+  "posted_floor_on": "2026-12-13",
+  "spons_rules": "2026-12-19"
  },
  {
   "id": "Guggenheim Securities:/job/Richmond-VA--US/XMLNAME-2026-Guggenheim-Securities-Investment-Banking-Analyst---Healthcare-Services--Pharma-Services-_14833",
