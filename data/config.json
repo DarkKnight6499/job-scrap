@@ -380,7 +380,6 @@
    "nursing",
    "sanctions",
    "portuguese",
-   "marketing",
    "personal banker",
    "associate banker",
    "risk adjustment",
@@ -2486,7 +2485,8 @@
      "collateral",
      "valuation",
      "interest rate risk",
-     "product control"
+     "product control",
+     "regulatory"
     ]
    },
    {
@@ -2511,7 +2511,8 @@
      "collateral",
      "valuation",
      "interest rate risk",
-     "product control"
+     "product control",
+     "regulatory"
     ]
    },
    {
@@ -2776,6 +2777,15 @@
     "unless": [
      "valuation",
      "valuations"
+    ]
+   },
+   {
+    "terms": [
+     "marketing"
+    ],
+    "unless": [
+     "model validation",
+     "quantitative"
     ]
    }
   ]
@@ -7761,7 +7771,11 @@
    "host": "portal.careers.hsbc.com",
    "domain": "hsbc.com",
    "search": true,
-   "max_per_term": 100
+   "max_per_term": 100,
+   "title_also": [
+    "ppnr",
+    "modeling and analytics"
+   ]
   },
   {
    "name": "Two Sigma",
@@ -21364,6 +21378,11 @@
    "name": "State Universities Retirement System",
    "ats": "adp_wfn",
    "cid": "ab4398e4-28f8-488c-b789-fa44f7bef8fd"
+  },
+  {
+   "name": "Atlas",
+   "ats": "ashby",
+   "slug": "atlas"
   }
  ],
  "keywords": [
