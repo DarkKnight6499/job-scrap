@@ -11,6 +11,12 @@ BLOCKED = [
     "You must be authorized to work for any employer in the U.S.",
 ]
 OPT_ONLY = [
+    "Sponsorship is not accepted for this opportunity.",
+    "You won't require sponsorship for U.S. work authorization now or at time of hire",
+    "Must have authorization to work in the U.S., and not require current or future work visa sponsorship to retain authorization to work in the U.S.",
+    "Applicants must be currently authorized to work in the United States on a full-time basis. Sponsorship will not be considered for this specific role.",
+    "Candidate must be able to submit verification of his/her legal right to work in the United States, without company sponsorship.",
+    "Must have legal authorization to work in the U.S., without company sponsorship",
     "Please note: We are unable to provide any type of sponsorship for this position at this time.",
     "NOTE: We are unable to consider candidates who require visa sponsorship for this position",
     "We are currently not offering employment sponsorship for this opportunity.",

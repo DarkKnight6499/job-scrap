@@ -173,6 +173,13 @@ BLOCK_PATTERNS = [
 ]
 # EnergyHub 2026-12-16: passive wording, "sponsorship of new applicants for employment authorization ... is not available"
 BLOCK_PATTERNS.append(r"\bsponsorship\s+of[^.]{0,120}\b(?:employment\s+authori[sz]ation|work\s+(?:visas?|authori[sz]ation)|visas?)[^.]{0,160}\b(?:is|are)\s+(?:not\s+(?:available|offered|provided)|unavailable)")
+# CarMax "Sponsorship will not be considered"; BRG "legal right to work in the United States, without company sponsorship"
+BLOCK_PATTERNS += [
+    r"\bsponsorship\s+(?:will|can|shall|is|are|may)\s*(?:not|n't)\s+(?:be\s+)?(?:being\s+)?(?:considered|accepted)\b",
+    r"\bwon['\u2019]t\s+require\s+(?:visa\s+|work\s+|employment\s+)*sponsorship\b",
+    r"\bnot\s+require\s+current\s+or\s+future\s+(?:work\s+|visa\s+|employment\s+)*sponsorship\b",
+    r"\bwithout\s+(?:the\s+)?(?:need\s+(?:for|of)\s+|requiring\s+)?(?:any\s+)?(?:company|employer|corporate|firm)(?:['\u2019]s)?\s+(?:visa\s+|immigration\s+|work\s+)?sponsorship\b",
+]
 BLOCK_RES = [re.compile(p, re.I) for p in BLOCK_PATTERNS]
 
 # Wording that rules out OPT/STEM OPT too (citizenship, clearance, permanent work authorization, or an
@@ -6394,7 +6401,7 @@ def _apply_sponsor_policies(queue, policies=None):
     return changed
 
 
-SPONSORSHIP_RULES_VERSION = "2026-12-19"  # bump when classify_sponsorship changes, so silent rows are read again
+SPONSORSHIP_RULES_VERSION = "2026-12-25"  # bump when classify_sponsorship changes, so silent rows are read again
 
 
 def _recheck_unclear_sponsorship(queue):

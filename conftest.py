@@ -11,3 +11,4 @@ def _fresh_run_state():
     js._CHALLENGED.clear()
     js._GATEWAY_FAILED.clear()
     del js._refresh_candidates[:]
+    js.TITLE_TERMS = []  # a loaded title list would override the terms a later test passes in
