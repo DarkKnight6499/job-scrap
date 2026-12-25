@@ -1,148 +1,46 @@
-# Filter audit (2026-12-22)
+# Filter audit (2026-12-25)
 
-22599 roles hidden by title rules across 2472 companies; 283 look like core fits, 16 new since the last audit.
+22520 roles hidden by title rules across 2478 companies; 276 look like core fits, 11 new since the last audit.
 
 ## New flagged roles (check each rule)
-- Citi: [Java eTrading Developer, Fixed Income, Assistant Vice President](https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Java-eTrading-Developer--Fixed-Income--Assistant-Vice-President_261015609) (New York New York United States) hidden by title_exclude: **java**
-- Citi: [Java eTrading Developer, Fixed Income, Assistant Vice President](https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Java-eTrading-Developer--Fixed-Income--Assistant-Vice-President_261016452) (New York New York United States) hidden by title_exclude: **java**
-- Citi: [Officer, OTC Derivatives Operations, Markets Operations](https://citi.wd5.myworkdayjobs.com/2/job/TOMARIN-3-25-1-MAEJIMA--NAHA-SHI/Officer--OTC-Derivatives-Operations--Markets-Operations_26993402) (TOMARIN, 3-25-1, MAEJIMA  NAHA-SHI) hidden by title_exclude: **derivatives operations**
-- Columbia Bank: [Treasury Management Consultant](https://columbiabank.wd108.myworkdayjobs.com/Columbia/job/Irvine-California/Treasury-Management-Consultant_JR104391) (3 Locations (Irvine California)) hidden by title_exclude: **management consultant**
-- FIS: [Business Process Services Derivatives Operations Representative](https://fis.wd5.myworkdayjobs.com/SearchJobs/job/US-FL-JAX-347/Business-Process-Services-Derivatives-Operations-Representative_JR0309542) (US FL JAX 347) hidden by title_exclude: **derivatives operations**
-- Higginbotham: [Strategic Account Executive- Self Funding](https://recruiting2.ultipro.com/HIG1010HIGG/JobBoard/445d7d1d-5db5-4658-8aa2-80a47743a0c0/OpportunityDetail?opportunityId=47aba93f-1243-4604-9cf0-fb882a6a8f02) (Houston, TX, USA) hidden by title_exclude: **account executive**
-- Hightower Advisors: [Senior Client Service Associate- Treasury Partners](https://jobs.dayforcehcm.com/en-US/hightower/CANDIDATEPORTAL/jobs/9534) (New York, NY, USA) hidden by title_exclude: **client service associate**
-- JPMorgan Chase: [Quant Analytics Senior Associate - Trust & Security](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210805890) (Wilmington, DE, United States) hidden by title_exclude_unless: **security**
-- JPMorgan Chase: [Project Manager - Merchant Services Credit Risk  –  Senior Associate](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210816322) (Plano, TX, United States) hidden by title_exclude_unless: **project manager**
-- LG Electronics: [Korean Bilingual Financial Analyst (FP&A)](https://job-boards.greenhouse.io/lgelectronics/jobs/5518582008) (Huntsville, AL) hidden by title_exclude: **bilingual**
-- Navy Federal Credit Union: [Senior Risk Analyst (Technology Risk)](https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/35032) (Vienna, VA, United States) hidden by title_exclude: **technology risk**
-- Raymond James: [Fixed Income Operations Advisor](https://raymondjames.wd1.myworkdayjobs.com/RaymondJamesCareers/job/Memphis-Tennessee---United-States/Fixed-Income-Operations-Advisor_R-0014347) () hidden by title_exclude: **fixed income operations**
-- Raymond James: [Fixed Income Operations Advisor](https://raymondjames.wd1.myworkdayjobs.com/RaymondJamesCareers/job/Memphis-Tennessee---United-States/Fixed-Income-Operations-Advisor_R-0014346) () hidden by title_exclude: **fixed income operations**
-- TD Bank: [Senior Group Risk Analyst - Program/Project Management](https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/New-York-New-York/Senior-Group-Risk-Analyst---Program-Project-Management_R_1525345) (3 Locations (New York New York)) hidden by title_exclude: **project management**
-- Wells Fargo: [Lead Java Software Engineer- Fixed Income Spread Technology](https://wf.wd1.myworkdayjobs.com/WellsFargoJobs/job/NEW-YORK-NY/Lead-Java-Software-Engineer--Fixed-Income-Spread-Technology_R-593365) (NEW YORK, NY) hidden by title_exclude: **java**
-- Wells Fargo: [Senior Software Engineer, Full-Stack, Equity Derivatives Trade Capture and Lifecycle System Re-engineering](https://wf.wd1.myworkdayjobs.com/WellsFargoJobs/job/NEW-YORK-NY/Senior-Software-Engineer--Full-Stack--Equity-Derivatives-Trade-Capture-and-Lifecycle-System-Re-engineering_R-593281) (NEW YORK, NY) hidden by title_exclude: **full-stack**
+- Ameritas: [Assistant Actuary – Valuation](https://myjobs.adp.com/ameritasexternal/cx/job-details?reqId=5001244800306) (Remote USA Position-Ameritas HQ is Lincoln, NE, USA | Lincoln, NE, USA | Cincinnati, OH, USA) hidden by title_exclude_unless: **actuary**
+- Citi: [Security and Derivatives Associate Analyst](https://citi.wd5.myworkdayjobs.com/2/job/Tampa-Florida-United-States/Security-and-Derivatives-Associate-Analyst_261010347) (Tampa Florida United States) hidden by title_exclude_unless: **security**
+- Dataiku: [Finance Intern, Tax, Treasury and Accounts Payable](https://job-boards.greenhouse.io/dataiku/jobs/6304228004) (United States, New York) hidden by title_exclude: **accounts payable**
+- Harvard University: [Research Associate (Quantitative and/or Qualitative), Division of Research and Faculty Development](https://jobs.smartrecruiters.com/HarvardUniversity/3743990017620666) (Boston, MA, us) hidden by title_exclude: **faculty**
+- PNC: [Business Banking Treasury Management Advisor - Relationship Manager I](https://pnc.wd5.myworkdayjobs.com/External/job/CO---Carbondale-81623/Business-Banking-Treasury-Management-Advisor---Relationship-Manager-I_R244150-1) (4 Locations (CO   Carbondale 81623)) hidden by title_exclude: **relationship manager**
+- Pacific Life: [Director & Actuary Life GAAP Valuation](https://pacificlife.wd1.myworkdayjobs.com/pacificlifecareers/job/Newport-Beach-CA-700/Director---Actuary-Life-GAAP-Valuation_R18312) (3 Locations (Newport Beach CA 700)) hidden by title_exclude_unless: **actuary**
+- Raymond James: [Fixed Income Operations Advisor](https://raymondjames.wd1.myworkdayjobs.com/RaymondJamesCareers/job/Memphis-Tennessee---United-States/Fixed-Income-Operations-Advisor_R-0014389) () hidden by title_exclude: **fixed income operations**
+- SWBC Mortgage: [Treasury & Accounts Payable Operations Analyst](https://swbc.wd1.myworkdayjobs.com/swbccareers/job/San-Antonio-TX/Treasury---Accounts-Payable-Operations-Analyst_R0015953-1) (San Antonio, TX) hidden by title_exclude: **accounts payable**
+- US Bancorp: [Treasury Management - Maintenance Coordinator](https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Cincinnati-OH/Treasury-Management---Maintenance-Coordinator_2026-0037886) (3 Locations (Cincinnati OH)) hidden by title_exclude: **coordinator**
+- US Bancorp: [Treasury Management Maintenance Coordinator](https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Brookfield-WI/Treasury-Management-Maintenance-Coordinator_2026-0038121) (3 Locations (Brookfield WI)) hidden by title_exclude: **coordinator**
+- Voya Investment Management: [Derivatives Paralegal](https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/Atlanta-GA/Derivatives-Paralegal_JR0033590-1) (Atlanta, GA) hidden by title_exclude: **paralegal**
 
 ## Intentional rules that also hid a core term (new)
-- Amgen: [Senior Director of Quantitative Pharmacology Modeling & Simulation](https://amgen.wd1.myworkdayjobs.com/Careers/job/US---California---Thousand-Oaks/Senior-Director-of-Quantitative-Pharmacology-Modeling---Simulation_R-261334) hidden by **senior director**
-- Ankura: [Director/Senior Director, FP&A / Corporate Finance - Office of the CFO](https://ankura.wd5.myworkdayjobs.com/Ankura/job/New-York-NY/Director--FP-A---Corporate-Finance---Office-of-the-CFO_R104876) hidden by **senior director**
-- Aon: [Tax and Treasury Technology Leader](https://jobs.aon.com/jobs/108798) hidden by **tax**
-- Aon: [Head of Derivatives Benchmarking](https://jobs.aon.com/jobs/115354) hidden by **head of**
-- BBVA: [Executive Director – US Macro Strategist, Fixed Income](https://bbva.wd3.myworkdayjobs.com/BBVA/job/New-York/Executive-Director---US-Macro-Strategist--Fixed-Income_JR00119122) hidden by **executive director**
-- BBVA: [US Head of Credit Risk Review](https://bbva.wd3.myworkdayjobs.com/BBVA/job/New-York/US-Head-of-Credit-Risk-Review_JR00118812) hidden by **head of**
-- BDO USA: [Managing Director, Intangible Asset Valuation](https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/BDOExperiencedCareers/job/14212) hidden by **managing director**
-- BDO USA: [Managing Director, Business Valuation Intangible Assets](https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/BDOExperiencedCareers/job/14277) hidden by **managing director**
-- BDO USA: [Managing Director, Valuation Renewable](https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/BDOExperiencedCareers/job/14928) hidden by **managing director**
-- BNY Pershing: [Managing Director, Fixed Income Strategy & Advisor Enablement](https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/BNY-Careers/job/84928) hidden by **managing director**
-- Baker Tilly: [Managing Director, Business Valuation – Energy](https://bakertilly.wd5.myworkdayjobs.com/BTCareers/job/USA-TX-Houston-500-Dallas-St/Managing-Director--Business-Valuation---Energy_JR109452) hidden by **managing director**
-- Baker Tilly: [Managing Director, Treasury - OCFO Advisory](https://bakertilly.wd5.myworkdayjobs.com/BTCareers/job/USA-IL-Chicago-800-W-Fulton/Managing-Director--Treasury---OCFO-Advisory_JR109374) hidden by **managing director**
-- Baker Tilly: [Managing Director - Business Valuation Services](https://bakertilly.wd5.myworkdayjobs.com/BTCareers/job/USA-NY-New-York-City-3-Times-Square/Managing-Director---Business-Valuation-Services_JR107842) hidden by **managing director**
-- Baker Tilly: [Managing Director, Real Estate Valuation Advisory](https://bakertilly.wd5.myworkdayjobs.com/BTCareers/job/USA-TX-Frisco/Managing-Director--Real-Estate-Valuation-Advisory_JR107636) hidden by **managing director**
-- Baker Tilly: [Managing Director, Real Estate Valuation Advisory](https://bakertilly.wd5.myworkdayjobs.com/BTCareers/job/USA-NY-New-York-City-66-Hudson-Blvd-E/Managing-Director--Real-Estate-Valuation-Advisory_JR107594) hidden by **managing director**
-- Bank of America: [Managing Director, Treasury Sales Officer (Large Corporate Healthcare)](https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/New-York/Treasury-Sales-Officer-III--MD-Dir----Large-Corporate-Healthcare_26037015) hidden by **managing director**
-- BankUnited: [Treasury Solutions Head of Account Services](https://myjobs.adp.com/bankunitedexternal/cx/job-details?reqId=5001086324406) hidden by **head of**
-- Cambridge Associates: [Managing Director, Treasury and Capital Structure](https://cambridgeassociates.wd5.myworkdayjobs.com/Cambridge_Associates/job/Boston/Managing-Director--Treasury-and-Capital-Structure_JR0000465) hidden by **managing director**
-- Citi: [Head of Treasury and FP&A Technology - Managing Director](https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Head-of-Treasury-and-FP-A-Technology---Managing-Director_261013773) hidden by **managing director**
-- Citi: [Markets FP&A Head - Managing Director](https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Markets-FP-A-Head---Managing-Director_261009462) hidden by **managing director**
-- Citi: [SVP, Americas Head of FXLM & LATAM Valuation Control Group](https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/SVP--Americas-Head-of-FXLM---LATAM-Valuation-Control-Group_24776608) hidden by **head of**
-- Commonwealth Bank of Australia: [Head of Credit Risk, Americas](https://cba.wd3.myworkdayjobs.com/CommBank_Careers/job/New-York/Head-of-Credit-Risk--Americas_REQ270418) hidden by **head of**
-- Cushman & Wakefield: [Senior Director - Institutional Valuation](https://cw.wd1.myworkdayjobs.com/External/job/Houston-Texas-USA/Senior-Director---Institutional-Valuation_R339127) hidden by **senior director**
-- Fidelity Investments: [Head of Treasury & Liquidity Risk Management](https://fmr.wd1.myworkdayjobs.com/FidelityCareers/job/Jersey-City-NJ/Head-of-Treasury---Liquidity-Risk-Management_2138778) hidden by **head of**
-- Fifth Third Bank: [Fixed Income Trading - Executive Director](https://fifththird.wd5.myworkdayjobs.com/53careers/job/Charlotte-NC/Fixed-Income-Trading---Executive-Director_R75242) hidden by **executive director**
-- Fifth Third Bank: [Executive Director, Fixed Income Municipal Bond Sales (Open To Location)](https://fifththird.wd5.myworkdayjobs.com/53careers/job/New-York-NY/Fixed-Income-Sales-Executive-Director_R70020) hidden by **executive director**
-- Fitch Ratings: [Senior Director, FP&A](https://careers.fitch.group/job/New-York-Senior-Director%2C-FP&A-NY-10001/1464766533/) hidden by **senior director**
-- Fluidstack: [Senior Director of FP&A](https://jobs.ashbyhq.com/fluidstack/a9a3ddd2-df4c-42b1-a965-eaa3837fc330) hidden by **senior director**
-- Freddie Mac: [Quantitative Analytics Senior Director - Multifamily Model Research](https://freddiemac.wd5.myworkdayjobs.com/External/job/McLean-VA/Quantitative-Analytics-Senior-Director---Multifamily-Model-Research_JR17746) hidden by **senior director**
-- Grafana Labs: [Senior Director, Corporate FP&A | United States | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6234231004) hidden by **senior director**
-- Guidehouse: [Executive Director, Financial Planning & Analysis (FP&A)](https://guidehouse.wd1.myworkdayjobs.com/External/job/US---VA-McLean/Executive-Director--Financial-Planning---Analysis--FP-A-_45400) hidden by **executive director**
-- IntegraLifeSciences: [Senior Director, Supply Chain FP&A](https://integralife.wd1.myworkdayjobs.com/Careers/job/US-NJ-Princeton-100-Headquarters/Senior-Director--Supply-Chain-FP-A_JR-6994) hidden by **senior director**
-- Intuit: [Staff Fraud and Risk Analyst, Credit Karma & Tax (Trust & Safety)](https://jobs.intuit.com/job/atlanta/staff-fraud-and-risk-analyst-credit-karma-and-tax-trust-and-safety/27595/104363044128) hidden by **tax**
-- JLL: [Senior Director, Institutional Valuation Practice](https://jll.wd1.myworkdayjobs.com/jllcareers/job/Dallas-TX/Senior-Director--Value-and-Risk-Advisory_REQ479792) hidden by **senior director**
-- JPMorgan Chase: [Treasury Management Officer - Healthcare Services - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210818502) hidden by **executive director**
-- JPMorgan Chase: [Credit Officer - Credit Risk - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210816254) hidden by **executive director**
-- JPMorgan Chase: [Wholesale Credit Risk Controllers - Chief Financial Office - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210818457) hidden by **executive director**
-- JPMorgan Chase: [Portfolio Manager - Asset Based Lending Credit Risk - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210796897) hidden by **executive director**
-- JPMorgan Chase: [Executive Content Team - Investment Banking & Wholesale Credit Risk - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210724969) hidden by **executive director**
-- JPMorgan Chase: [Quantitative Trading & Research - e-Trading - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210767556) hidden by **executive director**
-- JPMorgan Chase: [Treasury Management Officer - Healthcare Services - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210784087) hidden by **executive director**
-- JPMorgan Chase: [Quantitative Trading & Research - AI Scientist - Associate](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210788998) hidden by **scientist**
-- JPMorgan Chase: [Payments -Latin America - Head of Liquidity & Accounts Product Solution Specialists and Commercialization - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210792099) hidden by **head of**
-- JPMorgan Chase: [Treasury Management Officer - Real Estate Banking - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210794434) hidden by **executive director**
-- JPMorgan Chase: [Insurance Risk Oversight - Consumer & Community Banking Credit Risk - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210794555) hidden by **executive director**
-- JPMorgan Chase: [Quantitative Trading & Research - Energy - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210794686) hidden by **executive director**
-- JPMorgan Chase: [Treasury Management Officer - Healthcare Services - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210796425) hidden by **executive director**
-- JPMorgan Chase: [Treasury Management Officer - Commercial & Investment Bank - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210800758) hidden by **executive director**
-- JPMorgan Chase: [Consumer & Community Banking - Treasury Controller – Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210801592) hidden by **executive director**
-- JPMorgan Chase: [Product Controller, Executive Director- Global Payments Liquidity and Account Solutions](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210801738) hidden by **executive director**
-- JPMorgan Chase: [Business Banking Sales Quant Analytics Manager - VP](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210802283) hidden by **sales**
-- JPMorgan Chase: [Business Banking Sales Quant Analytics Senior Associate](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210802527) hidden by **sales**
-- JPMorgan Chase: [Treasury Management Officer - Multinational Corporations - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210802750) hidden by **executive director**
-- JPMorgan Chase: [Treasury Consulting - Client Advisory - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210803029) hidden by **executive director**
-- JPMorgan Chase: [Treasury Management Officer - Healthcare, Higher Education & Nonprofit Industries - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210803488) hidden by **executive director**
-- JPMorgan Chase: [Market Risk FRTB – Implementation & Analytics – Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210807000) hidden by **executive director**
-- JPMorgan Chase: [Quant Modeling Director - Model Risk Governance Review - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210810105) hidden by **executive director**
-- JPMorgan Chase: [Treasury Management Officer - Healthcare Services - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210812016) hidden by **executive director**
-- JPMorgan Chase: [Treasury Management Officer - Commercial & Investment Bank - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210813654) hidden by **executive director**
-- JPMorgan Chase: [Treasury Management Officer - Commercial & Investment Bank - Executive Director](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210814572) hidden by **executive director**
-- Kikoff: [Senior Director FP&A](https://job-boards.greenhouse.io/kikoff/jobs/4460219009) hidden by **senior director**
-- Labcorp: [Intern – Tax, Treasury & Risk Management Data Science & Analytics](https://labcorp.wd1.myworkdayjobs.com/External/job/Burlington-NC/Intern---Tax--Treasury---Risk-Management-Data-Science---Analytics_2643722) hidden by **tax**
-- MUFG: [Liquidity Solutions Head of Portfolio Management](https://mufgub.wd3.myworkdayjobs.com/MUFG-Careers/job/New-York-NY/Liquidity-Solutions-Head-of-Portfolio-Management_10080345-WD-1) hidden by **head of**
-- Marqeta: [Senior Director, Credit Risk](https://jobs.ashbyhq.com/marqeta-inc/075ff224-b3dc-4eb5-ad5f-678e35d1f29b) hidden by **senior director**
-- Merck: [Associate Principal Scientist, Quantitative Biosciences](https://msd.wd5.myworkdayjobs.com/SearchJobs/job/USA---Pennsylvania---West-Point/Associate-Principal-Scientist--Quantitative-Biosciences_R430453-1) hidden by **scientist**
-- Millennium Management: [Quant Researcher/Data Scientist - Volatility Alpha Technology](https://mlp.eightfold.ai/careers/job/755959070627) hidden by **scientist**
-- Morgan Stanley: [Fixed Income Division – Executive Director, ALM Accounting Specialist (New York)](https://ms.wd5.myworkdayjobs.com/External/job/New-York-New-York-United-States-of-America/ALM-Accounting-Specialist---Fixed-Income---Executive-Director_JR032925-2) hidden by **executive director**
-- Morgan Stanley: [Executive Director - Market Risk Manager, Head of XVA Coverage, US (Risk Management)](https://ms.wd5.myworkdayjobs.com/External/job/New-York-New-York-United-States-of-America/Executive-Director---Market-Risk-Manager--Head-of-XVA-Coverage--US--Risk-Management-_PT-JR033384) hidden by **head of**
-- Morgan Stanley: [Quantitative AI and Data Analyst - Executive Director](https://ms.wd5.myworkdayjobs.com/External/job/New-York-New-York-United-States-of-America/Quantitative-AI-and-Data-Analyst---Executive-Director_PT-JR033133-1) hidden by **executive director**
-- National Life Group: [Managing Director, Derivatives & Hedging](https://job-boards.greenhouse.io/nationallifeinsurancecompany/jobs/4282082009) hidden by **managing director**
-- Nscale: [Senior Director - Treasury (Debt Capital Markets)](https://job-boards.eu.greenhouse.io/nscaleoperationsukltd/jobs/5003279101) hidden by **senior director**
-- OKX: [Head of U.S. Derivatives Trading Technology](https://job-boards.greenhouse.io/okx/jobs/7978985003) hidden by **head of**
-- Prog Leasing: [Senior Director, FP&A - Remote](https://progleasing.wd5.myworkdayjobs.com/progleasingcareers/job/Ohio/Senior-Director--FP-A---Remote_JR102133) hidden by **senior director**
-- Prog Leasing: [Senior Director, FP&A  | Hybrid](https://progleasing.wd5.myworkdayjobs.com/progleasingcareers/job/Atlanta-GA/Senior-Director--FP-A----Hybrid_JR102132) hidden by **senior director**
-- PwC: [International Tax - Quantitative Tax Solutions & Technologies - Senior Manager](https://pwc.wd3.myworkdayjobs.com/US_Experienced_Careers/job/MA-Boston/International-Tax---Quantitative-Tax-Solutions---Technologies---Senior-Manager_760763WD) hidden by **tax**
-- PwC: [International Tax - Quantitative Tax Solutions & Technologies - Manager](https://pwc.wd3.myworkdayjobs.com/US_Experienced_Careers/job/IL-Chicago/International-Tax---Quantitative-Tax-Solutions---Technologies---Manager_759726WD) hidden by **tax**
-- Raymond James: [Investment Data Scientist – Python & Portfolio Analytics (Hybrid)](https://raymondjames.wd1.myworkdayjobs.com/RaymondJamesCareers/job/Saint-Petersburg-Florida---United-States/Investment-Data-Scientist---Python---Portfolio-Analytics--Hybrid-_R-0011761) hidden by **scientist**
-- Regal Rexnord: [Senior Director, FP&A - Corporate](https://regalrexnord.wd1.myworkdayjobs.com/Careers/job/Rosemont-Illinois-United-States/Senior-Director--FP-A---Corporate_R26_04019) hidden by **senior director**
-- Regeneron: [Scientist, Quantitative Bioanalytics - Analytical and Biological Mass Spectrometry (ABMS)](https://regeneron.wd1.myworkdayjobs.com/Careers/job/TARRYTOWN/Scientist--Quantitative-Bioanalytics---Analytical-and-Biological-Mass-Spectrometry--ABMS-_R52699) hidden by **scientist**
-- Revolution Medicines: [Executive Director, US Portfolio Analytics](https://www.revmed.com/careers-list/?gh_jid=8004647003) hidden by **executive director**
-- Revolution Medicines: [Senior Director, FP&A](https://www.revmed.com/careers-list/?gh_jid=7998395003) hidden by **senior director**
-- Santander: [Head of Market Risk for US Credit Trading, Executive Director](https://santander.wd3.myworkdayjobs.com/SantanderCareers/job/Madison-Ave-Corp/Head-of-Market-Risk-for-US-Credit-Trading--Executive-Director_Req1587610) hidden by **head of**
-- Scotiabank: [Director & Head of Hedge Funds and US Counterparty Credit Risk](https://jobs.scotiabank.com/job/New-York-City-Director-&-Head-of-Hedge-Funds-and-US-Counterparty-Credit-Risk-NY-10281/606076617/) hidden by **head of**
-- State Street: [Global Head of Liquidity Management](https://statestreet.wd1.myworkdayjobs.com/Global/job/Boston-Massachusetts/Global-Head-of-Liquidity-Management_R-802518-1) hidden by **head of**
-- Stout: [Managing Director, Transaction Opinions - Valuation Advisory](https://stout.wd5.myworkdayjobs.com/Stout-Careers/job/Los-Angeles-CA/Managing-Director--Transaction-Opinions---Valuation-Advisory_r1866-1) hidden by **managing director**
-- Synovus: [Head of Balance Sheet Forecasting](https://careers.synovus.com/us/en/job/SYNOUS26521EXTERNALENUS/Head-of-Balance-Sheet-Forecasting) hidden by **head of**
-- TD Bank: [Head of Market Risk, US Prime Brokerage](https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/New-York-New-York/Head-of-Market-Risk--US-Prime-Brokerage_R_1491621) hidden by **head of**
-- Transamerica: [Senior Director, Treasury & Capital Markets](https://transamerica.wd5.myworkdayjobs.com/US/job/New-York-New-York/Senior-Director--Treasury---Capital-Markets_MG1046) hidden by **senior director**
-- Truist: [Managing Director: Derivatives Solutions Group- Senior Rates Originator and Team Lead](https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Managing-Director--Derivatives-Solutions-Group--Senior-Rates-Originator-and-Team-Lead_R0122564) hidden by **managing director**
-- Truist: [Director/Managing Director: Derivatives Solutions Group- Senior Rates Originator TMT](https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Director-Managing-Director--Derivatives-Solutions-Group--Senior-Rates-Originator-TMT_R0122562) hidden by **managing director**
-- Truist: [Director/Managing Director- Derivatives Solutions Group: Senior Rates Originator/Health Care](https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Director-Managing-Director--Derivatives-Solutions-Group--Senior-Rates-Originator-Health-Care_R0122561) hidden by **managing director**
-- Two Sigma: [Quantitative Researcher - AI Scientist](https://careers.twosigma.com/careers/JobDetail/New-York-New-York-United-States-Quantitative-Researcher-AI-Scientist/14417) hidden by **scientist**
-- Vanguard: [Head of Quantitative Investment Systems](https://vanguard.wd5.myworkdayjobs.com/vanguard_external/job/Malvern-PA/Head-of-Quantitative-Investment-Systems_184464) hidden by **head of**
-- Wells Fargo: [Head of Treasury Advisory for Complex Liquidity Solutions](https://wf.wd1.myworkdayjobs.com/WellsFargoJobs/job/NEW-YORK-NY/Head-of-Treasury-Advisory-for-Complex-Liquidity-Solutions_R-569110) hidden by **head of**
-- Wells Fargo: [Head of Treasury Advisory for Complex Liquidity Solutions](https://wf.wd1.myworkdayjobs.com/WellsFargoJobs/job/SAN-FRANCISCO-CA/Head-of-Treasury-Advisory-for-Complex-Liquidity-Solutions_R-567875-1) hidden by **head of**
-- Wells Fargo: [Global Head of Banks (Treasury Management Consulting Director)](https://wf.wd1.myworkdayjobs.com/WellsFargoJobs/job/NEW-YORK-NY/Global-Head-of-Banks--Treasury-Management-Consulting-Director-_R-592587) hidden by **head of**
-- Xilio Therapeutics: [Senior Director/Vice President, Quantitative and Clinical Pharmacology](https://job-boards.greenhouse.io/xiliotherapeutics/jobs/8981554002) hidden by **senior director**
-- YieldStreet: [Director, Head of Portfolio Management and Valuation](https://ats.rippling.com/yieldstreet/jobs/cfa3f092-dc31-4e63-a15c-5040a6f1f3ce) hidden by **head of**
+- none
 
 ## Top rules by roles hidden
-- sales associate: 1541
-- associate banker: 616
-- temporary: 605
-- summer: 553
-- client experience associate: 448
-- marketing: 403
-- tax: 384
-- personal banker: 359
-- client service associate: 353
-- intern: 349
-- postdoctoral: 349
-- part time: 316
-- engineer: 286
-- warehouse associate: 282
-- security: 260
-- systems analyst: 259
-- scientist: 254
-- behavior analyst: 218
-- cyber: 208
-- professor: 193
+- sales associate: 1543
+- associate banker: 664
+- temporary: 598
+- summer: 547
+- client experience associate: 451
+- tax: 366
+- client service associate: 362
+- personal banker: 356
+- marketing: 356
+- postdoctoral: 353
+- part time: 339
+- intern: 337
+- engineer: 287
+- warehouse associate: 280
+- scientist: 259
+- systems analyst: 251
+- security: 250
+- behavior analyst: 215
+- cyber: 205
+- professor: 195
 - wealth management associate: 192
-- seasonal: 190
-- counsel: 169
-- clinical: 169
-- financial advisor: 163
+- seasonal: 189
+- counsel: 171
+- clinical: 165
+- financial advisor: 165
