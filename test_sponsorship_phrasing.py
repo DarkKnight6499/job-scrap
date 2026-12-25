@@ -154,3 +154,9 @@ def test_passive_sponsorship_of_new_applicants_not_available_is_opt_only():
             "is not available for this position at this time.")
     assert js.classify_sponsorship(text)[0] == "OPT Only"
     assert js.classify_sponsorship("Sponsorship of work visas is available for this position.")[0] != "OPT Only"
+
+
+def test_everify_refusal_names_stem_opt_is_blocked():
+    text = ("Please note, UMG is not enrolled in E-Verify in California and New York, and cannot support employment "
+            "of candidates whose employer must enroll in E-Verify, for example candidates on STEM-OPT.")
+    assert js.classify_sponsorship(text)[0] == "Blocked"
