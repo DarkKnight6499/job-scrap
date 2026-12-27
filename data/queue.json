@@ -222699,9 +222699,9 @@
   "state": "dismissed",
   "first_run": false,
   "last_seen_live": "2026-12-25",
-  "miss_count": 1,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 2,
+  "closed_on": "2026-12-27",
+  "closed_reason": "removed",
   "repost_count": 3,
   "repost_of": null,
   "reposted_on": "2026-11-20",
@@ -1164769,7 +1164769,7 @@
   "location": "Saalfeld, Thuringia",
   "link": "https://baxter.wd1.myworkdayjobs.com/baxter/job/Saalfeld-Thuringia/Senior-Financial-Analyst--Cost-Accounting--m-f-d-_JR-215385",
   "posted": "2026-12-23",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
   "description_status": "ok",
   "site": "baxter",
@@ -1164801,7 +1164801,8 @@
   "enrich_attempts": 3,
   "enrich_next": "2026-12-28",
   "career_link": "https://jobs.baxter.com/en/job/saalfeld/senior-financial-analyst-cost-accounting-m-f-d/152/104959203120",
-  "spons_rules": "2026-12-25"
+  "spons_rules": "2026-12-25",
+  "posted_estimate": "2026-12-23"
  },
  {
   "id": "M&T Bank:/job/Buffalo-NY/Commercial-Credit-Portfolio-Manager---CRE_R90249",
