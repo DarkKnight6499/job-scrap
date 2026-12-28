@@ -789,8 +789,8 @@
  },
  "bnpparibas": {
   "name": "BNP Paribas",
-  "date": "2026-11-22",
-  "found": null
+  "date": "2026-12-28",
+  "found": "careers_page usa.bnpparibas/en/jobs"
  },
  "daiwacapitalmarkets": {
   "name": "Daiwa Capital Markets",
@@ -2649,9 +2649,9 @@
  },
  "mutualofomaha": {
   "name": "Mutual of Omaha",
-  "date": "2026-12-13",
-  "found": "pageup 823/cw/en-us",
-  "note": "ats_directory.py: stapply directory row 'Mutual of Omaha' (name match)"
+  "date": "2026-12-28",
+  "found": "workday mutualofomaha.wd108 External",
+  "note": "moved off PageUp 823/cw (1 job left there)"
  },
  "thehanoverinsurancegroup": {
   "name": "The Hanover Insurance Group",
@@ -18480,8 +18480,8 @@
  },
  "municipalcreditunion": {
   "name": "Municipal Credit Union",
-  "date": "2026-12-05",
-  "found": null
+  "date": "2026-12-28",
+  "found": "adp_wfn cid 7e42f39d"
  },
  "nationalhealthcareassociatesinc": {
   "name": "National Health Care Associates, Inc.",
@@ -33709,5 +33709,22 @@
   "date": "2026-12-24",
   "found": "ashby atlas",
   "note": "atlascard.com careers link; 9 roles on 2026-12-24"
+ },
+ "arizonapublicservice": {
+  "name": "Arizona Public Service",
+  "date": "2026-12-28",
+  "found": "successfactors careers.aps.com"
+ },
+ "northwesternmutual": {
+  "name": "Northwestern Mutual",
+  "date": "2026-12-28",
+  "found": "workday CORPORATE-CAREERS",
+  "note": "already tracked as NorthwesternMutual"
+ },
+ "norinchukinbank": {
+  "name": "Norinchukin Bank",
+  "date": "2026-12-28",
+  "found": null,
+  "note": "no public board; added to unsupported.json"
  }
 }
