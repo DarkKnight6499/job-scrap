@@ -9111,6 +9111,46 @@ def lead_key(company, title, employers):
     return (_employer_key(employers.get(k, company)), lead_title(title))
 
 
+HANDSHAKE_FILTERED = "handshake_filtered.json"  # what the rules under watch hid, for filter_audit.py
+HANDSHAKE_FILTERED_DAYS = 45
+
+
+def watched_exclude(title, filters):
+    """The title_watch term that hides this title, else None."""
+    why = title_filter_reason({"title": title or ""}, filters)
+    return why[1] if why and why[1] in {t.lower() for t in filters.get("title_watch", [])} else None
+
+
+def handshake_noise(row, filters):
+    """The rule that hides a Handshake lead whose title matched only broad words and whose description names (almost)
+    no finance keyword, else None. Handshake lists every industry, so there "associate" is mostly retail, lab or law."""
+    rule = filters.get("handshake_noise")
+    if not rule or row.get("description_status") != "ok":  # an unread description has no keywords to count
+        return None
+    title = " ".join((row.get("title") or "").split())
+    if contains_any(title, rule["keep_terms"]):
+        return None
+    terms = {t.lower() for t in _area_terms(filters.get("title_include", [])) if contains_any(title, [t])}
+    hits = len(row.get("kw_hits") or [])
+    if terms and terms <= set(rule["single_terms"]) and hits <= rule["single_max_kw"]:
+        return f"only {'/'.join(sorted(terms))}, {hits} finance keywords"
+    if terms and terms <= set(rule["broad_terms"]) and hits <= rule["broad_max_kw"]:
+        return "broad title, 0 finance keywords"
+    return None
+
+
+def _write_handshake_filtered(rows):
+    """Adds rows to the record, keeping the day each was first hidden; an old row leaves after HANDSHAKE_FILTERED_DAYS."""
+    path = HOME / HANDSHAKE_FILTERED
+    old = {r["id"]: r for r in load_json(path, [])}
+    today = date.today().isoformat()
+    cutoff = (date.today() - timedelta(days=HANDSHAKE_FILTERED_DAYS)).isoformat()
+    new = {r["id"]: dict(r, hidden_on=old.get(r["id"], {}).get("hidden_on", today)) for r in rows}
+    merged = [r for r in {**old, **new}.values() if r["hidden_on"] >= cutoff]
+    if merged != list(old.values()):
+        atomic_json.write(str(path), merged)
+
+
 def _merge_handshake(queue, cfg, counts):
     """Adds data/handshake_jobs.json leads that the queue does not already hold (same employer and title), and
     removes an untouched lead once a board brings in the same role or the filters no longer pass it. No alerts."""
@@ -9128,8 +9168,16 @@ def _merge_handshake(queue, cfg, counts):
         return (matches(dict(title=title, location=location, link=link), cfg.get("filters", {}))
                 and (not c or company_title_ok(c, title)))
 
+    filters, hidden = cfg.get("filters", {}), []
+
+    def note(eid, company, title, location, link, rule):
+        hidden.append(dict(id=eid, company=company, title=title, location=location or "", link=link or "", rule=rule))
+
     # a newly added exclude term also cleans the leads already queued
     untouched = len(queue)
+    for e in queue:
+        if _from_handshake(e) and e.get("state") in HANDSHAKE_OPEN and (term := watched_exclude(e["role"], filters)):
+            note(e["id"], e["company"], e["role"], e.get("location"), e.get("link"), f"exclude: {term}")
     queue[:] = [e for e in queue if not (_from_handshake(e) and e.get("state") in HANDSHAKE_OPEN
                                          and not passes(e["company"], e["role"], e.get("location", ""), e.get("link", "")))]
     counts["handshake_filtered"] = untouched - len(queue)
@@ -9183,6 +9231,11 @@ def _merge_handshake(queue, cfg, counts):
         if (r.get("posted") or r.get("first_seen") or today)[:10] < cutoff:
             continue  # already past the prune age: adding it would only prune it again
         if not passes(r["company"], r["title"], r.get("location", ""), r.get("link", "")):
+            if term := watched_exclude(r["title"], filters):
+                note(eid, r["company"], r["title"], r.get("location"), r.get("link"), f"exclude: {term}")
+            continue
+        if rule := handshake_noise(r, filters):
+            note(eid, r["company"], r["title"], r.get("location"), r.get("link"), rule)
             continue
         spons, evidence = r.get("sponsorship_status"), r.get("sponsorship_evidence", "")
         if not spons:
@@ -9203,6 +9256,10 @@ def _merge_handshake(queue, cfg, counts):
         held.add(full)
         added += 1
     counts["handshake_added"] = added
+    counts["handshake_noise"] = len({r["id"] for r in hidden})
+    if hidden:
+        _write_handshake_filtered(hidden)
+        print(f"handshake: {counts['handshake_noise']} leads hidden by the rules under watch, listed in {HANDSHAKE_FILTERED}")
     if added or counts["handshake_dropped"] or counts["handshake_filtered"] or counts["handshake_expired"]:
         print(f"handshake: {added} leads queued, {counts['handshake_dropped']} dropped as already on a board, "
               f"{counts['handshake_filtered']} dropped by the filters, {counts['handshake_expired']} closed")

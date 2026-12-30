@@ -12,6 +12,9 @@ from keyword_matching import contains_any
 # ---- config ----
 DATA = Path(__file__).resolve().parent / "data"
 FILTERED_FILE = DATA / "filtered.json"
+HANDSHAKE_FILE = DATA / "handshake_filtered.json"
+CONFIG_FILE = DATA / "config.json"
+WATCH_ROWS = 60  # per rule, newest first
 FLAG_TERMS = [
     "treasury", "liquidity", "quant", "quantitative", "alm", "asset liability", "market risk", "model risk",
     "model validation", "xva", "cva", "counterparty", "irrbb", "interest rate", "stress test", "stress testing",
@@ -46,6 +49,29 @@ def audit(data, seen_ids):
     return flagged, counts
 
 
+def watched_rows(data, handshake, watch):
+    """rule -> [(hidden_on, company, title, location, link)] for the rules under watch, from boards and Handshake."""
+    out, watch = {}, {t.lower() for t in watch}
+    for company, v in data.get("companies", {}).items():
+        for r in v["rows"]:
+            if r[TERM] in watch:
+                out.setdefault(f"exclude: {r[TERM]}", []).append(("", company, r[ROLE], r[LOC], r[LINK]))
+    for r in handshake:
+        out.setdefault(r["rule"], []).append((r["hidden_on"], r["company"], r["title"], r["location"], r["link"]))
+    return out
+
+
+def render_watch(rows):
+    total = [x for v in rows.values() for x in v]
+    look = [x for x in total if contains_any(x[2], FLAG_TERMS)]
+    line = lambda x: f"- {x[1]}: [{x[2]}]({x[4]}) ({x[3]})" + (f", hidden {x[0]}" if x[0] else "")
+    out = ["", f"## Rules under watch: {len(total)} hidden, {len(look)} worth a look", ""]
+    out += [line(x) for x in look]
+    for rule, v in sorted(rows.items(), key=lambda kv: -len(kv[1])):
+        out += ["", f"### {rule}: {len(v)}"] + [line(x) for x in sorted(v, reverse=True)[:WATCH_ROWS]]
+    return "\n".join(out) + "\n"
+
+
 def render(data, flagged, counts):
     total = sum(v["n"] for v in data.get("companies", {}).values())
     mixed = [f for f in flagged if f[1][TERM] in MIXED_RULES]
@@ -72,7 +98,9 @@ def main():
     state = Path(args.state)
     seen = set(json.loads(state.read_text(encoding="utf-8"))) if state.exists() else set()
     flagged, counts = audit(data, seen)
-    report = render(data, flagged, counts)
+    handshake = json.loads(HANDSHAKE_FILE.read_text(encoding="utf-8")) if HANDSHAKE_FILE.exists() else []
+    watch = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))["filters"].get("title_watch", [])
+    report = render(data, flagged, counts) + render_watch(watched_rows(data, handshake, watch))
     if args.out:
         Path(args.out).write_text(report, encoding="utf-8")
     else:
