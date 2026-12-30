@@ -18176,8 +18176,11 @@
   },
   {
    "name": "Mutual of Omaha",
-   "ats": "pageup",
-   "path": "823/cw/en-us"
+   "ats": "workday",
+   "host": "mutualofomaha.wd108.myworkdayjobs.com",
+   "tenant": "mutualofomaha",
+   "site": "External",
+   "search": true
   },
   {
    "name": "Lehigh University",
@@ -21551,6 +21554,22 @@
    "name": "Atlas",
    "ats": "ashby",
    "slug": "atlas"
+  },
+  {
+   "name": "Arizona Public Service",
+   "ats": "successfactors",
+   "host": "careers.aps.com",
+   "locale": "en_US",
+   "search": true,
+   "max_per_term": 100,
+   "aliases": [
+    "APS"
+   ]
+  },
+  {
+   "name": "Municipal Credit Union",
+   "ats": "adp_wfn",
+   "cid": "7e42f39d-de20-4d17-962a-020eabf942fe"
   }
  ],
  "keywords": [

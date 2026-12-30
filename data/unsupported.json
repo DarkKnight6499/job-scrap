@@ -3,7 +3,7 @@
  "companies": [
   {
    "name": "BNP Paribas",
-   "reason": "Akamai blocks the group job list (403 to scripts). The applicant system bwelcome.hr.bnpparibas serves single jobs but has no list, job sitemap or open search; about 60 US roles exist but finding them means probing about 9000 job ids per run"
+   "reason": "Akamai blocks the group job list (403 to scripts). The applicant system bwelcome.hr.bnpparibas serves single jobs but has no list, job sitemap or open search; about 60 US roles exist but finding them means probing about 9000 job ids per run. usa.bnpparibas/en/jobs prints full postings with no link per job, so it cannot be read either (checked 2026-12-30)"
   },
   {
    "name": "xAI",
@@ -7646,6 +7646,10 @@
   {
    "name": "Meta",
    "reason": "Posts on its own careers site (metacareers.com), which loads openings by script; no adapter reads it. Seen: Treasury Manager, Capital & Performance, Menlo Park (checked 2026-12-19)"
+  },
+  {
+   "name": "Norinchukin Bank",
+   "reason": "No public job board found for the New York branch (no Recruitee, Greenhouse, Lever or Workday board); roles appear only on LinkedIn and aggregators (checked 2026-12-28)"
   }
  ]
 }
