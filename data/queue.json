@@ -1166864,7 +1166864,9 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-31"
  },
  {
   "id": "AEP:/job/Columbus-OH/Financial-Analyst-Principal---Scenario-Modeling_R20383",
@@ -1166899,7 +1166901,9 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-31"
  },
  {
   "id": "FINRA:/job/Los-Angeles-CA-Job-Posting/Associate-Principal-Analyst--MAP_R-010535",
@@ -1166933,7 +1166937,9 @@
   "lineage_root": "FINRA:/job/Los-Angeles-CA-Job-Posting/Associate-Principal-Analyst--MAP_R-010535",
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-31"
  },
  {
   "id": "FINRA:/job/Chicago-IL-Job-Posting/Senior-Analyst--MAP_R-010536",
@@ -1166967,7 +1166973,9 @@
   "lineage_root": "FINRA:/job/Chicago-IL-Job-Posting/Senior-Analyst--MAP_R-010536",
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-31"
  },
  {
   "id": "DaVita:/job/09507---Colorado-Remote/Analyst--Business--ROPS-_R0491996",
@@ -1167002,7 +1167010,9 @@
   "lineage_root": "DaVita:/job/09507---Colorado-Remote/Analyst--Business--ROPS-_R0491996",
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-31"
  },
  {
   "id": "Goldman Sachs:191728_GS_EARLY_CAREER",
@@ -1167237,7 +1167247,9 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-31"
  },
  {
   "id": "SS&C Technologies:/job/Denver-CO/Associate-Fund-Accountant_R28041",
@@ -1168175,7 +1168187,9 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-31"
  },
  {
   "id": "Amazon:10638149",
@@ -1168356,7 +1168370,9 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-31"
  },
  {
   "id": "Graco:/job/Minneapolis-Minnesota-USA-Tech-Center/Senior-Financial-Analyst_R0023006-1",
@@ -1168365,20 +1168381,22 @@
   "location": "Minneapolis, Minnesota, USA (Tech Center)",
   "link": "https://graco.wd501.myworkdayjobs.com/Graco_Careers/job/Minneapolis-Minnesota-USA-Tech-Center/Senior-Financial-Analyst_R0023006-1",
   "posted": "2026-12-28",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": false,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Graco_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-30",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "sponsorship_status": "Blocked",
+  "sponsorship_evidence": "...a permanent and unrestricted basis. This position is not eligible for immigration sponsorship now or in the future (e.g., H-1B, TN, E-3, O-...",
+  "experience": 5,
+  "experience_evidence": "or advanced degree strongly preferred. 5+ years of progressive financial analysis exper",
+  "salary": "$75,000 - $131,200",
+  "salary_evidence": "for future and continued salary growth. $75,000.00 - $131,200.00",
+  "kw_hits": [
+   "equity"
+  ],
+  "state": "auto_blocked",
   "first_run": true,
   "last_seen_live": "2026-12-30",
   "miss_count": 0,
@@ -1168391,7 +1168409,10 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-31",
+  "posted_estimate": "2026-12-28"
  },
  {
   "id": "NatWest:/job/Birmingham/Business-Risk-Thematic-Reviews-Manager_R-00284694",
@@ -1168426,7 +1168447,9 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "origin": "recall"
+  "origin": "recall",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-31"
  },
  {
   "id": "The Knot Worldwide:5489814008",
