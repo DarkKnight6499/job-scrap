@@ -20,4 +20,4 @@ def test_mutual_of_omaha_reads_workday():
 
 def test_not_covered_list_updated():
     names = {u["name"] for u in UNSUP["companies"]}
-    assert "Norinchukin Bank" in names and "BNP Paribas" in names and "BNP Paribas" not in BY
+    assert "Norinchukin Bank" in names and "BNP Paribas" not in names and BY["BNP Paribas"]["wp_feed"]

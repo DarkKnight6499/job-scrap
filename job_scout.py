@@ -1054,6 +1054,35 @@ def _rss_posted(pub, stamps=()):
         return iso_date(pub)
 
 
+WP_FEED_PAGE_CAP = 20
+
+
+def _wp_feed(c):
+    """A WordPress job feed: pages through ?paged=N until the site answers 404. Dates are each post's own, and the
+    full text comes from content:encoded. Verified live 2026-12-30 on usa.bnpparibas/en/jobs/feed/ (35 jobs, 4 pages)."""
+    import xml.etree.ElementTree as ET
+    jobs, seen = [], set()
+    for page in range(1, WP_FEED_PAGE_CAP + 1):
+        try:
+            root = ET.fromstring(http(f"{c['sitemap']}?paged={page}", raw=True, timeout=40, headers={"User-Agent": BROWSER_UA}))
+        except urllib.error.HTTPError as exc:
+            if page > 1:
+                return jobs, exc.code == 404
+            raise
+        before = len(seen)
+        for item in root.iter("item"):
+            f = {e.tag.rsplit("}", 1)[-1]: (e.text or "").strip() for e in item}
+            link = f.get("link", "")
+            if link and link not in seen:
+                seen.add(link)
+                jobs.append(dict(id=link, title=html.unescape(f.get("title", "")), url=link, location=c.get("location", ""),
+                                 desc=strip_html(html.unescape(f.get("encoded") or f.get("description", ""))),
+                                 posted=_rss_posted(f.get("pubDate", ""))))
+        if len(seen) == before:
+            return jobs, True
+    return jobs, False
+
+
 def sitemap(c):
     """Generic board for a career site without a supported ATS. Needs 'sitemap' (URL of a sitemap.xml, a sitemap
     index, or an RSS job feed) and optional 'job_pattern' (regex for job page URLs, default SITEMAP_JOB_URL).
@@ -1062,6 +1091,8 @@ def sitemap(c):
     SITEMAP_PAGE_CAP pages are read for a JSON-LD JobPosting. Marks the list incomplete when pages were capped.
     Verified live 2026-11-20 on careers.bankwithunited.com (RSS feed served at /sitemap.xml), and 2026-12-12 on a
     BrightMove JobRSS.do feed (Essent, 14 items, rss_posted on)."""
+    if c.get("wp_feed"):
+        return _wp_feed(c)
     import xml.etree.ElementTree as ET
 
     def strip_ns(tag):
