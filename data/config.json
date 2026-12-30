@@ -230,7 +230,8 @@
    "swaps",
    "derivative",
    "securitisation",
-   "insurance investment"
+   "insurance investment",
+   "investment officer"
   ],
   "title_exclude": [
    "accounts payable",
@@ -296,7 +297,6 @@
    "platform analyst",
    "accounts receivable",
    "custody operations",
-   "tech lead",
    "commissions analyst",
    "contract analyst",
    "behavior analyst",
@@ -450,7 +450,6 @@
    "firmware",
    "market access",
    "insider risk",
-   "data operations",
    "sales specialist",
    "test engineer",
    "test engineering",
@@ -629,7 +628,6 @@
    "structural engineering",
    "design engineering",
    "project engineering",
-   "project management",
    "validation engineering",
    "hardware engineering",
    "silicon engineer",
@@ -875,7 +873,6 @@
    "closing & servicing",
    "consumer funding specialist",
    "funding specialist (on-site)",
-   "fund operations",
    "fund & investment operations",
    "transfer agent operations",
    "transfer agency",
@@ -2698,7 +2695,9 @@
      "pricing",
      "asset",
      "lending",
-     "liquidity"
+     "liquidity",
+     "stress testing",
+     "ccar"
     ]
    },
    {
@@ -2829,6 +2828,40 @@
     "unless": [
      "model validation",
      "quantitative"
+    ]
+   },
+   {
+    "terms": [
+     "data operations"
+    ],
+    "unless": [
+     "quantitative",
+     "model analyst"
+    ]
+   },
+   {
+    "terms": [
+     "tech lead"
+    ],
+    "unless": [
+     "quantitative",
+     "model"
+    ]
+   },
+   {
+    "terms": [
+     "project management"
+    ],
+    "unless": [
+     "treasury"
+    ]
+   },
+   {
+    "terms": [
+     "fund operations"
+    ],
+    "unless": [
+     "capital management"
     ]
    }
   ],
