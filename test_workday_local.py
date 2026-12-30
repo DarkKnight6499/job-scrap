@@ -372,3 +372,36 @@ def test_a_short_pass_waits_out_the_minimum(monkeypatch, tmp_path):
         now[0] += seconds
     wl.wait_out(0.0, clock=lambda: now[0], sleep=sleep)
     assert now[0] >= wl.PASS_MIN_SECONDS and wl.wait_out(-700.0, clock=lambda: now[0], sleep=sleep) is None and sum(slept) == 570
+
+
+def _failing_git(monkeypatch, tmp_path, failures):
+    calls, waits = [], []
+
+    def git(*args, inp=None):
+        calls.append(args[0])
+        if args[0] == "fetch" and calls.count("fetch") <= failures:
+            raise subprocess.CalledProcessError(1, "git", stderr=b"error: cannot lock ref")
+        return ""
+    monkeypatch.setattr(wl, "git", git)
+    monkeypatch.setattr(wl, "STOP", tmp_path / "stop")
+    monkeypatch.setattr(wl.time, "sleep", waits.append)
+    return calls, waits
+
+
+def test_update_retries_when_another_pull_holds_the_lock(monkeypatch, tmp_path):
+    calls, waits = _failing_git(monkeypatch, tmp_path, 2)
+    assert wl.update_code() is True
+    assert calls == ["fetch", "fetch", "fetch", "checkout"] and len(waits) == 2
+
+
+def test_update_gives_up_after_its_tries_and_keeps_current_code(monkeypatch, tmp_path):
+    calls, waits = _failing_git(monkeypatch, tmp_path, 99)
+    assert wl.update_code() is False
+    assert calls == ["fetch"] * wl.UPDATE_TRIES and len(waits) == wl.UPDATE_TRIES - 1
+
+
+def test_update_does_not_wait_once_asked_to_stop(monkeypatch, tmp_path):
+    calls, waits = _failing_git(monkeypatch, tmp_path, 99)
+    (tmp_path / "stop").touch()
+    assert wl.update_code() is False
+    assert calls == ["fetch"] and not waits

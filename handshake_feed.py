@@ -279,6 +279,10 @@ def classify(row, sponsors, boards, filters):
     row["sponsor"] = bool(row["sponsor_name"])
     row["has_board"] = covered(core(row["company"]), boards) if core(row["company"]) else False
     row["passes_filters"] = job_scout.matches(dict(title=row["title"], location=row["location"], link=row["link"]), filters)
+    if not row["passes_filters"] and job_scout.watched_exclude(row["title"], filters):
+        # saved so job_scout records what the rule hid; its own filter check keeps the row out of the queue
+        titleless = dict(filters, title_include=[], title_exclude=[], title_exclude_unless=[])
+        row["watched"] = job_scout.matches(dict(title=row["title"], location=row["location"], link=row["link"]), titleless)
     return row
 
 
@@ -295,7 +299,7 @@ def candidates(rows):
     H-1B sponsor, and how many leads it has. Sponsors first, then by lead count."""
     out = {}
     for r in rows:
-        if r.get("has_board"):
+        if r.get("has_board") or r.get("watched"):
             continue
         e = out.setdefault(r["company"], dict(name=r["company"], domain="", sponsor=False, leads=0))
         e["domain"] = e["domain"] or _domain(r.get("employer_url"))
@@ -355,7 +359,7 @@ def run(a):
     old = json.loads(JOBS_OUT.read_text(encoding="utf-8")) if JOBS_OUT.exists() else []
 
     def is_lead(r):
-        return r["passes_filters"] and (_key(r["company"]), _key(r["title"])) not in tracked
+        return (r["passes_filters"] or r.get("watched")) and (_key(r["company"]), _key(r["title"])) not in tracked
 
     def save():
         """Writes the three files for the pages read so far, so a run that dies partway keeps them."""
@@ -551,7 +555,7 @@ def run_laptop(a):
             if not row:
                 continue
             row = classify(row, sponsors, boards, filters)
-            if row["passes_filters"] and (_key(row["company"]), _key(row["title"])) not in tracked:
+            if (row["passes_filters"] or row.get("watched")) and (_key(row["company"]), _key(row["title"])) not in tracked:
                 leads.append(dict(row, first_seen=date.today().isoformat()))
                 save_text(row, page)
                 print(f"  {'SPONSOR ' if row['sponsor'] else ''}{row['company']} | {row['title']} | "

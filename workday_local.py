@@ -58,6 +58,9 @@ FAILURE_KEEP_HOURS = 24     # a board's last failure stays in the snapshot this 
 CUT_SHORT = "HTTP 429: bot challenge partway through the listing"  # its text keeps "429", so it is retried and counted
 
 
+UPDATE_TRIES, UPDATE_WAIT_S = 5, 20
+
+
 def stamp(now=None):
     return (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -575,6 +578,23 @@ def one_pass(max_boards, push):
     os._exit(0)
 
 
+def update_code(tries=UPDATE_TRIES, wait=UPDATE_WAIT_S):
+    """Moves the loop to the newest main; True when it did."""
+    for left in reversed(range(tries)):
+        try:
+            git("fetch", "-q", "origin", "main")
+            git("checkout", "-q", "-f", "--detach", "origin/main")
+            return True
+        except subprocess.SubprocessError as e:  # another pull in the shared repo can hold the ref lock
+            error = str(getattr(e, "stderr", None) or e)[:200]
+        if not left or STOP.exists():
+            break
+        say(f"update failed, trying again in {wait} s: {error}")
+        time.sleep(wait)
+    say(f"update failed, using current code: {error}")
+    return False
+
+
 def supervise():
     """Holds the single-instance lock and runs one pass per child process, on the newest code and state."""
     lock = open(LOCK, "a+")
@@ -589,11 +609,7 @@ def supervise():
     STOP.unlink(missing_ok=True)
     say(f"loop start (pid {os.getpid()})")
     while not STOP.exists():
-        try:
-            git("fetch", "-q", "origin", "main")
-            git("checkout", "-q", "-f", "--detach", "origin/main")
-        except subprocess.SubprocessError as e:
-            say(f"update failed, using current code: {str(getattr(e, 'stderr', e))[:200]}")
+        update_code()
         child = subprocess.run([sys.executable, "-X", "utf8", str(REPO / "workday_local.py"), "--pass"],
                                stdout=sys.stdout, stderr=sys.stdout, creationflags=NO_WINDOW)
         if child.returncode:

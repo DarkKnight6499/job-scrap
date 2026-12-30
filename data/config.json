@@ -230,7 +230,8 @@
    "swaps",
    "derivative",
    "securitisation",
-   "insurance investment"
+   "insurance investment",
+   "investment officer"
   ],
   "title_exclude": [
    "accounts payable",
@@ -296,7 +297,6 @@
    "platform analyst",
    "accounts receivable",
    "custody operations",
-   "tech lead",
    "commissions analyst",
    "contract analyst",
    "behavior analyst",
@@ -450,7 +450,6 @@
    "firmware",
    "market access",
    "insider risk",
-   "data operations",
    "sales specialist",
    "test engineer",
    "test engineering",
@@ -629,7 +628,6 @@
    "structural engineering",
    "design engineering",
    "project engineering",
-   "project management",
    "validation engineering",
    "hardware engineering",
    "silicon engineer",
@@ -875,7 +873,6 @@
    "closing & servicing",
    "consumer funding specialist",
    "funding specialist (on-site)",
-   "fund operations",
    "fund & investment operations",
    "transfer agent operations",
    "transfer agency",
@@ -1475,7 +1472,50 @@
    "underwriting team",
    "seo",
    "threat",
-   "india"
+   "india",
+   "scientific associate",
+   "eligibility specialist",
+   "biologist",
+   "tasting room",
+   "cookie shop",
+   "shelter support",
+   "circulation associate",
+   "optical associate",
+   "special events",
+   "art direction",
+   "3l associate",
+   "maintenance associate",
+   "guest services",
+   "registration associate",
+   "retail activation",
+   "companies associate",
+   "psychiatric rehabilitation",
+   "custodial services",
+   "people and culture",
+   "class giving",
+   "customer engagement associate",
+   "community engagement associate",
+   "outreach associate",
+   "electronic assembly",
+   "legislative associate",
+   "advocacy associate",
+   "crm associate",
+   "tenancy associate",
+   "agent trainee",
+   "welder",
+   "chiropractic",
+   "associate doctor",
+   "hospital director",
+   "practice administrator",
+   "valet",
+   "income underwriter",
+   "culinary",
+   "architectural associate",
+   "immigration associate",
+   "associate retail manager",
+   "cytometry",
+   "pharmacokinetic",
+   "video analyst"
   ],
   "locations_include": [],
   "locations_exclude": [
@@ -2655,7 +2695,9 @@
      "pricing",
      "asset",
      "lending",
-     "liquidity"
+     "liquidity",
+     "stress testing",
+     "ccar"
     ]
    },
    {
@@ -2787,8 +2829,134 @@
      "model validation",
      "quantitative"
     ]
+   },
+   {
+    "terms": [
+     "data operations"
+    ],
+    "unless": [
+     "quantitative",
+     "model analyst"
+    ]
+   },
+   {
+    "terms": [
+     "tech lead"
+    ],
+    "unless": [
+     "quantitative",
+     "model"
+    ]
+   },
+   {
+    "terms": [
+     "project management"
+    ],
+    "unless": [
+     "treasury"
+    ]
+   },
+   {
+    "terms": [
+     "fund operations"
+    ],
+    "unless": [
+     "capital management"
+    ]
    }
-  ]
+  ],
+  "title_watch": [
+   "scientific associate",
+   "eligibility specialist",
+   "biologist",
+   "tasting room",
+   "cookie shop",
+   "shelter support",
+   "circulation associate",
+   "optical associate",
+   "special events",
+   "art direction",
+   "3l associate",
+   "maintenance associate",
+   "guest services",
+   "registration associate",
+   "retail activation",
+   "companies associate",
+   "psychiatric rehabilitation",
+   "custodial services",
+   "people and culture",
+   "class giving",
+   "customer engagement associate",
+   "community engagement associate",
+   "outreach associate",
+   "electronic assembly",
+   "legislative associate",
+   "advocacy associate",
+   "crm associate",
+   "tenancy associate",
+   "agent trainee",
+   "welder",
+   "chiropractic",
+   "associate doctor",
+   "hospital director",
+   "practice administrator",
+   "valet",
+   "income underwriter",
+   "culinary",
+   "architectural associate",
+   "immigration associate",
+   "associate retail manager",
+   "cytometry",
+   "pharmacokinetic",
+   "video analyst"
+  ],
+  "handshake_noise": {
+   "single_terms": [
+    "associate"
+   ],
+   "single_max_kw": 1,
+   "broad_terms": [
+    "associate",
+    "analyst",
+    "analytics",
+    "examiner",
+    "evaluator",
+    "portfolio",
+    "capital",
+    "underwriting"
+   ],
+   "broad_max_kw": 0,
+   "keep_terms": [
+    "finance",
+    "financial",
+    "financing",
+    "m&a",
+    "accounting",
+    "budget",
+    "budgeting",
+    "treasury",
+    "treasurer",
+    "bank",
+    "banking",
+    "banker",
+    "banks",
+    "invest",
+    "investment",
+    "investments",
+    "investor",
+    "credit",
+    "lending",
+    "loan",
+    "loans",
+    "economic",
+    "economics",
+    "accountant",
+    "audit",
+    "auditor",
+    "controller",
+    "cost"
+   ]
+  }
  },
  "companies": [
   {
