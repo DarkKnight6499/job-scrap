@@ -2734,7 +2734,8 @@
     ],
     "unless": [
      "model risk",
-     "credit risk"
+     "credit risk",
+     "financial resource management"
     ]
    },
    {
@@ -10563,11 +10564,15 @@
    "agency": "michigan"
   },
   {
-   "name": "AgCarolina Farm Credit",
+   "name": "AgFirst Farm Credit Bank",
    "ats": "oracle",
    "host": "eozs.fa.us6.oraclecloud.com",
    "site": "CX_1",
-   "search": true
+   "search": true,
+   "formerly": "AgCarolina Farm Credit",
+   "aliases": [
+    "AgFirst"
+   ]
   },
   {
    "name": "State of Washington",
@@ -21518,6 +21523,31 @@
    "name": "Atlas",
    "ats": "ashby",
    "slug": "atlas"
+  },
+  {
+   "name": "AgCarolina",
+   "ats": "oracle",
+   "host": "eozs.fa.us6.oraclecloud.com",
+   "site": "CX_11"
+  },
+  {
+   "name": "First Technology Federal Credit Union",
+   "ats": "jobvite",
+   "company": "firsttechfed",
+   "aliases": [
+    "First Tech Federal Credit Union",
+    "First Tech"
+   ]
+  },
+  {
+   "name": "Abrigo",
+   "ats": "jobvite",
+   "company": "bankerstoolbox"
+  },
+  {
+   "name": "Darling Consulting Group",
+   "ats": "paylocity",
+   "board": "https://recruiting.paylocity.com/recruiting/jobs/All/06a768d1-cd90-4bea-8a3c-534deed5eede/Darling-Consulting-Group-Inc"
   }
  ],
  "keywords": [
