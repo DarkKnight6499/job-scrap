@@ -109,6 +109,19 @@ it to the `workday-local` branch. Rules, all in the config block at the top of t
 - Two refused boards in a row: rest 10 minutes, then 30 if refusals come straight back. Passes start at least 10
   minutes apart.
 
+### Career-site fallback boards (Barclays and others)
+
+About 90 Workday employers in `config.json` carry a `mirror` (their own career site: TalentBrew, Phenom or a sitemap).
+GitHub reads the mirror first because Workday often refuses the runner.
+
+- **Counts are after filtering.** A TalentBrew mirror opens only the postings that already pass your title and
+  location filters, so a run reports about 15 Barclays rows while boards read in full (Goldman Sachs, Morgan Stanley,
+  Citi, Deutsche Bank) report 780 to 1,080 before filtering. The numbers are not comparable; a small mirror count
+  does not mean missed roles.
+- **Closed roles drop off only on a Workday read.** A mirror read is always marked incomplete, so it adds postings but
+  never closes one. Closed roles for these employers leave the queue when this laptop loop reads the Workday board
+  itself (`last_success` in `health.json` shows when that last happened).
+
 ## Low-odds companies
 
 `data/low_odds.json` lists companies where an application is unlikely to go
