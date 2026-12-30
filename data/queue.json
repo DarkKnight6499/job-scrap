@@ -601563,8 +601563,8 @@
   "lineage_first_seen": "2026-12-08",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-15",
+  "enrich_attempts": 5,
+  "enrich_next": "2026-12-31",
   "posted_before_refresh": "2026-12-07"
  },
  {
@@ -1171970,7 +1171970,9 @@
   "lineage_root": "Penn Mutual:/job/Remote---United-States/Senior-Underwriting-Consultant_R-100755",
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2026-12-31"
  },
  {
   "id": "Qualcomm:446722812439",
@@ -1172186,5 +1172188,41 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "spons_rules": "2026-12-25"
+ },
+ {
+  "id": "handshake:12278340",
+  "company": "Chartwell Law",
+  "role": "Associate - General Liability/Insurance Defense, Red Bank, NJ",
+  "location": "Red Bank, NJ",
+  "link": "https://app.joinhandshake.com/public/jobs/12278340",
+  "posted": "2026-12-23",
+  "posted_source": "exact",
+  "posted_reverified": false,
+  "description_status": "ok",
+  "site": null,
+  "source": "handshake-public",
+  "first_seen": "2026-12-30",
+  "sponsorship_status": "Unclear",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 2,
+  "experience_evidence": "ired); additional bar admissions a plus Minimum of 2 years of experience in practice group Excelle",
+  "salary": "$100,000 - $120,000",
+  "salary_evidence": "itize multiple tasks Salary Description $100,000 - $120,000",
+  "kw_hits": [],
+  "state": "new",
+  "first_run": false,
+  "last_seen_live": null,
+  "miss_count": 0,
+  "closed_on": null,
+  "closed_reason": null,
+  "repost_count": 0,
+  "repost_of": null,
+  "reposted_on": null,
+  "lineage_root": "handshake:12278340",
+  "lineage_first_seen": "2026-12-30",
+  "ghost_status": "Unclear",
+  "ghost_evidence": "",
+  "closes": "2027-01-22",
+  "employer_url": "https://www.chartwelllaw.com/"
  }
 ]
