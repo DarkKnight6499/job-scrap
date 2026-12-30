@@ -33,11 +33,10 @@ def test_rename_moves_old_agcarolina_rows_to_agfirst():
 
 
 def test_new_boards_present():
-    assert BY_NAME["First Technology Federal Credit Union"]["company"] == "firsttechfed"
     assert BY_NAME["Abrigo"]["company"] == "bankerstoolbox"
     assert "06a768d1-cd90-4bea-8a3c-534deed5eede" in BY_NAME["Darling Consulting Group"]["board"]
 
 
-def test_first_tech_left_not_covered():
+def test_first_tech_stays_not_covered():
     names = {c["name"] for c in json.load(open("data/unsupported.json", encoding="utf-8"))["companies"]}
-    assert "First Technology Federal Credit Union" not in names
+    assert "First Technology Federal Credit Union" in names and "First Technology Federal Credit Union" not in BY_NAME

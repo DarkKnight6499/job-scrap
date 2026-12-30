@@ -2,10 +2,6 @@
  "note": "Employers the scout cannot poll yet. Shown in the page's 'Not covered' dropdown. Remove an entry once its fetcher is live.",
  "companies": [
   {
-   "name": "BNP Paribas",
-   "reason": "Akamai blocks the group job list (403 to scripts). The applicant system bwelcome.hr.bnpparibas serves single jobs but has no list, job sitemap or open search; about 60 US roles exist but finding them means probing about 9000 job ids per run"
-  },
-  {
    "name": "xAI",
    "reason": "Greenhouse board API (slug xai) answered HTTP 404 on every run since 2026-12-01; search results still show job-boards.greenhouse.io/xai job pages, so check the board by hand and re-add it if it reads",
    "url": "https://job-boards.greenhouse.io/xai"
@@ -1057,6 +1053,10 @@
   {
    "name": "Dye Capital Operating Partners",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Helena, MT); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
+  },
+  {
+   "name": "First Technology Federal Credit Union",
+   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, San Jose, CA); firsttechfed.com/careers refuses scripts (403) and the Jobvite id firsttechfed is invalid (checked 2026-12-30)"
   },
   {
    "name": "Alkeon Capital Management",
@@ -7642,6 +7642,10 @@
   {
    "name": "Meta",
    "reason": "Posts on its own careers site (metacareers.com), which loads openings by script; no adapter reads it. Seen: Treasury Manager, Capital & Performance, Menlo Park (checked 2026-12-19)"
+  },
+  {
+   "name": "Norinchukin Bank",
+   "reason": "No public job board found for the New York branch (no Recruitee, Greenhouse, Lever or Workday board); roles appear only on LinkedIn and aggregators (checked 2026-12-28)"
   }
  ]
 }
