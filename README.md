@@ -83,6 +83,11 @@ python sponsor_boards.py merge data/sponsor_scan/scan_run1.jsonl data/sponsor_sc
 python sponsor_boards.py report
 ```
 
+`scan --status unsure --recheck` rereads the unsure rows with their About and Contact pages and accepts looser identity
+evidence: the firm's distinctive word in the domain and page title of a finance site that shows an H-1B worksite city, or
+the domain of the firm's own H-1B contact email with that word or city. Pass the result to `merge --upgrade`; it only
+replaces an unsure or blocked row with a better proven one. Rows judged by hand go in `data/sponsor_research/H*.jsonl`.
+
 ## Employer-wide sponsorship policies
 
 Some employers publish a sponsorship policy that their postings never repeat. EY's
