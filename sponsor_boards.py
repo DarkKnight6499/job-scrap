@@ -566,6 +566,8 @@ def cmd_merge(a):
         r["proof_note"] = EMAIL.sub("a careers email address", r.get("proof_note") or "")
         if (r.get("fields") or {}).get("ats"):
             r["ats"] = r["fields"]["ats"]
+            if r["ats"] in ad.BOARD_PAGE:  # a job posting link becomes the board's own address
+                r["board_url"] = board_url(r["fields"]) or r["board_url"]
         h = hints.get(r["name"])
         if h and r["status"] in ("not_found", "unsure") and not r.get("board_url"):
             h = EMAIL.sub("an email address", h).replace("\u2013", "-").replace("\u2014", "-")
