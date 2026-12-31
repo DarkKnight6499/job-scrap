@@ -1,0 +1,598 @@
+{
+ "note": "Sponsors whose sites refused automated reads (bot checks, 403, robots or time-outs) from GitHub runners and hand research, still blocked after one plain reread on 2026-12-31. For a laptop run, plain requests only, no proxies or disguised browsers, at most 2 requests at a time:\n  python sponsor_boards.py targets --out targets.json --sites data/sponsor_research_sites.json\n  python sponsor_boards.py scan --targets targets.json --status blocked --out sponsor_laptop.jsonl --workers 2\nThen add sponsor_laptop.jsonl to the merge command's --upgrade list. A site that still shows a bot check or answers 429 stops and stays blocked.",
+ "generated": "2026-12-31",
+ "blocked": [
+  {
+   "name": "Forest Creek Capital",
+   "filings": 12,
+   "website": "",
+   "careers_url": "",
+   "blocked_by": "fcreekcapital.com (from H-1B contact email domain) failed twice (robots unreachable); search shows only Handshake postings for Forest Creek Capital LLC, no ATS board",
+   "runner_reread_2026_12_31": "not_found: website did not answer (status 0); site from links:site:lca_email"
+  },
+  {
+   "name": "Moore Capital Management",
+   "filings": 9,
+   "website": "",
+   "careers_url": "",
+   "blocked_by": "moorecap.com (H-1B contact email domain) failed twice (robots unreachable); mooreadvisors.com on file is an unrelated Massachusetts adviser (Moore Financial Advisors); no ATS board found by search",
+   "runner_reread_2026_12_31": "not_found: website did not answer (status 0); site from lca_email"
+  },
+  {
+   "name": "First Eagle Investment Management",
+   "filings": 5,
+   "website": "https://firsteagle.com/",
+   "careers_url": "https://firsteagle.com/careers",
+   "blocked_by": "firsteagle.com and its careers page return only an Incapsula bot check; an aggregator listing hints at a Workday External board but it was not opened",
+   "runner_reread_2026_12_31": "board_found: home page names First Eagle Investment Management; careers page https://www.febank.com/why-first-eagle/career-opportunities; live read: 1 jo"
+  },
+  {
+   "name": "Korea Investment Partners",
+   "filings": 5,
+   "website": "",
+   "careers_url": "",
+   "blocked_by": "kipvcus.com (domain of the firm H-1B contact email) refused automated reads twice (robots.txt unreachable); job aggregator listings exist but no firm board was opened",
+   "runner_reread_2026_12_31": "not_found: website did not answer (status 0); site from links:site:lca_email"
+  },
+  {
+   "name": "eXalt-Fi North",
+   "filings": 5,
+   "website": "",
+   "careers_url": "",
+   "blocked_by": "exalt-fi.com (domain of the firm H-1B contact email) refused automated reads twice; the French parent eXalt posts Paris finance roles on Welcome to the Jungle but no US board was found or opened",
+   "runner_reread_2026_12_31": "not_found: website did not answer (status 0); site from links:site:lca_email"
+  },
+  {
+   "name": "CICC US Securities",
+   "filings": 5,
+   "website": "",
+   "careers_url": "",
+   "blocked_by": "ciccus.com could not be read twice (robots.txt unreachable); no US board found in search",
+   "runner_reread_2026_12_31": "not_found: website did not answer (status 0); site from links:site:lca_email"
+  },
+  {
+   "name": "Eversafe Insurance Agency",
+   "filings": 3,
+   "website": "",
+   "careers_url": "",
+   "blocked_by": "site on file (LCA email domain eversafeins.com) could not be read twice; small Alhambra area insurance agency, no careers page or job board found by search",
+   "runner_reread_2026_12_31": "not_found: website did not answer (status 0); site from links:site:lca_email"
+  },
+  {
+   "name": "Concora Credit",
+   "filings": 3,
+   "website": "",
+   "careers_url": "",
+   "blocked_by": "concoracredit.com (LCA email domain) redirects to concoracredit.myfinanceservice.com, which failed to load twice, home and careers",
+   "runner_reread_2026_12_31": "unsure: website does not name the firm; site from links:careers:lca_email"
+  },
+  {
+   "name": "Vision Research",
+   "filings": 2,
+   "website": "https://www.phantomhighspeed.com/",
+   "careers_url": "https://www.phantomhighspeed.com/news/whatshappening/careers",
+   "blocked_by": "HTTP 429 at https://www.phantomhighspeed.com/; site from links:careers:name_guess",
+   "runner_reread_2026_12_31": "blocked: HTTP 429 at https://www.phantomhighspeed.com/; site from earlier pass"
+  },
+  {
+   "name": "Samsung Asset Management New York",
+   "filings": 2,
+   "website": "https://www.samsungfund.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.samsungfund.com/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.samsungfund.com/; site from research"
+  },
+  {
+   "name": "Antalpha Technologies",
+   "filings": 2,
+   "website": "https://antalpha.gcs-web.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://antalpha.gcs-web.com/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://antalpha.gcs-web.com/; site from research"
+  },
+  {
+   "name": "RedBird X",
+   "filings": 2,
+   "website": "https://redbirdcap.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://redbirdcap.com/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://redbirdcap.com/; site from research"
+  },
+  {
+   "name": "Saraza Management",
+   "filings": 2,
+   "website": "https://www.sarazamgmt.com/",
+   "careers_url": "",
+   "blocked_by": "bot check at https://www.sarazamgmt.com/; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "blocked: bot check at https://www.sarazamgmt.com/; site from links:site:sec_ia"
+  },
+  {
+   "name": "RedBird Capital Partners Management",
+   "filings": 2,
+   "website": "https://www.redbirdcap.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.redbirdcap.com/; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.redbirdcap.com/; site from links:site:sec_ia"
+  },
+  {
+   "name": "Calvert Research and Management",
+   "filings": 2,
+   "website": "https://www.calvert.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.calvert.com/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.calvert.com/; site from research"
+  },
+  {
+   "name": "RockLoans Marketplace",
+   "filings": 2,
+   "website": "https://www.rocketcompanies.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.rocketcompanies.com/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.rocketcompanies.com/; site from research"
+  },
+  {
+   "name": "ASA Asset",
+   "filings": 2,
+   "website": "https://asa.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://asa.com/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://asa.com/; site from research"
+  },
+  {
+   "name": "Lendica",
+   "filings": 2,
+   "website": "https://www.daylit.com/",
+   "careers_url": "https://www.daylit.com/our-team-story",
+   "blocked_by": " and Boston, MA; bot check at https://jobs.polymer.co/lendica; site from links:careers:lca_email",
+   "runner_reread_2026_12_31": "blocked:  and Boston, MA; bot check at https://jobs.polymer.co/lendica; site from earlier pass"
+  },
+  {
+   "name": "Clearlake Capital Group",
+   "filings": 2,
+   "website": "https://clearlake.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://clearlake.com/; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://clearlake.com/; site from links:site:sec_ia"
+  },
+  {
+   "name": "Enfin",
+   "filings": 2,
+   "website": "https://www.enfin.com/",
+   "careers_url": "",
+   "blocked_by": "home page names Enfin; bot check (HTTP 403) at https://careers.qcells.com/search/jobs?q=enfin&amp;location=; site from links:site:name_guess",
+   "runner_reread_2026_12_31": "blocked: home page names Enfin; bot check (HTTP 403) at https://careers.qcells.com/search/jobs?q=enfin&amp;location=; site from links:site:name_guess"
+  },
+  {
+   "name": "Energy Capital Partners Management",
+   "filings": 2,
+   "website": "https://ecpgp.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://ecpgp.com/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://ecpgp.com/; site from research"
+  },
+  {
+   "name": "Trive Capital Management",
+   "filings": 2,
+   "website": "https://www.trivecapital.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.trivecapital.com/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.trivecapital.com/; site from research"
+  },
+  {
+   "name": "Halleran Wealth Management",
+   "filings": 2,
+   "website": "https://lpl.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://lpl.com/; site from links:site:lca_email",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://lpl.com/; site from links:site:lca_email"
+  },
+  {
+   "name": "Bangkok Bank Public Company Limited-ny Branch",
+   "filings": 1,
+   "website": "https://www.bangkokbank.com/",
+   "careers_url": "https://www.bangkokbank.com/en/international-banking/europe-and-north-america/united-states-business-banking",
+   "blocked_by": "bot check (HTTP 403) at https://www.bangkokbank.com/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.bangkokbank.com/; site from research"
+  },
+  {
+   "name": "First Technology Federal Credit Union",
+   "filings": 1,
+   "website": "https://firsttechfed.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://firsttechfed.com/; site from links:site:lca_email",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://firsttechfed.com/; site from links:site:lca_email"
+  },
+  {
+   "name": "Devon Park Advisors",
+   "filings": 1,
+   "website": "https://devonparkadvisors.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://devonparkadvisors.com/; site from links:site:lca_email",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://devonparkadvisors.com/; site from links:site:lca_email"
+  },
+  {
+   "name": "Integrated Specialty Coverage",
+   "filings": 1,
+   "website": "https://iscmga.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://iscmga.com/; site from links:site:lca_email",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://iscmga.com/; site from links:site:lca_email"
+  },
+  {
+   "name": "Prairie Operations",
+   "filings": 1,
+   "website": "https://www.prairieadvisoryllc.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.prairieadvisoryllc.com/; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.prairieadvisoryllc.com/; site from links:site:sec_ia"
+  },
+  {
+   "name": "Five Elms Capital Management",
+   "filings": 1,
+   "website": "https://jobs.crelate.com/",
+   "careers_url": "https://jobs.crelate.com/portal/fiveelmscapital",
+   "blocked_by": "bot check (HTTP 403) at https://jobs.crelate.com/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://jobs.crelate.com/; site from earlier pass"
+  },
+  {
+   "name": "TAG Financial Institutions Group",
+   "filings": 1,
+   "website": "https://www.tagfingroup.com/",
+   "careers_url": "",
+   "blocked_by": "HTTP 429 at https://www.tagfingroup.com/; site from links:site:lca_email",
+   "runner_reread_2026_12_31": "not_found: home page names TAG Financial Institutions Group; website names the firm but has no careers page; site from links:site:lca_email"
+  },
+  {
+   "name": "Private Client Resources",
+   "filings": 1,
+   "website": "https://www.privateclientgroupam.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.privateclientgroupam.com/; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.privateclientgroupam.com/; site from links:site:sec_ia"
+  },
+  {
+   "name": "Marco Capital",
+   "filings": 1,
+   "website": "https://www.marcoinv.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.marcoinv.com/; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.marcoinv.com/; site from links:site:sec_ia"
+  },
+  {
+   "name": "Akf",
+   "filings": 1,
+   "website": "https://www.akfgroup.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.akfgroup.com/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.akfgroup.com/; site from research"
+  },
+  {
+   "name": "Tempest Capital Management",
+   "filings": 1,
+   "website": "https://www.tempest-cap.com/",
+   "careers_url": "",
+   "blocked_by": "bot check at https://www.tempest-cap.com/; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "blocked: bot check at https://www.tempest-cap.com/; site from links:site:sec_ia"
+  },
+  {
+   "name": "Sunday App, Inc. PBC",
+   "filings": 1,
+   "website": "https://sundayapp.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://sundayapp.com/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://sundayapp.com/; site from research"
+  },
+  {
+   "name": "Saturna Capital",
+   "filings": 1,
+   "website": "https://www.saturna.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.saturna.com/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.saturna.com/; site from research"
+  },
+  {
+   "name": "Irth Capital Management",
+   "filings": 1,
+   "website": "https://www.irth.capital/",
+   "careers_url": "",
+   "blocked_by": "bot check at https://www.irth.capital/; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "not_found: home page names Irth Capital Management; website names the firm but has no careers page; site from links:site:sec_ia"
+  },
+  {
+   "name": "West Rim Capital Advisors",
+   "filings": 1,
+   "website": "https://www.westrim.com/",
+   "careers_url": "",
+   "blocked_by": "home page names West Rim Capital Advisors; bot check (HTTP 403) at https://www.westrim.com/careers; site from links:site:name_guess",
+   "runner_reread_2026_12_31": "blocked: home page names West Rim Capital Advisors; bot check (HTTP 403) at https://www.westrim.com/careers; site from links:site:name_guess"
+  },
+  {
+   "name": "Route One Investment",
+   "filings": 1,
+   "website": "https://routeone.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://routeone.com/; site from links:site:lca_email",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://routeone.com/; site from links:site:lca_email"
+  },
+  {
+   "name": "Neptune Flood",
+   "filings": 1,
+   "website": "https://neptuneflood.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://neptuneflood.com/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://neptuneflood.com/; site from research"
+  },
+  {
+   "name": "ABD Insurance and Financial Services",
+   "filings": 1,
+   "website": "https://newfront.com/",
+   "careers_url": "",
+   "blocked_by": "HTTP 429 at https://newfront.com/; site from links:site:lca_email",
+   "runner_reread_2026_12_31": "blocked: HTTP 429 at https://newfront.com/; site from links:site:lca_email"
+  },
+  {
+   "name": "City of London US Services",
+   "filings": 1,
+   "website": "https://citlon.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://citlon.com/career; site redirects to citlon.com; site from sec_ia",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://citlon.com/career; site redirects to citlon.com; site from sec_ia"
+  },
+  {
+   "name": "Acres Capital",
+   "filings": 1,
+   "website": "https://www.acresreit.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.acresreit.com/; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.acresreit.com/; site from links:site:sec_ia"
+  },
+  {
+   "name": "Goodwater Capital",
+   "filings": 1,
+   "website": "https://www.goodwatercap.com/",
+   "careers_url": "",
+   "blocked_by": "HTTP 429 at https://www.goodwatercap.com/; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "blocked: HTTP 429 at https://www.goodwatercap.com/; site from links:site:sec_ia"
+  },
+  {
+   "name": "iFly Management",
+   "filings": 1,
+   "website": "https://www.ifly.vc/",
+   "careers_url": "",
+   "blocked_by": "HTTP 429 at https://www.ifly.vc/; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "blocked: HTTP 429 at https://www.ifly.vc/; site from links:site:sec_ia"
+  },
+  {
+   "name": "New Jersey Manufacturers Insurance",
+   "filings": 1,
+   "website": "https://www.njm.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.njm.com/about/careers; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.njm.com/about/careers; site from research"
+  },
+  {
+   "name": "Seldon Capital",
+   "filings": 1,
+   "website": "https://seldon.capital/",
+   "careers_url": "",
+   "blocked_by": "home page names Seldon Capital and San Francisco, CA; bot check (HTTP 403) at https://app.joinhandshake.com/e/941710/jobs; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "blocked: home page names Seldon Capital and San Francisco, CA; bot check (HTTP 403) at https://app.joinhandshake.com/e/941710/jobs; site from links:s"
+  },
+  {
+   "name": "United Wealth Services",
+   "filings": 1,
+   "website": "https://www.unitedwealthmanagement.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.unitedwealthmanagement.com/; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.unitedwealthmanagement.com/; site from links:site:sec_ia"
+  },
+  {
+   "name": "White Star Capital",
+   "filings": 1,
+   "website": "https://whitestarcapital.com/",
+   "careers_url": "",
+   "blocked_by": "home page names White Star Capital and New York, NY; bot check (HTTP 403) at https://whitestarcapital.medium.com/white-star-capital-is-hiring-an-associate-in-montreal-fd7b66b8d1dc; site from research",
+   "runner_reread_2026_12_31": "blocked: home page names White Star Capital and New York, NY; bot check (HTTP 403) at https://whitestarcapital.medium.com/white-star-capital-is-hirin"
+  },
+  {
+   "name": "Brasa Capital Management",
+   "filings": 1,
+   "website": "https://www.brasacap.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.brasacap.com/; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.brasacap.com/; site from links:site:sec_ia"
+  },
+  {
+   "name": "Harbor.ai",
+   "filings": 1,
+   "website": "https://www.harborai.net/",
+   "careers_url": "",
+   "blocked_by": "home page names Harbor.ai; bot check (HTTP 403) at https://www.harborai.net/careers; site from links:site:name_guess",
+   "runner_reread_2026_12_31": "blocked: home page names Harbor.ai; bot check (HTTP 403) at https://www.harborai.net/careers; site from links:site:name_guess"
+  },
+  {
+   "name": "American Home Shield",
+   "filings": 1,
+   "website": "https://www.ahs.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.ahs.com/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.ahs.com/; site from research"
+  },
+  {
+   "name": "Adjuvant Capital",
+   "filings": 1,
+   "website": "https://www.adjuvantcapital.com",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.adjuvantcapital.com; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.adjuvantcapital.com; site from research"
+  },
+  {
+   "name": "Ninety One North",
+   "filings": 1,
+   "website": "https://www.ninetyone.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.ninetyone.com/; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.ninetyone.com/; site from links:site:sec_ia"
+  },
+  {
+   "name": "Mindoro Capital Partners",
+   "filings": 1,
+   "website": "https://www.mindoro.com/",
+   "careers_url": "",
+   "blocked_by": " and Boston, MA; HTTP 429 at https://www.mindoro.com/careers/; site from links:site:sec_ia",
+   "runner_reread_2026_12_31": "blocked:  and Boston, MA; HTTP 429 at https://www.mindoro.com/careers/; site from links:site:sec_ia"
+  },
+  {
+   "name": "MLC Asset Management",
+   "filings": 1,
+   "website": "https://www.mlc.com.au/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.mlc.com.au/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.mlc.com.au/; site from research"
+  },
+  {
+   "name": "California Capital Insurance",
+   "filings": 1,
+   "website": "http://ciginsurance.com/",
+   "careers_url": "",
+   "blocked_by": "operates as Capital Insurance Group (CIG), Reno NV per a job posting; ciginsurance.com serves an Incapsula bot wall, so careers page and job system could not be read",
+   "runner_reread_2026_12_31": "unsure: website does not name the firm; site from earlier pass"
+  },
+  {
+   "name": "Citadel",
+   "filings": null,
+   "website": "https://citadel.com/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://citadel.com/; site from links:site:lca_email",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://citadel.com/; site from links:site:lca_email"
+  },
+  {
+   "name": "State Board of Administration of Florida",
+   "filings": null,
+   "website": "https://www.sbafla.com/",
+   "careers_url": "https://www.sbafla.com/fsb/EmploymentInformation.aspx",
+   "blocked_by": "bot check (HTTP 403) at https://www.sbafla.com/; site from unsupported",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.sbafla.com/; site from earlier pass"
+  },
+  {
+   "name": "Ohio Public Employees Retirement System",
+   "filings": null,
+   "website": "https://careers.opers.org/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://careers.opers.org/; site from unsupported",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://careers.opers.org/; site from unsupported"
+  },
+  {
+   "name": "Columbia Investment Management Company",
+   "filings": null,
+   "website": "https://careers.columbia.edu/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://careers.columbia.edu/; site from unsupported",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://careers.columbia.edu/; site from unsupported"
+  },
+  {
+   "name": "State of New York Mortgage Agency",
+   "filings": null,
+   "website": "https://hcr.ny.gov/",
+   "careers_url": "https://hcr.ny.gov/sonyma",
+   "blocked_by": "bot check (HTTP 403) at https://hcr.ny.gov/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://hcr.ny.gov/; site from earlier pass"
+  },
+  {
+   "name": "VSAC",
+   "filings": null,
+   "website": "https://www.vsac.org",
+   "careers_url": "https://www.vsac.org/plan/college-career-pathways",
+   "blocked_by": "bot check (HTTP 403) at https://www.dol.gov/general/jobs/interview-tips; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.dol.gov/general/jobs/interview-tips; site from research"
+  },
+  {
+   "name": "New York State Housing Finance Agency",
+   "filings": null,
+   "website": "https://hcr.ny.gov/",
+   "careers_url": "https://hcr.ny.gov/jobs",
+   "blocked_by": "bot check (HTTP 403) at https://hcr.ny.gov/; site from unsupported",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://hcr.ny.gov/; site from earlier pass"
+  },
+  {
+   "name": "CSS Life",
+   "filings": null,
+   "website": "https://www.csslife.com",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.csslife.com; site from unsupported",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.csslife.com; site from unsupported"
+  },
+  {
+   "name": "Nerdio Insurance",
+   "filings": null,
+   "website": "https://getnerdio.com",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://getnerdio.com; site from unsupported",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://getnerdio.com; site from unsupported"
+  },
+  {
+   "name": "Sagicor Life Insurance Company USA",
+   "filings": null,
+   "website": "https://www.sagicor.com/",
+   "careers_url": "https://www.sagicor.com/en-US/usa-landing-page/careers",
+   "blocked_by": "bot check (HTTP 403) at https://www.sagicor.com/; site from unsupported",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.sagicor.com/; site from earlier pass"
+  },
+  {
+   "name": "Saratoga Investment Corp",
+   "filings": null,
+   "website": "https://www.saratogainvestmentcorp.com",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://www.saratogainvestmentcorp.com; site from unsupported",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.saratogainvestmentcorp.com; site from unsupported"
+  },
+  {
+   "name": "Carter Bank & Trust",
+   "filings": null,
+   "website": "https://www.carterbank.com/",
+   "careers_url": "https://www.carterbank.com/career",
+   "blocked_by": "bot check (HTTP 403) at https://www.carterbank.com/; site from unsupported",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.carterbank.com/; site from earlier pass"
+  },
+  {
+   "name": "Solifi",
+   "filings": null,
+   "website": "https://www.solifi.com/",
+   "careers_url": "https://www.solifi.com/careers",
+   "blocked_by": "bot check (HTTP 403) at https://www.solifi.com/; site from unsupported",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.solifi.com/; site from earlier pass"
+  },
+  {
+   "name": "Institute for Advanced Study",
+   "filings": null,
+   "website": "https://ias.edu/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://ias.edu/; site from links:site:lca_email",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://ias.edu/; site from links:site:lca_email"
+  },
+  {
+   "name": "Johns Hopkins University",
+   "filings": null,
+   "website": "https://jhu.edu/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://jhu.edu/; site from links:site:lca_email",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://jhu.edu/; site from links:site:lca_email"
+  },
+  {
+   "name": "University of Michigan",
+   "filings": null,
+   "website": "https://umich.edu/",
+   "careers_url": "",
+   "blocked_by": "bot check (HTTP 403) at https://umich.edu/; site from links:site:lca_email",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://umich.edu/; site from links:site:lca_email"
+  },
+  {
+   "name": "Norinchukin Bank",
+   "filings": null,
+   "website": "https://www.nochubank.or.jp/",
+   "careers_url": "https://www.nochubank.or.jp/en/",
+   "blocked_by": "bot check (HTTP 403) at https://www.nochubank.or.jp/; site from research",
+   "runner_reread_2026_12_31": "blocked: bot check (HTTP 403) at https://www.nochubank.or.jp/; site from earlier pass"
+  }
+ ]
+}
