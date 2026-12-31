@@ -251,6 +251,10 @@ def board_url(fields):
         return f"https://www.paycomonline.net/v4/ats/web.php/jobs?clientkey={f.get('portal')}"
     if ats == "csod":
         return f"https://{f.get('corp')}.csod.com/ux/ats/careersite/{f.get('site')}/home"
+    if ats == "hibob" and f.get("slug"):
+        return f"https://{f['slug']}.careers.hibob.com/"
+    if ats == "isolvedhire" and f.get("host"):
+        return f"https://{f['host']}/"
     if ats == "neogov":
         return f"https://www.governmentjobs.com/careers/{f.get('agency')}"
     if f.get("host"):
@@ -424,8 +428,17 @@ def fields_from_url(ats, url):
     return found[0] if found else None
 
 
-def merge(targets, scans, research, polled_map, cfg_names):
+def readers():
+    try:
+        import job_scout
+        return set(job_scout.FETCH)
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def merge(targets, scans, research, polled_map, cfg_names, fetch_names=None):
     """One row per target: hand research wins over the website scan, a vetted polled name over both."""
+    fetch_names = readers() if fetch_names is None else fetch_names
     by_scan = {s["name"]: s for s in scans}
     by_res = {r["name"]: r for r in research}
     rows = []
@@ -442,6 +455,10 @@ def merge(targets, scans, research, polled_map, cfg_names):
         else:
             row = classify({"name": t["name"], "filings": t["filings"], "sites": []})
         row["filings"] = t["filings"]
+        ats = (row.get("fields") or {}).get("ats") or row.get("ats") or ""
+        if row["status"] == "board_found" and fetch_names and ats not in fetch_names:
+            row["status"] = "no_reader"
+            row["proof_note"] = (row.get("proof_note") or "") + f"; no job-scrap reader for {ats or 'this system'}"
         pa = polled_map.get(t["name"])
         if pa and t["part"] == 2:
             row.update(status="already_polled", polled_as=pa,
@@ -509,7 +526,13 @@ def cmd_prove(a):
     for r in rows:
         f = r.get("fields") or (fields_from_url(r["ats"], r["board_url"]) if r.get("ats") and r.get("board_url") else None)
         res = sn.check(r["name"], f, job_scout.FETCH) if f and f.get("ats") else {"jobs": None, "error": "no fields"}
-        out.append({"name": r["name"], "fields": f, **res})
+        title = ""
+        if f and f.get("ats"):
+            try:
+                title = ad.board_title(f, ad.page_text)
+            except Exception:  # noqa: BLE001
+                title = ""
+        out.append({"name": r["name"], "fields": f, "board_title": title, **res})
         print(json.dumps(out[-1], ensure_ascii=False)[:300], flush=True)
     Path(a.out).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in out), encoding="utf-8")
     return 0
