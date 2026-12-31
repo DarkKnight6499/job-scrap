@@ -94,6 +94,9 @@ candidates <logs>` writes `data/sponsor_careers_page_candidates.json`, the confi
 goes into `config.json` until a person checks the list. Workflow `sponsor-followups.yml` runs the probe and the recheck
 (change `data/sponsor_followups_trigger.txt` on a `claude/sponsor-boards*` branch).
 
+`data/sponsor_blocked.json` lists the sponsors whose sites still refuse automated reads, with what blocked each one and
+the laptop commands to read them once more with plain requests (2 at a time, stopping on a bot check or HTTP 429).
+
 ## Employer-wide sponsorship policies
 
 Some employers publish a sponsorship policy that their postings never repeat. EY's
