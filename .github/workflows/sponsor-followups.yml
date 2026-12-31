@@ -59,7 +59,7 @@ jobs:
 
   combine:
     needs: [recheck, watch]
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
