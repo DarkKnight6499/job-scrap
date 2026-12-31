@@ -222,6 +222,49 @@ def city_on_page(target, page):
     return ""
 
 
+FINANCE_WORDS = re.compile(r"\b(capital|invest\w*|fund|funds|asset|assets|bank\w*|insur\w*|trading|advis\w*|credit|"
+                           r"lend\w*|financ\w*|wealth|equity|securities|venture|portfolio|loan|mortgage|reinsur\w*)\b", re.I)
+ABOUT_LINK = re.compile(r"^\s*(about( us)?|contact( us)?|our firm|who we are|offices?|locations?)\s*$", re.I)
+
+
+def brand(target):
+    """The firm's distinctive first word, for matching a domain and a page title: 'Ampersand Management' -> 'ampersand'."""
+    for n in [target["name"]] + target.get("legal_names", []):
+        words = [w for w in gw.tokens(n) if w not in gw.LEGAL and w not in gw.GENERIC and w not in ("and", "of", "the")]
+        if words and len(words[0]) >= 4:
+            return words[0]
+    return ""
+
+
+def page_title(page):
+    bits = [m.group(1) for m in (re.search(r"<title[^>]*>(.*?)</title>", page or "", re.S | re.I),
+                                 re.search(r"""og:site_name["']\s+content=["']([^"']+)""", page or "", re.I)) if m]
+    return htmllib.unescape(re.sub(r"\s+", " ", " | ".join(bits))).strip()[:200]
+
+
+def relaxed_identity(target, website, source, pages):
+    """Evidence that a site is the filer's when the page never spells out its full name: the firm's distinctive word in
+    the domain and the page title on a finance site that shows an H-1B worksite city, or a domain from the firm's own
+    filing email with its word or city on the site. '' when neither holds."""
+    b = brand(target)
+    if not b or not pages:
+        return ""
+    host = urllib.parse.urlsplit(website).netloc.lower().removeprefix("www.")
+    home = pages[0][1]
+    title = page_title(home)
+    text = " ".join(visible(p) for _, p in pages)
+    cities = [c for c in target.get("cities", []) if c.split(",")[0].strip().lower() in text.lower()]
+    in_domain = b in host.replace("-", "").split(".")[0]
+    in_title = b in re.sub(r"[^a-z0-9]", "", title.lower())
+    finance = bool(FINANCE_WORDS.search(title) or FINANCE_WORDS.search(visible(home)[:6000]))
+    if in_domain and in_title and finance and cities:
+        return f"'{b}' in the domain and page title ({title[:60]}), a finance site, and {cities[0]} on the site"
+    if source.startswith("lca_email") or source.endswith(":lca_email"):
+        if cities and (in_domain or in_title):
+            return f"domain of the firm's own H-1B contact email, '{b}' in the {'domain' if in_domain else 'title'}, {cities[0]} on the site"
+    return ""
+
+
 def board_root(url):
     """A job posting link cut back to its board, keeping the host that was opened."""
     url = re.sub(r"((?:greenhouse\.io|lever\.co|ashbyhq\.com)/[\w.-]+)/.*$", r"\1", url)
@@ -271,7 +314,7 @@ def board_url(fields):
     return ""
 
 
-def scan_one(target, fetchers, polled, fetch=get):
+def scan_one(target, fetchers, polled, fetch=get, recheck=False):
     """Evidence for one employer from its websites on file: identity, careers page, boards, page signals."""
     row = {"name": target["name"], "part": target["part"], "filings": target["filings"], "sites": []}
     for w in target.get("websites", [])[:2]:
@@ -281,6 +324,17 @@ def scan_one(target, fetchers, polled, fetch=get):
         final_root, root_page = site(root)
         named = names_firm(target, root_page)
         city = city_on_page(target, root_page)
+        relaxed = ""
+        if recheck and not named and root_page:
+            extra = []
+            for href, text in re.findall(r'<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', root_page, re.I | re.S):
+                u = urllib.parse.urljoin(final_root or root, htmllib.unescape(href.strip()))
+                if ABOUT_LINK.match(visible(text)) and cl.same_site(root, u) and u not in extra:
+                    extra.append(u)
+            for u in extra[:2]:
+                site(u)
+            relaxed = relaxed_identity(target, final_root or root, w.get("from", ""), site.pages)
+            named = relaxed
         careers, kind = (home, "careers") if not cl.is_root(home) else cl.find_careers(final_root or root,
                                                                                        lambda u: site(u))
         careers_page = next((p for u, p in site.pages if u.rstrip("/") == careers.rstrip("/")), "")
@@ -306,6 +360,7 @@ def scan_one(target, fetchers, polled, fetch=get):
         raw = "\n".join(p for _, p in site.pages)
         row["sites"].append({
             "website": final_root or root, "from": w.get("from", ""), "root_status": site.statuses.get(root),
+            "relaxed_identity": relaxed, "title": page_title(root_page),
             "names_firm": named, "city": city, "careers_url": careers if kind == "careers" else "",
             "careers_status": site.statuses.get(careers), "boards": checked, "vendors": vendors,
             "email_apply": bool(EMAIL_APPLY.search(text)), "linkedin_jobs": bool(LINKEDIN_JOBS.search(raw)),
@@ -378,7 +433,8 @@ def classify(scan):
             best = cand
     status, s, b, note = best
     out = {**base, "status": status, "website": s["website"], "careers_url": s.get("careers_url", "")}
-    ident = f"home page names {s['names_firm']}" if s.get("names_firm") else ""
+    ident = (f"identity: {s['names_firm']}" if s.get("relaxed_identity") else
+             f"home page names {s['names_firm']}" if s.get("names_firm") else "")
     if s.get("city"):
         ident += f" and {s['city']}"
     if s.get("redirect_host"):
@@ -498,9 +554,17 @@ def cmd_scan(a):
     real = job_scout.http
     job_scout.http = lambda url, data=None, headers=None, timeout=20, raw=False, opener=None: real(
         url, data=data, headers=headers, timeout=min(timeout, 20), raw=raw, opener=opener)
-    targets = [t for t in load(a.targets) if t.get("websites") and not t.get("polled_as")]
+    targets = [t for t in load(a.targets) if not t.get("polled_as")]
     if a.names:
         targets = [t for t in targets if t["name"] in a.names]
+    if a.status:
+        keep = {r["name"]: r for r in read_jsonl(a.rows) if r["status"] == a.status}
+        targets = [t for t in targets if t["name"] in keep]
+        for t in targets:  # the website the earlier pass judged goes first
+            w = keep[t["name"]].get("website")
+            if w and all(x["url"].rstrip("/") != w.rstrip("/") for x in t["websites"]):
+                t["websites"].insert(0, {"url": w, "from": "earlier pass"})
+    targets = [t for t in targets if t.get("websites")]
     if a.shard:
         i, n = (int(x) for x in a.shard.split("/"))
         targets = targets[i::n]
@@ -509,7 +573,7 @@ def cmd_scan(a):
     polled = load(DATA / "config.json")["companies"]
     print(f"# to scan {len(targets)}, done {len(done)}", flush=True)
     with ThreadPoolExecutor(a.workers) as ex, open(a.out, "a", encoding="utf-8") as out:
-        futs = {ex.submit(scan_one, t, job_scout.FETCH, polled): t for t in targets}
+        futs = {ex.submit(scan_one, t, job_scout.FETCH, polled, recheck=a.recheck): t for t in targets}
         for n, fut in enumerate(as_completed(futs), 1):
             t = futs[fut]
             try:
@@ -609,6 +673,9 @@ def main(argv=None):
     s.add_argument("--shard")
     s.add_argument("--names", nargs="*")
     s.add_argument("--workers", type=int, default=12)
+    s.add_argument("--recheck", action="store_true", help="also read About and Contact pages and accept the looser identity evidence")
+    s.add_argument("--status", help="only employers with this status in --rows (for example unsure or blocked)")
+    s.add_argument("--rows", default=str(OUT))
     p = sub.add_parser("prove")
     p.add_argument("--rows", required=True)
     p.add_argument("--out", required=True)

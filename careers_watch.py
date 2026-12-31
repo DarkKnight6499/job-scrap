@@ -85,6 +85,14 @@ def cmd_probe(a):
     uns = {c["name"] for c in json.loads((DATA / "unsupported.json").read_text(encoding="utf-8"))["companies"]}
     lca = {e["name"]: e for e in json.loads((DATA / "lca_candidates.json").read_text(encoding="utf-8"))["employers"]}
     names = sorted(n for n, v in links.items() if v["kind"] == "careers" and n in uns)
+    if a.sponsor:  # the own_page employers in sponsor_boards_found.jsonl, at the careers page that pass proved
+        links = {}
+        for ln in Path(a.sponsor).read_text(encoding="utf-8").splitlines():
+            r = json.loads(ln) if ln.strip() else {}
+            url = r.get("careers_url") or r.get("website") or ""
+            if r.get("status") == "own_page" and url.startswith("http") and not NO_READ_HOSTS.search(url.split("/")[2]):
+                links[r["name"]] = {"url": url, "kind": "careers"}
+        names = sorted(links)
     if a.shard:
         i, n = (int(x) for x in a.shard.split("/"))
         names = names[i::n]
@@ -99,6 +107,40 @@ def cmd_probe(a):
     with ThreadPoolExecutor(WORKERS) as ex:
         for row in ex.map(one, names):
             print("WATCH\t" + json.dumps(row, ensure_ascii=False), flush=True)
+    return 0
+
+
+def read_watch(paths):
+    rows = {}
+    for path in paths:
+        for line in Path(path).read_text(encoding="utf-8", errors="replace").splitlines():
+            parts = line.split("WATCH\t", 1)
+            if len(parts) == 2:
+                row = json.loads(parts[1])
+                rows[row["name"]] = row
+    return rows
+
+
+def cmd_candidates(a):
+    """Config entries for the readable pages, written to a file for a person to check; config.json is not touched."""
+    rows = read_watch(a.logs)
+    skip = json.loads((DATA / "careers_watch_skip.json").read_text(encoding="utf-8")).get("skip", {})
+    have = {c["name"] for c in json.loads((DATA / "config.json").read_text(encoding="utf-8"))["companies"]}
+    out, seen = [], set()
+    for name in sorted(rows):
+        r = rows[name]
+        if not readable(r) or name in skip or name in have or r["url"] in seen:
+            continue
+        seen.add(r["url"])
+        entry = {"name": name, "ats": "careers_page", "pages": [r["url"]]}
+        if r.get("location"):
+            entry["location"] = r["location"]
+        out.append({"entry": entry, "roles": r.get("roles", 0), "matching": r.get("matching", []),
+                    "sample": r.get("sample", []), "empty_note": r.get("empty_note", False)})
+    Path(a.out).write_text(json.dumps({"note": "careers_page entries for own_page sponsors whose careers page the reader can "
+                                       "read (careers_watch.py candidates); check each before adding to config.json",
+                                       "candidates": out}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"probed {len(rows)}, readable {len(out)}, with matching roles {sum(bool(c['matching']) for c in out)}")
     return 0
 
 
@@ -147,10 +189,14 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("probe")
     s.add_argument("--shard")
+    s.add_argument("--sponsor", help="probe the own_page rows of data/sponsor_boards_found.jsonl instead")
+    s = sub.add_parser("candidates")
+    s.add_argument("logs", nargs="+")
+    s.add_argument("--out", default=str(DATA / "sponsor_careers_page_candidates.json"))
     s = sub.add_parser("apply")
     s.add_argument("logs", nargs="+")
     a = p.parse_args(argv)
-    return {"probe": cmd_probe, "apply": cmd_apply}[a.cmd](a)
+    return {"probe": cmd_probe, "apply": cmd_apply, "candidates": cmd_candidates}[a.cmd](a)
 
 
 if __name__ == "__main__":
