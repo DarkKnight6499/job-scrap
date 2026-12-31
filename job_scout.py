@@ -3231,8 +3231,12 @@ def adp_wfn(c):
                 continue
             seen.add(rid)
             locs = [((l.get("nameCode") or {}).get("shortName") or "") for l in r.get("requisitionLocations") or []]
+            req = r.get("clientRequisitionID")
+            own = next((f.get("stringValue") for f in (r.get("customFieldGroup") or {}).get("stringFields") or []
+                        if (f.get("nameCode") or {}).get("codeValue") == "ExternalJobID"), None)
+            tail = f"jobId={own}&lang=en_US&reqNum={req}" if own and req else f"jobId={req}&lang=en_US"  # the page opens only ADP's id
             out.append(dict(id=rid, title=r.get("requisitionTitle", ""),
-                            url=f"https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid={cid}&ccId={cc}&jobId={r.get('clientRequisitionID')}&lang=en_US",
+                            url=f"https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid={cid}&ccId={cc}&{tail}",
                             location=" | ".join(x for x in locs if x), posted=(r.get("postDate") or "")[:10]))
         if not rows:
             return out, True
@@ -9794,6 +9798,12 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
     closing = {j["id"]: j["closes"] for j in jobs if "closes" in j}
     today = date.today().isoformat()
     mine = [e for e in queue if e["company"] == name and not _is_lead(e)]
+    if c and c.get("ats") == "adp_wfn":  # rows queued with the employer's job number get the link that opens
+        urls = {j["id"]: j.get("url") for j in jobs}
+        for e in mine:
+            url = urls.get(e["id"].split(":", 1)[1])
+            if url and identity_lib.normalize_link(url) == identity_lib.normalize_link(e.get("link")):
+                e["link"] = url
     open_mine = [e for e in mine if not e.get("closed_on")]
     missing = [e for e in open_mine if e["id"].split(":", 1)[1] not in live_ids]
 
