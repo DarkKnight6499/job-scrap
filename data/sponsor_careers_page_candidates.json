@@ -1,0 +1,245 @@
+{
+ "note": "careers_page entries for own_page sponsors whose careers page the reader can read (careers_watch.py candidates); check each before adding to config.json; probed 279 own_page pages on 2026-12-31: 21 readable, 8 left out by hand (left_out), 39 pages did not load, 218 loaded with no role-like entry (scripts or no openings)",
+ "candidates": [
+  {
+   "entry": {
+    "name": "ACORE Capital Mortgage",
+    "ats": "careers_page",
+    "pages": [
+     "https://acorecapital.com/careers/"
+    ],
+    "location": "Dallas, TX"
+   },
+   "roles": 7,
+   "matching": [
+    "Investor Relations Analyst / Associate",
+    "Analyst / Associate"
+   ],
+   "sample": [
+    "Summer 2027 Internship",
+    "Investor Relations Analyst / Associate",
+    "Internal Sales Associate",
+    "Analyst / Associate",
+    "Product Owner / Project Manager"
+   ],
+   "empty_note": false
+  },
+  {
+   "entry": {
+    "name": "Asset Allocation and Management",
+    "ats": "careers_page",
+    "pages": [
+     "https://aamcompany.com/careers/"
+    ],
+    "location": "Chicago, IL"
+   },
+   "roles": 3,
+   "matching": [
+    "Assistant Portfolio Manager – Fixed Income",
+    "Senior Associate, Private Assets Operations & Surveillance"
+   ],
+   "sample": [
+    "Assistant Portfolio Manager – Fixed Income",
+    "Director of Data and Technology",
+    "Senior Associate, Private Assets Operations & Surveillance"
+   ],
+   "empty_note": false
+  },
+  {
+   "entry": {
+    "name": "Dragonfly Digital Management",
+    "ats": "careers_page",
+    "pages": [
+     "https://career.dragonfly.xyz/venture.html"
+    ],
+    "location": "New York, NY"
+   },
+   "roles": 0,
+   "matching": [],
+   "sample": [],
+   "empty_note": true
+  },
+  {
+   "entry": {
+    "name": "Export-Import Bank of the United States",
+    "ats": "careers_page",
+    "pages": [
+     "https://www.exim.gov/about/careers"
+    ]
+   },
+   "roles": 2,
+   "matching": [],
+   "sample": [
+    "SVP CHIEF HUMAN CAPITAL OFFICER",
+    "IT Project Manager"
+   ],
+   "empty_note": false
+  },
+  {
+   "entry": {
+    "name": "Fulcrum Asset Management",
+    "ats": "careers_page",
+    "pages": [
+     "https://fulcrumasset.com/about-us/careers/"
+    ],
+    "location": "New York, NY"
+   },
+   "roles": 2,
+   "matching": [
+    "Quantitative Analyst"
+   ],
+   "sample": [
+    "An independent asset manager with a strong focus on research",
+    "Quantitative Analyst"
+   ],
+   "empty_note": false
+  },
+  {
+   "entry": {
+    "name": "Insigneo Securities",
+    "ats": "careers_page",
+    "pages": [
+     "https://insigneo.com/investment-professionals/join-insigneo/"
+    ],
+    "location": "Miami, FL"
+   },
+   "roles": 1,
+   "matching": [],
+   "sample": [
+    "Regional Relationship Manager"
+   ],
+   "empty_note": false
+  },
+  {
+   "entry": {
+    "name": "Integral Financial",
+    "ats": "careers_page",
+    "pages": [
+     "https://infi.biz/career/"
+    ],
+    "location": "Cupertino, CA"
+   },
+   "roles": 2,
+   "matching": [
+    "Investment Analyst"
+   ],
+   "sample": [
+    "Chinese Bilingual Financial Advisor Assistant",
+    "Investment Analyst"
+   ],
+   "empty_note": false
+  },
+  {
+   "entry": {
+    "name": "New York State Common Retirement Fund",
+    "ats": "careers_page",
+    "pages": [
+     "https://www.osc.ny.gov/common-retirement-fund/employment"
+    ]
+   },
+   "roles": 2,
+   "matching": [],
+   "sample": [
+    "Future Forward Internship Program",
+    "Future Forward Internship Program"
+   ],
+   "empty_note": false
+  },
+  {
+   "entry": {
+    "name": "Odyssey Investment Partners",
+    "ats": "careers_page",
+    "pages": [
+     "https://www.odysseyinvestment.com/job-listings/"
+    ],
+    "location": "New York, NY"
+   },
+   "roles": 0,
+   "matching": [],
+   "sample": [],
+   "empty_note": true
+  },
+  {
+   "entry": {
+    "name": "Tigerless Health",
+    "ats": "careers_page",
+    "pages": [
+     "https://www.tigerless.com/careers"
+    ],
+    "location": "New York, NY"
+   },
+   "roles": 0,
+   "matching": [],
+   "sample": [],
+   "empty_note": true
+  },
+  {
+   "entry": {
+    "name": "United Aline Services",
+    "ats": "careers_page",
+    "pages": [
+     "https://www.unitedaline.com/resources/careers/"
+    ],
+    "location": "Great Neck, NY"
+   },
+   "roles": 1,
+   "matching": [
+    "Risk Analyst"
+   ],
+   "sample": [
+    "Risk Analyst"
+   ],
+   "empty_note": false
+  },
+  {
+   "entry": {
+    "name": "Verdad Advisors",
+    "ats": "careers_page",
+    "pages": [
+     "https://verdadcap.com/current-openings"
+    ],
+    "location": "Boston, MA"
+   },
+   "roles": 1,
+   "matching": [],
+   "sample": [
+    "CLOSED 2027 Applications — Verdad summer Internship"
+   ],
+   "empty_note": false
+  },
+  {
+   "entry": {
+    "name": "Willton Investment Management",
+    "ats": "careers_page",
+    "pages": [
+     "https://willtongroup.com/our-firm#careers"
+    ],
+    "location": "New York, NY"
+   },
+   "roles": 7,
+   "matching": [
+    "Future Hire: Senior Associate, NY",
+    "Future Hire: Analyst, FL & NC",
+    "Future Hire: Capital Market Manager, NY"
+   ],
+   "sample": [
+    "Current Hire: Real Estate Investment & Asset Management Internship",
+    "Future Hire: Acquisition Manager/VP Acquisition, FL or NC",
+    "Future Hire: Senior Associate, NY",
+    "Future Hire: Analyst, FL & NC",
+    "Future Hire: Construction Manager, FL"
+   ],
+   "empty_note": false
+  }
+ ],
+ "left_out": {
+  "Madison International Realty": "title is a news headline",
+  "Meramec Financial Planners": "title is an article",
+  "Sucden Americas": "title is a form label",
+  "RWJBarnabas Health": "health system job categories, not roles",
+  "Limestone Investment Advisors": "the one role links to LinkedIn",
+  "Stanford Management Company": "title is an FAQ page",
+  "Boothbay Fund Management": "titles are page sections, not roles",
+  "APG Asset Management": "Netherlands vacancies only, no US roles"
+ }
+}

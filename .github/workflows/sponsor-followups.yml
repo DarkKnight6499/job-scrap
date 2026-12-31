@@ -1,0 +1,80 @@
+name: sponsor-followups
+
+# Follow-ups to sponsor_boards_found.jsonl: rechecks the unsure rows with About and Contact pages and looser identity
+# evidence (sponsor_boards.py scan --recheck), and reads the own_page employers' careers pages with job_scout's
+# careers_page reader (careers_watch.py probe --sponsor), and reads the blocked rows' sites once more with plain
+# requests (a bot check or 429 still stops it). Reports only: commits sponsor_recheck.jsonl and
+# sponsor_watch.log to the branch. Start: change data/sponsor_followups_trigger.txt on a claude/sponsor-boards* branch.
+on:
+  push:
+    branches: ["claude/sponsor-boards*"]
+    paths: ["data/sponsor_followups_trigger.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python sponsor_boards.py targets --out targets.json --sites data/sponsor_research_sites.json
+      - run: timeout 30m python -u sponsor_boards.py scan --targets targets.json --status unsure --recheck --shard ${{ matrix.shard }}/8 --out recheck.jsonl --workers 8 | tail -5
+      - run: timeout 10m python -u sponsor_boards.py scan --targets targets.json --status blocked --shard ${{ matrix.shard }}/8 --out blocked.jsonl --workers 4 | tail -5
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: recheck-${{ matrix.shard }}
+          path: |
+            recheck.jsonl
+            blocked.jsonl
+
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: timeout 40m python -u careers_watch.py probe --sponsor data/sponsor_boards_found.jsonl --shard ${{ matrix.shard }}/4 | tee watch.log
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: watch-${{ matrix.shard }}
+          path: watch.log
+
+  combine:
+    needs: [recheck, watch]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          path: shards
+      - name: Commit the reports to the branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          cat shards/recheck-*/recheck.jsonl > sponsor_recheck.jsonl || true
+          cat shards/watch-*/watch.log > sponsor_watch.log || true
+          cat shards/recheck-*/blocked.jsonl > sponsor_blocked_scan.jsonl || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -f sponsor_recheck.jsonl sponsor_watch.log sponsor_blocked_scan.jsonl
+          git commit -m "Sponsor follow-up reports [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
+          exit 1

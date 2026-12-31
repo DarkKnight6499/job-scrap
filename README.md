@@ -88,6 +88,12 @@ evidence: the firm's distinctive word in the domain and page title of a finance 
 the domain of the firm's own H-1B contact email with that word or city. Pass the result to `merge --upgrade`; it only
 replaces an unsure or blocked row with a better proven one. Rows judged by hand go in `data/sponsor_research/H*.jsonl`.
 
+Own-page employers (status own_page) are read with job_scout's generic `careers_page` reader: `careers_watch.py probe
+--sponsor data/sponsor_boards_found.jsonl` prints what the reader sees on each careers page, and `careers_watch.py
+candidates <logs>` writes `data/sponsor_careers_page_candidates.json`, the config entries for pages it can read. Nothing
+goes into `config.json` until a person checks the list. Workflow `sponsor-followups.yml` runs the probe and the recheck
+(change `data/sponsor_followups_trigger.txt` on a `claude/sponsor-boards*` branch).
+
 ## Employer-wide sponsorship policies
 
 Some employers publish a sponsorship policy that their postings never repeat. EY's
