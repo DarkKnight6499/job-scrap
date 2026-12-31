@@ -89,8 +89,10 @@ def test_eightfold_still_reports_a_403_when_pcsx_fails_too(monkeypatch):
 def test_dead_boards_moved_to_not_covered():
     cfg = {c["name"] for c in json.loads((DATA / "config.json").read_text(encoding="utf-8"))["companies"]}
     unsupported = {c["name"] for c in json.loads((DATA / "unsupported.json").read_text(encoding="utf-8"))["companies"]}
-    for name in ("xAI", "Payabli"):
-        assert name not in cfg and name in unsupported, name
+    assert "xAI" not in cfg and "xAI" in unsupported
+    # Payabli left Ashby for Workable (linked from payabli.com)
+    companies = json.loads((DATA / "config.json").read_text(encoding="utf-8"))["companies"]
+    assert [c["ats"] for c in companies if c["name"] == "Payabli"] == ["workable"] and "Payabli" not in unsupported
 
 
 def test_dz_bank_and_drivewealth_read_through_their_new_boards():

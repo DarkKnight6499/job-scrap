@@ -2561,9 +2561,9 @@
  },
  "northwestbank": {
   "name": "Northwest Bank",
-  "date": "2026-11-20",
-  "found": null,
-  "note": "fetch_error"
+  "date": "2026-12-30",
+  "found": "workday northwest.wd1.myworkdayjobs.com",
+  "note": "open ATS directory (kalil0321/ats-scrapers), linked from northwest.bank"
  },
  "federalreservebankofboston": {
   "name": "Federal Reserve Bank of Boston",
@@ -8871,8 +8871,9 @@
  },
  "gtcr": {
   "name": "GTCR",
-  "date": "2026-11-20",
-  "found": null
+  "date": "2026-12-30",
+  "found": "greenhouse gtcr",
+  "note": "open ATS directory (kalil0321/ats-scrapers), board text describes the firm; no openings on this date"
  },
  "higcapital": {
   "name": "H.I.G. Capital",
@@ -26310,8 +26311,9 @@
  },
  "energyimpactpartners": {
   "name": "Energy Impact Partners",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-30",
+  "found": "greenhouse energyimpactpartnerslp",
+  "note": "open ATS directory (kalil0321/ats-scrapers), board text describes the firm"
  },
  "pivotrow": {
   "name": "Pivot Row",
@@ -30662,8 +30664,9 @@
  },
  "connecticutinnovations": {
   "name": "Connecticut Innovations",
-  "date": "2026-12-12",
-  "found": null
+  "date": "2026-12-30",
+  "found": "isolvedhire ctinnovations.applicantpro.com",
+  "note": "open ATS directory (kalil0321/ats-scrapers), New Haven openings name the firm and its fund"
  },
  "rcpadvisors3": {
   "name": "RCP Advisors 3",
@@ -33726,5 +33729,53 @@
   "date": "2026-12-28",
   "found": null,
   "note": "no public board; added to unsupported.json"
+ },
+ "payabli": {
+  "name": "Payabli",
+  "date": "2026-12-30",
+  "found": "workable payabli",
+  "note": "open ATS directory (kalil0321/ats-scrapers), linked from payabli.com"
+ },
+ "digitalcurrencygroup": {
+  "name": "Digital Currency Group",
+  "date": "2026-12-30",
+  "found": "greenhouse digitalcurrencygroup",
+  "note": "open ATS directory (kalil0321/ats-scrapers), exact name, Stamford CT as in its H-1B filings"
+ },
+ "globallendingservices": {
+  "name": "Global Lending Services",
+  "date": "2026-12-30",
+  "found": "lever glsllc",
+  "note": "open ATS directory (kalil0321/ats-scrapers), linked from glsauto.com"
+ },
+ "universalprocessing": {
+  "name": "Universal Processing",
+  "date": "2026-12-30",
+  "found": "jazzhr uprocessing.applytojob.com",
+  "note": "open ATS directory (kalil0321/ats-scrapers), exact name; uprocessing.com is the firm site"
+ },
+ "endeavorbank": {
+  "name": "Endeavor Bank",
+  "date": "2026-12-30",
+  "found": "hiringthing endeavor-bank.prismhr-hire.com",
+  "note": "open ATS directory (kalil0321/ats-scrapers), exact name, San Diego area"
+ },
+ "centralinsurance": {
+  "name": "Central Insurance",
+  "date": "2026-12-30",
+  "found": "dayforce centralins",
+  "note": "open ATS directory (kalil0321/ats-scrapers), linked from central-insurance.com"
+ },
+ "nationalfunding": {
+  "name": "National Funding",
+  "date": "2026-12-30",
+  "found": "breezy national-funding",
+  "note": "open ATS directory (kalil0321/ats-scrapers), linked from nationalfunding.com"
+ },
+ "permira": {
+  "name": "Permira",
+  "date": "2026-12-30",
+  "found": "greenhouse permira",
+  "note": "open ATS directory (kalil0321/ats-scrapers), board text describes the firm; no openings on this date"
  }
 }

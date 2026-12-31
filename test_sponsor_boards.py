@@ -96,3 +96,11 @@ def test_upgrade_scan_lifts_unsure_only_when_it_proves_more():
     weak = scan(site(names_firm=""))
     rows = sb.merge(targets, [], research, {}, set(), fetch_names={"greenhouse"}, upgrades=[weak])
     assert rows[0]["status"] == "unsure"
+
+
+def test_final_hand_row_beats_a_scan_board():
+    targets = [{"name": "Acme Capital", "part": 1, "filings": 1}]
+    b = {"fields": {"ats": "neogov", "agency": "state"}, "evidence": "one click", "dup": None, "jobs": 0}
+    research = [{"name": "Acme Capital", "status": "unsure", "proof_note": "board is a state portal", "final": True}]
+    rows = sb.merge(targets, [scan(site(boards=[b]))], research, {}, set(), fetch_names={"neogov"})
+    assert rows[0]["status"] == "unsure"

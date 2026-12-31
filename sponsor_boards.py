@@ -452,7 +452,8 @@ def classify(scan):
 
 
 def research_row(r):
-    """A row written by hand research: fill the fields from the board address with ats_directory.to_fields."""
+    """A row written by hand research: fill the fields from the board address with ats_directory.to_fields. A row with
+    "final": true was checked by hand after the scans and is kept as written."""
     out = {k: r.get(k, "" if k not in ("fields", "filings") else ({} if k == "fields" else None)) for k in FIELDS}
     if r.get("ats") and r.get("board_url") and not r.get("fields"):
         out["fields"] = fields_from_url(r["ats"], r["board_url"]) or {}
@@ -514,7 +515,7 @@ def merge(targets, scans, research, polled_map, cfg_names, fetch_names=None, upg
         if t["name"] in by_res:
             row = research_row(by_res[t["name"]])
             scan = by_scan.get(t["name"])
-            if scan and row["status"] in ("not_found", "unsure"):
+            if scan and row["status"] in ("not_found", "unsure") and not by_res[t["name"]].get("final"):
                 auto = classify(scan)
                 if auto["status"] in ("board_found", "no_reader", "already_polled"):
                     row = auto
@@ -522,7 +523,7 @@ def merge(targets, scans, research, polled_map, cfg_names, fetch_names=None, upg
             row = classify(by_scan[t["name"]])
         else:
             row = classify({"name": t["name"], "filings": t["filings"], "sites": []})
-        if t["name"] in by_up and row["status"] in ("unsure", "blocked"):
+        if t["name"] in by_up and row["status"] in ("unsure", "blocked") and not by_res.get(t["name"], {}).get("final"):
             auto = classify(by_up[t["name"]])
             if auto["status"] in PROVEN:
                 auto["proof_note"] = f"{auto['proof_note']}; was {row['status']}: {(row.get('proof_note') or '')[:120]}"
@@ -638,6 +639,7 @@ def cmd_merge(a):
             r["proof_note"] = f"{r['proof_note']}; {live}".strip("; ")
             if p.get("fields") and not r.get("fields"):
                 r["fields"] = p["fields"]
+    final = {r["name"] for r in research if r.get("final")}
     hints = {}
     for p in a.hints:
         for h in read_jsonl(p):
@@ -648,7 +650,7 @@ def cmd_merge(a):
         if (r.get("fields") or {}).get("ats"):
             r["ats"] = r["fields"]["ats"]
             r["board_url"] = board_root(r.get("board_url") or "")
-        h = hints.get(r["name"])
+        h = hints.get(r["name"]) if r["name"] not in final else None
         if h and r["status"] in ("not_found", "unsure") and not r.get("board_url"):
             h = EMAIL.sub("an email address", h).replace("\u2013", "-").replace("\u2014", "-")
             r["proof_note"] = f"{r['proof_note']}; search results (not opened): {h[:220]}".strip("; ")
