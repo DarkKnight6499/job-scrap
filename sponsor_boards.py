@@ -499,9 +499,14 @@ def readers():
         return set()
 
 
-def merge(targets, scans, research, polled_map, cfg_names, fetch_names=None):
-    """One row per target: hand research wins over the website scan, a vetted polled name over both."""
+PROVEN = ("board_found", "no_reader", "already_polled", "own_page", "email_only", "linkedin_only")
+
+
+def merge(targets, scans, research, polled_map, cfg_names, fetch_names=None, upgrades=()):
+    """One row per target: hand research wins over the website scan, a vetted polled name over both. An upgrade scan
+    (the unsure recheck, a laptop run of blocked sites) replaces an unsure or blocked row only when it proves more."""
     fetch_names = readers() if fetch_names is None else fetch_names
+    by_up = {s["name"]: s for s in upgrades}
     by_scan = {s["name"]: s for s in scans}
     by_res = {r["name"]: r for r in research}
     rows = []
@@ -517,6 +522,11 @@ def merge(targets, scans, research, polled_map, cfg_names, fetch_names=None):
             row = classify(by_scan[t["name"]])
         else:
             row = classify({"name": t["name"], "filings": t["filings"], "sites": []})
+        if t["name"] in by_up and row["status"] in ("unsure", "blocked"):
+            auto = classify(by_up[t["name"]])
+            if auto["status"] in PROVEN:
+                auto["proof_note"] = f"{auto['proof_note']}; was {row['status']}: {(row.get('proof_note') or '')[:120]}"
+                row = auto
         row["filings"] = t["filings"]
         ats = (row.get("fields") or {}).get("ats") or row.get("ats") or ""
         if row["status"] == "board_found" and fetch_names and ats not in fetch_names:
@@ -619,7 +629,8 @@ def cmd_merge(a):
     research = [r for p in a.research for r in read_jsonl(p)]
     proved = {r["name"]: r for p in a.proved for r in read_jsonl(p)}
     cfg_names = {c["name"] for c in load(DATA / "config.json")["companies"]}
-    rows = merge(targets, scans, research, load(POLLED_AS, {}).get("polled_as", {}), cfg_names)
+    upgrades = [r for p in a.upgrade for r in read_jsonl(p)]
+    rows = merge(targets, scans, research, load(POLLED_AS, {}).get("polled_as", {}), cfg_names, upgrades=upgrades)
     for r in rows:
         p = proved.get(r["name"])
         if p and r["status"] == "board_found" and "live read" not in (r["proof_note"] or ""):
@@ -683,6 +694,7 @@ def main(argv=None):
     m.add_argument("scans", nargs="*")
     m.add_argument("--research", nargs="*", default=[])
     m.add_argument("--proved", nargs="*", default=[])
+    m.add_argument("--upgrade", nargs="*", default=[], help="recheck or laptop scans that may lift unsure or blocked rows")
     m.add_argument("--hints", nargs="*", default=[], help="website search rows whose hint goes into the note")
     m.add_argument("--targets")
     m.add_argument("--sites")
