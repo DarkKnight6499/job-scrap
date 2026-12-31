@@ -222,6 +222,12 @@ def city_on_page(target, page):
     return ""
 
 
+def board_root(url):
+    """A job posting link cut back to its board, keeping the host that was opened."""
+    url = re.sub(r"((?:greenhouse\.io|lever\.co|ashbyhq\.com)/[\w.-]+)/.*$", r"\1", url)
+    return re.sub(r"(apply\.workable\.com/[\w-]+)/.*$", r"\1/", url)
+
+
 def board_url(fields):
     """A human address for a board, from its config fields."""
     f = fields or {}
@@ -566,8 +572,7 @@ def cmd_merge(a):
         r["proof_note"] = EMAIL.sub("a careers email address", r.get("proof_note") or "")
         if (r.get("fields") or {}).get("ats"):
             r["ats"] = r["fields"]["ats"]
-            if r["ats"] in ad.BOARD_PAGE:  # a job posting link becomes the board's own address
-                r["board_url"] = board_url(r["fields"]) or r["board_url"]
+            r["board_url"] = board_root(r.get("board_url") or "")
         h = hints.get(r["name"])
         if h and r["status"] in ("not_found", "unsure") and not r.get("board_url"):
             h = EMAIL.sub("an email address", h).replace("\u2013", "-").replace("\u2014", "-")
