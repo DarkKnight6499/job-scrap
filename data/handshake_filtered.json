@@ -1186,5 +1186,23 @@
   "link": "https://app.joinhandshake.com/public/jobs/12278409",
   "rule": "exclude: immigration associate",
   "hidden_on": "2026-12-31"
+ },
+ {
+  "id": "handshake:12278444",
+  "company": "SOCOTEC",
+  "title": "Operations Associate, Information Technology",
+  "location": "Boston, MA",
+  "link": "https://app.joinhandshake.com/public/jobs/12278444",
+  "rule": "only associate, 1 finance keywords",
+  "hidden_on": "2026-12-31"
+ },
+ {
+  "id": "handshake:12278461",
+  "company": "Teach Plus",
+  "title": "Program and Operations Associate - Data",
+  "location": "Remote, United States",
+  "link": "https://app.joinhandshake.com/public/jobs/12278461",
+  "rule": "only associate, 1 finance keywords",
+  "hidden_on": "2026-12-31"
  }
 ]
