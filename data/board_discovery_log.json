@@ -33777,5 +33777,17 @@
   "date": "2026-12-30",
   "found": "greenhouse permira",
   "note": "open ATS directory (kalil0321/ats-scrapers), board text describes the firm; no openings on this date"
+ },
+ "mtbankcampus": {
+  "name": "M&T Bank Campus",
+  "date": "2026-12-31",
+  "found": "workday mtb.wd5.myworkdayjobs.com",
+  "note": "campus site found by campus_probe_local.py 2026-12-31"
+ },
+ "cibccapitalmarketscampus": {
+  "name": "CIBC Capital Markets Campus",
+  "date": "2026-12-31",
+  "found": "workday cibc.wd3.myworkdayjobs.com",
+  "note": "campus site found by campus_probe_local.py 2026-12-31"
  }
 }
