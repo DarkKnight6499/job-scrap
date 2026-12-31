@@ -4195,7 +4195,7 @@ def ukg_ready(c):
             if j.get("is_remote_job"):
                 place = (place + " | Remote") if place else "Remote"
             out.append(dict(id=str(j["id"]), title=(j.get("job_title") or "").strip(), location=place,
-                            url=f"{base}/ta/{cid}.careers?ShowJob={j['id']}&ein_id={ein}", posted="",
+                            url=f"{base}/ta/{cid}.careers?ShowJob={j['id']}" + (f"&ein_id={ein}" if ein else ""), posted="",  # an empty ein_id= breaks the page
                             desc=strip_html(j.get("job_description") or "")))
         total = int((d.get("_paging") or {}).get("total") or 0)
         offset += size
@@ -9798,7 +9798,7 @@ def _update_liveness(name, jobs, complete, queue, counts, c=None):
     closing = {j["id"]: j["closes"] for j in jobs if "closes" in j}
     today = date.today().isoformat()
     mine = [e for e in queue if e["company"] == name and not _is_lead(e)]
-    if c and c.get("ats") == "adp_wfn":  # rows queued with the employer's job number get the link that opens
+    if c and c.get("ats") in ("adp_wfn", "ukg_ready"):  # rows queued with a link that does not open get the one that does
         urls = {j["id"]: j.get("url") for j in jobs}
         for e in mine:
             url = urls.get(e["id"].split(":", 1)[1])

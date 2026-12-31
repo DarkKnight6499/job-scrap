@@ -40,7 +40,7 @@ def normalize_link(s):
     s = re.sub(r"^[a-z][a-z0-9+.\-]*://", "", s)
     if "?" in s:
         base, query = s.split("?", 1)
-        kept = [p for p in query.split("&") if p and p.split("=", 1)[0] not in TRACKING_PARAMS]
+        kept = [p for p in query.split("&") if p and p != "ein_id=" and p.split("=", 1)[0] not in TRACKING_PARAMS]
         s = base + ("?" + "&".join(kept) if kept else "")
         # ADP opens a job by its own id; reqNum keeps the employer's number, the identity older links carry
         req = next((p[7:] for p in kept if p.startswith("reqnum=")), "")
