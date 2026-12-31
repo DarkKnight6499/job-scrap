@@ -407,6 +407,9 @@ SLUG_FROM_URL = {
 
 def fields_from_url(ats, url):
     """Config fields for a board address, using the same patterns the scans use."""
+    if ats == "dayforce" and "CandidatePortal" in url:
+        return None  # old Dayforce portal: the board name is not in the address
+    url = re.sub(r"/(?:[a-z]{2}-[A-Za-z]{2})(?=/)", "", url, count=1) if ats in ("workday", "rippling") else url
     found = rh.from_page(url, url) + sn.embed_boards(url)
     for f in found:
         if f["ats"] == ats:
