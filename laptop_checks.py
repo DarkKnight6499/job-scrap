@@ -16,12 +16,16 @@ GitHub's runners are refused by Workday, iCIMS, Jibe and several career sites, s
 
 Each step's full output goes to laptop_report/<step>.log, and laptop_report/REPORT.md sums them up. A step that
 finished is skipped when the command is run again on the same day, so a stopped run picks up where it left off
-(--fresh starts over). Nothing here edits data/config.json or the queue.
+(--fresh starts over). Without --fix nothing here edits data/config.json or the queue, and --fix edits it only on its own branch.
 
   py -3 -X utf8 laptop_checks.py              run every step, write laptop_report/REPORT.md
   py -3 -X utf8 laptop_checks.py --push       also push laptop_report/ to a new branch laptop-report-<date>, so it can
                                               be read on GitHub instead of sent by hand
   py -3 -X utf8 laptop_checks.py --apply      let the campus step add its hits on its own branch (its --apply)
+  py -3 -X utf8 laptop_checks.py --fix        after the checks, apply what they found on branch laptop-fixes-<date>:
+                                              campus boards with passing titles and proven career-site mirrors go into
+                                              data/config.json, validate_config.py and the tests run, and the change is
+                                              committed only if both pass. With --push the branch is pushed too.
   py -3 -X utf8 laptop_checks.py --only loop domains
   py -3 -X utf8 laptop_checks.py --fresh      ignore steps already done today
 """
@@ -264,8 +268,9 @@ def steps(args):
     out[4] = (out[4][0], out[4][1], [[*PY, "probe_boards.py", *names[i:i + BOARDS_CHUNK]]
                                      for i in range(0, len(names), BOARDS_CHUNK)] or None)
     if (REPO / "campus_probe_local.py").exists():
+        own_branch = args.apply and not getattr(args, "fix", False)  # --fix applies the hits on its one branch
         out[5] = (out[5][0], out[5][1], [[*PY, "campus_probe_local.py", "--max", str(args.campus_max)]
-                                         + (["--apply"] if args.apply else [])])
+                                         + (["--apply"] if own_branch else [])])
     return out
 
 
@@ -357,6 +362,115 @@ def push_report(day):
     return branch
 
 
+# ---- --fix: apply what the checks found, on one branch ----
+
+FIX_FILES = ("data/config.json", "data/board_discovery_log.json")
+TEST_CMD = [sys.executable, "-X", "utf8", "-m", "pytest", "-q", "-p", "no:cacheprovider"]
+
+
+def mirror_proposals(out=None):
+    """Proven career-site mirrors from both probe_career_domains.py runs (domains and req_text), {name: mirror}."""
+    out = out or OUT
+    found = {}
+    for f in ("career_mirror_proposals.json", "career_req_proposals.json"):
+        found.update(read_json(Path(out) / f, {}) or {})
+    return found
+
+
+def apply_mirrors(proposals, config_path):
+    """Adds each proposed mirror to a Workday company that has none. A company that already has another mirror is left
+    for a person to compare. Returns the messages."""
+    by_name = {c["name"]: c for c in read_json(config_path, {}).get("companies", [])}
+    todo, msgs = {}, []
+    for name, mirror in sorted(proposals.items()):
+        c = by_name.get(name)
+        if not c or c.get("ats") != "workday":
+            msgs.append(f"skipped mirror {name}: not a Workday company in config.json")
+        elif c.get("mirror") == mirror:
+            msgs.append(f"mirror {name}: already in config.json")
+        elif c.get("mirror"):
+            msgs.append(f"skipped mirror {name}: config.json has another mirror {json.dumps(c['mirror'])}; "
+                        f"proposed {json.dumps(mirror)}, compare by hand")
+        else:
+            todo[name] = mirror
+    if todo:
+        import find_career_mirrors as fcm
+        fcm.add_to_config(todo, config_path)
+        now = {c["name"]: c for c in read_json(config_path, {}).get("companies", [])}
+        for name, mirror in todo.items():
+            ok = (now.get(name) or {}).get("mirror") == mirror
+            msgs.append(f"added mirror {name}: {json.dumps(mirror)}" if ok
+                        else f"skipped mirror {name}: could not place it in config.json, add by hand {json.dumps(mirror)}")
+    return msgs
+
+
+def apply_campus(config_path, log_path, day, report=None, apply_hits=None):
+    """Campus sites from campus_probe_report.json, added through campus_probe_local.apply_hits (add_board re-reads
+    each site and refuses an empty one or a duplicate)."""
+    hits = (read_json(report or REPO / "campus_probe_report.json", {}) or {}).get("hits") or []
+    if not hits:
+        return []
+    if apply_hits is None:
+        sys.path.insert(0, str(REPO))
+        import campus_probe_local as cp
+        import job_scout as js
+        js._load_title_terms(read_json(config_path, {}))
+        apply_hits = cp.apply_hits
+    return apply_hits(hits, config_path, log_path, day)
+
+
+def apply_results(day, push=False, test_cmd=None, campus=apply_campus, mirrors=None):
+    """Builds branch laptop-fixes-<day> from origin/main in a temporary worktree (the checkout the loop runs from is
+    never switched), applies the mirrors and campus boards, runs validate_config.py and the tests there, and commits
+    only when both pass. Returns (branch or None, messages)."""
+    import shutil
+    import tempfile
+    branch = f"laptop-fixes-{day}"
+    git = lambda *a, cwd=REPO: subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True)
+    git("fetch", "origin", "main")
+    existed = subprocess.run(["git", "rev-parse", "--verify", "--quiet", branch], cwd=REPO,
+                             capture_output=True).returncode == 0
+    if existed:  # an earlier run today left its commit: keep it under another name rather than reset it
+        git("branch", "-m", branch, f"{branch}-earlier-{int(time.time())}")
+    tmp = Path(tempfile.mkdtemp(prefix="laptop-fixes-"))
+    wt = tmp / "wt"
+    git("worktree", "add", "-b", branch, str(wt), "origin/main")
+    msgs, done = [], None
+    try:
+        cfg = wt / "data" / "config.json"
+        msgs += apply_mirrors(mirror_proposals() if mirrors is None else mirrors, cfg)
+        msgs += campus(cfg, wt / "data" / "board_discovery_log.json", day)
+        changed = subprocess.run(["git", "status", "--porcelain", "--", *FIX_FILES], cwd=wt, capture_output=True,
+                                 text=True).stdout.strip()
+        if not changed:
+            msgs.append("nothing to apply: no new board or mirror")
+            return None, msgs
+        for label, cmd in (("validate_config.py", [*PY, "validate_config.py"]), ("tests", test_cmd or TEST_CMD)):
+            r = subprocess.run(cmd, cwd=wt, capture_output=True, text=True, timeout=1800,
+                               env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+            last = (r.stdout + r.stderr).strip().splitlines()[-3:]
+            msgs.append(f"{label}: {'passed' if r.returncode == 0 else 'FAILED'} ({' | '.join(last)[:300]})")
+            if r.returncode != 0:
+                msgs.append("not committed: fix the failure above, or send laptop_report/ back")
+                return None, msgs
+        git("add", *[f for f in FIX_FILES if (wt / f).exists()], cwd=wt)
+        git("commit", "-m", f"Laptop checks: boards and career-site mirrors found {day}", cwd=wt)
+        done = branch
+        if push:
+            git("push", "-u", "origin", branch, cwd=wt)
+            msgs.append(f"pushed {branch}: open a pull request from it")
+        else:
+            msgs.append(f"committed on local branch {branch}; push it with: git push -u origin {branch}")
+        return done, msgs
+    finally:
+        git("worktree", "remove", "--force", str(wt))
+        shutil.rmtree(tmp, ignore_errors=True)
+        if done is None:
+            subprocess.run(["git", "branch", "-D", branch], cwd=REPO, capture_output=True)
+        OUT.mkdir(exist_ok=True)
+        (OUT / "fixes.log").write_text("\n".join(msgs) + "\n", encoding="utf-8")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Every laptop-only check in one run, with one report.")
     ap.add_argument("--only", nargs="+", help="step keys to run: loop domains req_text dates boards campus")
@@ -364,6 +478,8 @@ def main(argv=None):
     ap.add_argument("--apply", action="store_true", help="campus step: add its hits on its own branch")
     ap.add_argument("--campus-max", type=int, default=40, help="employers the campus step tries this run (default 40)")
     ap.add_argument("--push", action="store_true", help="push laptop_report/ to branch laptop-report-<date>")
+    ap.add_argument("--fix", action="store_true",
+                    help="apply new campus boards and career-site mirrors on branch laptop-fixes-<date>, test, commit")
     args = ap.parse_args(argv)
 
     OUT.mkdir(exist_ok=True)
@@ -402,6 +518,11 @@ def main(argv=None):
         write_json(STATE, state)  # after every step, so a stopped run resumes at the next one
         print(f"{key}: {state['steps'][key]['status']}", flush=True)
     write_report(state, plan)
+    if args.fix:
+        branch, msgs = apply_results(day, push=args.push)
+        with open(REPORT, "a", encoding="utf-8") as f:
+            f.write("## Applied on a branch (--fix)\n\n" + "".join(f"- {m}\n" for m in msgs) + "\n")
+        print("\n".join(["fix:"] + [f"  {m}" for m in msgs]), flush=True)
     print(f"report: {REPORT}")
     if args.push:
         print(f"pushed to branch {push_report(day)}")

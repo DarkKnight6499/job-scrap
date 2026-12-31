@@ -170,3 +170,114 @@ def test_recheck_reads_aon_and_shows_what_a_failing_jibe_list_url_answers(tmp_pa
 def test_recheck_says_when_a_board_left_config(tmp_path, monkeypatch):
     _setup(tmp_path, monkeypatch)
     assert lc.recheck(lambda c: (c, [], True, None), answer=lambda u: "") == ["SKIP Aon: not in config"]
+
+
+# ---- --fix ----
+
+def _git(*a, cwd):
+    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, check=True,
+                          capture_output=True, text=True).stdout.strip()
+
+
+CFG_TEXT = """{
+ "filters": {},
+ "companies": [
+  {
+   "name": "KeyBank",
+   "ats": "workday",
+   "host": "key.wd5.myworkdayjobs.com"
+  },
+  {
+   "name": "Mirrored",
+   "ats": "workday",
+   "mirror": {"ats": "phenom", "host": "old.example.com"},
+   "host": "m.wd1.myworkdayjobs.com"
+  },
+  {
+   "name": "Green",
+   "ats": "greenhouse",
+   "slug": "green"
+  }
+ ]
+}
+"""
+MIRROR = {"ats": "phenom", "host": "www.key.com", "path": "/careers"}
+
+
+def test_apply_mirrors_adds_only_to_an_unmirrored_workday_company(tmp_path):
+    cfg = tmp_path / "config.json"
+    cfg.write_text(CFG_TEXT)
+    msgs = lc.apply_mirrors({"KeyBank": MIRROR, "Mirrored": {"ats": "phenom", "host": "new.example.com"},
+                             "Green": MIRROR, "Gone": MIRROR}, cfg)
+    by = {c["name"]: c for c in json.loads(cfg.read_text())["companies"]}
+    assert by["KeyBank"]["mirror"] == MIRROR and by["Mirrored"]["mirror"]["host"] == "old.example.com"
+    assert "mirror" not in by["Green"]
+    assert any(m.startswith("added mirror KeyBank") for m in msgs)
+    assert any("compare by hand" in m for m in msgs) and sum(m.startswith("skipped") for m in msgs) == 3
+    assert lc.apply_mirrors({"KeyBank": MIRROR}, cfg) == ["mirror KeyBank: already in config.json"]
+
+
+def _repo(tmp_path, monkeypatch):
+    origin, repo = tmp_path / "origin.git", tmp_path / "repo"
+    _git("init", "-q", "--bare", "-b", "main", str(origin), cwd=tmp_path)
+    _git("clone", "-q", str(origin), str(repo), cwd=tmp_path)
+    (repo / "data").mkdir()
+    (repo / "data" / "config.json").write_text(CFG_TEXT)
+    (repo / "validate_config.py").write_text("print('config OK')\n")
+    _git("add", ".", cwd=repo)
+    _git("commit", "-qm", "init", cwd=repo)
+    _git("push", "-q", "origin", "HEAD:main", cwd=repo)
+    _git("checkout", "-qb", "work", cwd=repo)
+    (repo / "local.txt").write_text("uncommitted work")
+    for k in ("AUTHOR", "COMMITTER"):
+        monkeypatch.setenv(f"GIT_{k}_NAME", "t")
+        monkeypatch.setenv(f"GIT_{k}_EMAIL", "t@t")
+    monkeypatch.setattr(lc, "REPO", repo)
+    monkeypatch.setattr(lc, "OUT", repo / "laptop_report")
+    return origin, repo
+
+
+def _campus(cfg, log, day):
+    data = json.loads(cfg.read_text())
+    data["companies"].append(dict(name="Acme Campus", ats="workday", host="acme.wd1.myworkdayjobs.com"))
+    cfg.write_text(json.dumps(data, indent=1))
+    log.write_text("[]")
+    return ["added Acme Campus"]
+
+
+def test_fix_commits_boards_and_mirrors_on_a_local_branch_when_checks_pass(tmp_path, monkeypatch):
+    origin, repo = _repo(tmp_path, monkeypatch)
+    ok = [sys.executable, "-c", "print('1 passed')"]
+    branch, msgs = lc.apply_results("2026-12-21", test_cmd=ok, campus=_campus, mirrors={"KeyBank": MIRROR})
+    assert branch == "laptop-fixes-2026-12-21"
+    cfg = json.loads(_git("show", f"{branch}:data/config.json", cwd=repo))
+    names = {c["name"]: c for c in cfg["companies"]}
+    assert names["KeyBank"]["mirror"] == MIRROR and "Acme Campus" in names
+    assert any(m.startswith("tests: passed") for m in msgs) and "git push -u origin" in msgs[-1]
+    assert _git("ls-remote", "--heads", str(origin), branch, cwd=repo) == ""  # not pushed without --push
+    assert _git("rev-parse", "--abbrev-ref", "HEAD", cwd=repo) == "work"
+    assert (repo / "local.txt").read_text() == "uncommitted work"
+    assert "Acme Campus" not in (repo / "data" / "config.json").read_text()
+    assert "added mirror KeyBank" in (repo / "laptop_report" / "fixes.log").read_text()
+    # a second run the same day keeps the first commit under another name
+    branch2, _ = lc.apply_results("2026-12-21", test_cmd=ok, campus=_campus, mirrors={})
+    assert branch2 == branch and "laptop-fixes-2026-12-21-earlier-" in _git("branch", "--list", cwd=repo)
+
+
+def test_fix_does_not_commit_when_tests_fail_or_nothing_changed(tmp_path, monkeypatch):
+    _, repo = _repo(tmp_path, monkeypatch)
+    bad = [sys.executable, "-c", "import sys; print('1 failed'); sys.exit(1)"]
+    branch, msgs = lc.apply_results("2026-12-21", test_cmd=bad, campus=_campus, mirrors={})
+    assert branch is None and any(m.startswith("tests: FAILED") for m in msgs)
+    assert "laptop-fixes" not in _git("branch", "--list", cwd=repo)
+    branch, msgs = lc.apply_results("2026-12-21", campus=lambda *a: [], mirrors={})
+    assert branch is None and msgs == ["nothing to apply: no new board or mirror"]
+
+
+def test_fix_keeps_the_campus_step_off_its_own_branch(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch)
+    monkeypatch.setattr(lc, "REPO", tmp_path)
+    monkeypatch.setattr(lc, "boards_to_probe", lambda: [])
+    (tmp_path / "campus_probe_local.py").write_text("")
+    plan = {k: c for k, _, c in lc.steps(lc.argparse.Namespace(apply=True, fix=True, campus_max=5))}
+    assert "--apply" not in plan["campus"][0]
