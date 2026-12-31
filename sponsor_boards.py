@@ -63,6 +63,7 @@ NO_OPENINGS = re.compile(r"no (current|open) (openings|positions|opportunities|v
                          r"(do not|don.t) have any (current |open )?(openings|positions|opportunities)|"
                          r"not (currently )?hiring|there are (currently )?no (open )?(positions|openings|jobs)", re.I)
 LINKEDIN_JOBS = re.compile(r"linkedin\.com/(?:company/[^/\"'\s]+/)?jobs", re.I)
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 PORTFOLIO = re.compile(r"getro\.com|consider\.com|portfolio\s+(jobs|companies)|jobs at our portfolio", re.I)
 # --- end config ---
 
@@ -541,7 +542,7 @@ def cmd_prove(a):
 def cmd_merge(a):
     targets = load(a.targets) if a.targets else None
     if targets is None:
-        ns = argparse.Namespace(out=str(HERE / ".sponsor_targets.json"), sites=a.sites)
+        ns = argparse.Namespace(out=str(Path(__import__("tempfile").gettempdir()) / "sponsor_targets.json"), sites=a.sites)
         cmd_targets(ns)
         targets = load(ns.out)
     scans = [r for p in a.scans for r in read_jsonl(p)]
@@ -556,6 +557,19 @@ def cmd_merge(a):
             r["proof_note"] = f"{r['proof_note']}; {live}".strip("; ")
             if p.get("fields") and not r.get("fields"):
                 r["fields"] = p["fields"]
+    hints = {}
+    for p in a.hints:
+        for h in read_jsonl(p):
+            if h.get("hint"):
+                hints[h["name"]] = h["hint"]
+    for r in rows:
+        r["proof_note"] = EMAIL.sub("a careers email address", r.get("proof_note") or "")
+        if (r.get("fields") or {}).get("ats"):
+            r["ats"] = r["fields"]["ats"]
+        h = hints.get(r["name"])
+        if h and r["status"] in ("not_found", "unsure") and not r.get("board_url"):
+            h = EMAIL.sub("an email address", h).replace("\u2013", "-").replace("\u2014", "-")
+            r["proof_note"] = f"{r['proof_note']}; search results (not opened): {h[:220]}".strip("; ")
     Path(a.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     print(f"wrote {len(rows)} rows: " + ", ".join(f"{k} {v}" for k, v in Counter(r["status"] for r in rows).most_common()))
     return 0
@@ -595,6 +609,7 @@ def main(argv=None):
     m.add_argument("scans", nargs="*")
     m.add_argument("--research", nargs="*", default=[])
     m.add_argument("--proved", nargs="*", default=[])
+    m.add_argument("--hints", nargs="*", default=[], help="website search rows whose hint goes into the note")
     m.add_argument("--targets")
     m.add_argument("--sites")
     m.add_argument("--out", default=str(OUT))

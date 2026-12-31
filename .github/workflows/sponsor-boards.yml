@@ -4,7 +4,7 @@ name: sponsor-boards
 # across 20 shards, and proves boards from hand research (sponsor_boards.py prove). Commits sponsor_scan.jsonl and
 # sponsor_proved.jsonl to the branch that started it. Start: change data/sponsor_boards_trigger.txt on a
 # claude/sponsor-boards* branch; data/sponsor_research_sites.json adds websites found by hand, and
-# data/sponsor_research.jsonl names boards to prove.
+# data/sponsor_research.jsonl (when present) names boards to prove.
 on:
   push:
     branches: ["claude/sponsor-boards*"]
