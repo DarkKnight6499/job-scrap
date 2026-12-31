@@ -141,3 +141,11 @@ def test_bamboohr_list_detail_date_and_describe():
         assert js.describe({"ats": "bamboohr", "slug": "x"}, {"id": "121"}) == ("Do it", "2026-10-16", "exact")
     assert complete and jobs[0]["title"] == "Manager" and jobs[0]["location"] == "New York, New York" and jobs[0]["posted"] == "2026-10-16"
     assert jobs[1]["location"] == "Remote" and jobs[1]["posted"] == "" and jobs[0]["url"] == "https://x.bamboohr.com/careers/121"
+
+
+def test_ukg_ready_reads_the_full_text_the_list_cuts_short():
+    c = dict(ats="ukg_ready", board="https://secure7.saashr.com/ta/42.careers?ein_id=9")
+    full = {"job_description": "<p>Run the " + "ALM model " * 60 + "</p>", "job_requirement": "<p>Five years</p>"}
+    with mock.patch.object(js, "http", fake_http({"/companies/%7C42/job-requisitions/7?": full})):
+        text = js.describe(c, {"id": "7"})[0]
+    assert len(text) > 500 and text.startswith("Run the") and text.endswith("Five years")

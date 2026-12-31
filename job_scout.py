@@ -4174,8 +4174,8 @@ def careerpuck(c):
 
 def ukg_ready(c):
     """UKG Ready / saashr career boards (secure<N>.saashr.com/ta/<id>.careers?ein_id=...). The page is a JS app over
-    /ta/rest/ui/recruitment/companies/%7C<id>/job-requisitions, which pages {offset,size} and returns the full description
-    but no posting date. Needs `board` (the careers URL with its ein_id). Verified live 2026-11-09 against Cambridge
+    /ta/rest/ui/recruitment/companies/%7C<id>/job-requisitions, which pages {offset,size} and returns the first
+    256 characters of each description (describe() reads the rest) and no posting date. Needs `board` (the careers URL with its ein_id). Verified live 2026-11-09 against Cambridge
     Savings Bank (26 jobs)."""
     host = re.match(r"(https://[^/]+)/ta/(\d+)\.careers", c["board"])
     base, cid = host.group(1), host.group(2)
@@ -5404,6 +5404,10 @@ def describe(c, job):
     if ats == "bamboohr":
         det = http(f"https://{c['slug']}.bamboohr.com/careers/{job['id']}/detail", headers={"Accept": "application/json"})["result"]["jobOpening"]
         return strip_html(det.get("description") or "")[:30000], str(det.get("datePosted") or "")[:10], "exact" if det.get("datePosted") else ""
+    if ats == "ukg_ready":  # the list call cuts every description at 256 characters
+        base, cid = re.match(r"(https://[^/]+)/ta/(\d+)\.careers", c["board"]).groups()
+        d = http(f"{base}/ta/rest/ui/recruitment/companies/%7C{cid}/job-requisitions/{job['id']}?lang=en-US", headers={"Accept": "application/json"}, timeout=40)
+        return strip_html("\n".join(d.get(k) or "" for k in ("job_description", "job_requirement")))[:30000], "", ""
     if ats in ("careerpuck", "sitecore_search", "hibob", "usajobs"):  # one call lists every posting with its text; pick ours out
         rows, _ = FETCH[ats](c)
         hit = next((r for r in rows if str(r["id"]) == str(job["id"])), None)
