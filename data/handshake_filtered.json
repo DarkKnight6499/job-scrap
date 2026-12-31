@@ -1168,5 +1168,23 @@
   "link": "https://app.joinhandshake.com/public/jobs/12278283",
   "rule": "only associate, 0 finance keywords",
   "hidden_on": "2026-12-30"
+ },
+ {
+  "id": "handshake:12278393",
+  "company": "Acumen Fund",
+  "title": "Associate Director, IT & Data Systems",
+  "location": "NY",
+  "link": "https://app.joinhandshake.com/public/jobs/12278393",
+  "rule": "only associate, 0 finance keywords",
+  "hidden_on": "2026-12-31"
+ },
+ {
+  "id": "handshake:12278409",
+  "company": "Fragomen",
+  "title": "Business Immigration Associate (1st year)",
+  "location": "United States",
+  "link": "https://app.joinhandshake.com/public/jobs/12278409",
+  "rule": "exclude: immigration associate",
+  "hidden_on": "2026-12-31"
  }
 ]
