@@ -205977,8 +205977,8 @@
   ],
   "state": "auto_blocked",
   "first_run": false,
-  "last_seen_live": "2026-12-30",
-  "miss_count": 1,
+  "last_seen_live": "2026-12-31",
+  "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
   "repost_count": 0,
@@ -411156,9 +411156,9 @@
   "state": "auto_blocked",
   "first_run": true,
   "last_seen_live": "2026-12-30",
-  "miss_count": 1,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 2,
+  "closed_on": "2026-12-31",
+  "closed_reason": "removed",
   "repost_count": 0,
   "repost_of": null,
   "reposted_on": null,
@@ -411295,49 +411295,6 @@
   "ghost_evidence": "",
   "origin": "recall",
   "career_link": "https://careers.pnc.com/global/en/job/PNC1GLOBALR238405/Analyst-Solebury-Investor-Relations"
- },
- {
-  "id": "PNC:/job/PA---Pittsburgh-15222/Business-Analytics-Consultant-Sr_R238527-1",
-  "company": "PNC",
-  "role": "Business Analytics Consultant Sr",
-  "location": "PA - Pittsburgh (15222)",
-  "link": "https://pnc.wd5.myworkdayjobs.com/External/job/PA---Pittsburgh-15222/Business-Analytics-Consultant-Sr_R238527-1",
-  "posted": "2026-10-26",
-  "posted_source": "exact",
-  "posted_reverified": true,
-  "description_status": "ok",
-  "site": "External",
-  "source": "job-scout",
-  "first_seen": "2026-11-22",
-  "sponsorship_status": "Blocked",
-  "sponsorship_evidence": "...ensure the role aligns with their goals. PNC will not provide sponsorship for employment visas or participate in STEM OPT for this position. Job Description Leverages comp...",
-  "experience": 3,
-  "experience_evidence": "ire a university / college degree, with 3+ years of relevant / direct industry experienc",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [
-   "sql",
-   "enterprise risk",
-   "balance sheet"
-  ],
-  "state": "auto_blocked",
-  "first_run": true,
-  "last_seen_live": "2026-12-30",
-  "miss_count": 1,
-  "closed_on": null,
-  "closed_reason": null,
-  "repost_count": 0,
-  "repost_of": null,
-  "reposted_on": null,
-  "lineage_root": "PNC:/job/PA---Pittsburgh-15222/Business-Analytics-Consultant-Sr_R238527-1",
-  "lineage_first_seen": "2026-11-22",
-  "ghost_status": "Unclear",
-  "ghost_evidence": "",
-  "origin": "recall",
-  "career_link": "https://careers.pnc.com/global/en/job/PNC1GLOBALR238527/Business-Analytics-Consultant-Sr",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-14",
-  "posted_estimate": "2026-10-26"
  },
  {
   "id": "PNC:/job/Firstside-Center-Bldg-PA373/Business-Analytics-Consultant-Sr--Commercial-_R223894-2",
@@ -528913,9 +528870,9 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-30",
-  "miss_count": 1,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 2,
+  "closed_on": "2026-12-31",
+  "closed_reason": "removed",
   "repost_count": 2,
   "repost_of": "PNC:/job/NY---New-York-10173/Agency-MBS-Modeler_R227529-1",
   "reposted_on": "2026-12-08",
@@ -603484,9 +603441,9 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-30",
-  "miss_count": 1,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 2,
+  "closed_on": "2026-12-31",
+  "closed_reason": "removed",
   "repost_count": 2,
   "repost_of": null,
   "reposted_on": "2026-12-22",
@@ -859772,7 +859729,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-30",
+  "last_seen_live": "2026-12-31",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -965671,8 +965628,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-31",
+  "enrich_attempts": 5,
+  "enrich_next": "2027-01-01",
   "posted_before_refresh": "2026-12-15"
  },
  {
@@ -1104347,9 +1104304,9 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-30",
-  "miss_count": 1,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 2,
+  "closed_on": "2026-12-31",
+  "closed_reason": "removed",
   "repost_count": 0,
   "repost_of": null,
   "reposted_on": null,
@@ -1113289,9 +1113246,9 @@
   "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2026-12-30",
-  "miss_count": 1,
-  "closed_on": null,
-  "closed_reason": null,
+  "miss_count": 2,
+  "closed_on": "2026-12-31",
+  "closed_reason": "removed",
   "repost_count": 0,
   "repost_of": null,
   "reposted_on": null,
@@ -1125038,8 +1124995,8 @@
   "lineage_first_seen": "2026-12-24",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "New York City Retirement Systems:https://cityjobs.nyc.gov/job/records-analyst-trainer-in-nyc-all-boros-jid-45835",
@@ -1130877,8 +1130834,8 @@
   "lineage_first_seen": "2026-12-27",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 4,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 5,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "handshake:12130855",
@@ -1133607,8 +1133564,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "Humana:/job/Remote-Nationwide/IFG-Associate-Director--Carrier-Compliance_R-440359",
@@ -1133643,8 +1133600,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "Goldman Sachs:180216_GS_EARLY_CAREER",
@@ -1133721,8 +1133678,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "Simmons Bank:/job/Nashville-TN/Treasury-Management-Officer-II_R115969",
@@ -1133759,8 +1133716,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "Zions Bancorporation:29469",
@@ -1133874,8 +1133831,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "Fortune Brands Innovations:744000169150939",
@@ -1133945,8 +1133902,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "Sentry Insurance:/job/Nashville-Office/IT-Product-Analyst--Hybrid-Work-Model-_JR-143507",
@@ -1134460,8 +1134417,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "SoFi:8243977003",
@@ -1134533,8 +1134490,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "Western Alliance Bank:/job/New-York-NY/XMLNAME-2027-Commercial-Banking-Development-Program---Credit-Analyst---New-York-City--NY--Technology-and-Innovation-Banking_R14294-1",
@@ -1134569,8 +1134526,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "Western Alliance Bank:/job/North-Carolina/Credit-Risk-Review-Senior-Manager---Contractor_R14379",
@@ -1134643,8 +1134600,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "TD Bank:/job/2-Towne-Square-Southfield-Michigan/Risk-Manager-II--US-_R_1516959-1",
@@ -1134679,8 +1134636,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "SS&C Technologies:/job/Boston-MA---One-Post-Office-Square/Associate-Director--Insurance-and-Investment-Accounting_R48509-1",
@@ -1135081,8 +1135038,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "Citi:/job/New-York-New-York-United-States/Trader---C12---NEW-YORK_26997209",
@@ -1135441,8 +1135398,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "Associated Banc-Corp:/job/Green-Bay-200-Adams/Portfolio-Manager---VP---Community-Markets_JR106984",
@@ -1135477,8 +1135434,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "Beth Israel Lahey Health:/job/Beth-Israel-Deaconess-Medical-Center/CTO-Financial-Analyst-II_JR106340-1",
@@ -1135734,8 +1135691,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "SoFi:8244022003",
@@ -1135884,8 +1135841,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "Booz Allen Hamilton:/job/Fort-Meade-MD/Socio-Cultural-Analyst_R0255996",
@@ -1135990,8 +1135947,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "Stock Yards Bancorp:2479",
@@ -1136210,8 +1136167,8 @@
   "lineage_first_seen": "2026-12-28",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 3,
-  "enrich_next": "2026-12-31"
+  "enrich_attempts": 4,
+  "enrich_next": "2027-01-01"
  },
  {
   "id": "US Bancorp:/job/New-York-NY/Senior-Market-Risk-Manager-Equities_2026-0039389",
@@ -1167251,7 +1167208,7 @@
   "link": "https://troweprice.wd5.myworkdayjobs.com/TRowePrice/job/Owings-Mills-MD/Analyst--Business-Line-Risk_84484-1",
   "posted": "2026-12-30",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "TRowePrice",
   "source": "job-scout",
@@ -1167401,7 +1167358,7 @@
   "link": "https://santander.wd3.myworkdayjobs.com/SantanderCareers/job/Miami/Underwriting---Portfolio-Management-Commercial-Real-Estate_Req1644172",
   "posted": "2026-12-29",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "SantanderCareers",
   "source": "job-scout",
@@ -1167473,7 +1167430,7 @@
   "link": "https://umb.wd1.myworkdayjobs.com/umbExternal/job/Kansas-City-MO/Operations-Process-Analyst_R-9970",
   "posted": "2026-12-29",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "umbExternal",
   "source": "job-scout",
@@ -1167547,7 +1167504,7 @@
   "link": "https://snapfinance.wd1.myworkdayjobs.com/snap_external_careers/job/Snap-Finance-SLC-HQ/Sr-Analyst--Revenue-Optimization_R-3029-1",
   "posted": "2026-12-30",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "snap_external_careers",
   "source": "job-scout",
@@ -1169777,7 +1169734,7 @@
   "link": "https://resurgent.wd1.myworkdayjobs.com/Resurgent/job/SC-Greenville/Specialist-I--Portfolio-Support_R0001394",
   "posted": "2026-12-30",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "Resurgent",
   "source": "job-scout",
