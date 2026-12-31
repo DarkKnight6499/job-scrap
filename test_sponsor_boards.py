@@ -69,3 +69,30 @@ def test_build_targets_orders_by_filings_and_never_repeats():
     t = sb.build_targets(unsupported, [], lca, {}, [], {})
     assert [x["name"] for x in t] == ["High Co", "Low Co", "No Count Co", "Fresh Fund"]
     assert t[0]["cities"] == ["New York, NY"] and t[-1]["part"] == 2
+
+
+def test_relaxed_identity_needs_word_title_finance_and_city():
+    t = {"name": "Ampersand Management", "legal_names": [], "cities": ["Boston, MA"]}
+    home = "<title>Ampersand Capital Partners</title><body>Growth equity investing in healthcare. Boston</body>"
+    assert sb.relaxed_identity(t, "https://ampersandcapital.com/", "research", [("https://ampersandcapital.com/", home)])
+    other = "<title>Ampersand Health</title><body>Clinics in Boston</body>"
+    assert not sb.relaxed_identity(t, "https://ampersandhealth.com/", "research", [("https://ampersandhealth.com/", other)])
+    no_city = home.replace("Boston", "Denver")
+    assert not sb.relaxed_identity(t, "https://ampersandcapital.com/", "research", [("https://ampersandcapital.com/", no_city)])
+
+
+def test_relaxed_identity_accepts_filing_email_domain_with_city():
+    t = {"name": "Kestrel Ops", "legal_names": [], "cities": ["Austin, TX"]}
+    page = "<title>Kestrel</title><body>Austin, Texas</body>"
+    assert "contact email" in sb.relaxed_identity(t, "https://kestrel.io/", "links:site:lca_email", [("https://kestrel.io/", page)])
+
+
+def test_upgrade_scan_lifts_unsure_only_when_it_proves_more():
+    targets = [{"name": "Acme Capital", "part": 1, "filings": 4}]
+    research = [{"name": "Acme Capital", "status": "unsure", "proof_note": "site does not name the firm"}]
+    proven = scan(site(names_firm="'acme' in the domain", relaxed_identity="'acme' in the domain", email_apply=True))
+    rows = sb.merge(targets, [], research, {}, set(), fetch_names={"greenhouse"}, upgrades=[proven])
+    assert rows[0]["status"] == "email_only" and "was unsure" in rows[0]["proof_note"]
+    weak = scan(site(names_firm=""))
+    rows = sb.merge(targets, [], research, {}, set(), fetch_names={"greenhouse"}, upgrades=[weak])
+    assert rows[0]["status"] == "unsure"
