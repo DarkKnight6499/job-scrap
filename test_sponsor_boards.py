@@ -69,3 +69,11 @@ def test_build_targets_orders_by_filings_and_never_repeats():
     t = sb.build_targets(unsupported, [], lca, {}, [], {})
     assert [x["name"] for x in t] == ["High Co", "Low Co", "No Count Co", "Fresh Fund"]
     assert t[0]["cities"] == ["New York, NY"] and t[-1]["part"] == 2
+
+
+def test_final_hand_row_beats_a_scan_board():
+    targets = [{"name": "Acme Capital", "part": 1, "filings": 1}]
+    b = {"fields": {"ats": "neogov", "agency": "state"}, "evidence": "one click", "dup": None, "jobs": 0}
+    research = [{"name": "Acme Capital", "status": "unsure", "proof_note": "board is a state portal", "final": True}]
+    rows = sb.merge(targets, [scan(site(boards=[b]))], research, {}, set(), fetch_names={"neogov"})
+    assert rows[0]["status"] == "unsure"

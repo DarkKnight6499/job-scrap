@@ -396,7 +396,8 @@ def classify(scan):
 
 
 def research_row(r):
-    """A row written by hand research: fill the fields from the board address with ats_directory.to_fields."""
+    """A row written by hand research: fill the fields from the board address with ats_directory.to_fields. A row with
+    "final": true was checked by hand after the scans and is kept as written."""
     out = {k: r.get(k, "" if k not in ("fields", "filings") else ({} if k == "fields" else None)) for k in FIELDS}
     if r.get("ats") and r.get("board_url") and not r.get("fields"):
         out["fields"] = fields_from_url(r["ats"], r["board_url"]) or {}
@@ -453,7 +454,7 @@ def merge(targets, scans, research, polled_map, cfg_names, fetch_names=None):
         if t["name"] in by_res:
             row = research_row(by_res[t["name"]])
             scan = by_scan.get(t["name"])
-            if scan and row["status"] in ("not_found", "unsure"):
+            if scan and row["status"] in ("not_found", "unsure") and not by_res[t["name"]].get("final"):
                 auto = classify(scan)
                 if auto["status"] in ("board_found", "no_reader", "already_polled"):
                     row = auto
