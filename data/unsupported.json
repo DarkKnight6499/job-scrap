@@ -7,10 +7,6 @@
    "url": "https://job-boards.greenhouse.io/xai"
   },
   {
-   "name": "Payabli",
-   "reason": "Ashby board (slug payabli) answered HTTP 404 on every run since 2026-12-10; its openings now show on Welcome to the Jungle and Built In"
-  },
-  {
    "name": "Citadel",
    "reason": "Cloudflare Turnstile challenge on citadel.com, also in a real browser; no public ATS board found (Greenhouse, Lever, Ashby and The Muse have none)"
   },
@@ -525,7 +521,7 @@
   },
   {
    "name": "GoldenTree Asset Management",
-   "reason": "Custom careers site with no supported ATS (checked 2026-11-20); check the site directly"
+   "reason": "Workday site goldentree.wd5.myworkdayjobs.com/GoldenTree answered with no openings 2026-12-30; goldentree.com does not link to it, so confirm it before adding"
   },
   {
    "name": "Cinctive Capital Management",
@@ -3963,10 +3959,6 @@
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Scottsdale, AZ); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
-   "name": "Energy Impact Partners",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Washington, DC); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
    "name": "Pivot Row",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Pennsylvania, PA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
@@ -4177,10 +4169,6 @@
   {
    "name": "ARGA Investment Management",
    "reason": "H-1B LCA sponsor (8 quant, risk or finance LCAs FY2024-26, Stamford, CT); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Permira Advisers",
-   "reason": "H-1B LCA sponsor (9 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "Ag Us Group Services",
@@ -4748,7 +4736,7 @@
   },
   {
    "name": "Freestone Grove Partners",
-   "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
+   "reason": "H-1B LCA sponsor (4 quant, risk or finance LCAs FY2024-26, New York, NY); Gem board (slug freestone-grove-partners) empty 2026-12-30; fgrovep.com takes applications by email only"
   },
   {
    "name": "Willton Investment Management",
@@ -4793,10 +4781,6 @@
   {
    "name": "Caine Mitter & Associates",
    "reason": "H-1B LCA sponsor (2 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Gtcr",
-   "reason": "H-1B LCA sponsor (3 quant, risk or finance LCAs FY2024-26, New York, NY); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "ASA Asset",
@@ -5164,7 +5148,7 @@
   },
   {
    "name": "Kiavi",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Powder Springs, GA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
+   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Powder Springs, GA); Now part of Figure (its board says so 2026-12-30); Figure Technology is polled"
   },
   {
    "name": "Quorum Private Wealth",
@@ -6889,10 +6873,6 @@
   {
    "name": "New Frontier Advisors",
    "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, Boston, MA); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
-  },
-  {
-   "name": "Connecticut Innovations",
-   "reason": "H-1B LCA sponsor (1 quant, risk or finance LCAs FY2024-26, New Haven, CT); no public ATS board found 2026-12-12 (LinkedIn or own careers page only)"
   },
   {
    "name": "RCP Advisors 3",
