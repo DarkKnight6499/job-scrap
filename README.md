@@ -62,6 +62,27 @@ in `data/not_covered_links.json`; refresh them with the careers-links workflow (
 still cannot be read; `scan_not_covered.py report` counts the reasons. Check a found board belongs to the employer
 (venture firms link portfolio companies' boards) before adding it with `add_board.py`.
 
+## Sponsor boards (`sponsor_boards.py`)
+
+`data/sponsor_boards_found.jsonl` holds one row per H-1B sponsor job-scrap cannot read yet: every Not covered employer
+(part 1) and the sponsors in `lca_candidates.json` that match neither list (part 2). Each row gives the website,
+careers page, job system, board address and config fields, and the proof that the board belongs to the employer
+(`proof_url` is the page on the firm's own site that links to it, or the board itself when it names the firm).
+`status` is one of board_found, no_reader, own_page, email_only, linkedin_only, parent_board, already_polled,
+closed_or_merged, not_found, blocked, unsure. Boards are not added to `config.json` from this file without a check.
+
+The sandbox cannot open job sites, so the website reads run on GitHub (`sponsor-boards.yml`: change
+`data/sponsor_boards_trigger.txt` on a `claude/sponsor-boards*` branch; a `names: A|B` line limits the run).
+Hand research rows live in `data/sponsor_research/`, websites found by search in `data/sponsor_research_sites.json`,
+and the raw scans in `data/sponsor_scan/`. Rebuild the file with
+
+```
+python sponsor_boards.py merge data/sponsor_scan/scan_run1.jsonl data/sponsor_scan/scan_run2.jsonl \
+    --research data/sponsor_research/[ABRH]*.jsonl --proved data/sponsor_scan/proved_run*.jsonl \
+    --sites data/sponsor_research_sites.json --hints data/sponsor_research/S*.sites.jsonl
+python sponsor_boards.py report
+```
+
 ## Employer-wide sponsorship policies
 
 Some employers publish a sponsorship policy that their postings never repeat. EY's

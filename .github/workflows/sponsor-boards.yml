@@ -1,0 +1,85 @@
+name: sponsor-boards
+
+# Reads the websites on file for the Not covered employers and the sponsors on neither list (sponsor_boards.py scan),
+# across 20 shards, and proves boards from hand research (sponsor_boards.py prove). Commits sponsor_scan.jsonl and
+# sponsor_proved.jsonl to the branch that started it. Start: change data/sponsor_boards_trigger.txt on a
+# claude/sponsor-boards* branch; data/sponsor_research_sites.json adds websites found by hand, and
+# data/sponsor_research.jsonl (when present) names boards to prove.
+on:
+  push:
+    branches: ["claude/sponsor-boards*"]
+    paths: ["data/sponsor_boards_trigger.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python sponsor_boards.py targets --out targets.json $( [ -f data/sponsor_research_sites.json ] && echo --sites data/sponsor_research_sites.json )
+      - run: |
+          NAMES=$(sed -n 's/^names: *//p' data/sponsor_boards_trigger.txt)
+          if [ -n "$NAMES" ]; then
+            python - <<'PY'
+          import json
+          names = [n.strip() for n in open("data/sponsor_boards_trigger.txt").read().split("names:", 1)[1].split("|") if n.strip()]
+          t = [x for x in json.load(open("targets.json")) if x["name"] in names]
+          json.dump(t, open("targets.json", "w"))
+          PY
+          fi
+      - run: timeout 52m python -u sponsor_boards.py scan --targets targets.json --shard ${{ matrix.shard }}/20 --out scan.jsonl --workers 10 | tee scan.log
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: scan-${{ matrix.shard }}
+          path: scan.jsonl
+
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          touch proved.jsonl
+          if [ -f data/sponsor_research.jsonl ]; then timeout 35m python -u sponsor_boards.py prove --rows data/sponsor_research.jsonl --out proved.jsonl | tail -50; fi
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: proved
+          path: proved.jsonl
+
+  combine:
+    needs: [scan, prove]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          path: shards
+      - name: Commit the scan to the branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          cat shards/scan-*/scan.jsonl > sponsor_scan.jsonl || true
+          cp shards/proved/proved.jsonl sponsor_proved.jsonl || true
+          wc -l sponsor_scan.jsonl sponsor_proved.jsonl >> "$GITHUB_STEP_SUMMARY" || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -f sponsor_scan.jsonl sponsor_proved.jsonl
+          git commit -m "Sponsor boards scan [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
+          exit 1
