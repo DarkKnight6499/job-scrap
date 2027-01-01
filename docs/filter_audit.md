@@ -1,55 +1,50 @@
-# Filter audit (2026-12-31)
+# Filter audit (2027-01-01)
 
-25563 roles hidden by title rules across 2497 companies; 275 look like core fits, 12 new since the last audit.
+25461 roles hidden by title rules across 2497 companies; 276 look like core fits, 3 new since the last audit.
 
 ## New flagged roles (check each rule)
-- Citi: [Securities and Derivatives Senior Project Manager Hybrid](https://citi.wd5.myworkdayjobs.com/2/job/Tampa-Florida-United-States/Securities-and-Derivatives-Senior-Project-Manager-Hybrid_261018277) (Tampa Florida United States) hidden by title_exclude_unless: **project manager**
-- Dualitas Capital Management: [Quant AI Engineer](https://www.dualitascapital.co/careers-5.html) (White Plains, NY) hidden by title_exclude: **ai engineer**
-- EY: [Consultant junior en modélisation quantitative H/F](https://careers.ey.com/ey/job/Consultant-junior-en-mod%C3%A9lisation-quantitative-HF/1469783033/) (TN) hidden by title_exclude: **h/f**
-- Goldman Sachs: [Corporate Treasury- Salt Lake City- Associate, Settlements- 10317583](https://higher.gs.com/roles/192353) (Salt Lake City, UT, United States) hidden by title_exclude: **settlements**
-- Headlands Technologies: [Quantitative Researcher (Math PhD)](https://job-boards.greenhouse.io/headlandstechnologiesllc/jobs/4573515009) (Amsterdam; Chicago; London; New York; Singapore) hidden by title_exclude: **phd**
-- Intuitive Surgical: [Strategic Funding & Patient Access Intern](https://jobs.smartrecruiters.com/intuitive/744000169536417) (Sunnyvale, CA, us) hidden by title_exclude: **patient access**
-- Macquarie: [Derivatives Lawyer](https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25744) (New York Office) hidden by title_exclude: **lawyer**
-- Sunflower Bank: [Treasury Management Implementation Coordinator II](https://recruiting.paylocity.com/Recruiting/Jobs/Details/4760797) (Santa Fe, NM) hidden by title_exclude: **coordinator**
-- Sunflower Bank: [Treasury Management Implementation Coordinator II](https://recruiting.paylocity.com/Recruiting/Jobs/Details/4760784) (Scottsdale, AZ) hidden by title_exclude: **coordinator**
-- Sunflower Bank: [Treasury Management Implementation Coordinator II](https://recruiting.paylocity.com/Recruiting/Jobs/Details/4760762) (El Paso, TX) hidden by title_exclude: **coordinator**
-- Synovus: [Manager, Securities and Derivatives Operations](https://careers.synovus.com/us/en/job/SYNOUS27210EXTERNALENUS/Manager-Securities-and-Derivatives-Operations) (Atlanta, Georgia, 30339) hidden by title_exclude: **derivatives operations**
-- Wells Fargo: [Senior Java Software Engineer - Rates & Derivatives Technology | Backend & Distributed Systems](https://wf.wd1.myworkdayjobs.com/WellsFargoJobs/job/CHARLOTTE-NC/Senior-Java-Software-Engineer---Rates---Derivatives-Technology---Backend---Distributed-Systems_R-593474) (2 Locations (CHARLOTTE NC)) hidden by title_exclude: **java**
+- Apogem Capital LLC (f/k/a New York Life Investment Alternatives LLC): [Fixed Income Operations Analyst, Associate](https://jobs.newyorklife.com/job/New-York-Fixed-Income-Operations-Analyst%2C-Associate-NY-10001/1455630000/) (New York, NY, US) hidden by title_exclude: **fixed income operations**
+- New York City Retirement Systems: [Coordinator, Capital Planning](https://cityjobs.nyc.gov/job/coordinator-capital-planning-in-brooklyn-jid-50863) () hidden by title_exclude: **coordinator**
+- Universal Processing: [Financial Risk Analyst - Bilingual in Chinese](https://uprocessing.applytojob.com/apply/109diKEXxu/Financial-Risk-Analyst-Bilingual-In-Chinese) (New York, NY) hidden by title_exclude: **bilingual**
 
 ## Intentional rules that also hid a core term (new)
-- Northwest Bank: [Executive Director, Credit Risk Review](https://northwest.wd1.myworkdayjobs.com/Northwest_Careers/job/Columbus-OH/Credit-Risk-Review-Director_R-102391) hidden by **executive director**
+- none
 
 ## Top rules by roles hidden
-- sales associate: 1831
+- sales associate: 1835
 - seasonal: 1423
-- associate banker: 609
-- summer: 559
-- temporary: 546
-- client experience associate: 435
-- client service associate: 367
-- tax: 359
-- postdoctoral: 354
-- marketing: 337
-- part time: 334
-- intern: 324
-- engineer: 271
-- warehouse associate: 268
+- associate banker: 601
+- summer: 551
+- temporary: 536
+- client experience associate: 432
+- client service associate: 364
+- tax: 356
+- postdoctoral: 349
+- marketing: 333
+- part time: 331
+- intern: 318
+- warehouse associate: 270
+- engineer: 261
 - personal banker: 257
-- systems analyst: 254
-- scientist: 240
-- security: 239
+- systems analyst: 253
+- scientist: 238
+- security: 236
 - behavior analyst: 213
 - cyber: 205
-- professor: 195
-- sales support: 178
-- counsel: 168
+- professor: 187
+- sales support: 176
+- counsel: 171
 - software: 164
 - clinical: 158
 
-## Rules under watch: 155 hidden, 0 worth a look
+## Rules under watch: 158 hidden, 0 worth a look
 
 
-### only associate, 0 finance keywords: 37
+### only associate, 0 finance keywords: 41
+- The Martin Agency: [Associate Director, Experience Planning](https://app.joinhandshake.com/public/jobs/12278869) (Burbank, CA), hidden 2027-01-01
+- SFA: [Merchandise Operations Associate](https://app.joinhandshake.com/public/jobs/12278751) (Northbrook, IL), hidden 2027-01-01
+- SFA: [Merchandise Operations Associate](https://app.joinhandshake.com/public/jobs/12278907) (Denver, CO), hidden 2027-01-01
+- DLA Piper LLP: [Environmental Regulatory Associate (DC or Atlanta)](https://app.joinhandshake.com/public/jobs/12278698) (Washington, DC), hidden 2027-01-01
 - Family Health Centers of San Diego: [Associate Director, Women's Services](https://app.joinhandshake.com/public/jobs/12278506) (San Diego, CA), hidden 2026-12-31
 - Acumen Fund: [Associate Director, IT & Data Systems](https://app.joinhandshake.com/public/jobs/12278393) (NY), hidden 2026-12-31
 - University of Alaska Careers: [CHD Co-Associate Director/Director of Community Services](https://app.joinhandshake.com/public/jobs/12269497) (Anchorage, AK), hidden 2026-12-30
@@ -122,7 +117,8 @@
 - Aoka LLC: [Building Plans Examiner](https://app.joinhandshake.com/public/jobs/12272491) (Remote, United States), hidden 2026-12-30
 - Allyn International Services, Inc.: [Duty Drawback Analyst](https://app.joinhandshake.com/public/jobs/12276652) (Pasadena, TX), hidden 2026-12-30
 
-### only associate, 1 finance keywords: 7
+### only associate, 1 finance keywords: 8
+- Giffords: [Regional Development Associate](https://app.joinhandshake.com/public/jobs/12278717) (Washington, DC), hidden 2027-01-01
 - Teach Plus: [Program and Operations Associate - Data](https://app.joinhandshake.com/public/jobs/12278461) (Remote, United States), hidden 2026-12-31
 - SOCOTEC: [Operations Associate, Information Technology](https://app.joinhandshake.com/public/jobs/12278444) (Boston, MA), hidden 2026-12-31
 - Sargasso Capital Management: [Legal and Compliance Associate](https://app.joinhandshake.com/public/jobs/12271534) (New York, NY), hidden 2026-12-30
@@ -138,13 +134,6 @@
 - Raiffeisen Bank International: [Sr. Analyst, Culinary, Burger King, LAC](https://rbi.wd3.myworkdayjobs.com/RBI_External_Career_Site/job/Corp---Miami-Corporate-Office/Sr-Analyst--Culinary--Burger-King--LAC_R3967) (Corp - Miami Corporate Office)
 - First Hawaiian Bank: [2027 Culinary Summer Associate](https://ibfhqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/FHBCareers/job/598) (Honolulu, HI, United States)
 - Carilion Clinic: [CULINARY CENTER FOOD SERVICES ASSOCIATE I](https://carilionclinic.wd12.myworkdayjobs.com/External_Careers/job/Roanoke-Virginia/CULINARY-CENTER-FOOD-SERVICES-ASSOCIATE-I_R164112-1) (Roanoke, Virginia)
-
-### exclude: income underwriter: 5
-- New York Life: [Senior Associate, Individual Disability Income Underwriter](https://careers.newyorklife.com/careers/job/45737465) (Remote,New York,United States)
-- New York Life: [Senior Associate, Individual Disability Income Underwriter](https://careers.newyorklife.com/careers/job/45737396) (Remote,New York,United States)
-- New York Life: [Senior Associate,  Individual Disability Income Underwriter](https://careers.newyorklife.com/careers/job/45737466) (Remote,New York,United States)
-- Apogem Capital LLC (f/k/a New York Life Investment Alternatives LLC): [Senior Associate, Individual Disability Income Underwriter](https://jobs.newyorklife.com/job/Remote-Senior-Associate%2C-Individual-Disability-Income-Underwriter-any/1454746400/) (Remote, any state, US)
-- Apogem Capital LLC (f/k/a New York Life Investment Alternatives LLC): [Senior Associate,  Individual Disability Income Underwriter](https://jobs.newyorklife.com/job/Remote-Senior-Associate%2C-Individual-Disability-Income-Underwriter-any/1454746900/) (Remote, any state, US)
 
 ### exclude: customer engagement associate: 4
 - Zillionaires International: [Customer Engagement Associate](https://app.joinhandshake.com/public/jobs/12268002) (Beaumont, TX), hidden 2026-12-30
@@ -162,6 +151,11 @@
 - Western EcoSystems Technology, Inc.: [Associate Biologist](https://app.joinhandshake.com/public/jobs/12264823) (Bismarck, ND), hidden 2026-12-30
 - HRU Technical Resources: [Biologist – Technical Review and Risk Assessment](https://app.joinhandshake.com/public/jobs/12252022) (Columbus, OH), hidden 2026-12-30
 - University of Texas at Austin: [Research Associate - Molecular Biologist](https://utaustin.wd1.myworkdayjobs.com/UTstaff/job/AUSTIN-TX/Research-Associate---Molecular-Biologist_R_00047385) (AUSTIN, TX)
+
+### exclude: income underwriter: 3
+- New York Life: [Senior Associate, Individual Disability Income Underwriter](https://careers.newyorklife.com/careers/job/45737465) (Remote,New York,United States)
+- New York Life: [Senior Associate, Individual Disability Income Underwriter](https://careers.newyorklife.com/careers/job/45737396) (Remote,New York,United States)
+- New York Life: [Senior Associate,  Individual Disability Income Underwriter](https://careers.newyorklife.com/careers/job/45737466) (Remote,New York,United States)
 
 ### exclude: maintenance associate: 3
 - Equinox: [Maintenance Associate, Woodbury](https://jobs.smartrecruiters.com/equinox/744000152413538) (Woodbury, NY, us)
