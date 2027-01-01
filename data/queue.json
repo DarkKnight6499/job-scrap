@@ -865843,7 +865843,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-30",
+  "last_seen_live": "2027-01-01",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -865879,7 +865879,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2026-12-30",
+  "last_seen_live": "2027-01-01",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -1136127,8 +1136127,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Houlihan Lokey:/job/New-York-NY-USA/Investment-Banking-Analyst---Industrials_R3874",
@@ -1136163,8 +1136163,8 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Cigna:/job/Tempe-AZ/Senior-Analytics-Engineer--CuraScript--Hybrid_26015377",
@@ -1136352,8 +1136352,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01",
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02",
   "posted_before_refresh": "2026-12-22"
  },
  {
@@ -1136389,8 +1136389,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Flagstar Bank:/job/New-York1400-Broadway114025/Investment-Support-Associate_22364",
@@ -1141329,14 +1141329,14 @@
   "location": "MM-Mawlamyine (AYA Banks)",
   "link": "https://aia.wd3.myworkdayjobs.com/External/job/MM-Mawlamyine-AYA-Banks/Analyst--Insurance_JR-72921",
   "posted": "2026-12-30",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "External",
   "source": "job-scout",
   "first_seen": "2026-12-30",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
   "salary": "Unclear",
@@ -1141355,8 +1141355,10 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02",
+  "posted_estimate": "2026-12-30",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "Empower:/job/Nationwide-Remote/Special-Product-Solutions-Analyst---Investment-and-Retirement-Operations_R0064414",
@@ -1141549,8 +1141551,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Heartflow:6294451004",
@@ -1146771,8 +1146773,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Apogem Capital LLC (f/k/a New York Life Investment Alternatives LLC):1454813900",
@@ -1152844,8 +1152846,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Schonfeld:7843959",
@@ -1153166,8 +1153168,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Ameriprise Financial:/job/Minneapolis-Minnesota/Trust-Investment-Officer_R26_3349-1",
@@ -1153203,8 +1153205,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Mercer Advisors:5463816008",
@@ -1153354,8 +1153356,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "AEP:/job/Columbus-OH/Financial-Analyst-Principal---Scenario-Modeling_R20383",
@@ -1153391,8 +1153393,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "FINRA:/job/Los-Angeles-CA-Job-Posting/Associate-Principal-Analyst--MAP_R-010535",
@@ -1153427,8 +1153429,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "FINRA:/job/Chicago-IL-Job-Posting/Senior-Analyst--MAP_R-010536",
@@ -1153463,8 +1153465,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "DaVita:/job/09507---Colorado-Remote/Analyst--Business--ROPS-_R0491996",
@@ -1153500,8 +1153502,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Goldman Sachs:191728_GS_EARLY_CAREER",
@@ -1153707,23 +1153709,26 @@
   "id": "TD Bank:/job/Mount-Laurel-New-Jersey/Senior-Campaign-Delivery-Analyst_R_1497827",
   "company": "TD Bank",
   "role": "Senior Campaign Delivery Analyst",
-  "location": "4 Locations (Mount Laurel New Jersey)",
+  "location": "Mount Laurel, New Jersey; New York, New York; Boston, Massachusetts; Wilmington, Delaware",
   "link": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Mount-Laurel-New-Jersey/Senior-Campaign-Delivery-Analyst_R_1497827",
   "posted": "2026-12-29",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "TD_Bank_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-30",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "sponsorship_status": "Blocked",
+  "sponsorship_evidence": "...ness: Data & Analytics Job Description: This role is not eligible for TD work visa support or sponsorship (e.g., H-1B, F-1 OPT/STEM OPT, TN or other wo...",
+  "experience": 3,
+  "experience_evidence": "rogressive project work experience, or; 3+ year of relevant experience; higher degree e",
+  "salary": "$76,290 - $125,260",
+  "salary_evidence": "tates of America Hours: 40 Pay Details: $76,290 - $125,260 USD TD is committed to providing fair and e",
+  "kw_hits": [
+   "sql",
+   "equity"
+  ],
+  "state": "auto_blocked",
   "first_run": true,
   "last_seen_live": "2027-01-01",
   "miss_count": 0,
@@ -1153737,8 +1153742,10 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02",
+  "closes": "2027-01-05",
+  "posted_estimate": "2026-12-29"
  },
  {
   "id": "SS&C Technologies:/job/Denver-CO/Associate-Fund-Accountant_R28041",
@@ -1154827,8 +1154834,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Graco:/job/Minneapolis-Minnesota-USA-Tech-Center/Senior-Financial-Analyst_R0023006-1",
@@ -1154869,43 +1154876,6 @@
   "enrich_attempts": 1,
   "enrich_next": "2026-12-31",
   "posted_estimate": "2026-12-28"
- },
- {
-  "id": "NatWest:/job/Birmingham/Business-Risk-Thematic-Reviews-Manager_R-00284694",
-  "company": "NatWest",
-  "role": "Business Risk Thematic Reviews Manager",
-  "location": "4 Locations (Birmingham)",
-  "link": "https://rbs.wd3.myworkdayjobs.com/RBS/job/Birmingham/Business-Risk-Thematic-Reviews-Manager_R-00284694",
-  "posted": "2026-12-18",
-  "posted_source": "approx",
-  "posted_reverified": true,
-  "description_status": "failed",
-  "site": "RBS",
-  "source": "job-scout",
-  "first_seen": "2026-12-30",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
-  "first_run": true,
-  "last_seen_live": "2027-01-01",
-  "miss_count": 0,
-  "closed_on": null,
-  "closed_reason": null,
-  "repost_count": 0,
-  "repost_of": null,
-  "reposted_on": null,
-  "lineage_root": "NatWest:/job/Birmingham/Business-Risk-Thematic-Reviews-Manager_R-00284694",
-  "lineage_first_seen": "2026-12-30",
-  "ghost_status": "Unclear",
-  "ghost_evidence": "",
-  "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
  },
  {
   "id": "The Knot Worldwide:5489814008",
@@ -1157987,8 +1157957,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "KBRA:9000677002",
@@ -1158251,8 +1158221,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Home Depot:/job/STORE-SUPPORT-CENTER-ATLANTA---9090/IDM-Data-Analyst_Req201933",
@@ -1158287,8 +1158257,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Highmark Health:/job/Pittsburgh-PA-15222-FAP-5th-Avenue-Place/Technical-Analyst_J289808",
@@ -1158324,8 +1158294,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Huron Consulting:/job/NY-NY---1133-Avenue-of-the-Americas/Internal-Audit-Manager---IT-Cybersecuity_JR-0017548",
@@ -1158360,8 +1158330,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Huron Consulting:/job/New-York---1166-Ave-of-Americas/Internal-Audit-Manager---Regulatory-Compliance_JR-0017549",
@@ -1158396,8 +1158366,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "HSBC:563774612753763",
@@ -1159685,8 +1159655,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "T. Rowe Price:/job/Baltimore-MD/Principal--AI-Risk-Management_84457",
@@ -1159721,8 +1159691,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "JPMorgan Chase:210816749",
@@ -1159799,8 +1159769,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Santander:/job/Miami/Underwriting---Portfolio-Management-Commercial-Real-Estate_Req1644172",
@@ -1159809,20 +1159779,23 @@
   "location": "Miami",
   "link": "https://santander.wd3.myworkdayjobs.com/SantanderCareers/job/Miami/Underwriting---Portfolio-Management-Commercial-Real-Estate_Req1644172",
   "posted": "2026-12-29",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "SantanderCareers",
   "source": "job-scout",
   "first_seen": "2026-12-30",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...ization & Sponsorship: Applicants must be legally authorized to work in the United States on a full-time basis without requiring employer sponsorship to commence employment. What Else You Need To...",
+  "experience": 9,
+  "experience_evidence": "r education - Preferred Qualifications: 9+ Years Financial analysis, structuring, underw",
+  "salary": "$120,000 - $200,000",
+  "salary_evidence": "fications and location. Base Pay Range: Minimum: $120,000.00 USD Maximum: $200,000.00 USD We Value Your Impact: Your contribution",
+  "kw_hits": [
+   "credit risk",
+   "collateral"
+  ],
+  "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2026-12-31",
   "miss_count": 0,
@@ -1159835,8 +1159808,10 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02",
+  "closes": "2027-04-26",
+  "posted_estimate": "2026-12-29"
  },
  {
   "id": "Visa:/job/US---Foster-City-CA/Sr-Financial-Analyst_REF092148W",
@@ -1159871,8 +1159846,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "UMB Financial:/job/Kansas-City-MO/Operations-Process-Analyst_R-9970",
@@ -1159981,8 +1159956,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "University of Miami:/job/Coral-Gables-FL/Investments-Operation-Analyst_R100104103",
@@ -1160017,8 +1159992,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "NRG Energy:1461889900",
@@ -1160406,8 +1160381,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Bank of America:/job/Fort-Worth/Treasury-Fulfillment-Advisor_26046915",
@@ -1160444,8 +1160419,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Bank of America:/job/Addison/AML-Operations-Control-Analyst-KYC_26043539",
@@ -1160481,8 +1160456,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Goldman Sachs:192373_GS_NOTICE_OF_FILING_LCA",
@@ -1160743,8 +1160718,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Goldman Sachs:192374_GS_NOTICE_OF_FILING_LCA",
@@ -1160926,8 +1160901,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Qualcomm:446722812439",
@@ -1161251,8 +1161226,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Prudential:/job/Chicago-IL-USA/PGIM-Real-Estate-Director--Agency-Lending-Capital-Market-_R-125662",
@@ -1161289,8 +1161264,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "US Bancorp:/job/Minneapolis-MN/Treasury-Management-and-Payments-Consultant_2026-0039219",
@@ -1161365,8 +1161340,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "Raymond James:/job/Memphis-Tennessee---United-States/Institutional-Performance-Analyst_R-0014412",
@@ -1161401,8 +1161376,8 @@
   "lineage_first_seen": "2026-12-30",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 2,
-  "enrich_next": "2027-01-01"
+  "enrich_attempts": 3,
+  "enrich_next": "2027-01-02"
  },
  {
   "id": "PayPal:/job/New-York-City-New-York-United-States-of-America/Director-People-Business-Partner-Global-Markets_R0139113",
@@ -1164594,7 +1164569,7 @@
   "link": "https://cmegroup.wd1.myworkdayjobs.com/cme_careers/job/New-York---300-Vesey-Street/Technical-Solutions-Lead---External-Data---Analytics-Catalog_34888",
   "posted": "2026-12-30",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "cme_careers",
   "source": "job-scout",
@@ -1164670,7 +1164645,7 @@
   "link": "https://cna.wd1.myworkdayjobs.com/Cna_Careers/job/Atlanta-GA-USA/Underwriting-Consulting-Director--Surety-_R-8573",
   "posted": "2026-12-30",
   "posted_source": "exact",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "ok",
   "site": "Cna_Careers",
   "source": "job-scout",
@@ -1164705,7 +1164680,7 @@
   "link": "https://cw.wd1.myworkdayjobs.com/External/job/New-York-New-York-USA/Financial-Analyst--Capital-Markets-Equity-Debt---Structured-Finance_R345911",
   "posted": "2026-12-30",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "External",
   "source": "job-scout",
@@ -1164937,7 +1164912,7 @@
   "link": "https://nb.wd1.myworkdayjobs.com/NBCareers/job/New-York-NY/Client-Advisory-Analyst_R0012962",
   "posted": "2026-12-30",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "NBCareers",
   "source": "job-scout",
@@ -1165495,7 +1165470,7 @@
   "link": "https://mmc.wd1.myworkdayjobs.com/careers/job/Chicago---155-Wacker/Insurance-Investment-Consultant_R_371376-2",
   "posted": "2026-12-31",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "careers",
   "source": "job-scout",
@@ -1165531,7 +1165506,7 @@
   "link": "https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Arlington-VA/Business-Process-Analyst_R0256016",
   "posted": "2026-12-31",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "BAH_Jobs",
   "source": "job-scout",
@@ -1166451,7 +1166426,7 @@
   "link": "https://fmr.wd1.myworkdayjobs.com/FidelityCareers/job/Westlake-TX/FinOps-Senior-Associate---SDB_2139710",
   "posted": "2026-12-30",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "FidelityCareers",
   "source": "job-scout",
@@ -1166487,7 +1166462,7 @@
   "link": "https://fmr.wd1.myworkdayjobs.com/FidelityCareers/job/Covington-KY/FinOps-Senior-Associate---OSF-Recon_2139657",
   "posted": "2026-12-30",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "FidelityCareers",
   "source": "job-scout",
@@ -1166523,7 +1166498,7 @@
   "link": "https://fmr.wd1.myworkdayjobs.com/FidelityCareers/job/Merrimack-NH/FinOps-Senior-Associate---OSF-Recon_2139665",
   "posted": "2026-12-30",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "FidelityCareers",
   "source": "job-scout",
@@ -1168360,7 +1168335,7 @@
   "link": "https://cibc.wd3.myworkdayjobs.com/Campus/job/410-22nd-Street-East/Associate--Commercial-Banking-Associate-Program_2626481-1",
   "posted": "2026-12-18",
   "posted_source": "approx",
-  "posted_reverified": false,
+  "posted_reverified": true,
   "description_status": "failed",
   "site": "Campus",
   "source": "job-scout",
