@@ -42,10 +42,11 @@
   "changed": "2026-12-31"
  },
  "BlackRock": {
-  "n": 108,
-  "sig": "4f8a784b98c6",
+  "n": 174,
+  "sig": "a5dd96d82409",
   "checked": "2027-01-02",
-  "changed": "2027-01-02"
+  "changed": "2027-01-02",
+  "live": 174
  },
  "Capital One": {
   "n": 1933,
@@ -82,10 +83,11 @@
   "live": 731
  },
  "Barclays": {
-  "n": 12,
-  "sig": "da3fcee74d6a",
+  "n": 330,
+  "sig": "e4b51fbfa637",
   "checked": "2027-01-02",
-  "changed": "2026-12-31"
+  "changed": "2027-01-02",
+  "live": 330
  },
  "MUFG": {
   "n": 738,
@@ -229,10 +231,11 @@
   "changed": "2027-01-01"
  },
  "Bank of America": {
-  "n": 61,
-  "sig": "384e1ce58735",
+  "n": 1640,
+  "sig": "5a4dc11e01c1",
   "checked": "2027-01-02",
-  "changed": "2027-01-01"
+  "changed": "2027-01-02",
+  "live": 1935
  },
  "Morgan Stanley": {
   "n": 971,
@@ -386,10 +389,11 @@
   "changed": "2026-12-30"
  },
  "BMO Financial Group": {
-  "n": 354,
-  "sig": "be7406ab1ea8",
+  "n": 903,
+  "sig": "77f02f06b3fb",
   "checked": "2027-01-02",
-  "changed": "2027-01-01"
+  "changed": "2027-01-02",
+  "live": 903
  },
  "Morningstar": {
   "n": 0,
@@ -402,7 +406,8 @@
   "n": 228,
   "sig": "1db23506fc42",
   "checked": "2027-01-02",
-  "changed": "2027-01-01"
+  "changed": "2027-01-01",
+  "live": 228
  },
  "Global X ETFs": {
   "n": 2,
@@ -456,10 +461,11 @@
   "live": 477
  },
  "ING Financial Markets": {
-  "n": 113,
-  "sig": "1b1330bbb77c",
+  "n": 547,
+  "sig": "df0bf19423eb",
   "checked": "2027-01-02",
-  "changed": "2026-12-30"
+  "changed": "2027-01-02",
+  "live": 547
  },
  "Mizuho Americas": {
   "n": 106,
@@ -3320,10 +3326,11 @@
   "changed": "2027-01-01"
  },
  "FIS": {
-  "n": 449,
-  "sig": "902bde2b1dbb",
+  "n": 443,
+  "sig": "1afb1f5ca1ee",
   "checked": "2027-01-02",
-  "changed": "2027-01-01"
+  "changed": "2027-01-02",
+  "live": 443
  },
  "Bristol Myers Squibb": {
   "n": 460,
@@ -3590,10 +3597,11 @@
   "live": 69
  },
  "Equifax": {
-  "n": 35,
-  "sig": "6f9d13f1bde8",
+  "n": 171,
+  "sig": "73547cfef95a",
   "checked": "2027-01-02",
-  "changed": "2026-12-31"
+  "changed": "2027-01-02",
+  "live": 171
  },
  "Regeneron": {
   "n": 698,
@@ -3633,7 +3641,8 @@
   "n": 340,
   "sig": "0542a941895a",
   "checked": "2027-01-02",
-  "changed": "2027-01-02"
+  "changed": "2027-01-02",
+  "live": 340
  },
  "Workiva": {
   "n": 68,
@@ -3743,10 +3752,11 @@
   "live": 74
  },
  "Crowe": {
-  "n": 40,
-  "sig": "389f089e8672",
+  "n": 129,
+  "sig": "9103d029024e",
   "checked": "2027-01-02",
-  "changed": "2027-01-01"
+  "changed": "2027-01-02",
+  "live": 129
  },
  "Newrez": {
   "n": 8,
@@ -3755,16 +3765,18 @@
   "changed": "2027-01-01"
  },
  "Merck": {
-  "n": 511,
-  "sig": "fc01b65477ae",
+  "n": 706,
+  "sig": "9a4ada509acb",
   "checked": "2027-01-02",
-  "changed": "2027-01-02"
+  "changed": "2027-01-02",
+  "live": 706
  },
  "Labcorp": {
-  "n": 35,
-  "sig": "7ab9667797f5",
+  "n": 1515,
+  "sig": "1f0a4a7d08a1",
   "checked": "2027-01-02",
-  "changed": "2027-01-01"
+  "changed": "2027-01-02",
+  "live": 1515
  },
  "GE HealthCare": {
   "n": 1050,
@@ -4053,7 +4065,8 @@
   "n": 588,
   "sig": "a44a146d0815",
   "checked": "2027-01-02",
-  "changed": "2027-01-01"
+  "changed": "2027-01-01",
+  "live": 588
  },
  "Expedia Group": {
   "n": 117,
@@ -4640,9 +4653,10 @@
  },
  "Cisco": {
   "n": 1229,
-  "sig": "aafe4ae452ee",
+  "sig": "3d5abc3b5266",
   "checked": "2027-01-02",
-  "changed": "2027-01-02"
+  "changed": "2027-01-02",
+  "live": 1229
  },
  "KLA": {
   "n": 1244,
@@ -4882,10 +4896,11 @@
   "live": 305
  },
  "DraftKings": {
-  "n": 19,
-  "sig": "8e4ceecec333",
+  "n": 47,
+  "sig": "b851ce37a794",
   "checked": "2027-01-02",
-  "changed": "2026-12-31"
+  "changed": "2027-01-02",
+  "live": 47
  },
  "American Homes 4 Rent": {
   "n": 81,
@@ -5554,7 +5569,8 @@
   "n": 149,
   "sig": "9d1741e33219",
   "checked": "2027-01-02",
-  "changed": "2026-12-31"
+  "changed": "2026-12-31",
+  "live": 149
  },
  "Rockland Trust (Independent Bank Corp)": {
   "n": 136,
@@ -11707,10 +11723,11 @@
   "changed": "2026-12-28"
  },
  "Danaher": {
-  "n": 1273,
-  "sig": "32764e532b44",
+  "n": 1407,
+  "sig": "decc64a3cf4d",
   "checked": "2027-01-02",
-  "changed": "2027-01-01"
+  "changed": "2027-01-02",
+  "live": 1407
  },
  "Moderna": {
   "n": 252,
