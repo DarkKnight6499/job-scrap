@@ -33789,5 +33789,11 @@
   "date": "2026-12-31",
   "found": "workday cibc.wd3.myworkdayjobs.com",
   "note": "campus site found by campus_probe_local.py 2026-12-31"
+ },
+ "brookfieldbpandc": {
+  "name": "Brookfield BPANDC",
+  "date": "2027-01-02",
+  "found": "workday brookfield.wd5.myworkdayjobs.com",
+  "note": "second Brookfield Workday site, read from a job link"
  }
 }
