@@ -444552,7 +444552,7 @@
   "kw_hits": [],
   "state": "new",
   "first_run": false,
-  "last_seen_live": "2027-01-01",
+  "last_seen_live": "2027-01-02",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -529341,8 +529341,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-14"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Guidehouse:/job/US---VA-McLean/Associate-Director--Project-Finance_46980-1",
@@ -531708,7 +531708,7 @@
   "kw_hits": [],
   "state": "opt_only",
   "first_run": false,
-  "last_seen_live": "2027-01-01",
+  "last_seen_live": "2027-01-02",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -548179,8 +548179,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-14"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Bank of America:/job/Charlotte/Special-Asset-Group-Credit-Officer-II_26041930",
@@ -552621,8 +552621,8 @@
   "lineage_first_seen": "2026-12-05",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-14"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Northern Trust:/job/Chicago-IL/Senior-Market-Associate_R164801-1",
@@ -906434,7 +906434,7 @@
   ],
   "state": "opt_only",
   "first_run": false,
-  "last_seen_live": "2027-01-01",
+  "last_seen_live": "2027-01-02",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -1015081,8 +1015081,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Visa:/job/US---San-Francisco-CA/Sr-Associate-Council_REF091624W",
@@ -1016284,8 +1016284,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Gartner:/job/Irving-TX/Associate-Director--Conferences-Logistics--Food---Beverage-COE_116779",
@@ -1017779,8 +1017779,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Guidehouse:/job/US---TX-San-Antonio/Supply-Chain-Risk-Assessment-Team-Lead_47671",
@@ -1018641,8 +1018641,8 @@
   "role": "Associate Director, Leadership/Career Development & Student-Athlete, Support Services Student-Athlete Wellness & Services",
   "location": "Boston, MA",
   "link": "https://jobs.silkroad.com/BU/External/jobs/317660",
-  "posted": "",
-  "posted_source": "",
+  "posted": "2026-12-18",
+  "posted_source": "exact",
   "posted_reverified": false,
   "description_status": "ok",
   "site": null,
@@ -1018667,7 +1018667,10 @@
   "lineage_root": "Boston University:317660",
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "DTCC:215233",
@@ -1020705,8 +1020708,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Federal Reserve System:/job/Chicago-IL/Senior-CRSB-Examiner_R-0000033985-2",
@@ -1022319,8 +1022322,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "First Merchants:6493f78e-c487-4119-9d9c-3637220dd9a9",
@@ -1023821,21 +1023824,21 @@
   "id": "RLI Corp:/job/Chicago-IL/Claim-Examiner-Casualty-Property-Damage--hybrid-_R1898",
   "company": "RLI Corp",
   "role": "Claim Examiner-Casualty Property Damage (hybrid)",
-  "location": "4 Locations (Chicago IL)",
+  "location": "Chicago, IL; Chesterfield, MO; Eagan, MN; Alpharetta, GA",
   "link": "https://rlicorp.wd1.myworkdayjobs.com/RLI_Corp_Careers/job/Chicago-IL/Claim-Examiner-Casualty-Property-Damage--hybrid-_R1898",
   "posted": "2026-12-09",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "RLI_Corp_Careers",
   "source": "job-scout",
   "first_seen": "2026-12-18",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 2,
+  "experience_evidence": "tion, insurance, or a related field and 2+ years of relevant legal or insurance related",
+  "salary": "$63,678 - $89,308",
+  "salary_evidence": "modified in the future. Base Pay Range $63,678.00 - $89,308.00 Total Rewards At RLI, we're all owners.",
   "kw_hits": [],
   "state": "new",
   "first_run": true,
@@ -1023851,8 +1023854,10 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05",
+  "posted_estimate": "2026-12-09",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "RLI Corp:/job/Chicago-IL/Claim-Examiner-Casualty-BI-PD--hybrid-_R1849",
@@ -1023968,21 +1023973,21 @@
   "id": "Sompo:/job/Los-Angeles-California/Underwriting-Trainee--Surety_R4672",
   "company": "Sompo",
   "role": "Underwriting Trainee, Surety",
-  "location": "3 Locations (Los Angeles California)",
+  "location": "Los Angeles, California; Chicago, IL; USA - CA - Irvine",
   "link": "https://endurance.wd103.myworkdayjobs.com/SompoInternational/job/Los-Angeles-California/Underwriting-Trainee--Surety_R4672",
   "posted": "2026-12-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "SompoInternational",
   "source": "job-scout",
   "first_seen": "2026-12-18",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "salary": "$70,000 - $77,500",
+  "salary_evidence": "tates without restriction Salary Range: $70,000 \u2013 $77,500. Actual compensation for this role will",
   "kw_hits": [],
   "state": "new",
   "first_run": false,
@@ -1023997,8 +1024002,10 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05",
+  "posted_estimate": "2026-12-18",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "Sompo:/job/Boston-Massachusetts/Underwriting-Trainee--Surety-Boston_R5175",
@@ -1024069,8 +1024076,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Sompo:/job/Seattle-Washington/Underwriting-Trainee--Surety-Seattle_R4830",
@@ -1024615,8 +1024622,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "NJM Insurance Group:/job/NJM---Trenton/Fixed-Income-Investment-Analyst_R2008487",
@@ -1025825,8 +1025832,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Morgan Stanley:/job/Tempe-Arizona-United-States-of-America/Institutional-Client-Specialist--Associate-AVP---Arizona_JR047878",
@@ -1027085,8 +1027092,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "MGM Resorts:/job/Property---Bellagio/Male-Shoe-Shine-Associate---Bellagio_280818",
@@ -1027123,8 +1027130,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Motorola Solutions:/job/Arizona-Remote-Work/Associate-Customer-Support-Manager---Arizona-or-Colorado_R68029-1",
@@ -1027306,8 +1027313,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Goldman Sachs:188397_GS_EARLY_CAREER",
@@ -1028101,8 +1028108,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Grant Thornton US:115988",
@@ -1028506,8 +1028513,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Scientech Research:40bfdae5-2f60-4760-974e-eb469618cf8a",
@@ -1029218,8 +1029225,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Group 1001:/job/Stamford-Connecticut/Quantitative-Analysis-Intern_R26_0627-1",
@@ -1029906,8 +1029913,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Cardinal Health:/job/FL-Florida-Work-from-Home/Senior-Analyst--Account-Management---OptiFreight_20192915",
@@ -1050596,8 +1050603,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "CNA Financial:/job/Atlanta-GA-USA/Underwriting-Consulting-Director--Allied-Healthcare-Facilities_R-8545",
@@ -1052549,8 +1052556,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Wells Fargo:/job/IRVING-TX/Trade-Services-Associate_R-592257",
@@ -1057246,8 +1057253,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Cardinal Health:/job/OH-Dublin-Cardinal-Place/Manager--Financial-Planning-and-Analysis_20192586-1",
@@ -1057284,8 +1057291,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Cardinal Health:/job/OH-Dublin-Cardinal-Place/Senior-Consultant--Profitability-and-Compensation-Analytics_20192905",
@@ -1057322,8 +1057329,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "New York Life:46024282",
@@ -1057706,8 +1057713,8 @@
   "lineage_first_seen": "2026-12-19",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Zeta Charter Schools:8239762003",
@@ -1061993,8 +1062000,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-26"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Thermo Fisher Scientific:/job/Austin-Texas-USA/Study-Team-Associate--STA-_R-01376700",
@@ -1063119,8 +1063126,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-26"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Trane:/job/Davidson-North-Carolina/XMLNAME-2027-Accelerated-Development-Program---AI---Analytics_JR-7594-1",
@@ -1065095,8 +1065102,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-26"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "JPMorgan Chase:210813733",
@@ -1065781,8 +1065788,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-26"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "RTX:/job/US-PR-REMOTE/Senior-Analyst--Contracts---LCC-Shared-Services-Analyst--Remote--Puerto-Rico-_01895839",
@@ -1068168,8 +1068175,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-26"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Raymond James:/job/Villanova-Pennsylvania---United-States/Portfolio-Manager---C-I_R-0014290",
@@ -1069081,8 +1069088,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-26"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Clearwater Analytics:/job/Office---Boise/Implementation-Analyst_R12376",
@@ -1076172,8 +1076179,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-26"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "RTX:/job/US-AZ-TUCSON-9020--9020-S-Rita-Rd--BLDG-9020/Senior-Document-Management-Analyst--Onsite-_01896015",
@@ -1076247,8 +1076254,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-26"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Zillow Group:/job/Remote-USA/Mortgage-Pricing---Margin-Management-Manager_P752368-1",
@@ -1076401,8 +1076408,8 @@
   "lineage_first_seen": "2026-12-21",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-26"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "EMC Insurance Companies:/job/Remote-in-US/Rating-Associate---Commercial-Lines_R6662",
@@ -1079767,7 +1079774,7 @@
   ],
   "state": "new",
   "first_run": false,
-  "last_seen_live": "2027-01-01",
+  "last_seen_live": "2027-01-02",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -1081149,8 +1081156,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-27"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "WSFS Bank:/job/Wilmington-DE/CLO-Modeler_R-104229-2",
@@ -1084118,8 +1084125,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-27"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Eversource:/job/Berlin-CT/Associate-Analyst--Load-Settlement_R-033014",
@@ -1087101,8 +1087108,8 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-27"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Northern Trust:/job/Bloomfield-Hills-MI/Senior-Portfolio-Advisor--Wealth-Management_R165146",
@@ -1087173,8 +1087180,8 @@
   "lineage_first_seen": "2026-12-22",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-27"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Prudential:/job/New-York-NY-USA/PGIM-Real-Estate-Investment-Associate_R-125658-1",
@@ -1101008,8 +1101015,8 @@
   "lineage_first_seen": "2026-12-23",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-28"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "PwC:/job/Sevilla/TLS---Associate---Sr-Associate---Laboral--Sevilla-_780471WD",
@@ -1103094,7 +1103101,7 @@
   ],
   "state": "opt_only",
   "first_run": false,
-  "last_seen_live": "2027-01-01",
+  "last_seen_live": "2027-01-02",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -1106907,20 +1106914,20 @@
   "location": "USA - PA - Oaks",
   "link": "https://seic.wd1.myworkdayjobs.com/SEI_Global_Services/job/USA---PA---Oaks/Operations-Analyst--Separately-Managed-Accounts_R0039611-1",
   "posted": "2026-12-24",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "SEI_Global_Services",
   "source": "job-scout",
   "first_seen": "2026-12-24",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "...ion. https://www.seic.com/ For this position, SEI is not hiring individuals who require sponsorship for employment or continued employment now or...",
+  "experience": 0,
+  "experience_evidence": "servicing for our clients\u2019. This is an entry level position, where training and support wi",
   "salary": "Unclear",
   "salary_evidence": "",
   "kw_hits": [],
-  "state": "new",
+  "state": "opt_only",
   "first_run": false,
   "last_seen_live": "2027-01-02",
   "miss_count": 0,
@@ -1106933,8 +1106940,9 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-29"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05",
+  "posted_estimate": "2026-12-24"
  },
  {
   "id": "SEI Investments:/job/USA---PA---Oaks/Operations-Analyst--Enhanced-Middle-Office--Bank-Debt-_R0039607-1",
@@ -1106969,8 +1106977,8 @@
   "lineage_first_seen": "2026-11-27",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-29"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Booz Allen Hamilton:/job/Eglin-AFB-FL/Schedule-Analyst--Mid_R0255956",
