@@ -99,8 +99,14 @@ ALERT_MAX_ATTEMPTS = 3     # failed alerts are retried on later runs until this 
 ALERT_CAP_PER_RUN = 30     # per-run ceiling on individual alerts; the rest queue silently and roll into one summary
 ENRICH_RETRY_BUDGET = 40    # per run: failed description fetches and undated entries of DETAIL_DATED_ATS retried at most this many times
 DETAIL_DATED_ATS = frozenset({"workday", "icims", "avature", "kpmg", "adp_rm", "talentsoft", "talentbrew",
-                              "pinpoint", "trakstar", "neogov", "rippling", "hiringthing"})  # describe() can supply the posting date
+                              "pinpoint", "trakstar", "neogov", "rippling", "hiringthing",
+                              "paycom", "silkroad"})  # describe() can supply the posting date
 ENRICH_MAX_ATTEMPTS = 5    # then the entry is left as it is (one try per day)
+# A row that still lacks an exact date on an ATS whose detail call carries one keeps a slower retry after that: Workday's
+# Cloudflare challenges most runner calls at random (3 of 30 tenants answered on 2027-01-01), so five daily tries end
+# too soon. Every ENRICH_SLOW_DAYS, up to ENRICH_DATE_MAX_ATTEMPTS in all.
+ENRICH_SLOW_DAYS = 3
+ENRICH_DATE_MAX_ATTEMPTS = 12
 # Workday's detail endpoint has the exact startDate, so a row still holding the listing's "Posted N Days Ago"
 # estimate is upgraded from the laptop snapshot (free) or one detail call (this many per run; the runner is mostly
 # refused on Workday since 2026-12-02, so the laptop loop reads these rows too - see workday_local.detail_targets).
@@ -5049,6 +5055,21 @@ def _page_date(raw):
     return ""
 
 
+_SILKROAD_POSTED = re.compile(r'id="ConfigurablePageDetail__PostingDate"[^>]*>\s*<h2>[^<]*</h2>\s*<div>\s*(\d{1,2})/(\d{1,2})/(\d{4})\s*</div>')
+
+
+def _silkroad_posted(raw):
+    """A SilkRoad job page's "Posted Date" field (M/D/YYYY), which portals such as Boston University's show and the
+    page's markup has no JSON-LD for; "" when the portal hides it (NYU Langone's does, checked 2027-01-01)."""
+    m = _SILKROAD_POSTED.search(raw)
+    if not m:
+        return ""
+    try:
+        return date(int(m.group(3)), int(m.group(1)), int(m.group(2))).isoformat()
+    except ValueError:
+        return ""
+
+
 def _brassring_detail(c, jid):
     """Description for one BrassRing req: same cookie + RFT session as brassring(), then the page's own
     Ajax/JobDetails call, whose textarea answers (responsibilities, skills, about us...) are the posting body."""
@@ -5164,7 +5185,7 @@ def describe(c, job):
     if ats == "adp_rm":  # the list call carries the text, but only this endpoint has the posting date
         text, posted = _adp_rm_detail(c, job["id"])
         return job.get("desc") or strip_html(text), posted, "exact" if posted else ""
-    if ats in ("pinpoint", "trakstar", "yc", "hiringthing") and job.get("url"):  # the list call has no posting date (YC's is relative text); the page's JSON-LD datePosted is exact
+    if ats in ("pinpoint", "trakstar", "yc", "hiringthing", "paycom") and job.get("url"):  # the list call has no posting date (YC's is relative text, Paycom's postedOn is blank); the page's JSON-LD datePosted is exact
         try:
             raw = http(job["url"], raw=True, timeout=40, headers={"Accept": "text/html, */*", "User-Agent": BROWSER_UA}).decode("utf-8", "ignore")
         except Exception:  # noqa: BLE001  the list text still stands; the date retry reads the page another day
@@ -5337,6 +5358,8 @@ def describe(c, job):
     if ats in ("workable", "jazzhr", "nas_recruitment", "teamtailor", "comeet", "kula", "breezy", "jobvite", "isolvedhire", "silkroad", "jobaps", "applicantstack", "paycor", "peopleadmin"):
         raw, _, text = _public_job_detail(job["url"])
         posted = _nas_posted(raw) if ats == "nas_recruitment" else _page_date(raw) if ats != "comeet" else ""
+        if not posted and ats == "silkroad":
+            posted = _silkroad_posted(raw)
         return text, posted, "exact" if posted else ""
     if ats == "paylocity":  # the page's own datePosted beats the list date; a date equal to today is a render stamp, so ignored
         raw = http(job["url"], raw=True, timeout=40, headers={"Accept": "text/html, */*", "User-Agent": BROWSER_UA}).decode("utf-8", "ignore")
@@ -6704,6 +6727,35 @@ def _heal_declaration_rows(queue):
     return changed
 
 
+def _needs_detail_date(e, c):
+    """An open row whose exact date can still come from one detail call: undated on a DETAIL_DATED_ATS, or holding an
+    estimate on an APPROX_UPGRADE_ATS."""
+    ats = c.get("ats")
+    return (ats in DETAIL_DATED_ATS and not e.get("posted")) or (
+        ats in APPROX_UPGRADE_ATS and bool(e.get("posted")) and e.get("posted_source") == "approx")
+
+
+def _host_refused_this_run(e, c):
+    """True when this run already met a bot challenge on the host a retry for this row would call, so http() would
+    raise at once without sending anything. Before 2027-01-01 such skips still spent the run's budget and one of the
+    row's attempts, so a challenged tenant early in the newest-first order starved the rest and used up its rows' tries.
+    A Workday row with a career-site mirror is not skipped: describe() reads its text there first."""
+    if c.get("ats") == "workday":
+        if c.get("mirror") and e.get("career_link"):
+            return False
+        url = f"https://{c.get('host', '')}/wday/cxs/{c.get('tenant', '')}/"
+    else:
+        url = e.get("link") or ""
+    return bool(url) and _challenge_key(url) in _CHALLENGED
+
+
+def _count_enrich_attempt(e):
+    """One retry spent: next try tomorrow, or every ENRICH_SLOW_DAYS once the first ENRICH_MAX_ATTEMPTS are used."""
+    e["enrich_attempts"] = e.get("enrich_attempts", 0) + 1
+    wait = 1 if e["enrich_attempts"] < ENRICH_MAX_ATTEMPTS else ENRICH_SLOW_DAYS
+    e["enrich_next"] = (date.today() + timedelta(days=wait)).isoformat()
+
+
 def _retry_enrichment(queue, cfg, keywords, dry=False):
     """Retries what failed at intake, a few per run and at most once a day per entry: (1) description fetches
     that errored, which left sponsorship/experience/salary unchecked, and (2) undated entries of the ATSs in
@@ -6715,11 +6767,15 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
         local = _local_detail(e["id"]) is not None  # costs no request, so the daily and total limits do not apply
         if budget <= 0 and approx_budget <= 0 and not local:
             continue  # out of requests, but a laptop read further down the queue still costs nothing
-        if e.get("closed_on") or (not local and (e.get("enrich_next", "") > today or e.get("enrich_attempts", 0) >= ENRICH_MAX_ATTEMPTS)):
+        if e.get("closed_on") or (not local and e.get("enrich_next", "") > today):
             continue
         c = by_company.get(e["company"])
         if not c or _is_lead(e):
             continue
+        if not local and e.get("enrich_attempts", 0) >= (ENRICH_DATE_MAX_ATTEMPTS if _needs_detail_date(e, c) else ENRICH_MAX_ATTEMPTS):
+            continue
+        if not local and _host_refused_this_run(e, c):
+            continue  # the call would raise without a request: no budget or attempt is spent on it
         desc_failed = e.get("description_status") == "failed" or (e.get("state") in ("new", "opt_only")
                                                                   and e.get("sponsorship_evidence") == NO_DESCRIPTION)
         undated = c.get("ats") in DETAIL_DATED_ATS and not e.get("posted")
@@ -6734,15 +6790,13 @@ def _retry_enrichment(queue, cfg, keywords, dry=False):
             fixed += _upgrade_approx_date(e, c, local)
             if not local:
                 approx_budget -= 1
-                e["enrich_attempts"] = e.get("enrich_attempts", 0) + 1
-                e["enrich_next"] = (date.today() + timedelta(days=1)).isoformat()
+                _count_enrich_attempt(e)
             continue
         if budget <= 0 and not local:
             continue
         if not local:
             budget -= 1
-            e["enrich_attempts"] = e.get("enrich_attempts", 0) + 1
-            e["enrich_next"] = (date.today() + timedelta(days=1)).isoformat()
+            _count_enrich_attempt(e)
         job = dict(id=e["id"].split(":", 1)[1], url=e["link"], site=e.get("site"), title=e["role"], location=e["location"],
                    career_url=e.get("career_link"))
         try:
