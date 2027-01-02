@@ -966430,19 +966430,22 @@
   "location": "USA-New York-28 Liberty Street",
   "link": "https://lseg.wd3.myworkdayjobs.com/Careers/job/USA-New-York-28-Liberty-Street/Associate---FX-Trading-Support_R0126076-1",
   "posted": "2026-12-16",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "Careers",
   "source": "job-scout",
   "first_seen": "2026-12-16",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_evidence": "No sponsorship language in the description.",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "salary": "$81,000 - $135,000",
+  "salary_evidence": "ipated base salary for this position is $81,000 - $135,000. Please be aware base salary ranges may",
+  "kw_hits": [
+   "capital",
+   "rates"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2027-01-02",
@@ -966456,8 +966459,10 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05",
+  "posted_estimate": "2026-12-16",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "Deloitte:378514",
@@ -980001,7 +980006,10 @@
   "lineage_root": "NYU Langone Health:116117",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:116180",
@@ -980037,7 +980045,10 @@
   "lineage_root": "NYU Langone Health:116180",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:116216",
@@ -980076,7 +980087,10 @@
   "lineage_root": "NYU Langone Health:116216",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:117183",
@@ -980115,7 +980129,10 @@
   "lineage_root": "NYU Langone Health:117183",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:117184",
@@ -980152,7 +980169,10 @@
   "lineage_root": "NYU Langone Health:117184",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:117697",
@@ -980188,7 +980208,10 @@
   "lineage_root": "NYU Langone Health:117697",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:120261",
@@ -980224,7 +980247,10 @@
   "lineage_root": "NYU Langone Health:120261",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:123769",
@@ -980260,7 +980286,10 @@
   "lineage_root": "NYU Langone Health:123769",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:123765",
@@ -980296,7 +980325,10 @@
   "lineage_root": "NYU Langone Health:123765",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:124181",
@@ -980332,7 +980364,10 @@
   "lineage_root": "NYU Langone Health:124181",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:124182",
@@ -980368,7 +980403,10 @@
   "lineage_root": "NYU Langone Health:124182",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:124183",
@@ -980404,7 +980442,10 @@
   "lineage_root": "NYU Langone Health:124183",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:125296",
@@ -980440,7 +980481,10 @@
   "lineage_root": "NYU Langone Health:125296",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:125380",
@@ -980476,7 +980520,10 @@
   "lineage_root": "NYU Langone Health:125380",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:125538",
@@ -980512,7 +980559,10 @@
   "lineage_root": "NYU Langone Health:125538",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:125986",
@@ -980548,7 +980598,10 @@
   "lineage_root": "NYU Langone Health:125986",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:126102",
@@ -980586,7 +980639,10 @@
   "lineage_root": "NYU Langone Health:126102",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:126358",
@@ -980622,7 +980678,10 @@
   "lineage_root": "NYU Langone Health:126358",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:126863",
@@ -980660,7 +980719,10 @@
   "lineage_root": "NYU Langone Health:126863",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:126966",
@@ -980696,7 +980758,10 @@
   "lineage_root": "NYU Langone Health:126966",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:127140",
@@ -980732,7 +980797,10 @@
   "lineage_root": "NYU Langone Health:127140",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:127254",
@@ -980769,7 +980837,10 @@
   "lineage_root": "NYU Langone Health:127254",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:127285",
@@ -980805,7 +980876,10 @@
   "lineage_root": "NYU Langone Health:127285",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:127340",
@@ -980841,7 +980915,10 @@
   "lineage_root": "NYU Langone Health:127340",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:127346",
@@ -980877,7 +980954,10 @@
   "lineage_root": "NYU Langone Health:127346",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:127402",
@@ -980915,7 +980995,10 @@
   "lineage_root": "NYU Langone Health:127402",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "NYU Langone Health:127635",
@@ -980951,7 +981034,10 @@
   "lineage_root": "NYU Langone Health:127635",
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
-  "ghost_evidence": ""
+  "ghost_evidence": "",
+  "enrich_attempts": 1,
+  "enrich_next": "2027-01-03",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "PCAOB:/job/Washington-DC/Senior-Enterprise-Risk-Management-Manager_R1338",
@@ -983345,8 +983431,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Centene:/job/Remote-MO/Data-Analyst-II_1671799-1",
@@ -983382,8 +983468,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Deloitte:378688",
@@ -984032,8 +984118,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "US Bancorp:/job/New-York-NY/BTIG--Investment-Banking--Equity-Capital-Markets--Associate--Healthcare-_2026-0038618",
@@ -984107,8 +984193,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Travelers:/job/MN---St-Paul/Underwriting-Professional-Development-Program---Private-and-Non-Profit-CUF_R-54221",
@@ -984259,8 +984345,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "EarnIn:8001075",
@@ -984488,8 +984574,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Xcel Energy:/job/Monticello-MN-55362/Regulatory-Analyst--Nuclear-_JR117854-1",
@@ -984819,8 +984905,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Microsoft:1970393557078549",
@@ -985673,8 +985759,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Northeastern University:/job/Boston-MA-Main-Campus/Associate-Vice-President---Enterprise-Procurement_R143387",
@@ -986230,8 +986316,8 @@
   "lineage_first_seen": "2026-12-16",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "PayPal:/job/San-Jose-California-United-States-of-America/Director--Financial-Planning---Analysis_R0139621",
@@ -1009565,22 +1009651,25 @@
   "id": "Morgan Stanley:/job/Purchase-New-York-United-States-of-America/Institutional-Client-Specialist--Associate-AVP---Purchase---New-York_JR047879",
   "company": "Morgan Stanley",
   "role": "Institutional Client Specialist, Associate/AVP - Purchase / New York",
-  "location": "4 Locations (Purchase New York United States of America)",
+  "location": "Purchase, New York, United States of America; Tempe, Arizona, United States of America; New York, New York, United States of America; South Jordan, Utah, United States of America",
   "link": "https://ms.wd5.myworkdayjobs.com/External/job/Purchase-New-York-United-States-of-America/Institutional-Client-Specialist--Associate-AVP---Purchase---New-York_JR047879",
   "posted": "2026-12-17",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "External",
   "source": "job-scout",
   "first_seen": "2026-12-17",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "Experience Bachelor\u2019s degree preferred 3+ years of relevant industry experience preferr",
+  "salary": "$70,000 - $115,000",
+  "salary_evidence": "pay rates for the role will be between $70,000 and $115,000 per year at the commencement of employme",
+  "kw_hits": [
+   "capital",
+   "rates"
+  ],
   "state": "new",
   "first_run": false,
   "last_seen_live": "2027-01-02",
@@ -1009594,8 +1009683,10 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05",
+  "posted_estimate": "2026-12-17",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "American Express:26014807",
@@ -1021295,8 +1021386,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Booz Allen Hamilton:/job/Alexandria-VA/Geospatial-Analyst_R0255610",
@@ -1023791,8 +1023882,8 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "OneAZ Credit Union:4559820009",
