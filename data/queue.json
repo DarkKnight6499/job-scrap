@@ -325375,8 +325375,8 @@
   "lineage_first_seen": "2026-11-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-11-18"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Rivian:33653",
@@ -325451,8 +325451,8 @@
   "lineage_first_seen": "2026-11-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-11-18"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Rivian:33558",
@@ -325491,8 +325491,8 @@
   "lineage_first_seen": "2026-11-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-11-18"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Rivian:32793",
@@ -325607,8 +325607,8 @@
   "lineage_first_seen": "2026-11-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-11-18"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Capital One:/job/Plano-TX/Manager--Financial-Planning---Analysis---Capital-One-Auto_R1005763-1",
@@ -533375,8 +533375,8 @@
   "lineage_first_seen": "2026-12-04",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-09"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Santander:/job/CT-Southington/Manager-Portfolio-Management_Req1640513-2",
@@ -533562,8 +533562,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-10"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Capital Group:/job/Los-Angeles/Equity-Trading-Associate_JR7833-1",
@@ -630489,8 +630489,8 @@
   "lineage_first_seen": "2026-12-10",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Ares:/job/New-York-NY/Analyst--Risk--Analytics-and-Reporting--AIS_R6539",
@@ -648398,18 +648398,18 @@
   "location": "Tampa, FL",
   "link": "https://mufgub.wd3.myworkdayjobs.com/MUFG-Careers/job/Tampa-FL/Trade-Finance-Servicing--Analyst_10080502-WD",
   "posted": "2026-11-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "MUFG-Careers",
   "source": "job-scout",
   "first_seen": "2026-12-12",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 2,
+  "experience_evidence": "anagement\u2019s goal. Experience/Abilities: Minimum 2 years of experience in a banking environment",
+  "salary": "$69,000 - $88,000",
+  "salary_evidence": "base pay range for this role is between $69K - $88K depending on job-related knowledge, ski",
   "kw_hits": [],
   "state": "new",
   "first_run": true,
@@ -648425,29 +648425,35 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05",
+  "posted_estimate": "2026-11-18",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "MUFG:/job/Tampa-FL/Account-Reconciliation---Controls--Analyst_10080703-WD",
   "company": "MUFG",
   "role": "Account Reconciliation & Controls, Analyst",
-  "location": "2 Locations (Tampa FL)",
+  "location": "Tampa, FL; Tempe, AZ",
   "link": "https://mufgub.wd3.myworkdayjobs.com/MUFG-Careers/job/Tampa-FL/Account-Reconciliation---Controls--Analyst_10080703-WD",
   "posted": "2026-11-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "MUFG-Careers",
   "source": "job-scout",
   "first_seen": "2026-12-12",
   "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
+  "sponsorship_evidence": "No sponsorship language in the description.",
+  "experience": 3,
+  "experience_evidence": "rive continuous improvement Essential : Minimum 3 years of hands-on experience using IntelliMat",
+  "salary": "$69,000 - $87,000",
+  "salary_evidence": "base pay range for this role is between $69K to 87K depending on job-related knowledge, ski",
+  "kw_hits": [
+   "capital",
+   "operational risk",
+   "capital markets"
+  ],
   "state": "new",
   "first_run": true,
   "last_seen_live": "2027-01-02",
@@ -648462,8 +648468,10 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05",
+  "posted_estimate": "2026-11-18",
+  "spons_rules": "2026-12-25"
  },
  {
   "id": "MUFG:/job/New-York-NY/Analyst---Power---Utilities---Global-Corporate---Investment-Bank_10080189-WD",
@@ -648499,8 +648507,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "MUFG:/job/Jersey-City-NJ/Product-Analyst--Enterprise-Data-Catalog_10079328-WD-1",
@@ -667542,8 +667550,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Leidos:/job/Hampton-VA/Air-Force-ACC-Operational-Energy-Analyst_R-00198357",
@@ -681227,8 +681235,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "TD Bank:/job/Charlotte-North-Carolina/Complaint-Unit-Analyst---Charlotte--NC_R_1523438",
@@ -685377,8 +685385,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Corient:/job/US-IL-Chicago-10-SWacker-3100/Wealth-Analyst_JR5283",
@@ -688709,8 +688717,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Bank of America:/job/Jacksonville/Sr-Operations-Project-Analyst---Wealth-Management-Operations_26043204",
@@ -691076,20 +691084,22 @@
   "location": "",
   "link": "https://raymondjames.wd1.myworkdayjobs.com/RaymondJamesCareers/job/Saint-Petersburg-Florida---United-States/Virtualization-Operations-Analyst_R-0013880",
   "posted": "2026-11-13",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "RaymondJamesCareers",
   "source": "job-scout",
   "first_seen": "2026-12-12",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "[now or future] ...g either Monday or Friday. Please note: This role is not eligible for Work Visa sponsorship, either currently or in the future. Required...",
   "experience": null,
   "experience_evidence": "No years-of-experience language found.",
   "salary": "Unclear",
   "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "kw_hits": [
+   "equity"
+  ],
+  "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2027-01-02",
   "miss_count": 0,
@@ -691103,8 +691113,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05",
+  "posted_estimate": "2026-11-13"
  },
  {
   "id": "Raymond James:/job/Saint-Petersburg-Florida---United-States/Lead-Technical-Analyst_R-0013850-1",
@@ -691113,20 +691124,24 @@
   "location": "",
   "link": "https://raymondjames.wd1.myworkdayjobs.com/RaymondJamesCareers/job/Saint-Petersburg-Florida---United-States/Lead-Technical-Analyst_R-0013850-1",
   "posted": "2026-11-12",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "RaymondJamesCareers",
   "source": "job-scout",
   "first_seen": "2026-12-12",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
+  "sponsorship_status": "OPT Only",
+  "sponsorship_evidence": "[now or future] ...Corporate Office location. Please note: This role is not eligible for Work Visa sponsorship, either currently or in the future. Responsib...",
+  "experience": 6,
+  "experience_evidence": "ed Work Experience General Experience - 6 to 10 years Certifications Travel Workstyle Hybrid",
   "salary": "Unclear",
   "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "kw_hits": [
+   "sql",
+   "equity",
+   "business analyst"
+  ],
+  "state": "opt_only",
   "first_run": true,
   "last_seen_live": "2027-01-02",
   "miss_count": 0,
@@ -691140,8 +691155,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-17"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05",
+  "posted_estimate": "2026-11-12"
  },
  {
   "id": "Raymond James:/job/New-York-New-York---United-States/IB-Experienced-Analyst---Secondaries--NY-_R-0013815",
@@ -719154,20 +719170,24 @@
   "location": "Baltimore, MD",
   "link": "https://troweprice.wd5.myworkdayjobs.com/TRowePrice/job/Baltimore-MD/Senior-Analyst--Corporate-Strategy_84454",
   "posted": "2026-11-25",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "TRowePrice",
   "source": "job-scout",
   "first_seen": "2026-12-12",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
-  "kw_hits": [],
-  "state": "new",
+  "sponsorship_status": "Blocked",
+  "sponsorship_evidence": "...yment in the US must have work authorization that does not now or in the future require sponsorship of a visa for employment authorization in the...",
+  "experience": 5,
+  "experience_evidence": "f education and relevant experience AND 5+ years of total relevant work experience Prefe",
+  "salary": "$96,500 - $205,000",
+  "salary_evidence": "[3 ranges listed, widest shown] location of this specific opportunity. $96,500.00 - $164,000.00 for the location of: Maryland, Colorado, Washington and remote workers $105,000.00 - $180,000.00 for the location of: Washington, D.C. $120,000.00 - $205,000.00 for the location of: New York, Californi",
+  "kw_hits": [
+   "fixed income",
+   "cfa",
+   "equity"
+  ],
+  "state": "auto_blocked",
   "first_run": true,
   "last_seen_live": "2027-01-01",
   "miss_count": 0,
@@ -719181,8 +719201,9 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-23"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05",
+  "posted_estimate": "2026-11-25"
  },
  {
   "id": "T. Rowe Price:/job/Baltimore-MD/Senior-Business-Analyst---Investment-Data-Strategy_82743",
@@ -719218,8 +719239,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-23"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "T. Rowe Price:/job/Baltimore-MD/Senior-Analyst---Manager-Research_84412",
@@ -724817,8 +724838,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-23"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Home Depot:/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Sr-Analyst--Assortment_Req195453",
@@ -727058,8 +727079,8 @@
   "ghost_status": "Unclear",
   "ghost_evidence": "",
   "origin": "recall",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-26"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "handshake:12177960",
@@ -819164,8 +819185,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Boeing:/job/USA---Tukwila-WA/Entry-Level-or-Associate-Procurement-Agent_JR2026530934-1",
@@ -840190,7 +840211,7 @@
   ],
   "state": "new",
   "first_run": true,
-  "last_seen_live": "2027-01-01",
+  "last_seen_live": "2027-01-02",
   "miss_count": 0,
   "closed_on": null,
   "closed_reason": null,
@@ -856989,8 +857010,8 @@
   "lineage_first_seen": "2026-12-13",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-22"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Sedgwick Claims Management Services:/job/Telecommuter-MI/Risk-Control-Specialist-III_R80623",
@@ -922160,8 +922181,8 @@
   "lineage_first_seen": "2026-12-14",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-23"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "KeyBank:/job/Brooklyn-OH/Technology-Lead-Business-Analyst_R-43727",
@@ -954930,8 +954951,8 @@
   "lineage_first_seen": "2026-12-15",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "NorthwesternMutual:/job/Milwaukee-WI-Corporate/Senior-FP-A-Analyst---Technology_JR-46545",
@@ -957506,8 +957527,8 @@
   "lineage_first_seen": "2026-12-12",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-24"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Guidehouse:/job/US---VA-Arlington/Senior-Management-Analyst--Off-Hours-Support-_47275-1",
@@ -1002731,8 +1002752,8 @@
   "lineage_first_seen": "2026-12-17",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05"
  },
  {
   "id": "Carrier:/job/CAF77-CCS---CIB-13995-Pasteur-Boulevard-Palm-Beach-Gardens-FL-33418-USA/Associate-Director--Carrier-Excellence_30224816",
@@ -1031297,20 +1031318,20 @@
   "location": "Honolulu, HI",
   "link": "https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Honolulu-HI/Space-Operations-Integrator-and-Strategic-Plans-Analyst--Senior_R0255668",
   "posted": "2026-12-18",
-  "posted_source": "approx",
+  "posted_source": "exact",
   "posted_reverified": true,
-  "description_status": "failed",
+  "description_status": "ok",
   "site": "BAH_Jobs",
   "source": "job-scout",
   "first_seen": "2026-12-18",
-  "sponsorship_status": "Unclear",
-  "sponsorship_evidence": "Description unavailable; not checked.",
-  "experience": null,
-  "experience_evidence": "No years-of-experience language found.",
-  "salary": "Unclear",
-  "salary_evidence": "",
+  "sponsorship_status": "Blocked",
+  "sponsorship_evidence": "...equirements for access to classified information; TS/SCI clearance is required. Compensation At Booz Allen, we celebrate your co...",
+  "experience": 10,
+  "experience_evidence": "ic guidance and USAF doctrine You Have: 10+ years of experience with C5ISRT or C-C5ISRT a",
+  "salary": "$86,900 - $198,000",
+  "salary_evidence": "compensation range for this position is $86,900.00 to $198,000.00 (annualized USD). The estimate displayed",
   "kw_hits": [],
-  "state": "new",
+  "state": "auto_blocked",
   "first_run": false,
   "last_seen_live": "2027-01-02",
   "miss_count": 0,
@@ -1031323,8 +1031344,10 @@
   "lineage_first_seen": "2026-12-18",
   "ghost_status": "Unclear",
   "ghost_evidence": "",
-  "enrich_attempts": 5,
-  "enrich_next": "2026-12-25"
+  "enrich_attempts": 6,
+  "enrich_next": "2027-01-05",
+  "closes": "2027-03-18",
+  "posted_estimate": "2026-12-18"
  },
  {
   "id": "PwC:/job/NY-New-York/Deals-Delivering-Deal-Value-Associate_779772WD",
